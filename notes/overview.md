@@ -94,7 +94,13 @@ At every size the negative $E_8$ and $A_{29}$ chains give identical ground expec
 
 Three cells are the first interval on which the bonds miss a categorical observable. They generate 132 of 143 dimensions. Let $p_t$ select total charge $t$ and let $f_6$ project onto the common kernel of the five internal bonds. Put
 $$Z=p_t-d^{-2}f_6.$$
-The vector $Z\Omega$ is orthogonal to the entire span generated from the ground vector by words in all the bonds. Its norm has a [uniform positive lower bound](../research/insertion.md) from ten cells onward. How much weight remains at finite rescaled energy?
+The vector $Z\Omega$ is orthogonal to the entire span generated from the ground vector by words in all the bonds. Its norm has a [uniform positive lower bound](../research/insertion.md) from ten cells onward by the path argument. How much weight remains at finite rescaled energy?
+
+## From one example to a family
+
+[The general construction](construction.html) starts with an object $u$ and its dual, or a generating arrow between two sectors. Pair the two orientations into $Y=u\bar u$ and use the negative uniform sum of cup operators. If the first forward choice in the rooted fusion graph is at step $s$, the first extra observables occur on $\lceil s/2\rceil$ cells. Subtract the categorical trace projection onto the internal bonds. Every self-adjoint direction left over creates a vector orthogonal to the bond orbit with a [uniform lower bound](../research/construction.md) on its norm at fixed trace normalisation.
+
+For half-$E_8$ this improves the threshold to seven cells and covers all eleven directions. For the three-state Potts chain it gives one direction on one cell. The [scope examples](../research/scope.md) explain why the same rule need not give critical dynamics.
 
 ## Possible sources of dynamics
 

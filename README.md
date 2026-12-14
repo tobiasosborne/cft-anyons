@@ -4,12 +4,13 @@ We seek one analytic prescription that turns admissible categorical input into f
 
 The running example is [half-$E_8$](research/half-e8.md). [One species and a vacancy](research/generator.md) generate all four charges in three cells. Its [quantum double](research/half-e8-lifts.md) supplies crossings. The [two-edge Hamiltonian](research/two-edges.md) gives a concrete test of the programme.
 
+- [From a fork to a local observable](notes/construction.html) gives the general finite-ring construction, its hypotheses and the ground-state bound.
 - [What the energy bonds miss](notes/disk.html) shows why the ground state on $E_8$ agrees with that on $A_{29}$ on all bond words, and constructs a three-cell observable outside their reach.
 - [Why three taps fail](notes/folding.html) explains why an exactly conserved current can still give the wrong vacuum brackets, and how the five-tap candidate emerges.
 - [Two anyons, four taps](notes/wavelets.html) is an interactive plate showing interference and the double braiding of two half-$E_8$ particles. Its wavelet acts on positions.
 - [Why the central term is cubic](notes/cubic.html) gives the finite-difference proof and a four-site test.
 
-All four reading notes work offline.
+All five companion notes work offline.
 
 The previous project is **retired**. Its [archive](archive/2026-12-14/README.md)
 preserves the work through commit `c599fb755edef9fe379d4cb55e6d183a09f97107`.
@@ -24,5 +25,6 @@ python3 notes/render.py                    # needs fmd installed, rewrites notes
 python3 notes/render.py notes/cubic.md notes/cubic.html
 python3 notes/render.py notes/folding.md notes/folding.html
 python3 notes/render.py notes/disk.md notes/disk.html
+python3 notes/render.py notes/construction.md notes/construction.html
 python3 -B -m unittest discover -s tests
 ```
