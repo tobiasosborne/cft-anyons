@@ -1,9 +1,16 @@
 # cft-anyons
 
-Start with the overview, [From anyons to conformal fields](notes/overview.html) ([source](notes/overview.md)).
+We seek one analytic prescription that turns admissible categorical input into families of local lattice models whose operator-algebraic scaling limit is a rigorous conformal field theory in 1+1 dimensions. We have kinematical constructions and conditional convergence theorems. Deriving the needed estimates for a critical family remains open. Read the [overview](notes/overview.html) offline ([editable source](notes/overview.md)) and the [research register](research/README.md) of claims, scopes and dependencies.
 
 The previous project is **retired**. Its [archive](archive/2026-12-14/README.md)
 preserves the work through commit `c599fb755edef9fe379d4cb55e6d183a09f97107`.
 
 The archive is for background only. Its assumptions, conventions and instructions
 do not carry over to new work.
+
+## Regenerate and check
+
+```
+python3 notes/render.py                    # needs fmd installed, rewrites notes/overview.html
+python3 -B -m unittest discover -s tests   # exact wavelet identities, register and quota checks
+```

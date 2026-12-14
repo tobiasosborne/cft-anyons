@@ -1,0 +1,86 @@
+"""Standard-library checks on research/README.md and the root README.
+
+Run python3 -B -m unittest discover -s tests.
+"""
+import re
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+REGISTER = ROOT / "research" / "README.md"
+STATUSES = {"reviewed", "source", "proposed", "open"}
+LINK = re.compile(r"\[[^\]]*\]\(([^)\s]+)\)")
+
+
+def slug(heading):
+    """GitHub-style anchor of a heading."""
+    return re.sub(r"[^\w\- ]", "", heading.strip().lower()).replace(" ", "-")
+
+
+def anchors(path):
+    return {slug(m.group(1)) for m in re.finditer(r"^#+\s+(.*)$", path.read_text(), re.M)}
+
+
+def rows():
+    out = []
+    for line in REGISTER.read_text().splitlines():
+        if not line.startswith("|"):
+            continue
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        if cells[0] in ("Label", "---") or set(cells[0]) <= {"-"}:
+            continue
+        out.append(cells)
+    return out
+
+
+def deps(cell):
+    return [] if cell in ("", "none") else [d.strip() for d in cell.split(",")]
+
+
+class RegisterTest(unittest.TestCase):
+    def test_rows_are_well_formed(self):
+        for cells in rows():
+            self.assertEqual(len(cells), 6, cells[0])
+            self.assertIn(cells[4], STATUSES, cells[0])
+
+    def test_labels_are_unique(self):
+        labels = [c[0] for c in rows()]
+        self.assertEqual(len(labels), len(set(labels)))
+
+    def test_dependencies_exist(self):
+        labels = {c[0] for c in rows()}
+        for cells in rows():
+            for d in deps(cells[3]):
+                self.assertIn(d, labels, f"{cells[0]} depends on missing {d}")
+
+    def test_no_cycles(self):
+        graph = {c[0]: deps(c[3]) for c in rows()}
+        done, active = set(), []
+
+        def visit(node):
+            self.assertNotIn(node, active, f"cycle through {node}")
+            if node in done:
+                return
+            active.append(node)
+            for d in graph[node]:
+                visit(d)
+            active.pop()
+            done.add(node)
+
+        for node in graph:
+            visit(node)
+
+    def test_local_links_resolve(self):
+        for doc in (REGISTER, ROOT / "README.md"):
+            for target in LINK.findall(doc.read_text()):
+                if re.match(r"[a-z]+:", target):
+                    continue
+                name, _, frag = target.partition("#")
+                path = (doc.parent / name).resolve()
+                self.assertTrue(path.exists(), f"{doc.name}: missing {target}")
+                if frag and path.suffix == ".md":
+                    self.assertIn(frag, anchors(path), f"{doc.name}: no anchor {target}")
+
+
+if __name__ == "__main__":
+    unittest.main()

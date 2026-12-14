@@ -2,7 +2,14 @@
 
 ## Goal
 
-Find an analytic prescription that takes admissible categorical input (a modular tensor category, perhaps with module categories and further data to be determined) to families of local lattice models, and prove that their operator-algebraic scaling limit is a rigorous CFT in 1+1 dimensions. The prescription must be uniform across the class, with admissibility stated on the input. Read `notes/overview.md` first.
+Find an analytic prescription that takes admissible categorical input (a modular tensor category, perhaps with module categories and further data to be determined) to families of local lattice models, and prove that their operator-algebraic scaling limit is a rigorous CFT in 1+1 dimensions. The prescription must be uniform across the class, with admissibility stated on the input. Begin with `README.md`, then `notes/overview.md`, then the register `research/README.md`.
+
+## Taste
+
+- Seek the simplest elegant ultraviolet family for each category. Unique recovery of a theory is not the aim.
+- Remove any auxiliary degree of freedom that the construction can do without.
+- Prefer proofs that make the mechanism evident, in the spirit of Erdős’s Book.
+- One copy of each charge is currently a candidate site object among full-support sites. It is not assumed.
 
 ## Ground rules
 
@@ -23,6 +30,8 @@ Study notes live under `research/`. Each is brief, led by a question and written
 A proof counts as accepted only after review by a different model than the one that wrote it. Until then it is a proposed result.
 
 Keep `notes/overview.md` readable and current. When it changes, run `python3 notes/render.py` to regenerate `notes/overview.html`.
+
+Keep `research/README.md` current. It is the register of claims, scopes, dependencies and statuses. Add a row when a study is committed and change its status only on the evidence in the linked review. Run `python3 -B -m unittest discover -s tests` before committing.
 
 ## Coordination
 
