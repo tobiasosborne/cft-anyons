@@ -16,7 +16,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 
 NOTES = Path(__file__).resolve().parents[1] / "notes"
-GENERATED = ("overview", "cubic", "folding", "disk", "construction")
+GENERATED = ("overview", "cubic", "folding", "disk", "construction", "annulus")
 EDITIONS = GENERATED + ("wavelets",)
 
 

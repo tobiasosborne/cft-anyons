@@ -121,3 +121,7 @@ hold exactly. For fixed $k\ne0$, $\gamma_N(k)\to k$. The energy wave equation th
 The [five-tap criterion](../research/five-tap.md) proves that the wave equation in this form is equivalent to the corresponding equation before grouping the edges. The positive strip estimates transfer with a fixed adjustment to the energy offsets.
 
 There is a shorter preliminary test. Both vacuum targets can be checked using [three local expectations](../research/local-tests.md) on at most three consecutive fine bonds. We still need the physical vacuum, the strip and locality estimates, and a way to recover the other fields and sectors. At $c=8$, for instance, the proposed target has weight-one currents and the Virasoro vacuum module has none.
+
+## What an annulus can test
+
+A central puncture gives an exact [annulus on the lattice](annulus.html). A rotation with $U^N=\theta_z$ commutes with the heat semigroup of any Hamiltonian built from translates of one bond. Three widths test whether prepared vectors have energy near prescribed weights. Two widths test only whether low-energy weight survives, and this is the check that the uniform norm bound of the first extra observable lacks. A twist fixes spin modulo one and never the weights, and the vacua of rings of different size do not converge under count-preserving maps or independent blocks. I judge the bounded two-width survival test a high-value next test, alongside the vacuum targets above. A pass would construct no criticality.

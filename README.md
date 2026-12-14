@@ -9,8 +9,9 @@ The running example is [half-$E_8$](research/half-e8.md). [One species and a vac
 - [Why three taps fail](notes/folding.html) explains why an exactly conserved current can still give the wrong vacuum brackets, and how the five-tap candidate emerges.
 - [Two anyons, four taps](notes/wavelets.html) is an interactive plate showing interference and the double braiding of two half-$E_8$ particles. Its wavelet acts on positions.
 - [Why the central term is cubic](notes/cubic.html) gives the finite-difference proof and a four-site test.
+- [What an annulus can test](notes/annulus.html) says what rotation and heat on a punctured ring certify, and what they cannot.
 
-All five companion notes work offline.
+All six companion notes work offline.
 
 The previous project is **retired**. Its [archive](archive/2026-12-14/README.md)
 preserves the work through commit `c599fb755edef9fe379d4cb55e6d183a09f97107`.
@@ -26,5 +27,6 @@ python3 notes/render.py notes/cubic.md notes/cubic.html
 python3 notes/render.py notes/folding.md notes/folding.html
 python3 notes/render.py notes/disk.md notes/disk.html
 python3 notes/render.py notes/construction.md notes/construction.html
+python3 notes/render.py notes/annulus.md notes/annulus.html
 python3 -B -m unittest discover -s tests
 ```
