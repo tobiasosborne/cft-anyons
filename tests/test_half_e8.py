@@ -201,6 +201,18 @@ class Sectors(unittest.TestCase):
         self.assertEqual([sum(mul(e, power(S, k))[a] for a, e in enumerate(E))
                           for k in range(4)], [4, 13, 111, 1117])
 
+    def test_cyclic_bond_rank_threshold(self):
+        # R7 conditions on the two endpoint charges of a cyclic path.
+        dims = mul(S, S)
+        caps = tuple(size // 4 for size in dims)
+        self.assertEqual(caps, (1, 2, 3, 1))
+        for a in E:
+            for rank, size in zip(mul(a, caps), mul(a, dims)):
+                self.assertLessEqual(4 * rank, size)
+        ring = sum(mul(a, power(S, 4))[i] for i, a in enumerate(E))
+        self.assertEqual(ring, 11519)
+        self.assertEqual((ring + 7) // 8, 1440)
+
     def test_one_scale_dimension_count(self):
         # Hom(z, X^4) = sum_{y,w} dim Hom(y,X^2) dim Hom(w,X^2) N_{yw}^z, charge by charge.
         k = mul(S, S)
