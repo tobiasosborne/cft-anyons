@@ -2,7 +2,7 @@
 
 *14 December 2026. [Review and scope](reviews/half-e8-channel.md). [Explore the two-particle calculation](../notes/wavelets.html).*
 
-**Question.** The two-summand lift $X\cong F(\mathbb 1\oplus L)$ of the half-$E_8$ site gives a unitary on every occupied pair of the shifted wavelet layer. What does it do to a pair whose total charge is trivial?
+**Question.** A double braid on an occupied pair is a possible gate in the shifted wavelet layer. What does it do in the neutral channel for the two-label site $Y=1\oplus x$ and for the four-label site $X=1\oplus x\oplus y\oplus t$?
 
 ## 1. Setting and trusted inputs
 
@@ -14,7 +14,13 @@ Let $\mathcal C=\mathrm{Ad}(E_8)$ be the standard unitary even part with simples
 
 *Orientation.* A Drinfeld centre has multiplicative central charge $1$ [DMNO, p. 28, citing Müger]. With the twists (T) on the first factor this forces the Fibonacci factor to carry $\theta_t=e^{-4\pi i/5}$, which is $\mathrm{Fib}^{\rm rev}$. The reversed centre conjugates every phase below. Neither orientation is a braiding on $\mathcal C$, which has none (H4).
 
-## 2. Results
+## 2. The two-label site
+
+**Worked example of H6.** By [H10](generator.md) the only lift of $Y$ is $\mathbb 1\oplus K$ with $K=(2,1)$. The even labels in $V_2\otimes V_2$ are $0,2,4$, each once. They stay distinct under the free functor to local modules and forget to $1,x,y$ respectively. Hence the double braid acts diagonally on the three channels of $x\otimes x$. By balancing its phase on label $j$ is
+$$\theta_j\theta_2^{-2}=\exp\left(2\pi i\frac{j(j+2)-16}{120}\right).$$
+The phases in turns are $-2/15,-1/15,1/15$. In particular the neutral pair acquires $\eta=e^{-4\pi i/15}$, a clockwise rotation by $48$ degrees. The same one-path calculation as in H6(4) gives amplitude $\eta/4$ at $(2j+1,2j+2)$ from adjacent coarse sites $j,j+1$, with probability $1/16$. The three channels describe occupied pairs. The empty pair is a separate vector of total charge $1$.
+
+## 3. The four-label site
 
 **H6.** *Assume (Z), (T) and (F), and let $U=F(c_{L,L}^2)\in\mathrm{End}_{\mathcal C}(H\otimes H)$.*
 
@@ -33,9 +39,9 @@ $$r=\tfrac15\ \ (c=0,10),\quad \tfrac4{15}\ \ (2),\quad \tfrac25\ \ (4),\quad \t
 
 (4) Under the first layer the particle at $2j$ reaches $2j+1$ with amplitude $\sin\frac\pi{12}$ and the one at $2j+2$ stays with $\cos\frac\pi{12}$. Their product is $\frac14$ and no other path reaches this pair. The second layer then applies $U$ to the occupied pair $(2j+1,2j+2)$, which by (1) is the scalar $e^{2\pi i/5}$ on the distinguished line and by (2) on the whole trivial channel. $\square$
 
-The squared amplitude agrees with the baseline $1/16$, only the phase is new. By W5 and W6 the limits for $U$ and $U=\mathrm{id}$ are canonically equivalent. The phase is therefore a finite-scale effect unless a dynamics detects it.
+The phase changes while the squared amplitude remains $1/16$. For the four-label site, by W5 and W6 the limits for $U$ and $U=\mathrm{id}$ are canonically equivalent. The phase is therefore a finite-scale effect unless a dynamics detects it.
 
-## 3. A continuum comparator (H7)
+## 4. A continuum comparator (H7)
 
 **H7 (source, conditional comparator).** Bischoff realises the quantum double of every subfactor of index below $4$ as the representation category of a completely rational conformal net [Bi, Prop. 4.6 and Cor. 4.7]. For $E_8$ the net is $\mathcal A_{D_{16}}\otimes\mathcal A_{F_4,1}$, the $\mathbb Z/2$ simple-current extension of $SU(2)_{28}$ tensored with $(F_4)_1$ [Bi, Cor. 4.7 and Ex. 4.12]. Since $\mathrm{Rep}(\mathcal A_{G_2,1})\simeq\mathrm{Rep}(\mathcal A_{F_4,1})^{\rm rev}$ [Bi, p. 8], its twists $e^{2\pi ih}$ match the orientation of §1.
 

@@ -28,3 +28,7 @@
 ## Integration check
 
 Astra independently checked the full vacuum-space result and the six phases by decomposing the even labels from 0 to 24 and folding $j$ with $28-j$. The three neutral contributions are precisely 0, 10 and 18, all of integral conformal weight. This avoids the referee's more general twist lemma. The lemma was left out of the study. H6 is accepted for the stated orientation. H7 is a comparison with an existing net. The [level-one central charge](https://arxiv.org/pdf/2612.08221#page=8) is $52/(1+9)=26/5$. No lattice identification is inferred.
+
+## Two-label calculation
+
+The smaller site is the same balancing calculation using H10 and the three summands in $V_2^2$. The plate implementation by Sonnet and the integration check by Astra agree on the vacuum angle and the unchanged probability. The [exact check](../../tests/test_half_e8.py) evaluates all three exponents modulo one. The example uses no conclusion about local algebras for the smaller site.
