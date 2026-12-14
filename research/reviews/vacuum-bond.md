@@ -40,3 +40,23 @@ A scratch exact-integer script (not committed) verified: associativity of the ha
 ## Final proof of R6
 
 The coordinator checked the shorter argument independently and adopted it for the final note. The path labels here are the charges *between* sites. At fixed endpoints a unit-channel morphism factors through $\mathrm{Hom}(a_{j+2},a_j)$. Nonzero paths exist for every sequence of endpoints by full support. The step-two graph is one cycle for odd $N$, two for even $N$, and it is bipartite whenever $4\mid N$. Thus the refinement of B2 to $N\ge3$ is valid for at least three simple labels. The original ground-state and weak-limit arguments apply unchanged. The earlier numbering refers to the first proof.
+
+## Check of R6′ (the small site $Y=1\oplus x$)
+
+*Referee Sonnet 5.5, 14 December 2026. The argument was supplied by the coordinator (GPT-6.3 Astra), so the model differs. The referee rederived it from [virasoro.md](../virasoro.md) §5 and the words of [densities.md](../densities.md) §1. Nothing in `archive/` was used.*
+
+**Verdict.** R6′(a) and (b) are correct under the stated hypotheses, and the note adds them with a continuum implication that is conditional exactly as §3.
+
+**Rederived.**
+
+- *Blocks.* $Y^{\otimes2}=2\cdot1+3x+y$ and $Y^{\otimes3}=5\cdot1+9x+6y+t$ agree with [generator.md](../generator.md) H10, the blocks $00,xx\to1$ / $x0,0x,xx\to x$ / $xx\to y$ with [densities.md](../densities.md) H11, and the powers of $Y$ with `tests/test_half_e8.py` ($\mathrm{power}(\mathrm{site},2)=(2,3,1,0)$, $\mathrm{power}(\mathrm{site},3)=(5,9,6,1)$). A rebuilt integer ring from the H1 table gave the same. In the test file `Y` names the simple $y$, not the site.
+- *Letters.* The summand of $\mathcal H_N$ with site letters $(b_j)$ is $\bigoplus_a\mathrm{Hom}(a,a\otimes\text{word})$, since $Y=1\oplus x$ is orthogonal. A bond with letters $(0,x)$ or $(x,0)$ acts on a vector through an isometry $x\to Y^{\otimes2}$, whose image lies in the $x$-isotypic part, so $T$ kills it when $T$ kills $x0,0x$. This also covers the seam, where the cut puts $(0,x)$.
+- *Tiles.* $x\subset x^{\otimes2}$ gives an isometry $\iota$ with $T\iota=0$, unique up to phase because $N_{xx}^x=1$. The map $G\mapsto(1\otimes\tau_1\otimes\dots\otimes\tau_m)G$ is isometric, so injective. No two $0$ are adjacent cyclically, and the only $xx$ pairs sit inside tiles $xx0$. The positions of $0$ decode the composition, so words are orthogonal. Each word contributes exactly $\mathrm{Tr}\,M_x^m$, at least $\dim\mathrm{Hom}(x,x^{\otimes m+1})\ge1$. This is a little stronger than the brief, which fixed $a=x$.
+- *Positivity.* $\sum_j\|e_j^{1/2}\psi\|^2=0$ forces $e_j\psi=0$. Positive penalties on the $1$ and $y$ blocks are used only here.
+- *(b).* In $0^N$ every bond has letters $(0,0)$ and the path labels are constant.
+
+**Reading of the brief.** "A purely positive penalty in the unit block is special" was read as follows. A penalty confined to the unit block has zero $x$-block and falls under (a), for every $N\ge3$ and not only $4\mid N$. No separate claim is made.
+
+**Not verified.** R1 hypotheses for any such family, a nonzero weak limit of $J_N\psi_N$, the converse (a nonzero $x$-block, the opposite sign, or approximate ground vectors), and whether the kernel is larger than the tile images. No statement about criticality in another representation. No F-symbols were used, so nothing was tested on a model Hamiltonian.
+
+**Diagnostics.** A scratch script (not committed) checked, from the H1 table, that $Y^{\otimes2},Y^{\otimes3}$ match, that the compositions of $N$ into $2$s and $3$s number $1,1,2,2,3,4,5,7,9,12,16,21,28$ for $N=3,\dots,15$ and decode from the positions of $0$ without adjacent $0$, cyclically included, and that $\sum_w\mathrm{Tr}\,M_x^{m_w}=3,11,22,38,81,160,343$ for $N=3,\dots,9$. For even $N$, $\dim\mathrm{Hom}(x,x^{\otimes N/2+1})=3,7,20,57$ for $N=4,6,8,10$, consistent with the remark. These count dimensions only.

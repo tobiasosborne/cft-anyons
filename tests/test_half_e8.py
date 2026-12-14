@@ -207,6 +207,25 @@ class Sectors(unittest.TestCase):
             self.assertEqual(sum(m*m for m in site), site_dim)
             self.assertEqual(sum(m*m for m in mul(site, site)), bond_dim)
 
+    def test_vacancy_tiles_on_the_ring(self):
+        # R6′. Each tile contributes one x after choosing xx → x inside xx0.
+        words = {0: {()}, 1: set()}
+        traces = []
+        for n in range(2, 10):
+            words[n] = {w + tile for tile in ((X, ONE), (X, X, ONE))
+                        for w in words.get(n - len(tile), ())}
+            self.assertEqual(len(words[n]), len(words[n-2]) + len(words.get(n-3, ())))
+            if n < 3:
+                continue
+            count = 0
+            for w in words[n]:
+                self.assertEqual((w[-1], w[0]), (ONE, X))
+                self.assertTrue(all(N[a][b][X] == 1 for a, b in zip(w, w[1:] + w[:1])))
+                charge = power(E[X], w.count(ONE))
+                count += sum(mul(a, charge)[i] for i, a in enumerate(E))
+            traces.append(count)
+        self.assertEqual(traces, [3, 11, 22, 38, 81, 160, 343])
+
     def test_one_species_pair_phases(self):
         # (2,1)² = (0,1) + (2,1) + (4,1) in the double. The
         # corresponding spaces downstairs have total charge 1, x, y.

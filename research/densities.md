@@ -6,6 +6,8 @@
 
 **Answer in brief.** Exactly the shifts $c\mathbf 1$ and the lattice divergences $a\otimes1-1\otimes a$ (K13). The infinite-temperature variance per site of $A_N=\sum_jh_j$ tends to $\|a+b\|_{2,\tau}^2+\|g\|_{2,\tau}^2$ in the decomposition below. Thus $Y$ carries $\dim_{\mathbb R}\mathrm{End}(Y^{\otimes2})_{\rm sa}-\dim_{\mathbb R}\mathrm{End}(Y)_{\rm sa}$ couplings. For half-$E_8$ with $Y=1\oplus x$ this is $14-2=12$, against $329-4=325$ for the full-support site (H11).
 
+For an exact proof with an explicit size bound, see [the two-marker argument](finite-density.md). It works for every fixed interaction length.
+
 ## 1. Setting
 
 Let $\mathcal C$ be a unitary fusion category with its spherical structure, simples $\mathrm{Irr}$, dimensions $d_x>0$ and column vector $d=(d_x)$. Let $Y\supset1$ be **vacancy-padded** and **tensor-generating**, with multiplicities $m_x=[Y:x]$ and $n_z=[Y^{\otimes2}:z]$. Put $M_{ac}=\dim\mathrm{Hom}(c,a\otimes Y)$. Since $1\subset Y$, the supports of $Y^{\otimes n}$ increase, so some $Y^{\otimes b}$ contains every simple. Then $\bar a\otimes c$ and $Y^{\otimes b}$ share a simple summand. Frobenius reciprocity gives $c\subset a\otimes Y^{\otimes b}$, so $M^b>0$ and $M$ is primitive.
