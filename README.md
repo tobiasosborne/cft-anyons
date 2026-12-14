@@ -10,8 +10,9 @@ The running example is [half-$E_8$](research/half-e8.md). [One species and a vac
 - [Two anyons, four taps](notes/wavelets.html) is an interactive plate showing interference and the double braiding of two half-$E_8$ particles. Its wavelet acts on positions.
 - [Why the central term is cubic](notes/cubic.html) gives the finite-difference proof and a four-site test.
 - [What an annulus can test](notes/annulus.html) says what rotation and heat on a punctured ring certify, and what they cannot.
+- [Can a larger wavelet carry the vacuum?](notes/banks.html) reads the banks of any ratio, pair creation and the faithful vacuum that defeats banks of bounded spread with empty details.
 
-All six companion notes work offline.
+All seven companion notes work offline. The reference routines in [scripts/anyon_bank.py](scripts/anyon_bank.py) check the ordered-position part of W9 to W12 and W16 in floating point. They carry no categorical data, do not implement W15 and prove nothing.
 
 The previous project is **retired**. Its [archive](archive/2026-12-14/README.md)
 preserves the work through commit `c599fb755edef9fe379d4cb55e6d183a09f97107`.
@@ -28,5 +29,6 @@ python3 notes/render.py notes/folding.md notes/folding.html
 python3 notes/render.py notes/disk.md notes/disk.html
 python3 notes/render.py notes/construction.md notes/construction.html
 python3 notes/render.py notes/annulus.md notes/annulus.html
+python3 notes/render.py notes/banks.md notes/banks.html
 python3 -B -m unittest discover -s tests
 ```

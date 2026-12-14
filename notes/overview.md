@@ -96,6 +96,12 @@ Three cells are the first interval on which the bonds miss a categorical observa
 $$Z=p_t-d^{-2}f_6.$$
 The vector $Z\Omega$ is orthogonal to the entire span generated from the ground vector by words in all the bonds. Its norm has a [uniform positive lower bound](../research/insertion.md) from ten cells onward by the path argument. How much weight remains at finite rescaled energy?
 
+## Banks of any ratio
+
+Refinement need not double. The minors of any isometry from $N$ to $M$ cells give a particle-preserving morphism $V_S$ with $V_{S'S}=V_{S'}V_S$, and columns inside windows complete to a banded bank of two layers ([W9](../research/rectangular.md), [W10](../research/anyon-bank.md)). Gates on inserted empty pairs then add particles with a binomial law, and the density of the cup vacuum fixes their angle ([W16](../research/pair-wavelet.md), [W16′](../research/pair-density.md)).
+
+Can such a bank carry the vacuum at size $N$ to the vacuum at size $M$? Not with empty details and bounded spread. The cup vacuum gives every projection on an arc of $k$ strands a weight at least $\kappa_k(d)$ times its trace, uniformly in the ring size. A vacancy moved by a circuit of bounded depth, through the seam or not, leaves a projection on one arc that kills the image ([W17](../research/faithful.md)). So norm convergence forces the spread to grow, at least like $\log\log N$. The constant is doubly exponentially small. Entangled details of full rank, convergence on fixed observables and the dynamics remain open. The [reading note](banks.html) collects these results.
+
 ## From one example to a family
 
 [The general construction](construction.html) starts with an object $u$ and its dual, or a generating arrow between two sectors. Pair the two orientations into $Y=u\bar u$ and use the negative uniform sum of cup operators. If the first forward choice in the rooted fusion graph is at step $s$, the first extra observables occur on $\lceil s/2\rceil$ cells. Subtract the categorical trace projection onto the internal bonds. Every self-adjoint direction left over creates a vector orthogonal to the bond orbit with a [uniform lower bound](../research/construction.md) on its norm at fixed trace normalisation.
