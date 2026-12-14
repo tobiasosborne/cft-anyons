@@ -193,6 +193,14 @@ class Sectors(unittest.TestCase):
         self.assertEqual(S[ONE], 1)
         self.assertEqual(mul(S, S)[ONE] - 1, 3)
 
+    def test_rank_and_cyclic_multiplicities(self):
+        # The stage counts in V3 and the multiplicity across a cut in V3′.
+        self.assertEqual([power(S, n)[ONE] for n in range(1, 7)],
+                         [1, 4, 33, 329, 3387, 35047])
+        self.assertEqual(sum(power(S, 6)), 362948)
+        self.assertEqual([sum(mul(e, power(S, k))[a] for a, e in enumerate(E))
+                          for k in range(4)], [4, 13, 111, 1117])
+
     def test_one_scale_dimension_count(self):
         # Hom(z, X^4) = sum_{y,w} dim Hom(y,X^2) dim Hom(w,X^2) N_{yw}^z, charge by charge.
         k = mul(S, S)
