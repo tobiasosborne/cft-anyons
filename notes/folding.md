@@ -74,7 +74,7 @@ with weights $(1,4,6,4,1)/8$. For any $W$ with $W(-1)=0$ the current comes from 
 $$Q(t)=t^{-1}(1+t)^3/8,$$
 $$R(t)=t^{-1}(1+t)^2/8 .$$
 
-This is the shortest filter that removes the staggered obstruction at order two. Its five terms sum to the same Hamiltonian after translating by cells. The low-frequency estimate, the other strip hypotheses and convergence of the physical vacuum remain open.
+This is the shortest filter that removes the staggered obstruction at order two. Its five terms sum to the same Hamiltonian after translating by cells. The [five-tap criterion](../research/five-tap.md) transfers the wave equation as a statement about matrix elements and the positive strip estimates from the fine chain. The low-frequency estimate on that chain and the physical scaling vacuum remain open.
 
 These binomial filters weight local energy terms. The [four-tap wavelet](wavelets.html) acts on particle positions and builds a refinement. They serve different purposes.
 

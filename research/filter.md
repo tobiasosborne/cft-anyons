@@ -80,7 +80,7 @@ With $\bar\gamma=i\kappa(t-1)(t+1)$ this is $\bar\gamma R_k$ for $R(s)=Q(s)/(1+s
 
 The result controls only the staggered summand of $F_k$ at fixed $k$. A root of order three suffices to suppress that term. The [spectral moment argument](moments.md) gives a stronger necessary order when uniform commutator bounds are required. The energy filter acts on fine bond terms. Its role is separate from the [four-tap wavelet](four-tap.md) on particle positions.
 
-For longer filters one must keep track of the support of both the energy and its current. The nearest-neighbour formula $q_j=i[h_j,h_{j+1}]$ is replaced by the polynomial $Q$ above. The wave equation would need the modes $R_k$ to approximate $E_k$ on lifts. Nothing here proves that estimate.
+For longer filters one must keep track of the support of both the energy and its current. The nearest-neighbour formula $q_j=i[h_j,h_{j+1}]$ is replaced by the polynomial $Q$ above. The wave equation would need the modes $R_k$ to approximate $E_k$ on lifts. The [five-tap criterion](five-tap.md) relates this estimate to the fine chain. Its verification is open.
 
 ## Checks and references
 

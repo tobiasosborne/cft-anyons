@@ -104,4 +104,4 @@ $$[H,E_k]=\gamma_N(k)P_k,$$
 $$[H,P_k]=\overline{\gamma_N(k)}R_k$$
 hold exactly. For fixed $k\ne0$, $\gamma_N(k)\to k$. The energy wave equation therefore asks whether $R_k-E_k$ tends to zero in matrix elements on the same lifts, once the energy matrix elements converge.
 
-That is a concrete test for this Hamiltonian. We still need the physical vacuum, the strip and locality estimates, and a way to recover the other fields and sectors. At $c=8$, for instance, the proposed target has weight-one currents and the Virasoro vacuum module has none.
+The [five-tap criterion](../research/five-tap.md) proves that the wave equation in this form is equivalent to the corresponding equation before grouping the edges. The positive strip estimates transfer with a fixed adjustment to the energy offsets. We still need the physical vacuum, the strip and locality estimates, and a way to recover the other fields and sectors. At $c=8$, for instance, the proposed target has weight-one currents and the Virasoro vacuum module has none.
