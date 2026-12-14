@@ -87,3 +87,28 @@ The orchestrator may add a row W16′ depending on W16, A7, G3, G4 and G5, statu
 **Dependencies.** W16, W10, A7, G3, G4, G5, and H10 for §5.
 
 **Not checked.** Whether the calibrated cut bank brings the vacua into norm overlap. The variance of the vacuum count. Novelty.
+
+## Third review
+
+*Sonnet 5.5, 14 December 2026, as reader of item 5, which Opus 5.5 added in the second review. Sonnet 5.5 wrote the first version of the study but not item 5. Consulted were the study, the two reviews above, [pair-wavelet.md](../pair-wavelet.md) item 4, [annulus-vacuum.md](../annulus-vacuum.md) item 1, [alternating.md](../alternating.md) Step 5 and the register row. Nothing in `archive/` was used.*
+
+| Label | Verdict |
+|---|---|
+| W16′ item 5, the fixed-cut count | **Accepted.** Hypotheses as in the study: $Y=u\bar u$ with standard cups, $d>1$, G3 with $N\ge2$ or G5 with $N\ge3$, $N>b$, $K\ge2$. The statement is an exact count law for an isometry and a bound on mean counts. It is not a statement about overlap, variance or rotation covariance. |
+| W16′ items 1 to 4 | Unchanged, accepted in the first two reviews. |
+
+**Rederived.**
+
+- *Isometry and morphism.* $J_0$ interleaves $i$ with identities at the fixed positions $k_1<\dots<k_K$. Each gate is a unitary on two adjacent cells, so the product $L$ is a unitary of $\mathrm{End}(Y^{\otimes M})$. $V_U$ is a unitary number-preserving morphism by W10 item 1. So $V=V_ULJ_0$ is an isometric morphism $Y^{\otimes N}\to Y^{\otimes M}$ and acts on $K_N$ by postcomposition.
+- *Count law.* $V_U$ preserves $n_M$. On $J_0f$ the inserted cells are empty, so $n_M=n_N$ on $f$. A gate maps $e$ to $\cos\theta\,e+\sin\theta\,p$ with $e,p\in\mathrm{Hom}(1,Y^{\otimes2})$ orthonormal. Inner products of the components $(1\otimes p\otimes1)f$ and $(1\otimes e\otimes1)f'$ factor by interchange through the scalars $p^*e=0$, $p^*p=e^*e=1$. So the components with $p$ at a set $S$ of pairs are orthogonal for different $S$, have weight $\cos^{2(P-|S|)}\theta\sin^{2|S|}\theta$, and carry the count of $f$ plus $2|S|$. This is the convolution with $2\,\mathrm{Bin}(P,\sin^2\theta)$ for every input $f$, and a single leftover cell stays empty.
+- *Fixed cut.* In G3 the vacancy of cell $j$ is $U_{2j-1}/d=ii^*$ with $i=R/\sqrt d$, a cell-local projection, and the seam bond $U_{2N}$ sits between cells $N$ and $1$. So $n_N$ is the same operator on $K_N$ for the cut between $N$ and $1$, and $\langle\Omega_N,n_N\Omega_N\rangle=N\nu_N$ by A7 item 1. The same holds for $M$.
+- *Mean bound.* $N\nu_N=N\nu_\infty-\tau_N/2d$ and $K=2P+\epsilon$ give $N\nu_N+2P\nu_\infty-M\nu_M=-(\epsilon\nu_\infty+\eta)$ with $\eta=-(\tau_M-\tau_N)/2d$, $\lvert\eta\rvert\le1+be/2d\le b+1$ and $\epsilon\nu_\infty\le\tfrac12$. This is $b+\tfrac32$.
+- *Neutral pair.* $d_Y=d^2>1$ gives $B\ne0$. Krull–Schmidt cancellation of $1$ from $Y\cong\bar Y$ gives $\bar B\cong B$, so $\mathrm{Hom}(1,B\otimes B)\cong\mathrm{End}(B)\ne0$, with no blocking.
+- *G5.* The odd caps are $1_a\otimes U_{2j-1}$ inside the cut and the inserted $h\colon1\to Y^{\otimes2}$ scales inner products by $h^*h$, so the same count law holds summand by summand.
+- *Half-$E_8$ arithmetic.* $4.5/2P$, the threshold $9/(1-d^{-1})=18.10$ and $P\ge10$ (so $M-N\ge20$) check. The statement about doubling, $2P\nu_\infty\approx N\nu_\infty\ge0.2486N$ against $gM\approx0.124N$, checks.
+
+**No repair was needed in the proof.** The header sentence "has had no further reader" is replaced by this review.
+
+**Diagnostics, not proofs.** A scratch script in $\mathrm{Vec}$ with $B=\mathbb C$ took $N=3$, $M=7$, inserted pairs at cells $(1,2)$ and $(5,6)$, a random unit input $f$ and $\theta=0.55$. The count law of the gated vector matched the convolution of the law of $f$ with $2\,\mathrm{Bin}(2,\sin^2\theta)$ to $3\cdot10^{-17}$, and the mean was $\langle n\rangle_f+2P\sin^2\theta$. The ring values $\rho_3,\dots,\rho_7$ of the first review lie in $[a_{N-3},a_N+d]$ and have $\tau_N\in[-(3e+d),d]$ for both ends of the bracket $e\in[2.6414,2.9257]$. These tests do not touch $\Omega_N$, the vacuum of any ring, or nontrivial charge, and are not repository tests.
+
+**Not checked.** Whether the calibrated cut bank brings the vacua into norm overlap. The variance of the vacuum count. A7 item 1 and W16 item 4 were used as stated, W16 items 1 and 3 and the lift W7 were not rederived, and novelty was not checked.

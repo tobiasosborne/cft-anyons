@@ -1,6 +1,6 @@
 # The pair density is fixed by the open chain
 
-*14 December 2026. [Independent review](reviews/pair-density.md). Proof by GPT-6.3 Astra, refereed and written up by Sonnet 5.5. W16′ repairs the calibration remark of [W16](pair-wavelet.md). A second review by Opus 5.5 rederived items 1 to 4 and added item 5, the cut bank, from a brief by the coordinator. Item 5 is marked *(second referee)* and has had no further reader.*
+*14 December 2026. [Independent review](reviews/pair-density.md). Proof by GPT-6.3 Astra, refereed and written up by Sonnet 5.5. W16′ repairs the calibration remark of [W16](pair-wavelet.md). A second review by Opus 5.5 rederived items 1 to 4 and added item 5, the cut bank, from a brief by the coordinator. Item 5 is marked *(second referee)* and was rederived in a third review by Sonnet 5.5, the reader other than its writer.*
 
 **Question.** The count law of [W16](pair-wavelet.md) item 4 needs $\sin^2\theta=(M\nu_M-N\nu_N)/2P$, where $\nu_N$ is the occupied fraction of the vacuum of [A7](annulus-vacuum.md). W16 assumed these fractions converge. Is that a hypothesis, or does the chain decide it?
 
