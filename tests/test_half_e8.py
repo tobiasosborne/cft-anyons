@@ -13,6 +13,8 @@ about the transform.
 Basis order of the ring: (1, x, y, t) = even nodes (0, 2, 4, 6) of E8.
 """
 import unittest
+from collections import Counter
+from fractions import Fraction
 from itertools import combinations
 
 EDGES = [(0, 1), (1, 2), (2, 3), (3, 4), (4, 5), (5, 6), (4, 7)]  # chain 0..6, edge 4-7
@@ -197,6 +199,25 @@ class Sectors(unittest.TestCase):
         coarse_detail = tuple(sum(k[y] * k[w] * N[y][w][z] for y in range(4) for w in range(4))
                               for z in range(4))
         self.assertEqual(coarse_detail, power(S, 4))
+
+    def test_double_braid_on_occupied_pairs(self):
+        # V_12 squared contains the even labels 0,...,24 once. Work in turns
+        # modulo 1 so that balancing is exact, with no numerical roots of unity.
+        def weight(j):
+            return Fraction(j * (j + 2), 120)
+
+        spectra = [Counter() for _ in EVEN]
+        for j in range(0, 25, 2):
+            folded = min(j, 28 - j)
+            self.assertEqual((weight(j) - weight(folded)) % 1, 0)
+            phase = (weight(j) - 2 * weight(12)) % 1
+            for b, multiplicity in enumerate(V[folded]):
+                if multiplicity:
+                    spectra[b][phase] += multiplicity
+        self.assertEqual(spectra[ONE], {Fraction(1, 5): 3})
+        occupied = (0, 1, 1, 1)
+        self.assertEqual(tuple(sum(s.values()) for s in spectra), mul(occupied, occupied))
+        self.assertEqual(set().union(*spectra), {Fraction(j, 15) for j in (1, 3, 4, 6, 9, 13)})
 
 
 if __name__ == "__main__":

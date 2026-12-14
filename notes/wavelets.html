@@ -180,6 +180,9 @@ button.step {
 }
 button.step:hover { border-color: var(--muted); }
 button.step:focus-visible { outline: 2px solid var(--obs); outline-offset: 2px; }
+.phasenote { display: grid; margin: 0.7rem 0 0; font-size: 0.9rem; line-height: 1.5; color: var(--muted); text-wrap: pretty; }
+.phasenote > span { grid-area: 1 / 1; visibility: hidden; }
+.phasenote > span.on { visibility: visible; }
 
 /* the plates */
 figure { margin: 1.4rem 0 2.2rem; padding: 0; }
@@ -210,6 +213,7 @@ svg .disc.p { fill: var(--obs); }
 svg .disc.n { fill: var(--state); }
 svg .disc.i { fill: none; stroke: var(--ink); stroke-width: 1.6; }
 svg .needle { stroke: var(--ink); stroke-width: 1.6; stroke-linecap: round; }
+svg .turn { fill: none; stroke: var(--muted); stroke-width: 1.2; stroke-linecap: round; opacity: 0.75; }
 svg .pairframe { fill: none; stroke: var(--muted); stroke-width: 1; stroke-dasharray: 2 2; }
 svg .frame { fill: none; stroke: var(--ink); stroke-width: 1.8; }
 svg .fr { fill: none; stroke: var(--obs); stroke-width: 2; stroke-dasharray: 3 2; display: none; }
@@ -301,19 +305,26 @@ noscript p { color: var(--state); }
 <label class="opt"><input type="radio" name="g-b" value="2"><span><i>g</i> = 2</span></label>
 <label class="opt"><input type="radio" name="g-b" value="3"><span><i>g</i> = 3</span></label>
 </div>
-<div class="controls" role="radiogroup" aria-label="Phase U on a doubly occupied second-layer pair" data-group="u">
+<div class="controls" role="radiogroup" aria-label="Phase U on a doubly occupied second-layer pair" aria-describedby="phase-note" data-group="u">
 <span class="lab" aria-hidden="true">Phase</span>
 <label class="opt"><input type="radio" name="u" value="1" checked><span><i>U</i> = 1</span></label>
 <label class="opt"><input type="radio" name="u" value="-1"><span><i>U</i> = −1</span></label>
 <label class="opt"><input type="radio" name="u" value="i"><span><i>U</i> = <i>i</i></span></label>
+<label class="opt"><input type="radio" name="u" value="z"><span><i>U</i> = <i>ζ</i></span></label>
 </div>
+<p class="phasenote" id="phase-note" aria-live="polite">
+<span class="on" data-u="1"><i>U</i> = 1 leaves the affected entry as the determinant gives it.</span>
+<span data-u="-1"><i>U</i> = −1 turns the affected entry through half a turn, which flips its sign.</span>
+<span data-u="i"><i>U</i> = <i>i</i> turns the affected entry through a quarter turn, 90° anticlockwise. A faint arc on the plate runs from the old direction to the needle.</span>
+<span data-u="z"><i>U</i> = <i>ζ</i> = exp(2π<i>i</i>/5) turns the affected entry through 72°, a fifth of a turn anticlockwise. A faint arc on the plate runs from the old direction to the needle, and the length does not change.</span>
+</p>
 
 <figure>
 <svg id="matrix" viewBox="0 0 360 374" role="group" aria-labelledby="matrix-t matrix-d" focusable="false">
 <title id="matrix-t">Signed amplitude A(r, s) of the pair at fine positions r and s</title>
-<desc id="matrix-d">Triangular grid with first position r down the side and second position s along the top, r less than s. Each cell is a button. Arrow keys move between cells.</desc>
+<desc id="matrix-d">Triangular grid with first position r down the side and second position s along the top, r less than s. Each cell is a button. Arrow keys move between cells. A ring with a needle marks a complex amplitude, with the needle at its argument.</desc>
 </svg>
-<figcaption><span class="label">Plate 2.</span> The amplitude <i>A</i>(<i>r</i>, <i>s</i>) for <i>r</i> &lt; <i>s</i> from −1 to 8. Disc area is proportional to |<i>A</i>|. <span class="pos">Blue</span> is positive, <span class="neg">rust</span> negative, a ring with a needle purely imaginary, and a small dot an exact zero. The shaded diagonal is contact, <i>s</i> = <i>r</i> + 1. Dashed squares are the doubly occupied pairs of layer two, where <i>U</i> acts. Select an entry by tap or click, or with the arrow keys.</figcaption>
+<figcaption><span class="label">Plate 2.</span> The amplitude <i>A</i>(<i>r</i>, <i>s</i>) for <i>r</i> &lt; <i>s</i> from −1 to 8. Disc area is proportional to |<i>A</i>|. <span class="pos">Blue</span> is positive, <span class="neg">rust</span> negative, a small dot an exact zero, and a ring with a needle a complex amplitude whose argument the needle shows, measured anticlockwise from the right. A faint arc runs from the direction of the amplitude before <i>U</i> to the needle. The shaded diagonal is contact, <i>s</i> = <i>r</i> + 1. Dashed squares are the doubly occupied pairs of layer two, where <i>U</i> acts. Select an entry by tap or click, or with the arrow keys.</figcaption>
 </figure>
 
 <div class="insp-head">
@@ -331,6 +342,8 @@ noscript p { color: var(--state); }
 <p>Begin at <i>g</i> = 1 and (<i>r</i>, <i>s</i>) = (1, 2). The two products are <i>H</i>(1, 0)<i>H</i>(2, 1) = <i>h</i><sub>2</sub><i>h</i><sub>1</sub> = 3/16 and <i>H</i>(2, 0)<i>H</i>(1, 1) = <i>h</i><sub>3</sub><i>h</i><sub>0</sub> = −1/16. So <i>A</i>(1, 2) = 3/16 − (−1/16) = 1/4, and fine sites 1 and 2 are both occupied with probability 1/16.</p>
 <p>Now widen the separation. The particle at 0 has support −1 to 2 and the particle at <i>g</i> has support 2<i>g</i> − 1 to 2<i>g</i> + 2. An entry with <i>s</i> = <i>r</i> + 1 can be non-zero only if <i>r</i> lies in the first support and <i>s</i> in the second, or the supports overlap. At <i>g</i> = 1 they overlap, and the adjacent entries (0, 1), (1, 2) and (2, 3) all survive. At <i>g</i> = 2 the supports merely touch, at fine sites 2 and 3, and the single contact entry (2, 3) has amplitude −1/16. From <i>g</i> = 3 the supports are separated by empty fine sites and the contact probability is exactly zero.</p>
 <p>The phase <i>U</i> multiplies the entries (<i>r</i>, <i>r</i> + 1) with <i>r</i> odd. This illustrates a unitary acting on one fusion channel of the pair. We are free to choose it independently of the braiding. At <i>g</i> = 1 only (1, 2) is affected, and its amplitude becomes <i>U</i>/4. Because |<i>U</i>| = 1, amplitudes change and probabilities do not. At <i>g</i> = 2 and 3 no non-zero entry lies in such a pair, so the plate does not move.</p>
+<p>The option <i>U</i> = <i>ζ</i> with <i>ζ</i> = exp(2π<i>i</i>/5) takes its value from half-E<sub>8</sub>. In the SU(2)<sub>28</sub> orientation of its quantum double, take the charge <i>L</i> = (12, 1) of Ad(D<sub>16</sub>) ⊠ Fib<sup>rev</sup>. Its twist is exp(4π<i>i</i>/5), inherited from the weight <i>h</i> = 12·14/120 = 7/5. In its tensor-unit fusion channel the full turn, which is the double braiding, acts by <i>θ</i><sub><i>L</i></sub><sup>−2</sup> = <i>ζ</i>. Choosing this value of <i>U</i> is a choice in that one channel, and the mirror convention conjugates it. Select <i>U</i> = <i>ζ</i> at <i>g</i> = 1 and the entry (1, 2). The amplitude <i>ζ</i>/4 is the old 1/4 turned through 72° anticlockwise, with real part ≈ 0.0773 and imaginary part ≈ 0.2378, and the probability stays 1/16.</p>
+<p>The original half-E<sub>8</sub> site has charges 1, <i>x</i>, <i>y</i> and <i>t</i>. Of the four two-cell states of total vacuum charge, only 1 ⊗ 1 is empty. The other three all acquire the same phase here. They come from labels 0, 10 and 18 before folding, all with integral conformal weights. See the <a href="../research/half-e8-channel.md">channel calculation</a>. This local full turn is optional. The braid gathering the detail strands plays a separate role.</p>
 <p>The probabilities sum to 1 for every <i>g</i> and every <i>U</i>. This checks the normalisation of each displayed state. For two unit columns the sum of squared minors is <math xmlns="http://www.w3.org/1998/Math/MathML"><mn>1</mn><mo>−</mo><msup><mrow><mo stretchy="false">(</mo><msub><mo>∑</mo><mi>r</mi></msub><mi>H</mi><mo stretchy="false">(</mo><mi>r</mi><mo>,</mo><mn>0</mn><mo stretchy="false">)</mo><mi>H</mi><mo stretchy="false">(</mo><mi>r</mi><mo>,</mo><mi>g</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo></mrow><mn>2</mn></msup></math>, and the overlap is zero here by orthogonality of the taps to their even shifts.</p>
 
 <h2 id="status">Status</h2>
@@ -357,6 +370,23 @@ noscript p { color: var(--state); }
     return { t1: t1, t2: t2, p: p, q: q, v: (p + q * S3) / 32, zero: p === 0 && q === 0 };
   }
   function affected(r, s) { return s === r + 1 && (((r % 2) + 2) % 2) === 1; }
+  /* the phase U on a doubly occupied pair, with its argument as [n, d] in units of pi */
+  var ZC = Math.cos(2 * Math.PI / 5), ZS = Math.sin(2 * Math.PI / 5);
+  var UV = { "1": [1, 0], "-1": [-1, 0], "i": [0, 1], "z": [ZC, ZS] };
+  var UARG = { "1": [0, 1], "-1": [1, 1], "i": [1, 2], "z": [2, 5] };
+  function isComplexU(u) { return u === "i" || u === "z"; }
+  function argFrac(u, neg) {            /* principal argument of U times a real amplitude of the given sign */
+    var n = UARG[u][0], d = UARG[u][1];
+    if (neg) n += d;
+    if (n > d) n -= 2 * d;
+    return [n, d];
+  }
+  function argText(f) {
+    var n = f[0], d = f[1];
+    if (n === 0) return "0";
+    return (n < 0 ? MINUS : "") + (Math.abs(n) === 1 ? "" : Math.abs(n)) + "π" + (d === 1 ? "" : "/" + d);
+  }
+  function argDeg(f) { var x = 180 * f[0] / f[1]; return (x < 0 ? MINUS : "") + Math.round(Math.abs(x) * 10) / 10 + "°"; }
   function gcd(a, b) { a = Math.abs(a); b = Math.abs(b); while (b) { var t = a % b; a = b; b = t; } return a; }
 
   /* value (p + q sqrt3)/d  ->  {zero, neg, terms:[{c, rad}], d} */
@@ -384,14 +414,17 @@ noscript p { color: var(--state); }
     if (P.d === 1) return P.terms.length > 1 ? "<mrow>" + num + "</mrow>" : num;
     return "<mfrac><mrow>" + num + "</mrow><mn>" + P.d + "</mn></mfrac>";
   }
-  function bodyText(P) {
-    if (P.zero) return "0";
-    var num = P.terms.map(function (t, i) {
+  function numText(P) {
+    return P.terms.map(function (t, i) {
       var c = t.c, s = "";
       if (i > 0) s += c < 0 ? " " + MINUS + " " : " + "; else if (c < 0) s += MINUS;
       c = Math.abs(c);
       return s + (t.rad ? (c === 1 ? "" : c) + "√3" : c);
     }).join("");
+  }
+  function bodyText(P) {
+    if (P.zero) return "0";
+    var num = numText(P);
     if (P.d === 1) return num;
     return (P.terms.length > 1 ? "(" + num + ")" : num) + "/" + P.d;
   }
@@ -411,16 +444,39 @@ noscript p { color: var(--state); }
     if (u === "-1" && !P.zero) P.neg = !P.neg;
     return P;
   }
+  /* U = zeta times the exact entry, as MathML and as text; the sign of the entry is carried in front */
+  function zetaML(P) {
+    var inv = "<mo>&#x2062;</mo>", num;
+    if (P.terms.length > 1) num = "<mi>ζ</mi>" + inv + "<mo stretchy=\"false\">(</mo>" + P.terms.map(function (t, i) { return termML(t, i === 0); }).join("") + "<mo stretchy=\"false\">)</mo>";
+    else { var t0 = P.terms[0]; num = (t0.rad || t0.c !== 1 ? termML(t0, true) + inv : "") + "<mi>ζ</mi>"; }
+    var body = P.d === 1 ? num : "<mfrac><mrow>" + num + "</mrow><mn>" + P.d + "</mn></mfrac>";
+    return (P.neg ? "<mo>" + MINUS + "</mo>" : "") + body;
+  }
+  function zetaText(P) {
+    var num, t0 = P.terms[0];
+    if (P.terms.length > 1) num = "ζ(" + numText(P) + ")";
+    else num = (t0.rad ? (t0.c === 1 ? "" : t0.c) + "√3" : (t0.c === 1 ? "" : t0.c)) + "ζ";
+    return (P.neg ? MINUS : "") + num + (P.d === 1 ? "" : "/" + P.d);
+  }
+  function ampC(e, u, aff) { var uv = aff ? UV[u] : UV["1"]; return [e.v * uv[0], e.v * uv[1]]; }
+  function compText(c) {                /* a + b i with four decimals, dropping a part that is zero */
+    var re = c[0], im = c[1], s = "", small = function (x) { return Math.abs(x) < 5e-13; };
+    if (!small(re)) s += dec(re, 4);
+    if (!small(im)) s += (s ? (im < 0 ? " " + MINUS + " " : " + ") : (im < 0 ? MINUS : "")) + Math.abs(im).toFixed(4) + " <i>i</i>";
+    return s || "0";
+  }
   function ampML(e, u, aff) {
     var uu = aff ? u : "1";
     var P = ampParts(e, uu);
     if (P.zero) return "<mn>0</mn>";
+    if (uu === "z") return zetaML(P);
     return (uu === "i" ? "<mi>i</mi><mo>⁢</mo>" : "") + signedML(P, false);
   }
   function ampText(e, u, aff) {
     var uu = aff ? u : "1";
     var P = ampParts(e, uu);
     if (P.zero) return "0";
+    if (uu === "z") return zetaText(P);
     return (uu === "i" ? (P.neg ? MINUS : "") + "i·" + bodyText(P) : signedText(P));
   }
   function probParts(e) { return parts(e.p * e.p + 3 * e.q * e.q, 2 * e.p * e.q, 1024); }
@@ -451,14 +507,18 @@ noscript p { color: var(--state); }
     psi = conj(layer(1, ph), psi);
     return psi;                        /* real; the phase is applied by the caller to affected entries */
   }
+  function phaseDeviation() {           /* zeta^5 = 1 and the closed form of cos and sin of 2 pi / 5 */
+    var re = 1, im = 0, k;
+    for (k = 0; k < 5; k++) { var a = re * ZC - im * ZS; im = re * ZS + im * ZC; re = a; }
+    return Math.max(Math.abs(re - 1), Math.abs(im), Math.abs(ZC - (Math.sqrt(5) - 1) / 4), Math.abs(ZS - Math.sqrt(10 + 2 * Math.sqrt(5)) / 4));
+  }
   function maxDeviation(g, u) {
-    var psi = simulate(g, u), worst = 0;
+    var psi = simulate(g, u), worst = u === "z" ? phaseDeviation() : 0, uv = UV[u];
     for (var r = LO; r < HI; r++) for (var s = r + 1; s <= HI; s++) {
       var e = entry(r, s, g), aff = affected(r, s);
       var re = psi[r - LO][s - LO], im = 0;
-      if (aff) { if (u === "-1") re = -re; else if (u === "i") { im = re; re = 0; } }
-      var fre = e.v, fim = 0;
-      if (aff) { if (u === "-1") fre = -fre; else if (u === "i") { fim = fre; fre = 0; } }
+      if (aff) { im = re * uv[1]; re = re * uv[0]; }
+      var ac = ampC(e, u, aff), fre = ac[0], fim = ac[1];
       worst = Math.max(worst, Math.abs(re - fre), Math.abs(im - fim));
     }
     return worst;
@@ -549,7 +609,7 @@ noscript p { color: var(--state); }
     var cells = [];
     list.forEach(function (e) {
       var r = e.r, s = e.s, aff = affected(r, s), X = cx(s), Y = cy(r), g2 = [];
-      var nm = "r = " + r + ", s = " + s + ": amplitude " + ampText(e, u, aff) + (s === r + 1 ? ", adjacent sites" : "");
+      var nm = "r = " + r + ", s = " + s + ": amplitude " + ampText(e, u, aff) + (aff && isComplexU(u) && !e.zero ? ", argument " + argDeg(argFrac(u, e.v < 0)) : "") + (s === r + 1 ? ", adjacent sites" : "");
       var isSel = (r === st.r && s === st.s);
       g2.push('<g class="cell" role="button" tabindex="' + (isSel ? 0 : -1) + '" aria-pressed="' + (isSel ? "true" : "false") + '" aria-label="' + esc(nm) + '" data-r="' + r + '" data-s="' + s + '">');
       g2.push('<rect class="hit" x="' + (X - CELL / 2) + '" y="' + (Y - CELL / 2) + '" width="' + CELL + '" height="' + CELL + '"/>');
@@ -557,10 +617,12 @@ noscript p { color: var(--state); }
       if (e.zero) g2.push('<circle class="zero" cx="' + X + '" cy="' + Y + '" r="1.6"/>');
       else {
         var rad = Math.max(2.2, RAD * Math.sqrt(Math.abs(e.v) / AMAX));
-        if (aff && u === "i") {
-          var dir = e.v >= 0 ? -1 : 1;
+        if (aff && isComplexU(u)) {
+          var f = argFrac(u, e.v < 0), ang = Math.PI * f[0] / f[1];       /* y is down, so a positive angle runs anticlockwise on screen */
+          var a0 = e.v < 0 ? Math.PI : 0, a1 = a0 + Math.PI * UARG[u][0] / UARG[u][1], R = rad + 3.5;
           g2.push('<circle class="disc i" cx="' + X + '" cy="' + Y + '" r="' + rad + '"/>');
-          g2.push('<line class="needle" x1="' + X + '" y1="' + Y + '" x2="' + X + '" y2="' + (Y + dir * rad) + '"/>');
+          g2.push('<line class="needle" x1="' + X + '" y1="' + Y + '" x2="' + (X + rad * Math.cos(ang)).toFixed(2) + '" y2="' + (Y - rad * Math.sin(ang)).toFixed(2) + '"/>');
+          if (R < CELL / 2 - 1.5) g2.push('<path class="turn" d="M' + (X + R * Math.cos(a0)).toFixed(2) + ' ' + (Y - R * Math.sin(a0)).toFixed(2) + ' A' + R.toFixed(2) + ' ' + R.toFixed(2) + ' 0 0 0 ' + (X + R * Math.cos(a1)).toFixed(2) + ' ' + (Y - R * Math.sin(a1)).toFixed(2) + '"/>');
         } else {
           var sgn = e.v * (aff && u === "-1" ? -1 : 1);
           g2.push('<circle class="disc ' + (sgn > 0 ? "p" : "n") + '" cx="' + X + '" cy="' + Y + '" r="' + rad + '"/>');
@@ -577,7 +639,7 @@ noscript p { color: var(--state); }
     out.push('<text class="ax" x="' + lx + '" y="' + (cy(3) + 4.5) + '">area <tspan>∝</tspan> |<tspan class="sym">A</tspan>|</text>');
     out.push('<circle class="disc p" cx="' + (lx + 6) + '" cy="' + cy(4) + '" r="5"/><text class="ax" x="' + (lx + 18) + '" y="' + (cy(4) + 4.5) + '">positive</text>');
     out.push('<circle class="disc n" cx="' + (lx + 6) + '" cy="' + cy(5) + '" r="5"/><text class="ax" x="' + (lx + 18) + '" y="' + (cy(5) + 4.5) + '">negative</text>');
-    out.push('<circle class="disc i" cx="' + (lx + 6) + '" cy="' + cy(6) + '" r="5"/><line class="needle" x1="' + (lx + 6) + '" y1="' + cy(6) + '" x2="' + (lx + 6) + '" y2="' + (cy(6) - 5) + '"/><text class="ax" x="' + (lx + 18) + '" y="' + (cy(6) + 4.5) + '">imaginary</text>');
+    out.push('<circle class="disc i" cx="' + (lx + 6) + '" cy="' + cy(6) + '" r="5"/><line class="needle" x1="' + (lx + 6) + '" y1="' + cy(6) + '" x2="' + (lx + 8.5) + '" y2="' + (cy(6) - 4.33).toFixed(2) + '"/><text class="ax" x="' + (lx + 18) + '" y="' + (cy(6) + 4.5) + '">complex, needle at arg <tspan class="sym">A</tspan></text>');
     out.push('<rect class="band" x="' + lx + '" y="' + (cy(7) - 6) + '" width="12" height="12"/><text class="ax" x="' + (lx + 18) + '" y="' + (cy(7) + 4.5) + '">contact, <tspan class="sym">s</tspan> = <tspan class="sym">r</tspan> + 1</text>');
     var svg = document.getElementById("matrix");
     var keep = [svg.querySelector("title"), svg.querySelector("desc")];
@@ -612,6 +674,10 @@ noscript p { color: var(--state); }
     if (aff && u !== "1" && !e.zero) {
       html += m("<mi>A</mi><mo stretchy=\"false\">(</mo>" + numML(r) + "<mo>,</mo>" + numML(s) + "<mo stretchy=\"false\">)</mo><mo>=</mo><mi>U</mi><mo>·</mo>" + signedML(A0, false) + "<mo>=</mo>" + ampML(e, u, aff), true);
     }
+    if (aff && isComplexU(u) && !e.zero) {
+      var fa = argFrac(u, e.v < 0);
+      html += "<p>In components <i>A</i> ≈ " + compText(ampC(e, u, aff)) + ", with argument " + argText(fa) + " (" + argDeg(fa) + ").</p>";
+    }
     if (e.zero) {
       html += "<p>Both products vanish or cancel, so this entry is exactly zero.</p>";
     } else {
@@ -620,7 +686,7 @@ noscript p { color: var(--state); }
     if (!e.zero) {
       if (s === r + 1) html += " The two particles occupy adjacent sites.";
       else html += " The two fine sites are not adjacent.";
-      if (aff) html += u === "1" ? " This is a doubly occupied second-layer pair. Choosing <i>U</i> = 1 leaves it unchanged." : " This is a doubly occupied second-layer pair, so <i>U</i> multiplies the amplitude and leaves the probability alone.";
+      if (aff) html += u === "1" ? " This is a doubly occupied second-layer pair. Choosing <i>U</i> = 1 leaves it unchanged." : u === "z" ? " This is a doubly occupied second-layer pair, so <i>U</i> = <i>ζ</i> turns the amplitude through " + argDeg(UARG.z) + " anticlockwise and leaves the probability alone." : " This is a doubly occupied second-layer pair, so <i>U</i> multiplies the amplitude and leaves the probability alone.";
       html += "</p>";
     } else if (aff) html += "";
     document.getElementById("insp").innerHTML = html;
@@ -644,7 +710,7 @@ noscript p { color: var(--state); }
     html += "<dt>Total probability</dt><dd>" + m("<munder><mo>∑</mo><mrow><mi>r</mi><mo>&lt;</mo><mi>s</mi></mrow></munder><msup><mrow><mo stretchy=\"false\">|</mo><mi>A</mi><mo stretchy=\"false\">|</mo></mrow><mn>2</mn></msup><mo>=</mo>" + signedML(T, false)) + (ok ? " exactly, whatever <i>U</i> is." : " — this should be 1.") + "</dd>";
     html += "<dt>Contact probability</dt><dd>" + m("<munder><mo>∑</mo><mi>r</mi></munder><msup><mrow><mo stretchy=\"false\">|</mo><mi>A</mi><mo stretchy=\"false\">(</mo><mi>r</mi><mo>,</mo><mi>r</mi><mo>+</mo><mn>1</mn><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">|</mo></mrow><mn>2</mn></msup><mo>=</mo>" + signedML(C, false)) + (C.zero ? ": no adjacent pair can be occupied." : " ≈ " + ((cp + cq * S3) / 1024).toFixed(4) + ".") + "</dd>";
     html += "<dt>Non-zero entries</dt><dd>" + nz + ", from fine site " + (lo < 0 ? MINUS + Math.abs(lo) : lo) + " to " + hi + ". Of these, " + na + (na === 1 ? " is" : " are") + " in a doubly occupied second-layer pair, where <i>U</i> acts.</dd>";
-    html += "<dt>Direct simulation</dt><dd>" + (dev < 1e-12 ? "Applying the two layers to the pair numerically reproduces every entry of the determinant formula, largest difference below 10<sup>" + MINUS + "12</sup>." : "Disagreement of " + dev.toExponential(1) + ": the formula and the circuit differ.") + "</dd>";
+    html += "<dt>Direct simulation</dt><dd>" + (dev < 1e-12 ? "Applying the two layers to the pair numerically reproduces every entry of the determinant formula, largest difference below 10<sup>" + MINUS + "12</sup>" + (u === "z" ? ". The same check confirms <i>ζ</i><sup>5</sup> = 1 and cos 72° = (√5 " + MINUS + " 1)/4." : ".") : "Disagreement of " + dev.toExponential(1) + ": the formula and the circuit differ.") + "</dd>";
     document.getElementById("facts").innerHTML = html;
   }
 
@@ -671,6 +737,7 @@ noscript p { color: var(--state); }
   function syncRadios() {
     Array.prototype.forEach.call(document.querySelectorAll('input[name="g-a"], input[name="g-b"]'), function (i) { i.checked = (Number(i.value) === st.g); });
     Array.prototype.forEach.call(document.querySelectorAll('input[name="u"]'), function (i) { i.checked = (i.value === st.u); });
+    Array.prototype.forEach.call(document.querySelectorAll("#phase-note > span"), function (n) { n.classList.toggle("on", n.getAttribute("data-u") === st.u); });
   }
   document.addEventListener("change", function (ev) {
     var t = ev.target;
