@@ -49,7 +49,9 @@ Plate. **Observables** refine from coarse to fine along $\alpha_{m,n}$, and **st
 
 For $A\in\mathcal{A}_n$ and lattice vacua $\omega_m$ the first analytic task is to prove that
 $$\omega_n^{\infty}(A)=\lim_{m\to\infty}\omega_m\big(\alpha_{m,n}(A)\big)$$
-exists. Coherence then gives $\omega_n^{\infty}=\omega_m^{\infty}\circ\alpha_{m,n}$. These compatible states define one state on the inductive limit. Its GNS representation is where the dynamics must converge. The empty Fock vector is a product reference vector. Finding a critical physical vacuum is a separate task.
+exists. Coherence then gives $\omega_n^{\infty}=\omega_m^{\infty}\circ\alpha_{m,n}$. These compatible states define one state on the inductive limit. Its GNS representation is where the dynamics must converge.
+
+This distinction matters even for half-$E_8$. In the empty Fock representation each bounded interval carries [four type I blocks](../research/local-net.md), one for each charge. Changing the density matrix in that representation still gives a type I local GNS algebra. A nontrivial irreducible chiral conformal net has type III interval factors. Reaching that target requires a different scaling state.
 
 ## From unbounded products to bounded estimates
 
