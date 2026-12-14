@@ -168,7 +168,7 @@ svg .sym { font-style: italic; }
 
 @media (max-width: 26rem) {
   article { padding-left: 1rem; padding-right: 1rem; }
-  math[display="block"] { font-size: 1.1em; }
+  math[display="block"] { font-size: min(1.05em, 4.95vw); }
 }
 @page { margin: 22mm 21mm; }
 @media print {
@@ -261,8 +261,8 @@ def tidy_mathml(html: str) -> str:
     # Keep adjacent number tokens separate. They can be the base and exponent of a power.
     # punctuation and bars are operators
     html = re.sub(r"<mi>([.,|])</mi>", r"<mo>\1</mo>", html)
-    # round brackets keep text size rather than stretching to scripts
-    html = re.sub(r"<mo>([()])</mo>", r'<mo stretchy="false">\1</mo>', html)
+    # Keep brackets at text size next to large sums and integrals.
+    html = re.sub(r"<mo>([()\[\]])</mo>", r'<mo stretchy="false">\1</mo>', html)
     return html
 
 def validate_math(html: str) -> list[str]:
@@ -320,12 +320,13 @@ def build(src: Path, dst: Path) -> None:
     # closing question
     body = re.sub(r'(<h2 id="first-question">.*?</h2>\s*)<p>', r'\1<p class="question">', body, flags=re.S)
 
+    description = DESCRIPTION if src.stem == "overview" else title
     problems = validate_math(body)
     html = (
         '<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
         '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
         '<meta name="color-scheme" content="light dark">\n'
-        f'<meta name="description" content="{DESCRIPTION}">\n'
+        f'<meta name="description" content="{description}">\n'
         f"<title>{title}</title>\n<style>\n{fonts}\n{CSS}</style>\n</head>\n"
         f"<body>\n<article>\n{body}\n</article>\n</body>\n</html>\n"
     )

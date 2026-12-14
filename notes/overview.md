@@ -8,7 +8,7 @@ By *canonical* we mean a particularly simple ultraviolet realisation, one whose 
 
 ## A running example
 
-Take half-$E_8$, the standard unitary even part. Number the graph as a chain from 0 to 6 with vertex 7 attached to 4. The even vertices $0,2,4,6$ give four simple charges $1,x,y,t$. A cell contains one copy of each, with the unit as the empty cell. This minimises the Frobenius–Perron dimension among sites containing every simple. Two cells already show why the vacuum needs care.
+Take [half-$E_8$](../research/half-e8.md), the standard unitary even part. Number the graph as a chain from 0 to 6 with vertex 7 attached to 4. The even vertices $0,2,4,6$ give four simple charges $1,x,y,t$. A cell contains one copy of each, with the unit as the empty cell. This minimises the Frobenius–Perron dimension among sites containing every simple. Two cells already show why the vacuum needs care.
 $$X=1\oplus x\oplus y\oplus t$$
 $$X\otimes X=4\cdot1+9x+14y+6t.$$
 Only one of the four channels with trivial total charge is empty. The others contain pairs $x\otimes x$, $y\otimes y$ and $t\otimes t$.
@@ -59,6 +59,12 @@ Convergence of individual modes can miss a term in the commutator. We have two s
 
 [Morinelli et al.](https://arxiv.org/abs/2010.11121) construct a scalar scaling limit with wavelets. For free fermions [Osborne and Stottmeister](https://arxiv.org/abs/2107.13834) prove strong convergence of Koo–Saleur approximants on a common core using a momentum cutoff in Theorem 4.11.
 
+## Why a cubic survives
+
+If each lattice mode is the Fourier sum of one fixed short-range density of norm at most $CN$, a fourth difference in the mode number suppresses the commutator by a factor of order $1/N$. The [short proof](cubic.html) shows how the Möbius Ward identities against every mode, convergence on a common invariant domain and irreducibility of local observables then force the Virasoro relations. An [alternative proof](../research/transport.md) uses positive energy, exact chiral transport, the first-mode normalisation and locality across scales.
+
+This gives a practical obstruction. A two-cell chiral density cannot have the normalised vacuum commutators at modes one and two with nonzero central charge. A nearest-neighbour Hamiltonian can still work because its energy current occupies three cells. For the [known realisation of the double](../research/half-e8-channel.md) with $c=8$, there is a specific four-site expectation to test.
+
 ## Possible sources of dynamics
 
 - A [strange correlator](https://arxiv.org/abs/1801.05959) contracts a string-net ground state with a product state. Which local choice encodes the geometry of a critical Euclidean path integral?
@@ -70,6 +76,6 @@ Convergence of individual modes can miss a term in the commutator. We have two s
 
 We still need a category-wide prescription for local Hamiltonians and physical vacua, a proof of convergence of the dynamics, and two commuting Virasoro actions with the right central terms and sectors.
 
-## First question
+## Next question
 
 Can one local sewing rule both assign an amplitude to a thin Euclidean strip, compatibly with $\alpha$, and produce the vacuum as its long-time limit? Cell geometry would then set the local thickness of the strip, and varying it would give the energy density whose Fourier modes we need.
