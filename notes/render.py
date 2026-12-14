@@ -175,6 +175,16 @@ svg .sym { font-style: italic; }
   :root { --paper: #fff; --ink: #000; --muted: #444; --rule: #bbb; --obs: #1d5a85; --state: #a2461f; }
   body { font-size: 11pt; line-height: 1.5; background: #fff; }
   article { max-width: none; padding: 0; }
+  header { margin-bottom: 1.1rem; }
+  header::after { margin-top: 1rem; }
+  h1 { font-size: 28pt; }
+  h2 { margin: 1.6rem 0 0.6rem; font-size: 14pt; break-inside: avoid; }
+  h2::before { margin-bottom: 0.45rem; }
+  p { orphans: 3; widows: 3; }
+  figure { margin: 1.2rem 0; }
+  figure svg { max-width: 24rem; }
+  math[display="block"] { margin: 0.8em 0; }
+  p:has(+ math[display="block"]) { break-after: avoid; }
   a { text-decoration-color: currentColor; }
   a[href^="http"]::after { content: " <" attr(href) ">"; font-size: 0.78em; color: var(--muted); overflow-wrap: anywhere; hyphens: none; }
   figure, li, math[display="block"] { break-inside: avoid; }
@@ -257,7 +267,7 @@ def tidy_mathml(html: str) -> str:
 
 def validate_math(html: str) -> list[str]:
     problems = []
-    if re.search(r'<span class="math">', html):
+    if re.search(r'<span\b[^>]*\bclass="[^"]*\bmath\b[^"]*"', html):
         problems.append("fmd left unparsed LaTeX in a span.math")
     maths = re.findall(r"<math\b.*?</math>", html, flags=re.S)
     for i, m in enumerate(maths):

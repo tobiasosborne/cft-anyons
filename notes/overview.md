@@ -2,41 +2,72 @@
 
 *Research programme, 14 December 2026*
 
-How much information about anyons suffices to construct a conformal field theory? We seek a single analytic prescription that assigns a family of local lattice models to *each* admissible input and proves that its operator-algebraic scaling limit is a rigorous CFT in $1+1$ dimensions.
+How much information about anyons suffices to construct a conformal field theory? We seek one analytic prescription that assigns local lattice models to *each* admissible category, with admissibility stated on the input, and a proof that their operator-algebraic scaling limit is a rigorous CFT in $1+1$ dimensions.
 
-One candidate input is a modular tensor category together with module categories. Which parts can we dispense with? Which geometric or conformal data must we add, and can we find them by solving local coherence equations? The conditions for admissibility should be stated on the input, without presupposing the CFT.
+By *canonical* we mean a particularly simple ultraviolet realisation, one whose ingredients earn their place in the proof. Unique recovery can fail. The Leech lattice and moonshine chiral algebras share $c=24$ and a trivial representation category, yet they are inequivalent ([Möller and Rayhaun](https://arxiv.org/pdf/2408.07117#page=37), after Theorem 4.8). Our [research register](../research/README.md) records the hypotheses and reviews of the results below.
 
-Even the category and central charge together can lose information. The Leech lattice and moonshine chiral algebras both have $c=24$ and trivial representation category, yet they are inequivalent ([Möller and Rayhaun](https://arxiv.org/pdf/2408.07117#page=37), after Theorem 4.8). Our question is whether a construction can select a realisation canonically up to equivalence, even when several are possible.
+## A running example
 
-## Data on each mesh
+Take half-$E_8$, the standard unitary even part. Number the graph as a chain from 0 to 6 with vertex 7 attached to 4. The even vertices $0,2,4,6$ give four simple charges $1,x,y,t$. A cell contains one copy of each, with the unit as the empty cell. This minimises the Frobenius–Perron dimension among sites containing every simple. Two cells already show why the vacuum needs care.
+$$X=1\oplus x\oplus y\oplus t$$
+$$X\otimes X=4\cdot1+9x+14y+6t.$$
+Only one of the four channels with trivial total charge is empty. The others contain pairs $x\otimes x$, $y\otimes y$ and $t\otimes t$.
 
-On mesh $n$ we want a kinematical Hilbert space, an algebra $\mathcal{A}_n$ of local observables, a vacuum state, a local Hamiltonian and Koo–Saleur approximants to the Virasoro generators. Passing to a finer mesh $m$ requires coherent fine-graining maps $\alpha_{m,n}\colon\mathcal{A}_n\to\mathcal{A}_m$ generalising wavelet refinement.
+## What we have gained
 
-Slice a trivalent Levin–Wen network in Euclidean time. A line can split into two, or two can fuse into one. This suggests a Fock-like space with variable anyon number. Other kinematics remain open, including infinite-dimensional local spaces when suitable estimates control them.
+Split a cell of length $\ell$ into children. Give the child of length $s$ amplitude $\sqrt{s/\ell}$ to carry the parent's anyon. The empty cell stays empty. Probabilities add and the amplitudes multiply correctly through any sequence of subdivisions. A particle in a cell is now just its normalised indicator function.
+
+For a word $a=(a_1,\dots,a_p)$ of occupied labels, let $V_z(a)$ be the space of ways they fuse to $z$. The ordered positions form the region $\Delta_p$ given by $x_1<\cdots<x_p$ in the interval. The [kinematical Hilbert limit](../research/fock.md) is
+$$\mathcal{H}_z=\bigoplus_{p\ge0}\ \bigoplus_{a}L^2(\Delta_p)\otimes V_z(a).$$
+Indeed, the products of indicators on distinct cells span a dense subspace as the mesh shrinks. The collision diagonals have measure zero.
+
+Observables pose a different problem. Conjugating by the refinement isometry sends the identity to a projection onto its range. Instead, keep the complementary degrees of freedom. On a fixed binary hierarchy a [Haar rotation](../research/wavelets.md) separates the retained and detail channels, and a braid gathers the detail strands. For the resulting unitary $U$, the map $\alpha(T)=U^*(T\otimes1)U$ is unital and local.
+
+Half-$E_8$ has no braiding. We can still move a detail strand past a block by lifting the site to the quantum double. A [two-cell argument](../research/central-vacuum.md) forces the empty inclusion to be central for the prescribed insertion. The [branching table](../research/half-e8-lifts.md) gives ten possible lifts up to isomorphism. Just one has only two summands, $1\oplus(12,1)$. It lets us keep the original four labels.
+
+Why allow the details to carry charge? If every interval kept its charge projection exactly, that projection would commute with both the interior and exterior observables. Under [the patch hypotheses](../research/intervals.md) it survives in every global representation. This obstructs a jointly irreducible pair. Letting charges mix removes this particular obstruction.
+
+## The four-tap wavelet
+
+Daubechies' four-tap filter $h$ is smoother than Haar and comes from two staggered layers of rotations, at angles $\pi/12$ and $-\pi/6$.
+
+**Lemma.** *Let a gate rotate a lone anyon between two adjacent cells and act as the identity otherwise. A product of such gates acts on $p$ anyons as $\Lambda^p w$ on positions tensored with the identity on the ordered fusion space, where $w$ is the product of the one-particle rotations.*
+
+*Proof.* Take one gate. With both cells empty nothing moves. One anyon hops into the neighbouring empty cell without passing another, so labels and fusion vector stay fixed and the amplitudes are those of the rotation. With both occupied the two particles are adjacent in the wedge, and $\Lambda^2R_\theta$ multiplies $e_k\wedge e_{k+1}$ by $\det R_\theta=1$. That is exactly the identity the gate applies. □
+
+The determinant acts on positions. Braiding acts on fusion spaces. In the [interactive plate](wavelets.html), two particles start at coarse sites 0 and 1. Their amplitude at fine sites 1 and 2 is $3/16-(-1/16)=1/4$. The [four-tap construction](../research/four-tap.md) gives the same ordered Hilbert limit.
+
+Even the gate on a doubly occupied pair can be replaced by an arbitrary unitary in the shifted layer. Once all gaps are at least three sites the particles never meet again under refinement. At each step the probability that a given gap remains at most two sites contracts by a factor at most $15/16$. The [common subspace](../research/collisions.md) on which the gates agree is therefore dense in the limit. Energy rescaling can still magnify rare collisions.
+
+## The limit we want
+
+Each mesh $n$ should carry local observables $\mathcal{A}_n$, a vacuum, a local Hamiltonian and Koo–Saleur approximants to the Virasoro generators, joined by coherent embeddings $\alpha_{m,n}\colon\mathcal{A}_n\to\mathcal{A}_m$.
 
 <!-- plate -->
 
 Plate. **Observables** refine from coarse to fine along $\alpha_{m,n}$, and **states** pull back from fine to coarse by composing with it.
 
-Fix a coarse observable $A\in\mathcal{A}_n$. Evaluate its successive refinements in the finer lattice vacua $\omega_m$. The first analytic task is to prove that the following limit exists.
+For $A\in\mathcal{A}_n$ and lattice vacua $\omega_m$ the first analytic task is to prove that
+$$\omega_n^{\infty}(A)=\lim_{m\to\infty}\omega_m\big(\alpha_{m,n}(A)\big)$$
+exists. Coherence then gives $\omega_n^{\infty}=\omega_m^{\infty}\circ\alpha_{m,n}$. These compatible states define one state on the inductive limit. Its GNS representation is where the dynamics must converge. The empty Fock vector is a product reference vector. Finding a critical physical vacuum is a separate task.
 
-$$\omega_n^{\infty}(A)=\lim_{m\to\infty}\omega_m\big(\alpha_{m,n}(A)\big).$$
+## From unbounded products to bounded estimates
 
-For unital algebra embeddings preserving the adjoint, coherence then gives $\omega_n^{\infty}=\omega_m^{\infty}\circ\alpha_{m,n}$ for $m\ge n$. The original lattice vacua need not be exactly compatible. The limiting states define one state on the inductive-limit algebra. Its GNS representation supplies the continuum Hilbert space, vacuum vector and observables.
+Convergence of individual modes can miss a term in the commutator. We have two sufficient tests. One bounds ordered [differences of short Euclidean strips](../research/strips.md), uniformly in the mesh. The other controls [iterated commutators](../research/energy.md) relative to the lattice energy and uses states smoothed by Euclidean evolution. Both require compatible limits of the strips. Neither estimate follows from the wavelet transform.
 
-## What the limit must satisfy
+[Morinelli et al.](https://arxiv.org/abs/2010.11121) construct a scalar scaling limit with wavelets. For free fermions [Osborne and Stottmeister](https://arxiv.org/abs/2107.13834) prove strong convergence of Koo–Saleur approximants on a common core using a momentum cutoff in Theorem 4.11.
 
-We must prove convergence of the dynamics generated by the renormalised lattice Hamiltonians and identify the continuum Hamiltonian. The Koo–Saleur modes must converge on a common dense domain to two commuting Virasoro actions with the correct central terms. Passing to commutation relations requires estimates on products or commutators as well as individual modes. Finally, the continuum theory must realise the intended sectors and their categorical structure.
-
-[Morinelli et al.](https://arxiv.org/abs/2010.11121) construct a scalar field scaling limit using wavelets. For free fermions, [Osborne and Stottmeister](https://arxiv.org/abs/2107.13834) prove strong convergence of Koo–Saleur approximants on a common core in Theorem 4.11. The general construction remains open. Numerical examples can test a proposed rule, but the rule and its estimates must apply throughout the admissible class.
-
-## Possible ingredients
+## Possible sources of dynamics
 
 - A [strange correlator](https://arxiv.org/abs/1801.05959) contracts a string-net ground state with a product state. Which local choice encodes the geometry of a critical Euclidean path integral?
-- [Brehm and Runkel](https://arxiv.org/abs/2410.19938) start with a CFT and derive lattice weights. Can we recover the sewing rules for their cells from categorical data alone?
-- [Fendley](https://arxiv.org/abs/2008.02292) constrains weights by demanding a conserved current. Could discrete holomorphicity also constrain the lattice stress tensor?
-- Where the model gives a probability law on interfaces, can we find a domain Markov property and martingale observables that identify an [SLE limit](https://arxiv.org/abs/1312.0533)?
+- [Brehm and Runkel](https://arxiv.org/abs/2410.19938) start from a CFT and derive lattice weights. Can the sewing rules for their cells come from categorical data alone?
+- [Fendley](https://arxiv.org/abs/2008.02292) constrains weights by a conserved current. Could discrete holomorphicity constrain a lattice stress tensor?
+- Where interfaces carry a probability law, do a domain Markov property and martingale observables identify an [SLE limit](https://arxiv.org/abs/1312.0533)?
+
+## What remains open
+
+We still need a category-wide prescription for local Hamiltonians and physical vacua, a proof of convergence of the dynamics, and two commuting Virasoro actions with the right central terms and sectors.
 
 ## First question
 
-Can the same local sewing rule both refine a spatial slice and assign an amplitude to a thin Euclidean strip? If so, does varying the strip’s thickness locally produce an energy density whose Fourier modes, together with the energy current, give the Koo–Saleur generators with estimates uniform under refinement?
+Can one local sewing rule both assign an amplitude to a thin Euclidean strip, compatibly with $\alpha$, and produce the vacuum as its long-time limit? Cell geometry would then set the local thickness of the strip, and varying it would give the energy density whose Fourier modes we need.
