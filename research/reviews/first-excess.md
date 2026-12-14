@@ -46,3 +46,5 @@ Integer arithmetic on the $E_8$ graph with $n_c$ read from $F(V_r)$. Excess $0,0
 ## Integration check
 
 The coordinator checked the two corner products and the trace estimate, including the factor of two for self-adjoint directions. When there is no excess the top projection can be zero. The inequality for a nonzero extra observable uses the opposite case. The note now spells out positivity of the finite-dimensional trace projection.
+
+The [separate G7 review](fork.md) checked that Steps 1–6 hold for every nonzero $u$ with the stated standard solutions. The units are still required to be simple. This is now the scope in the study.
