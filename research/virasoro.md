@@ -4,6 +4,8 @@
 
 **Question.** Lattice modes on a circle converge one mode at a time. Suppose that the three Möbius generators act correctly on every limiting mode. Do locality and a uniform norm bound force the full Virasoro relations with a scalar central charge?
 
+For the continuum context, see the Lüscher–Mack commutator theorem as stated by [Kukhtina and Rehren, Theorem 2.1](https://arxiv.org/pdf/1105.2963#page=3). Here we derive the bound on the degree from finite-range lattice densities. The proof does not invoke that continuum theorem.
+
 ## 1. Setting
 
 Fix $R\ge1$ and $C>0$. For each $N>2R$ there is a Hilbert space $\mathcal H_N$ and, for $s=\pm$ and $j\in\mathbb Z/N$, operators $\ell^s_{j,N}$ with the following property. Inner products are linear in the second slot.

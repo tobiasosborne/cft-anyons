@@ -1,6 +1,10 @@
 # Research register
 
-Which statements on categorical lattice models are established, under what hypotheses, and on what do they rest?
+The goal is to construct a critical family and prove the limit. The current proofs establish the kinematics and give conditional tests for dynamics.
+
+- For the construction, begin with [one occupied label per cell](fock.md), [two layers of rotations](four-tap.md) and [the half-$E_8$ lift](half-e8-lifts.md).
+- For the main difficulty, compare [the empty representation](local-net.md) with [a locally cyclic vacuum](rank.md).
+- For a proposed bond, first check [charge support](vacuum-bond.md), [rank](bond-rank.md) and [four-site marginals](balance.md). Then ask whether [energy transport](transport.md) and [scale-uniform bounds](energy.md) can be proved.
 
 Each row is one claim with a stable label. **reviewed** means the proof was accepted by a different model from its author, as the linked review records. **source** means a reading of cited papers, where the claims are theirs. **proposed** means stated but not yet reviewed. **open** means unproved. Dependencies list only what a proof uses. The open step is to verify the analytic hypotheses of S1 or E1 for the lattice family we construct.
 

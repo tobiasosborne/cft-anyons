@@ -170,7 +170,10 @@ svg .sym { font-style: italic; }
   article { padding-left: 1rem; padding-right: 1rem; }
   math[display="block"] { font-size: min(1.05em, 4.95vw); }
 }
-@page { margin: 22mm 21mm; }
+@page {
+  margin: 22mm 21mm;
+  @bottom-center { content: counter(page); font: 10pt "FMD Body", serif; color: #555; }
+}
 @media print {
   :root { --paper: #fff; --ink: #000; --muted: #444; --rule: #bbb; --obs: #1d5a85; --state: #a2461f; }
   body { font-size: 11pt; line-height: 1.5; background: #fff; }
@@ -187,7 +190,7 @@ svg .sym { font-style: italic; }
   p:has(+ math[display="block"]) { break-after: avoid; }
   a { text-decoration-color: currentColor; }
   a[href^="http"]::after { content: " <" attr(href) ">"; font-size: 0.78em; color: var(--muted); overflow-wrap: anywhere; hyphens: none; }
-  figure, li, math[display="block"] { break-inside: avoid; }
+  figure, ul, li, math[display="block"] { break-inside: avoid; }
 }
 """
 

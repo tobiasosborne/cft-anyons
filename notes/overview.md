@@ -35,7 +35,7 @@ Daubechies' four-tap filter $h$ is smoother than Haar and comes from two stagger
 
 *Proof.* Take one gate. With both cells empty nothing moves. One anyon hops into the neighbouring empty cell without passing another, so labels and fusion vector stay fixed and the amplitudes are those of the rotation. With both occupied the two particles are adjacent in the wedge, and $\Lambda^2R_\theta$ multiplies $e_k\wedge e_{k+1}$ by $\det R_\theta=1$. That is exactly the identity the gate applies. □
 
-The determinant acts on positions. Braiding acts on fusion spaces. In the [interactive plate](wavelets.html), two particles start at coarse sites 0 and 1. Their amplitude at fine sites 1 and 2 is $3/16-(-1/16)=1/4$. The [four-tap construction](../research/four-tap.md) gives the same ordered Hilbert limit.
+The determinant acts on positions. Braiding acts on fusion spaces. In the [interactive plate](wavelets.html), two particles start at coarse sites 0 and 1. Their amplitude at fine sites 1 and 2 is $3/16-(-1/16)=1/4$. Insert the [full turn from the quantum double](../research/half-e8-channel.md) and each of the three occupied vacuum channels acquires the same phase $e^{2\pi i/5}$ in our orientation. The [four-tap construction](../research/four-tap.md) gives the same ordered Hilbert limit as Haar. The [general lift](../research/lift.md) works for any finite-range unitary bank on the line, with the scalar approximation property required for the continuum identification.
 
 Even the gate on a doubly occupied pair can be replaced by an arbitrary unitary in the shifted layer. Once all gaps are at least three sites the particles never meet again under refinement. At each step the probability that a given gap remains at most two sites contracts by a factor at most $15/16$. The [common subspace](../research/collisions.md) on which the gates agree is therefore dense in the limit. Energy rescaling can still magnify rare collisions.
 
@@ -53,6 +53,8 @@ exists. Coherence then gives $\omega_n^{\infty}=\omega_m^{\infty}\circ\alpha_{m,
 
 This distinction matters even for half-$E_8$. In the empty Fock representation each bounded interval carries [four type I blocks](../research/local-net.md), one for each charge. Changing the density matrix in that representation still gives a type I local GNS algebra. A nontrivial irreducible chiral conformal net has type III interval factors. Reaching that target requires a different scaling state.
 
+Even exact consistency can be misleading. A [uniform weight per occupied site](../research/vacuum.md) is exactly compatible with refinement, yet factorises on separated patches. Conversely, local cyclicity forces the [compatible restrictions](../research/rank.md) to have exponentially growing rank under the full-stage hypotheses. This says nothing about entropy density. Pure lattice ground states can still give mixed restrictions after refinement.
+
 ## From unbounded products to bounded estimates
 
 Convergence of individual modes can miss a term in the commutator. We have two sufficient tests. One bounds ordered [differences of short Euclidean strips](../research/strips.md), uniformly in the mesh. The other controls [iterated commutators](../research/energy.md) relative to the lattice energy and uses states smoothed by Euclidean evolution. Both require compatible limits of the strips. Neither estimate follows from the wavelet transform.
@@ -64,6 +66,8 @@ Convergence of individual modes can miss a term in the commutator. We have two s
 If each lattice mode is the Fourier sum of one fixed short-range density of norm at most $CN$, a fourth difference in the mode number suppresses the commutator by a factor of order $1/N$. The [short proof](cubic.html) shows how the Möbius Ward identities against every mode, convergence on a common invariant domain and irreducibility of local observables then force the Virasoro relations. An [alternative proof](../research/transport.md) uses positive energy, exact chiral transport, the first-mode normalisation and locality across scales.
 
 This gives a practical obstruction. A two-cell chiral density cannot have the normalised vacuum commutators at modes one and two with nonzero central charge. A nearest-neighbour Hamiltonian can still work because its energy current occupies three cells. For the [known realisation of the double](../research/half-e8-channel.md) with $c=8$, there is a specific four-site expectation to test.
+
+For half-$E_8$, a first candidate fails for a particularly simple reason. Let every bond penalise only its vacuum fusion channel. Colour the path so that labels two steps apart differ. Such a path exists on every ring of at least three cells, and a vacuum channel cannot connect different endpoint labels. The energy is zero. Positivity now forces [every ground vector](../research/vacuum-bond.md) to be killed by every bond, hence also by the current. A [second test](../research/bond-rank.md) excludes some low-rank penalties even when all four channels participate.
 
 ## Possible sources of dynamics
 
