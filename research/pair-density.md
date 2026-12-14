@@ -44,10 +44,10 @@ Put $\eta=-(\tau_M-\tau_N)/2d$, so $|\eta|\le1+be/2d\le b+1$. Then $s^2-\nu_\inf
 
 ## 4. Scope
 
-- *The cut.* Item 5 needs no rotation-covariant observable map. A7 item 2 uses only an isometry and the count. The map $V$ intertwines every $T\in\mathrm{End}(Y^{\otimes N})$ with its image under the refinement of W16 item 3. On $K_N$ of G3 the seam bond is postcomposition by some element of $\mathrm{End}(Y^{\otimes N})$, but by none of a short interval of the cut chain, so its image need not be local near the seam. On G5 the seam bond mixes the summands $a$ and is not of the form $1_a\otimes T$ at all. $V$ does not intertwine rotations.
+- *The cut.* Item 5 needs no rotation-covariant observable map. A7 item 2 uses only an isometry and the count. The map $V$ intertwines every $T\in\mathrm{End}(Y^{\otimes N})$ with its image under the refinement of W16 item 3. On $K_N$ of G3 the seam bond is postcomposition by some element of $\mathrm{End}(Y^{\otimes N})$, but by none of a short interval of the cut chain, so its image need not be local near the seam. On G5 the seam bond mixes the summands $a$ and is not of the form $1_a\otimes T$ at all. $V$ does not intertwine rotations. This is the fixed-cut statement. It is one isometry for one cut and it carries states. [W18](periodic-bank.md) is a different statement. It is an observable embedding of the natural families over all punctures that is the same for every cut, and for a cyclic local circuit $G$ the map $\mathrm{Ad}\,G\circ\iota$ sends a coarse arc, through the seam if need be, into a fine arc enlarged by the light cone. It says nothing about the count law, the vacuum or the density. Vectors carry a monodromy under W18 and observables do not.
 - *Density, not fidelity.* With $\sin^2\theta=\nu_\infty$ the occupied fractions of $V\Omega_N$ and $\Omega_M$ differ by at most $(b+\tfrac32)/M$, so A7 Step 4 no longer bounds the overlap away from one. Nothing more is claimed. Fidelity tending to one needs the count laws themselves to agree. By A7 Step 4 with $A$ the spectral projection of $n_M$ on any set of counts, the two count laws differ in total variation by at most $(1-\lvert\langle\Omega_M,V\Omega_N\rangle\rvert^2)^{1/2}$. The added count has variance $4P\nu_\infty(1-\nu_\infty)$, and the variance of the vacuum count is not known. For doubling the calibrated bank adds about $N\nu_\infty\ge0.2486N$ occupied cells, above the necessary $gM\approx0.124N$ of the A7 scope.
 - *Not claimed.* No concentration of the ground count, no variance of the vacuum count and no norm fidelity.
-- *Not used.* $a_N$ itself is not claimed to depend on $d$ alone. Only $e$ is. No closed form for $e$ is claimed. The sharper $a_N\le\rho_N$ is observed below and not proved. The cut-independent periodic embedding W18 of `periodic-bank.md`, unregistered when this was written, is not used.
+- *Not used.* $a_N$ itself is not claimed to depend on $d$ alone. Only $e$ is. No closed form for $e$ is claimed. The sharper $a_N\le\rho_N$ is observed below and not proved. The periodic embedding [W18](periodic-bank.md) is registered and reviewed. Item 5 does not use it and does not need it.
 - Only the negative chain, and only $d>1$.
 
 ## 5. Half-$E_8$
@@ -60,10 +60,10 @@ Private scripts, no repository test, used the $E_8$ Pasquier operators. Open sum
 
 ## Open
 
-- A rotation-covariant detail bank on the ring with local images across the seam, and whether the calibrated pair bank of item 5 brings the vacua into norm overlap.
+- Local images across the seam are supplied for observables by W18, with circuits of arc unitaries allowed. For a pair bank of bounded spread on empty details, [W17](faithful.md) already keeps the image at a fixed distance from the fine vacuum under its own hypotheses. Whether growing spread or entangled details bring the vacua into norm overlap is open.
 - A closed form for $e(d)$, and the observed inequality $a_N\le\rho_N$.
 
 ## References
 
-- [W16](pair-wavelet.md) items 2 and 4 and its calibration remark. [A7](annulus-vacuum.md) item 1. [G3](vacuum-circle.md) item 3, [G4](graph-circle.md) items 2 and 4, [G5](alternating.md) Steps 2 and 5. [W10](anyon-bank.md) items 1 and 2. [H10](generator.md).
+- [W16](pair-wavelet.md) items 2 and 4 and its calibration remark. [A7](annulus-vacuum.md) item 1. [G3](vacuum-circle.md) item 3, [G4](graph-circle.md) items 2 and 4, [G5](alternating.md) Steps 2 and 5. [W10](anyon-bank.md) items 1 and 2. [H10](generator.md). [W17](faithful.md) and [W18](periodic-bank.md) for the comparison in scope.
 - Fekete's lemma is standard. No source was consulted.
