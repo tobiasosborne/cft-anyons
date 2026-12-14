@@ -47,7 +47,7 @@ The calculation uses neither injectivity of $J$ nor its Gram matrix.
 ## Open
 
 - Whether the same holds for the positive sign $+\sum_iU_i$. Steps 2 and 3 apply, but the Perron argument does not.
-- Graphs with cycles. Step 2 uses the tree only through Step 1, and the intertwining in Step 3 holds on any graph with a positive Perron vector. Uniqueness of the ground state and positivity of $\langle\Omega|J$ were not examined there.
+- [G4](graph-circle.md) extends the negative-sign result to connected bipartite multigraphs. A torus trace separates the ground state from walks that cannot be reduced by deleting backtracks.
 - Nothing is claimed about spectra beyond the top level, gaps, observables that are not words in the $U_i$, continuum limits, central charges or the identification of sectors. Novelty is not assessed.
 
 ## Consequences
