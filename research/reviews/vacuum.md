@@ -43,6 +43,5 @@
 - Lemma 1 is sufficient, not necessary. Weights that are not central, for instance on $t$ alone in half-$E_8$, are not shown to fail.
 - No lattice model is shown to meet (H2)–(H5). Nothing about an actual CFT is used or inferred.
 - The spherical-trace facts and the simplicity of inductive limits are standard and not page-checked.
-- `local-net.md` (W8), cited in §5 for motivation only, is untracked and has no register row. No proof here depends on it.
 
 **Integration check.** V2″ follows from the uniform estimate by applying it to the same pair on successive images. Exact invariance makes the covariance constant, while the separation grows exponentially in the refinement index. This checks the statement for positive hull distance. The final proposed diagnostic now distinguishes a single pair from the existential condition in V2.

@@ -41,4 +41,3 @@
 - The diagnostic can only falsify. Agreement at one state is no evidence for (W).
 - §5 shows that $\ell^s_j$ obeys (L) and nothing else. The choice of $p$, $\alpha$, $\beta$ is free and not tuned.
 - Standard facts used without page checks are the finite-difference characterisation of polynomials, Fejér approximation and the unitary factorisation in a unitary fusion category.
-- The register has no row for R1, R1$'$ or §5. Adding one is the coordinator's step.

@@ -1,8 +1,10 @@
-# Review of `research/local-net.md`
+# Review of the kinematic local algebras
+
+**Final disposition.** The second reading verifies W8 and the normal-state corollary. The final integration check covers simplicity and the application to half-$E_8$. Earlier objections are recorded below.
 
 *Referee Opus 5.5, 14 December 2026. The claim W8 and its proof sketch are by the Astra coordinator. The same Opus instance wrote the note, so this record documents the check of the supplied argument. It is not an independent review of the write-up. Nothing in `archive/` was used. `four-tap.md` and `collisions.md` were read as they stood on that date.*
 
-## Verdict
+## First reading, before independent review
 
 - **The supplied argument is correct in substance. No real gap was found.** Three points of execution needed repair (items 3, 5 and 6 below). The repaired proof is in the note.
 - **W8 stays proposed.** Acceptance needs a review by a model other than Opus. W8 also inherits the unreviewed status of W3 and W4. Part 2 uses W6 of [collisions.md](../collisions.md), accepted in [its review](collisions.md).
@@ -81,7 +83,6 @@ Rigorous content: W8 as proved uses the braiding only through (N3) and splits in
 - W3, W4, W6 and Lemma 0, taken as given as instructed.
 - That the lattice sectors $z$ range over all of $\mathrm{Irr}$ in the faithfulness argument for the AF proposition. The argument uses vacuum padding only.
 - The cited sources for the count $18$.
-- The register `research/README.md` was not edited. A row for W8 is for the coordinator to add, with status *reviewed* for W8.1–W8.3 and the two accepted corollaries, and *proposed* for the AF proposition and the half-$E_8$ section.
 
 ## Integration check
 

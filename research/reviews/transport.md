@@ -30,10 +30,6 @@
 - The common-space phrase "commute once fine enough" needs the support arcs to be at positive distance. Adjacent arcs are handled only through open-arc nets, and Step 4 uses only disjoint open arcs.
 - The half-$E_8$ diagnostic is necessary, not sufficient. It assumes the H7 comparator in each chirality, $c=8$, which is one realisation among those allowed modulo $8$. The bound $|\alpha|+\tfrac12|\beta|\ge(18\pi)^{-1/2}$ was computed from the explicit pair sum ($\sum_{d=\pm1,\pm2}|d|^3=18$).
 
-## For the coordinator
-
-Add a row R2, depending on R1, with status **proposed** pending a different-model check. Run the tests. Only `research/transport.md` and this file were written.
-
 ## Second referee: Sonnet 5.5, 14 December 2026
 
 *Independent check of the written proof in [transport.md](../transport.md), Steps 2 to 7 and §4, rederived against [virasoro.md](../virasoro.md) (not modified). This is the different-model review that AGENTS.md asks for.*

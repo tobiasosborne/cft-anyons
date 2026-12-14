@@ -28,7 +28,7 @@
 
 ## Diagnostics run
 
-A throwaway script, `/tmp/claude-1000/-home-tobiasosborne-Projects-cft-anyons/ecc94c23-058f-4972-9213-d976f338913d/scratchpad/fockcheck.py`, builds $\alpha$ as dense matrices for $\mathrm{Vec}_{\mathbb Z_2}$ (trivial and fermionic), $\mathrm{Vec}_{\mathbb Z_3}$ with $\omega^{\pm ab}$, and with half-braidings $\omega^{f(a)b}$ for $f=(0,1,1),(0,2,0)$, which come from no braiding. For three cells and random charge-conserving $T$ and ratios, all six split orders agree with each other and with the direct formula, and $\alpha V=VT$ holds, all to $10^{-15}$. For three equal cells reached by two trees the embeddings of $\mathrm{End}(X)$ differ in $\mathrm{Vec}_{\mathbb Z_2}$ (by $2/3$) and $\mathrm{Vec}_{\mathbb Z_3}$ (by $1/3$) and agree in $\mathrm{sVec}$. These are tests and not proofs.
+A scratch diagnostic builds $\alpha$ as dense matrices for $\mathrm{Vec}_{\mathbb Z_2}$ (trivial and fermionic), $\mathrm{Vec}_{\mathbb Z_3}$ with $\omega^{\pm ab}$, and with half-braidings $\omega^{f(a)b}$ for $f=(0,1,1),(0,2,0)$, which come from no braiding. For three cells and random charge-conserving $T$ and ratios, all six split orders agree with each other and with the direct formula, and $\alpha V=VT$ holds, all to $10^{-15}$. For three equal cells reached by two trees the embeddings of $\mathrm{End}(X)$ differ in $\mathrm{Vec}_{\mathbb Z_2}$ (by $2/3$) and $\mathrm{Vec}_{\mathbb Z_3}$ (by $1/3$) and agree in $\mathrm{sVec}$. These are tests and not proofs.
 
 ## Open and real doubts
 

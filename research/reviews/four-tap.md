@@ -42,4 +42,3 @@ All are accepted as kinematic statements, for any unitary braided fusion categor
 - Page-level content of [Da88], [EW16], [EW18] and [Ka95] was not rechecked. The mathematical content used from them was verified independently above, so none of the proofs depends on them.
 - The unitary refinement of strictification of a unitary braided fusion category. It is standard, but not rechecked here.
 - No test with a non-abelian category such as Fibonacci. The $\mathbb Z_3$ model is abelian, so it exercises non-symmetric braiding, repeated labels and the cable-crossing identities, but trivial multiplicity spaces. Multiplicities enter the proofs only through Schur's lemma and the isometry of $\Phi$.
-- The register `research/README.md` was not touched.

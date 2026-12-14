@@ -23,7 +23,7 @@
 
 ## Not checked
 
-(V) for any actual family, the half-$E_8$ numbers, and the register row, which the coordinator should add.
+No state family was shown to satisfy (V).
 
 ## Diagnostics
 
