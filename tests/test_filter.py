@@ -7,6 +7,7 @@ inequality is a genuine inequality).  The 28-inequality is tested on rational
 extremal g only.  Nothing here says anything about a continuum limit.
 """
 import unittest
+from collections import Counter
 from fractions import Fraction as F
 from math import comb
 
@@ -172,6 +173,43 @@ class Folding(unittest.TestCase):
         self.assertTrue(bad(lambda s: d1(s) != rmul(opz, til(Q, s, 1))))
         d2 = lambda s: radd(til(Q, s - 1, 1), sc(til(Q, s, 1), -1))  # noqa: E731
         self.assertTrue(bad(lambda s: d2(s) != rmul(radd(zeta(-2), {0: F(-1)}), til(shift(R), s, 1))))
+
+
+class LocalCoefficients(unittest.TestCase):
+    def test_three_bond_spectral_coefficients(self):
+        # TL at d=2 on qubits, U_i = 1 - swap. Orbit sum chosen to see
+        # both cosines. The vector is unnormalised and need not be a ground state.
+        word = tuple("0010110011")
+        n = len(word)
+        orbit = {word[j:] + word[:j] for j in range(n)}
+
+        def value(*indices):
+            vector = Counter(orbit)
+            for i in reversed(indices):
+                updated = Counter()
+                for state, coeff in vector.items():
+                    swapped = list(state)
+                    j, k = i % n, (i + 1) % n
+                    swapped[j], swapped[k] = swapped[k], swapped[j]
+                    updated[state] += coeff
+                    updated[tuple(swapped)] -= coeff
+                vector = updated
+            return sum(vector[state] for state in orbit)
+
+        # Fourier coefficient at distance r is <[U_0,[sum U_j,U_r]]>.
+        def coefficient(r):
+            return sum(value(0, j, r) - value(0, r, j)
+                       - value(j, r, 0) + value(r, j, 0) for j in range(n))
+
+        u = value(0)
+        b = value(0, 1) + value(1, 0)
+        tau = value(2, 0, 1) - value(2, 1, 0) - value(0, 1, 2) + value(1, 0, 2)
+        c1, c2 = 2*b - 2*u + tau, -tau
+        self.assertEqual((c1, c2), (-8, 4))
+        self.assertEqual([coefficient(r) for r in range(n)],
+                         [-2*(c1+c2), c1, c2, 0, 0, 0, 0, 0, c2, c1])
+        self.assertEqual(-4*c1 - 16*c2, 4*(2*u + 3*tau - 2*b))
+        self.assertEqual(16*c2, -16*tau)
 
 
 class Inequality28(unittest.TestCase):

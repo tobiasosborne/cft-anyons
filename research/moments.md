@@ -46,7 +46,7 @@ $$\|H^RE_k\Omega\|^2+\|H^RE_{-k}\Omega\|^2=\tfrac{a^2\kappa^{2R+2}(2N)}4\Big(|W(
 $$F_k=a^2\Big(\tfrac{k^2N^2A_N}{16\pi}+\tfrac{\pi k^4B_N}{64}\Big)+o(1).$$
 Subtracting four times the case $k=1$ from the case $k=2$ gives $B_N\to\frac{32c}{3\pi a^2}$, and then $A_N\to0$. So $M_1(\pi)=A_N+B_N\to\frac{32c}{3\pi a^2}>0$.
 
-**Item 2.** Let $L>0$ bound $|M_1'|$ and $\delta=\frac12\liminf M_1(\pi)$. For large $N$, $M_1\ge\delta/2$ when $|p-\pi|\le\eta=\delta/(2L)$. Write $\mu=M_3(\pi)$ and let $C>0$ bound $|M_3''|/2$. Since $M_3'(\pi)=0$, $M_3(p)\le\mu+C(p-\pi)^2$ for every $p$. Hölder with $1=\frac23\cdot0+\frac13\cdot3$ gives $M_0\ge M_1^{3/2}M_3^{-1/2}$, and so near $\pi$
+**Item 2.** Let $L>0$ bound $|M_1'|$ and $\delta=\frac12\liminf M_1(\pi)$. For large $N$, $M_1\ge\delta/2$ when $|p-\pi|\le\eta=\min\{\pi/2,\delta/(2L)\}$. Write $\mu=M_3(\pi)$ and let $C>0$ bound $|M_3''|/2$. Since $M_3'(\pi)=0$, $M_3(p)\le\mu+C(p-\pi)^2$ for every $p$. Hölder with $1=\frac23\cdot0+\frac13\cdot3$ gives $M_0\ge M_1^{3/2}M_3^{-1/2}$, and so near $\pi$
 $$M_0(p)\ge\frac{(\delta/2)^{3/2}}{\sqrt{\mu+C(p-\pi)^2}} .$$
 At $p=\pi$ the first moment is positive, so $\mu>0$. Use only the right half of this neighbourhood, with $p=\pi+j\pi/N$ and $0\le j\le\lfloor N\eta/\pi\rfloor$. The left rectangles of the decreasing lower bound cover $[0,\eta]$. Thus
 $$2u^2\ge\frac1{2N}\sum_pM_0(p)\ge\frac{(\delta/2)^{3/2}}{2\pi\sqrt C}\operatorname{arsinh}\Big(\eta\sqrt{C/\mu}\Big).$$
