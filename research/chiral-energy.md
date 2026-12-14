@@ -72,7 +72,9 @@ For orientation only. In the chiral net $\mathcal A_{D_{16}}\otimes\mathcal A_{F
 
 Goodman and Wallach, J. Funct. Anal. 63 (1985) 299–321, eq. (2.8), p. 308, give the underlying estimate for irreducible unitary positive-energy representations, as reported by Carpi and Weiner. [Carpi and Weiner, Commun. Math. Phys. 258 (2005) 203–221](https://arxiv.org/pdf/math/0407190), Lemma 4.1 and eq. (14) in §4, state $\|L_n\xi\|\le r(1+|n|^{3/2})\|(\mathbf 1+L_0)\xi\|$ for positive-energy representations of $\mathrm{Diff}^+(S^1)$, where $e^{2\pi iL_0}$ is scalar, $L_0$ has discrete spectrum and finite-energy vectors are used throughout. They also point to Buchholz and Schulz-Mirbach, Rev. Math. Phys. 2 (1990) 105–125, for related bounds. The present note differs in its starting point. It begins with algebraic Virasoro data on $\mathcal E$ and per-mode bounds, and makes no eigenvector, integrality or group assumption. It claims no priority.
 
-## 6. Not claimed and open
+## 6. Scope
+
+[The integration argument](integration.md) takes up the first two points below, using the same domain and estimates.
 
 - **Integration.** This argument alone constructs no representation of $\mathrm{Diff}^+(S^1)$, of its universal cover or of the Virasoro–Bott group. The unitaries $e^{i\overline{T(f)}}$ are defined but not shown to compose projectively. The spectrum of $\overline{L^s_0}$ need not be integral, so $e^{2\pi iL^s_0}$ need not be scalar.
 - **Cross-chiral commutation.** Only $[T^+(f),T^-(g)]=0$ on $\mathcal E$ is shown. Strong commutation of $\overline{T^+(f)}$ and $\overline{T^-(g)}$ is not claimed. Algebraic commutation on a common core does not imply it in general. Strong commutation is proved only for $\overline{L^\pm_0}$ and $H$.
