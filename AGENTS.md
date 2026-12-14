@@ -1,0 +1,37 @@
+# AGENTS
+
+## Goal
+
+Find an analytic prescription that takes admissible categorical input (a modular tensor category, perhaps with module categories and further data to be determined) to families of local lattice models, and prove that their operator-algebraic scaling limit is a rigorous CFT in 1+1 dimensions. The prescription must be uniform across the class, with admissibility stated on the input. Read `notes/overview.md` first.
+
+## Ground rules
+
+- The candidate methods in the overview are open questions.
+- Numerics are secondary. They may test or falsify a proposed rule and never stand in for an estimate or a proof.
+- `archive/` is optional background. Consult it only for a specific question. Check any result afresh.
+- Do not claim more than was checked. Say plainly what failed, what was skipped and what is open.
+
+## Notes
+
+Study notes live under `research/`. Each is brief, led by a question and written independently. Keep four kinds of statement visibly apart.
+
+- Results and proofs, with their hypotheses.
+- References, linked to the source and to the page or theorem used.
+- Open claims, conjectures and hopes.
+- Diagnostics, meaning numerics, sanity checks and failed attempts.
+
+A proof counts as accepted only after review by a different model than the one that wrote it. Until then it is a proposed result.
+
+Keep `notes/overview.md` readable and current. When it changes, run `python3 notes/render.py` to regenerate `notes/overview.html`.
+
+## Coordination
+
+The coordinating agent assigns disjoint file scopes, integrates, commits and pushes small verified changes directly to `main`. Private or untracked scratch is never committed. A sub-agent edits only its assigned paths and does not stage, commit, push or delegate unless told to.
+
+## Models and quota
+
+- Repository work goes to Opus, Sonnet or Sol.
+- Hard reasoning gets at most one GPT-6.3 Astra prover alongside the orchestrator.
+- Use Fable occasionally, one at a time. For Gemini use only Neon, for complementary ideas.
+
+Before dispatching anything sizeable run `python3 scripts/pace.py`. It reads the local provider caches and never touches the network. The aim is for Claude to stay at pace, meaning used share not above elapsed share. For Codex the aim is at most 105% of a daily allotment, so never raise the weekly budget by five points. Short windows are hard caps. A single snapshot cannot show a rolling daily burn, so note the used percentage at the start of a day if the daily figure matters. Cached percentages may be rounded, so treat small gaps as noise.

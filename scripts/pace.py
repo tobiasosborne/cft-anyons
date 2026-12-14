@@ -1,0 +1,163 @@
+#!/usr/bin/env python3
+"""Read-only quota pace report from the local T3 provider caches.
+
+    python3 scripts/pace.py                 # reads ~/.t3/caches
+    python3 scripts/pace.py --dir DIR       # reads DIR/{codex,claudeAgent,antigravity}.json
+    python3 scripts/pace.py --now ISO       # fixes the clock, for tests
+
+Only usageLimits.windows is used. Nothing is fetched and no account details
+are printed. For antigravity only windows whose label mentions Gemini count.
+Fields that are missing are reported as unavailable, never guessed.
+
+Weekly windows get a pace gap, the used share minus the elapsed share, with
+elapsed measured at the snapshot time so both figures describe the same
+moment. Short windows (sessions, under a day) are caps and get headroom only.
+One snapshot cannot give a rolling daily burn, so none is shown.
+"""
+import argparse
+import json
+import math
+import sys
+from datetime import datetime, timezone
+from pathlib import Path
+
+PROVIDERS = ("claudeAgent", "codex", "antigravity")
+DEFAULT_DIR = Path.home() / ".t3" / "caches"
+STALE_MINS = 90  # display flag only, nothing is decided from it
+SHORT_MINS = 1440
+WEEK_DAYS = 7
+TARGETS = {
+    "claudeAgent": "target is to pace, used share not above elapsed share",
+    "codex": "target is at most 105% of a daily allotment",
+    "antigravity": "Gemini windows only, no target set",
+}
+
+
+def number(x):
+    return x if type(x) in (float, int) and math.isfinite(x) else None
+
+
+def parse_time(s):
+    if not isinstance(s, str):
+        return None
+    try:
+        t = datetime.fromisoformat(s.replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    return t if t.tzinfo else t.replace(tzinfo=timezone.utc)
+
+
+def load_snapshot(directory, provider):
+    """Return (checked_at, windows) with None and [] for whatever is absent."""
+    try:
+        data = json.loads((Path(directory) / f"{provider}.json").read_text())
+        limits = data.get("usageLimits") or {}
+        windows = limits.get("windows")
+        checked = parse_time(limits.get("checkedAt")) or parse_time(data.get("checkedAt"))
+    except (OSError, ValueError, AttributeError):
+        return None, []
+    return checked, [w for w in windows if isinstance(w, dict)] if isinstance(windows, list) else []
+
+
+def select_windows(provider, windows):
+    if provider == "antigravity":
+        return [w for w in windows if "gemini" in str(w.get("label", "")).lower()]
+    return windows
+
+
+def assess(window, now, checked=None):
+    """Numbers for one window. Keys are None when they cannot be known."""
+    used = number(window.get("usedPercent"))
+    dur = number(window.get("windowDurationMins"))
+    dur = dur if dur and dur > 0 else None
+    reset = parse_time(window.get("resetsAt"))
+    ref = checked or now
+    kind = window.get("kind")
+    short = kind == "session" or (dur is not None and dur < SHORT_MINS)
+    out = {"label": str(window.get("label") or window.get("id") or "window"),
+           "short": short, "used": used, "elapsed": None, "gap": None,
+           "to_reset": None, "reset_passed": False, "tol": None}
+    if reset is not None:
+        out["to_reset"] = reset - now
+        out["reset_passed"] = reset <= now
+    if reset is not None and dur is not None:
+        out["elapsed"] = min(100.0, max(0.0, 100.0 * (1 - (reset - ref).total_seconds() / 60 / dur)))
+    if used is not None:
+        out["tol"] = 0.5 if used == int(used) else 0.0  # integer percentages are rounded
+        if out["elapsed"] is not None and not out["reset_passed"]:
+            out["gap"] = used - out["elapsed"]
+    return out
+
+
+def pct(x):
+    return "unavailable" if x is None else (f"{x:.0f}%" if x == int(x) else f"{x:.1f}%")
+
+
+def span(td):
+    if td is None:
+        return "unavailable"
+    mins = int(td.total_seconds() // 60)
+    d, rem = divmod(abs(mins), 1440)
+    h, m = divmod(rem, 60)
+    text = f"{d}d {h}h" if d else (f"{h}h {m:02d}m" if h else f"{m}m")
+    return text if mins >= 0 else text + " ago"
+
+
+def window_lines(a):
+    if a["reset_passed"]:
+        return [f"  {a['label']}  reset time has passed, the snapshot figures no longer apply"]
+    head = f"  {a['label']}  used {pct(a['used'])}  elapsed {pct(a['elapsed'])}  resets in {span(a['to_reset'])}"
+    if a["used"] is None:
+        return [head]
+    if a["short"]:
+        return [head + f"  cap headroom about {100 - a['used']:.0f} points"]
+    if a["gap"] is None:
+        return [head + "  pace unavailable"]
+    g, tol = a["gap"], a["tol"]
+    word = "on pace within rounding" if abs(g) <= tol else ("over pace" if g > 0 else "under pace")
+    return [head + f"  gap {g:+.1f} points, {word}"]
+
+
+def report(provider, directory, now):
+    checked, windows = load_snapshot(directory, provider)
+    windows = select_windows(provider, windows)
+    if checked is None:
+        age = "checkedAt unavailable, staleness unknown"
+    else:
+        mins = int((now - checked).total_seconds() // 60)
+        age = f"checked {span(now - checked)} ago"
+        if mins < 0:
+            age = "checkedAt is ahead of the clock"
+        elif mins > STALE_MINS:
+            age += f", older than {STALE_MINS} minutes, treat as stale"
+    lines = [f"{provider}  {age}", f"  {TARGETS[provider]}"]
+    if not windows:
+        return lines + ["  no usage windows available"]
+    assessed = [assess(w, now, checked) for w in windows]
+    for a in assessed:
+        lines += window_lines(a)
+    if not any(a["short"] for a in assessed):
+        lines.append("  short window cap unavailable, none reported")
+    if provider == "codex":
+        day = 100.0 / WEEK_DAYS
+        lines.append(f"  daily allotment is one seventh of the weekly budget, about {day:.1f} points, "
+                     f"and 105% of that is about {1.05 * day:.1f} points")
+        lines.append("  today's burn unavailable, one snapshot cannot show it, note used% at the start of the day")
+    return lines
+
+
+def main(argv=None):
+    p = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    p.add_argument("--dir", default=str(DEFAULT_DIR), help="cache directory")
+    p.add_argument("--now", help="ISO time to use instead of the clock")
+    args = p.parse_args(argv)
+    now = parse_time(args.now) if args.now else datetime.now(timezone.utc)
+    if now is None:
+        p.error("--now must be an ISO time")
+    print("\n\n".join("\n".join(report(prov, args.dir, now)) for prov in PROVIDERS))
+    print("\nSome cached percentages are rounded to whole numbers, so small gaps carry no information.")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
