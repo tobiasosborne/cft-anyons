@@ -9,6 +9,7 @@ Find an analytic prescription that takes admissible categorical input (a modular
 - Seek the simplest elegant ultraviolet family for each category. Unique recovery of a theory is not the aim.
 - Remove any auxiliary degree of freedom that the construction can do without.
 - Prefer proofs that make the mechanism evident, in the spirit of Erdős’s Book.
+- Use half-$E_8$ as the running example. Take crossings from its quantum double. Distinguish a central lift of a four-label site from using the entire double as the input category.
 - One copy of each charge is currently a candidate site object among full-support sites. It is not assumed.
 
 ## Ground rules
