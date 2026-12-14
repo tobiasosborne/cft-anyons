@@ -2,6 +2,8 @@
 
 We seek one analytic prescription that turns admissible categorical input into families of local lattice models whose operator-algebraic scaling limit is a rigorous conformal field theory in 1+1 dimensions. We have kinematical constructions and conditional convergence theorems. Deriving the needed estimates for a critical family remains open. Read the [overview](notes/overview.html) offline ([editable source](notes/overview.md)) and the [research register](research/README.md) of claims, scopes and dependencies.
 
+Explore [Two anyons, four taps](notes/wavelets.html) to see how interference changes the amplitudes when two wavelet packets overlap. The page works offline.
+
 The previous project is **retired**. Its [archive](archive/2026-12-14/README.md)
 preserves the work through commit `c599fb755edef9fe379d4cb55e6d183a09f97107`.
 
