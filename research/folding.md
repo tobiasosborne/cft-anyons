@@ -65,7 +65,10 @@ This is $0$ at $k=1$ and $2c$ at $k=2$. R16a gives $0\le F_{2,N}\le28F_{1,N}\to0
 - **What is not excluded.** A weak low-energy limit in which (V) fails, other densities with the same $S$ (see [densities.md](densities.md) §6), modes at fine momenta, mode-dependent regulators, approximate ground states outside R16c, and ground vectors without (T), for instance only two-step invariant. Nothing is said against the model itself.
 - **Examples.** [parity.md](parity.md) (H14) establishes one-step invariance of the even ground state of the odd $E_8$ chain on Temperley–Lieb words. Whether that chain meets the rest of the hypotheses here, including (V), is not studied.
 
-## References
+## Checks and references
+
+[The reading note](../notes/folding.html) presents the argument. [Exact tests](../tests/test_filter.py) check finite Fourier identities, alternating moments and the affine inequality on rational inputs.
+
 
 - [bridge.md](bridge.md), §1, Lemma 0 and Step 6. [two-bounds.md](two-bounds.md), (H2), Steps 1–2 and §4.
 - [balance.md](balance.md), (V) and R5(a). [energy.md](energy.md), E1(3).

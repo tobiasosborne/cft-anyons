@@ -1,6 +1,6 @@
 """Guard the reader-facing HTML editions in notes/.
 
-overview.html and cubic.html are generated from same-named Markdown by
+overview.html, cubic.html and folding.html are generated from Markdown by
 notes/render.py; wavelets.html is standalone.  These are static checks (stdlib
 only, no browser, no network): dead local links, unparsed math, remote assets,
 dropped formulae, and (when fmd is installed) an edition older than its source.
@@ -15,7 +15,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 
 NOTES = Path(__file__).resolve().parents[1] / "notes"
-GENERATED = ("overview", "cubic")
+GENERATED = ("overview", "cubic", "folding")
 EDITIONS = GENERATED + ("wavelets",)
 
 

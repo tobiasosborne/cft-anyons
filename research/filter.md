@@ -82,7 +82,10 @@ The result controls only the staggered summand of $F_k$ at fixed $k$. A root of 
 
 For longer filters one must keep track of the support of both the energy and its current. The nearest-neighbour formula $q_j=i[h_j,h_{j+1}]$ is replaced by the polynomial $Q$ above. The wave equation would need the modes $R_k$ to approximate $E_k$ on lifts. Nothing here proves that estimate.
 
-## References
+## Checks and references
+
+[The reading note](../notes/folding.html) presents the argument. [Exact tests](../tests/test_filter.py) check finite Fourier identities, alternating moments and the affine inequality on rational inputs.
+
 
 - [bridge.md](bridge.md) R8 for the modes, $[H,E_k]=\gamma P_k$ and the target values. [transport.md](transport.md) R2 for finite range.
 - [balance.md](balance.md) R5 for vacuum commutator targets.
