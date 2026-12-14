@@ -193,6 +193,27 @@ class Sectors(unittest.TestCase):
         self.assertEqual(S[ONE], 1)
         self.assertEqual(mul(S, S)[ONE] - 1, 3)
 
+    def test_vacancy_and_one_species(self):
+        site = add(E[ONE], E[X])
+        self.assertEqual(power(site, 2), (2, 3, 1, 0))
+        self.assertEqual(power(site, 3), (5, 9, 6, 1))
+        self.assertEqual(decompositions(site), [[(0, "1"), (2, "1")]])
+        # A vacancy and t never generate the other two labels.
+        self.assertEqual(support(power(add(E[ONE], E[T]), 2)), {ONE, T})
+
+    def test_two_site_real_dimensions(self):
+        # Each n x n Hermitian block has n² real coordinates.
+        for site, site_dim, bond_dim in ((S, 4, 329), (add(E[ONE], E[X]), 2, 14)):
+            self.assertEqual(sum(m*m for m in site), site_dim)
+            self.assertEqual(sum(m*m for m in mul(site, site)), bond_dim)
+
+    def test_one_species_pair_phases(self):
+        # (2,1)² = (0,1) + (2,1) + (4,1) in the double. The
+        # corresponding spaces downstairs have total charge 1, x, y.
+        self.assertEqual(add(V[0], V[2], V[4]), N[X][X])
+        angles = [Fraction(j*(j+2) - 2*2*4, 120) % 1 for j in (0, 2, 4)]
+        self.assertEqual(angles, [Fraction(13, 15), Fraction(14, 15), Fraction(1, 15)])
+
     def test_rank_and_cyclic_multiplicities(self):
         # The stage counts in V3 and the multiplicity across a cut in V3′.
         self.assertEqual([power(S, n)[ONE] for n in range(1, 7)],
