@@ -53,7 +53,7 @@ where $\alpha_j$ runs over an orthonormal basis of $\mathrm{Hom}(a'_j,w\otimes a
 ## Open
 
 - The positive sign $+\sum_iU_i$. Item 2 applies, but uniqueness of its ground state in $K_{\rm even}$ is not proved.
-- Other inputs. The proof uses that the fusion graph of $u$ is a tree (Steps 1 and 2) and has no zero eigenvalue (Step 4). For Ising, with graph $A_3$, $T_\sigma$ is singular and Step 4 fails as written. Whether item 3 still holds there is not examined.
+- Other inputs. The proof uses that the fusion graph of $u$ is a tree (Steps 1 and 2) and has no zero eigenvalue (Step 4). For Ising, with graph $A_3$, $T_\sigma$ is singular and Step 4 fails as written. For the negative sign [the disk argument](disk.md) proves item 3 on all trees, including this case.
 - Whether $W$ is a polynomial in $T_u$ times $R$ with a closed form, and its order, are not examined.
 
 ## Diagnostics
