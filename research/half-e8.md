@@ -2,7 +2,7 @@
 
 *14 December 2026. [Review](reviews/half-e8.md) · [Branching table](half-e8-lifts.md) · [A wavelet channel](half-e8-channel.md).*
 
-**Question.** What is half-$E_8$, what is its quantum double, and what half-braiding does the minimal site $X=1\oplus x\oplus y\oplus t$ carry?
+**Question.** What is half-$E_8$, what is its quantum double, and what half-braiding does the minimal full-support site $X=1\oplus x\oplus y\oplus t$ carry?
 
 **Answer in brief.** Half-$E_8$ is the even part of the $E_8$ module category of $SU(2)_{28}$. Its fusion ring is $\mathbb Z[x,t]/(t^2=1+t,\ x^2=1+x+xt)$ and $X=(1+x)(1+t)$ (H1). It admits no braiding (H2). Its double is $\mathrm{Ad}(D_{16})\boxtimes\mathrm{Fib}^{\rm rev}$. The site carries a unitary half-braiding with central vacuum, the lift $\mathbb 1\oplus(12,1)$, which does not preserve the labels $x,y,t$ of the moving strand (H8). K6, K7 and W7 apply to it. H9 explains which wavelet conclusions are available without a braiding on the whole category.
 

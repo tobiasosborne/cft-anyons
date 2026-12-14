@@ -72,7 +72,7 @@ Again $\dim\mathrm{Hom}_{\mathcal C}(1,Y)=1$, so $i$ is unique up to phase. Let 
 - *Sufficient.* In $\mathbb 1\oplus(2,1)$ the inclusion of $\mathbb 1$ is central, and H4 gives a unitary representative with underlying object $Y$ and vacuum line $\mathbb Ci$. Then (a)–(d) hold by K12, and so does centrality on all of $\mathcal C$, by generation.
 - *Automatic.* The simples with image contained in $1\oplus x$ are $(0,1)$ and $(2,1)$ alone. So every $Z$ with $F(Z)\cong Y$ is $\mathbb 1\oplus(2,1)$, and the central-vacuum test cannot fail for $Y$.
 
-This is a statement about objects of $Z(\mathcal C)$ only, and about the hypothesis of K7 and W7. It does not make $Y$ an admissible site.
+This is a statement about objects of $Z(\mathcal C)$ only, and about the hypothesis of K7 and W7. The [generating-site argument](generator.md) checks the wavelet kinematics for this choice.
 
 ## Open
 

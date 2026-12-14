@@ -1,4 +1,4 @@
-# Central lifts of the minimal site over $\mathrm{Ad}(E_8)$
+# Central lifts of the minimal full-support site over $\mathrm{Ad}(E_8)$
 
 *H3 and H4, including the branching table, were independently checked. See the [review](reviews/half-e8-lifts.md). H5 uses only the half-braiding required for the local refinement.*
 
