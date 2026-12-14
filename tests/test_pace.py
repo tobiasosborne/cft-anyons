@@ -72,6 +72,13 @@ class PaceTest(unittest.TestCase):
         self.assertIn("about 15.0 points", out)
         self.assertIn("today's burn unavailable", out)
 
+    def test_codex_first_day_counts_since_reset_only(self):
+        w = {"kind": "weekly", "label": "Weekly", "usedPercent": 7,
+             "windowDurationMins": WEEK, "resetsAt": "2026-01-15T00:00:00Z"}
+        self.assertIn("7% of weekly quota used since reset", self.run_dir({"codex": snap([w])}))
+        prior = snap([w], checked="2026-01-07T23:59:59Z")
+        self.assertNotIn("used since reset", self.run_dir({"codex": prior}))
+
 
 if __name__ == "__main__":
     unittest.main()

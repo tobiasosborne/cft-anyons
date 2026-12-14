@@ -18,7 +18,7 @@ import argparse
 import json
 import math
 import sys
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 PROVIDERS = ("claudeAgent", "codex", "antigravity")
@@ -142,7 +142,18 @@ def report(provider, directory, now):
         day = 100.0 / WEEK_DAYS
         lines.append(f"  daily allotment is one seventh of the weekly budget, about {day:.1f} points, "
                      f"and 105% of that is about {1.05 * day:.1f} points")
-        lines.append("  today's burn unavailable, one snapshot cannot show it, note used% at the start of the day")
+        for w, a in zip(windows, assessed):
+            reset = parse_time(w.get("resetsAt"))
+            if (not checked or checked > now or not reset or a["used"] is None
+                    or w.get("windowDurationMins") != WEEK_DAYS * SHORT_MINS):
+                continue
+            start = reset - timedelta(days=WEEK_DAYS)
+            if start <= checked <= now < start + timedelta(days=1):
+                lines.append(f"  first 24 hours of this window, {pct(a['used'])} of weekly quota "
+                             f"used since reset as of the snapshot")
+                break
+        else:
+            lines.append("  today's burn unavailable from one snapshot, record a starting value to compare")
     return lines
 
 
