@@ -23,7 +23,9 @@ At finite $N$ the angles are the multiples $2\pi l/N$, and no continuous angle e
 ## Three widths
 
 Let $V_N$ map an $n$-dimensional space into the ring space. Its columns are prepared independently for each hoped-for primary, for instance as local insertions on the ground vector with a normalisation fixed in advance. Neither $V_N$ nor its normalisation may depend on the spectrum. Fix a collar $b>0$ and a step $t>0$, and put
-$$X=e^{-bD_N}\Pi_{s,N}V_N,\qquad A=e^{-tD_N},\qquad \Lambda=\operatorname{diag}\big(e^{-t\Delta_i}\big).$$
+$$X=e^{-bD_N}\Pi_{s,N}V_N,$$
+$$A=e^{-tD_N},$$
+$$\Lambda=\operatorname{diag}\big(e^{-t\Delta_i}\big).$$
 The three amplitudes
 $$M_j=X^*A^{j}X\qquad(j=0,1,2)$$
 belong to annuli of widths $2b$, $2b+t$ and $2b+2t$. They converge to $G,\ G\Lambda,\ G\Lambda^2$ for some $G>0$ exactly when $M_0\to G$ and the residual $R=AX-X\Lambda$ tends to zero ([A3](../research/annulus-test.md)). The residual is an exact combination of the amplitudes,
@@ -33,15 +35,18 @@ The conclusion propagates to every positive width and to energy windows around e
 A Gram matrix alone, one ratio or a normalisation chosen from the spectrum can each pass falsely (A4). A descendant passes too. The test shows concentration of energy for a state prepared at the puncture, and it says nothing about highest weight.
 
 A point insertion on the ring is a different object. In an exact CFT its spin-$s$ part is a tower of translation descendants,
-$$F(t)=\sum_{n\ge0}c_n\,e^{-t(\Delta+2n)}=e^{-t\Delta}\,{}_2F_1(2h,2\bar h;1;e^{-2t}),$$
+$$F(t)=\sum_{n\ge0}c_n\,e^{-t(\Delta+2n)}$$
+which equals
+$$F(t)=e^{-t\Delta}\,{}_2F_1(2h,2\bar h;1;e^{-2t}),$$
 where $c_n=a_n(h)a_n(\bar h)$ and $a_n(h)=(2h)_n/n!$. It has a single level only if $h\bar h=0$, so a rank-one fit to three widths wrongly rejects it. Convergence along an arithmetic progression of widths fixes the low-energy spectral measure instead, one level of the tower at a time ([A5](../research/annulus-fields.md)).
 
 ## Two widths
 
 Take a probe $v_N$ with its normalisation fixed in advance, not collared, and put $V_N=\Pi_{s,N}v_N$. Let $\mu_N$ be the spectral measure of $D_N$ in $V_N$ and
 $$M_N(b)=\int e^{-bE}\,d\mu_N(E).$$
-If $D_N\ge0$ on the block then for every $\tau>0$ and $E_*>0$
-$$\mu_N([0,E_*])\ \ge\ \frac{M_N(b+\tau)-e^{-\tau E_*}M_N(b)}{1-e^{-\tau E_*}}\qquad\text{([A6](../research/annulus-fields.md)).}$$
+If $D_N\ge0$ on the block then for every $\tau>0$ and $E_*>0$, with $q=e^{-\tau E_*}$,
+$$\mu_N([0,E_*])\ \ge\ \frac{M_N(b+\tau)-q\,M_N(b)}{1-q}$$
+([A6](../research/annulus-fields.md)).
 Suppose $M_N(b)\le B$ and $M_N(b+\tau)\ge m>0$ for all large $N$. Choose $E_*>\tau^{-1}\log(B/m)$. The right side then stays above a positive constant, so a fixed share of the probe lies at bounded rescaled energy. No target exponent enters.
 
 This is a sufficient test. A failure at one pair of widths proves nothing, since a thin collar or a wrong power of $N$ in the normalisation can fail an exact CFT. The normalisation must be fixed first, because a family rescaled after the fact can show any signal. A pass is not a primary field, a sector or a correlation function.

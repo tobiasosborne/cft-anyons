@@ -43,7 +43,9 @@ Operator-norm smallness of the projection difference does not suffice. The Hamil
 ## The best detail for a fixed unitary
 
 Let $F$ be any unitary of $Y^{\otimes M}$, read as $Y^{\otimes N}\otimes Y^{\otimes K}\to Y^{\otimes M}$, with vacua $\Omega_N$, $\Omega_M$ and a neutral detail $\eta$. Then
-$$\Omega_M^*F(\Omega_N\otimes\eta)=v_F^*\eta,\qquad v_F=(\Omega_N^*\otimes1)F^*\Omega_M.$$
+$$\Omega_M^*F(\Omega_N\otimes\eta)=v_F^*\eta,$$
+where
+$$v_F=(\Omega_N^*\otimes1)F^*\Omega_M.$$
 Cauchy–Schwarz makes $\eta=v_F/\| v_F\|$ optimal, with squared overlap $s_F=\| v_F\|^2$, the fine vacuum weight on the image of the coarse vacuum projection ([W14](../research/wavelet-vacuum.md)). Summable $\sqrt{1-s_{F_j}}$ gives a norm-convergent tower. Yet some unitary matches any two unit vectors, so only locality of $F$ can decide.
 
 ## Pairs and their density
@@ -59,7 +61,9 @@ For half-$E_8$ this gives $\theta\in[29.9^\circ,37.7^\circ]$. Matching the mean 
 ## A surviving local annihilator
 
 Let $V=WJ_0$, where $J_0$ inserts vacancies at the detail cells and $W$ is a product of layers of unitaries on arcs of bounded width. Arcs may cross the seam of the ring. For a detail cell $c$ put $Q=W(1-ii^*)_cW^*$. This is a nonzero projection on an arc of $\ell$ cells with $QV=0$. The vacuum, however, is uniformly faithful ([W17](../research/faithful.md)). On every arc of $k$ strands, for every $q\ge0$,
-$$\langle\Omega,q\,\Omega\rangle\ge\kappa_k\operatorname{Tr}q,\qquad\kappa_k=\big(\tfrac23d^{-k-6/5}\big)^{2\cdot8^k}.$$
+$$\langle\Omega,q\,\Omega\rangle\ge\kappa_k\operatorname{Tr}q,$$
+where
+$$\kappa_k=\big(\tfrac23d^{-k-6/5}\big)^{2\cdot8^k}.$$
 Hence $\|\varphi-\Omega_M\|^2\ge\kappa_{2\ell}$ for every unit $\varphi$ in the range of $V$, once $2\ell\le M$. A two-layer W10 bank with window radius $r$ has $\ell\le12r-2$, and a W16 pair bank over a bank of bandwidth $R$ has $\ell\le6R$. A norm error $N^{-\beta}$ forces $\ell\ge(\tfrac1{2\log8}-o(1))\log\log N$.
 
 The mechanism is a descent in strands. Cut the ring into mirror halves. The vacuum becomes a positive operator $X$ of Hilbert–Schmidt norm one, and the Hamiltonian becomes
