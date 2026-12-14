@@ -3,6 +3,7 @@
 The goal is to construct a critical family and prove the limit. The current proofs establish the kinematics and give conditional tests for dynamics.
 
 - For the half-$E_8$ model, read [one species and a vacancy](generator.md), [two edges](two-edges.md), [uniqueness of the multiplication](multiplication.md) and [the disk proof](disk.md).
+- For observables beyond the bond algebra, read [the height law](height.md), [the three-cell operator](probe.md), [its action on the vacuum](field.md) and [the uniform lower bound](insertion.md).
 - For the stress test, start with [the finite obstruction](folding.md), [energy filters](filter.md), [the moment bound](moments.md), [the five-tap criterion](five-tap.md) and [the local vacuum tests](local-tests.md). These use fixed linear combinations of fine bond terms.
 - For the refinement, compare [ordered positions](fock.md), [two layers of rotations](four-tap.md), [the empty representation](local-net.md) and [a locally cyclic vacuum](rank.md).
 - For a general proposed bond, check [which couplings change the Hamiltonian](finite-density.md), [charge support](vacuum-bond.md), [rank](bond-rank.md) and [four-site marginals](balance.md).

@@ -27,7 +27,7 @@ Indeed, the products of indicators on distinct cells span a dense subspace as th
 
 Observables pose a different problem. Conjugating by the refinement isometry sends the identity to a projection onto its range. Instead, keep the complementary degrees of freedom. On a fixed binary hierarchy a [Haar rotation](../research/wavelets.md) separates the retained and detail channels, and a braid gathers the detail strands. For the resulting unitary $U$, the map $\alpha(T)=U^*(T\otimes1)U$ is unital and local.
 
-Half-$E_8$ has no braiding. Lift just the cell to the quantum double so that a detail strand can pass a block. A [single two-cell move](../research/central-vacuum.md) forces the empty inclusion to pass through the crossing unchanged. The [branching table](../research/half-e8-lifts.md) gives one possible lift of $Y$, namely $1\oplus(2,1)$. The larger site $X$ has ten lifts with central vacancy.
+Half-$E_8$ has no braiding. Lift just the cell to the quantum double so that a detail strand can pass a block. A [single two-cell move](../research/central-vacuum.md) forces the empty inclusion to pass through the crossing unchanged. The [branching table](../research/half-e8-lifts.md) leaves exactly one lift of $Y$, namely $1\oplus(2,1)$. The larger site $X$ has ten lifts with central vacancy.
 
 Why let the details carry charge? Exact preservation of the charge of every aligned interval would leave its projection commuting with all interior and exterior observables. Under [the patch hypotheses](../research/intervals.md) for full-support sites, that projection survives in every global representation and prevents joint irreducibility.
 
@@ -84,9 +84,17 @@ $$F_k=\langle[E_{-k},[H,E_k]]\rangle,$$
 $$0\le F_2\le28F_1.$$
 A conformal vacuum with equal chiral charges needs $F_1\to0$ and $F_2\to2c$. Thus [three taps fail](folding.html) for every nonzero $c$. The high-frequency contribution from grouping pairs of edges has a positive sign.
 
-For a fixed finite filter of fine bond terms, the spectral targets together with bounds through two commutators force a [fourth-order zero](../research/moments.md) at the alternating frequency. The shortest weights are
+For a fixed finite filter of fine bond terms, the nonzero vacuum targets and bounds through two commutators in this ground state force a [fourth-order zero](../research/moments.md) at the alternating frequency. The shortest weights are
 $$\frac18(1,4,6,4,1).$$
 They give back the same $S$ when summed over cells. They weight the energy density, while the four-tap wavelet moves particles. Suppressing this high-frequency term leaves the low-frequency estimates open.
+
+## What the bonds miss
+
+At every size the negative $E_8$ and $A_{29}$ chains give identical ground expectations of every word in these bonds. Both graphs have the same $d$. A [disk proof](disk.html) shows why the graph disappears from the answer.
+
+Three cells are the first interval on which the bonds miss a categorical observable. They generate 132 of 143 dimensions. Let $p_t$ select total charge $t$ and let $f_6$ project onto the common kernel of the five internal bonds. Put
+$$Z=p_t-d^{-2}f_6.$$
+The vector $Z\Omega$ is orthogonal to the entire span generated from the ground vector by words in all the bonds. Its norm has a [uniform positive lower bound](../research/insertion.md) from ten cells onward. How much weight remains at finite rescaled energy?
 
 ## Possible sources of dynamics
 
@@ -104,4 +112,6 @@ $$[H,E_k]=\gamma_N(k)P_k,$$
 $$[H,P_k]=\overline{\gamma_N(k)}R_k$$
 hold exactly. For fixed $k\ne0$, $\gamma_N(k)\to k$. The energy wave equation therefore asks whether $R_k-E_k$ tends to zero in matrix elements on the same lifts, once the energy matrix elements converge.
 
-The [five-tap criterion](../research/five-tap.md) proves that the wave equation in this form is equivalent to the corresponding equation before grouping the edges. The positive strip estimates transfer with a fixed adjustment to the energy offsets. There is a shorter preliminary test. Both vacuum targets can be checked using [three local expectations](../research/local-tests.md) on at most three consecutive fine bonds. We still need the physical vacuum, the strip and locality estimates, and a way to recover the other fields and sectors. At $c=8$, for instance, the proposed target has weight-one currents and the Virasoro vacuum module has none.
+The [five-tap criterion](../research/five-tap.md) proves that the wave equation in this form is equivalent to the corresponding equation before grouping the edges. The positive strip estimates transfer with a fixed adjustment to the energy offsets.
+
+There is a shorter preliminary test. Both vacuum targets can be checked using [three local expectations](../research/local-tests.md) on at most three consecutive fine bonds. We still need the physical vacuum, the strip and locality estimates, and a way to recover the other fields and sectors. At $c=8$, for instance, the proposed target has weight-one currents and the Virasoro vacuum module has none.
