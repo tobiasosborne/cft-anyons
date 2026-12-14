@@ -128,7 +128,8 @@ $$\|R\psi\|^2=\sum_p\|(H_M-E)\Pi_pV\psi\|^2\ge\sum_p\delta_p(E)^2\,\|\Pi_pV\psi\
 - **Neutral occupied details.** For $[F,n_M]=0$, a detail $\eta$ with occupancy at least about $gM$ is not excluded by A7 (5(b)). Such a detail changes $V$ and leaves $\alpha_F$ unchanged, since $F(1\otimes h)$ gives the same $\alpha$. By 3(f) the choice of detail never changes $s_F$, which is attained at the optimal detail, and 5(b) says that detail is occupied whenever $s_F$ is near one. Whether this detail is local, and whether it helps the actual vacua, is not decided. For block banks A8 item 6 still applies with product details.
 - **Gate.** Part 6 exhibits gates. It does not show that any gate improves $s_F$ for the G3 vacua. For $D_c$ the one-particle preservation is by construction, because $D_c$ acts as the identity on every vector with $n\le1$. No claim is made that control is the only way to preserve bare amplitudes, and 6(e) shows that fixing all $n\le1$ vectors is not necessary. Part 6(b) concerns bare amplitudes. It says nothing against dressed quasi-particles, which 7(d) transports exactly for the conjugated Hamiltonian.
 - **Hopping.** Part 7(b) needs $[H_M,n_M]=0$, and 7(a), (b) need morphisms. The negative cup Hamiltonians of G3 and G5 change occupancy and are not of this form. The residual bound is necessary and is not a convergence criterion. For a bare W10 bank $V$ preserves $n$, so 7(b) is empty and bites only after a count-changing dressing. It controls only sectors whose spectrum stays a distance $\delta$ from $E$, and gives nothing at resonance. For W11 the $p$-sector spectra are sums of $p$ distinct one-body levels, so sectors whose band bottom lies above $E$ are penalised, while lower sectors whose spectrum contains $E$ are not. W11 lives on the punctured ring, whose seam is not in $\mathrm{End}_{\mathcal C}(Y^{\otimes M})$, so only the Hilbert-space forms of 7(b), (c) apply there. The open-chain sector spectra were not computed. After a dressing $C$ with $H_M=CHC^*$, 7(b) holds with $C\Pi_pC^*$ in place of $\Pi_p$ and adds nothing.
-- **Not examined.** Other GNS representations, the scaling limit net, convergence of $\omega_M\circ\alpha_F$ for fixed coarse algebras uniformly in towers, and any lower bound on $\epsilon_F$ for a finite-depth circuit.
+- **Finite depth.** For the G3 vacua in the sector $z=1$, [W17](faithful.md) §4 bounds $\lVert V\Omega_N-\Omega_M\rVert^2$ below by $\kappa_{2\ell}(d)>0$ whenever $V=WJ_0$ inserts empty details and $W$ is a circuit of arc unitaries reaching $\ell$ cells with $2\ell\le M$. A detail prepared from empty cells by such a circuit is covered too. The optimised $\epsilon_F$ of Part 3 also ranges over arbitrary entangled details of full rank, and for those no lower bound is known.
+- **Not examined.** Other GNS representations, the scaling limit net and convergence of $\omega_M\circ\alpha_F$ for fixed coarse algebras uniformly in towers.
 
 ## 5. Half-$E_8$
 
@@ -140,12 +141,12 @@ A private script (scratch, not committed) took $\mathcal C=\mathrm{Vec}$ with $B
 
 ## Open
 
-- A finite-depth bank with $\epsilon_F$ tending to zero for the G3 vacua. Part 5(a) says only that it is not excluded kinematically.
-- A lower bound on $\epsilon_F$ for every finite-depth circuit of bounded width.
+- A finite-depth bank with $\epsilon_F$ tending to zero for the G3 vacua, using an arbitrary entangled detail of full rank. Part 5(a) says only that it is not excluded kinematically, and W17 excludes it for empty or locally prepared details.
+- A lower bound on $\epsilon_F$ for every finite-depth circuit of bounded width and every detail.
 - Whether the half-braiding in 1(e) is needed for any local unital refinement.
 
 ## References
 
 - [A7](annulus-vacuum.md) items 1 and 2 and Step 4, [A8](annulus-gluing.md) item 6, [G3](vacuum-circle.md).
-- [W10](anyon-bank.md) items 1, 4 and 5 for $V_S$, $\beta_w$ and $\alpha_\beta$, [W7](lift.md), [W11](hopping.md) for the hopping Hamiltonian and its sector spectra, [H10](generator.md).
+- [W10](anyon-bank.md) items 1, 4 and 5 for $V_S$, $\beta_w$ and $\alpha_\beta$, [W7](lift.md), [W11](hopping.md) for the hopping Hamiltonian and its sector spectra, [H10](generator.md), [W17](faithful.md) §4 for finite-depth circuits.
 - Inclusion matrices of finite-dimensional $C^*$-algebras and the trace distance of pure states are standard. No source was consulted.
