@@ -2,7 +2,7 @@
 
 *14 December 2026. [Independent review and scope](reviews/multiplication.md).*
 
-**Question.** [two-edges.md](two-edges.md) H13 leaves open whether $1\oplus x$ carries more than one multiplication. Is the boundary projection fixed by the object, up to site gauge, whatever extension supplies it?
+**Question.** [H13](two-edges.md) supplies a multiplication on $1\oplus x$. Can there be another one? Is the boundary projection fixed by the object, up to site gauge, whatever extension supplies it?
 
 **Answer in brief.** Yes, whenever one multiplication exists. Associativity, the unit law and $mm^*=d\,1_Y$ leave at most one solution up to a diagonal phase gauge. No uniqueness of the extension is needed.
 
@@ -22,19 +22,16 @@ Subtract the equations of two solutions with equal $\beta$. The second term canc
 
 ## Consequences
 
-For half-$E_8$ take $x$ of dimension $[3]$, with $x^2=1+x+y$. Existence is H13, from $u\otimes\bar u$. So every admissible multiplication on $1\oplus x$ is gauge equivalent to $m=1\otimes\eta^*\otimes1$, whichever extension is used. Then:
+For half-$E_8$ take $x$ of dimension $[3]$, with $x^2=1+x+y$. Existence is H13, from the odd fundamental object of the full $E_8$ category. Hence every multiplication with these hypotheses is gauge equivalent to that of H13. Three consequences follow.
 
-- the projection $P=m^*m/d$ is fixed up to conjugation by $\phi\otimes\phi$. Its entries have squared moduli $|m^c_{ab}|^2/d$, as in H13.2. H13.2 left a diagonal unitary free in each block, and the proof above ties the phase of $\alpha$ to that of $\beta^2$, so only the gauge $\theta$ remains
-- the internal vacancy $v=i_0i_0^*$ needs only $\mathrm{Hom}(1,Y)$ and no multiplication
-- the density $h=g\big(d\,P+\tfrac d2(v\otimes1+1\otimes v)\big)$ of H12.4 is therefore fixed up to the real scale $g$ and the site gauge.
+- The projection $P=m^*m/d$ is fixed up to conjugation by $\phi\otimes\phi$. Its diagonal entries are $\|m^c_{ab}\|^2/d$, as in H13.2. H13.2 left a diagonal unitary free in each block, and the proof above ties the phase of $\alpha$ to that of $\beta^2$, so only the gauge $\theta$ remains.
+- The internal vacancy $v=i_0i_0^*$ needs only $\mathrm{Hom}(1,Y)$ and no multiplication.
+- The density $h=g\big(d\,P+\tfrac d2(v\otimes1+1\otimes v)\big)$ of H12.4 is therefore fixed up to the real scale $g$ and the site gauge.
 
 ## Scope
 
 - *Existence is not claimed.* H15 gives at most one. For half-$E_8$ existence rests on H13 and the extension.
-- *A ray, not a theory.* It does not show this ray is the only admissible density among the 12 parameters of H11. It does not address a gap, criticality, a continuum limit or the central charge. The symmetric split of the internal terms remains a choice.
+- *Choice of Hamiltonian.* It does not show this ray is the only admissible density among the 12 parameters of H11. It does not address a gap, criticality, a continuum limit or the central charge. The symmetric split of the internal terms remains a choice.
 - *Other sites.* It treats $Y=1\oplus x$ only. Whether a uniform rule exists for general sites is open.
 
-## Diagnostics
-
-- *Fibonacci.* Take $x=\tau$, so $d=\varphi$. The $F$-matrix $\begin{pmatrix}\varphi^{-1}&\varphi^{-1/2}\\\varphi^{-1/2}&-\varphi^{-1}\end{pmatrix}$ turns the associativity equation into two scalar equations on the trees $e_1,e_\tau$. Both give $\beta^2=\alpha\varphi^{-2}$, consistently, and $|\alpha|=1$, $|\beta|^2=\varphi^{-2}$ agree with the formulae above. A scratch script, not committed, reproduced the rank one and the overlap $AB^*=1/\varphi$.
-- *Subfactor reading.* A multiplication of this kind is a Q-system, so it corresponds to an irreducible subfactor with $\theta=1\oplus x$, that is with principal graph starting $1-\rho-x$. Half-$E_8$ is the case with $x$ at depth two of the $E_8$ graph. The proof uses nothing about the graph beyond $\theta=1\oplus x$ and $N_{xx}^x=1$, so it does not need $3$-supertransitivity. Uniqueness theorems for Q-systems of $2$-supertransitive subfactors may overlap with this and were not consulted. No novelty is claimed.
+No claim of novelty is made. The proof concerns the normalisation fixed above. No classification of subfactors is used.

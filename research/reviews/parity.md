@@ -39,3 +39,7 @@
 - Unitarity of $\mathcal B_A$ and the identification of the $E_8$ graph, inherited from [half-e8.md](../half-e8.md).
 - The moduli $|c_{b,a}|^2=d_a/(d\,d_b)$ used in the numerics.
 - Any gap, continuum statement, or the use of H14 in R16.
+
+## Integration check
+
+Astra checked the edge gauge recursion, the cyclic sum over resolutions of the identity and the unitary polar part. The coefficient modulus follows by tracing the overlap projection and using the normalised right partial trace. This supplies the path matrix in H12. The polynomial inverse is in the complexified fusion ring and makes no claim that $u$ is invertible as a simple object. H14 is accepted.

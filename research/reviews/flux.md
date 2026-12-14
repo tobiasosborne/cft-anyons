@@ -30,3 +30,7 @@
 ## Diagnostics
 
 A scratch script (not committed) on the XXZ representation of the periodic algebra, with $2N=8,10$ strands, real $d=2.069$ and complex $q=e^{i\pi/30}$, matched all identities in R14 at $k=1,2$, R15 and the $p=0.2$ formula to $10^{-14}$. It first failed because $H_N$ lacked the factor $\kappa$, which led to correction 1.
+
+## Integration check
+
+Astra confirmed the factors of $\kappa$, the sign in the asymmetric split and the projection commutator bound with $d>0$. H12 now supplies the required operators, and [the exact finite checks](../../tests/test_flux.py) include a sign, seam and asymmetric-split control.

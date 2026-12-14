@@ -6,7 +6,7 @@
 
 ## 1. Setting
 
-Fix $N\ge6$ and a real $d$. On a ring of $2N$ strands let $U_i=U_i^*$, $i\in\mathbb Z/2N$, satisfy
+Fix $N\ge6$ and $d>0$. On a ring of $2N$ strands let $U_i=U_i^*$, $i\in\mathbb Z/2N$, satisfy
 $$U_i^2=dU_i,\qquad U_iU_{i\pm1}U_i=U_i,\qquad U_iU_l=U_lU_i\ \text{ at cyclic distance}\ \ge2 .$$
 Cell $j\in\mathbb Z/N$ holds strands $2j-1,2j$. So $U_{2j-1}$ is internal to cell $j$ and $U_{2j}$ joins cells $j,j+1$. For real $a\ne0$ put
 $$h_j=a\Big(U_{2j}+\tfrac12\big(U_{2j-1}+U_{2j+1}\big)\Big),$$
@@ -20,7 +20,7 @@ up to real scalars at $k=0$, which drop out of every commutator below. Lemma 0 o
 
 ## 2. Results
 
-**R14 (proposed, independently reviewed).**
+**R14.**
 
 1. $q_j=\tfrac{a^2}2\big(C_{2j}+C_{2j+1}\big)$.
 2. $[\sum_lU_l,[U_i,U_{i+1}]]=2(U_{i+1}-U_i)+\tau_i-\tau_{i-1}=B_{i+1}-B_i$ exactly. Hence $[\sum_jh_j,\sum_jq_j]=0$.
@@ -30,7 +30,7 @@ $$[H_N,P_{k,N}]=\bar\gamma\,W_{k,N},\qquad[H_N,[H_N,E_{k,N}]]=|\gamma|^2\,W_{k,N
 $$\langle y_N,([H_N,[H_N,E_{k,N}]]-k^2E_{k,N})x_N\rangle\to0,$$
 holds if and only if $\langle y_N,D_{k,N}x_N\rangle\to0$.
 
-**R15 (proposed, independently reviewed).** For this $h$ the four-site quantity of [R5(b)](balance.md) is
+**R15.** For this $h$ the four-site quantity of [R5(b)](balance.md) is
 $$[h_{j+2},[h_j,h_{j+1}]]=\tfrac{a^3}4\,\tau_{2j+1}.$$
 So if the chiral densities $h^s_j=\tfrac12h_j-\tfrac s2q_j$ of [R8](bridge.md) meet hypothesis (V) of [R5](balance.md), with a state family $\omega_N$,
 $$c=-3\pi a^3\lim_{N\to\infty}\frac1N\sum_j\omega_N(\tau_{2j+1}).$$
@@ -61,7 +61,7 @@ Here $|\gamma|^2=4\kappa^2\sin^2(\pi k/N)=k^2+O(k^4/N^2)$. The last term tends t
 
 *Mechanism.* $\sum U$ is the one Hamiltonian of every grouping, and its strand flux $B_{i+1}-B_i$ is a lattice gradient. The symmetric split of the odd generators makes the cell current the average of two consecutive strand currents, so the cell flux is again a gradient, now of $B_{2j}$ alone. Thus the second time derivative of every energy mode is a mode of the single local operator $\tfrac{a^3}2B_{2j}$, and the wave equation becomes a statement about one fixed defect $D_j$. The zero mode of $D$ is not constrained by (R$_k$).
 
-*A bound.* $U_i=dP_i$ with $P_i$ a projection. $\|[P,Q]\|\le\frac12$ and $\|[P,X]\|\le\|X\|$ give $\|\tau_i\|\le d^3/2$, so R15 forces $|c|\le\tfrac{3\pi}2|a|^3d^3$. If $c=8$ were the target, $|a|d\ge(16/3\pi)^{1/3}\approx1.19$.
+*A bound.* $U_i=dP_i$ with $P_i$ a projection. $\|[P,Q]\|\le\frac12$ and $\|[P,X]\|\le\|X\|$ give $\|\tau_i\|\le d^3/2$, so R15 forces $|c|\le\tfrac{3\pi}2|a|^3d^3$. If $c=8$ were the target, $|a|d\ge(16/(3\pi))^{1/3}\approx1.19$.
 
 *Orientation.* By [R10](chiral-energy.md) $c\ge0$ under its hypotheses, so a passing family has $a^3\lim\frac1N\sum\omega_N(\tau_{2j+1})\le0$. The sign is relative to $q_j=i[h_j,h_{j+1}]$ and the phase $z^j$.
 
@@ -69,22 +69,10 @@ Here $|\gamma|^2=4\kappa^2\sin^2(\pi k/N)=k^2+O(k^4/N^2)$. The last term tends t
 
 For real $p$ let $h^{(p)}_j=a(U_{2j}+pU_{2j-1}+(1-p)U_{2j+1})$. Each odd generator is still counted once, so $H_N$ is unchanged, and $h^{(p)}_j-h_j=a(p-\tfrac12)(U_{2j-1}-U_{2j+1})$ is a cell gradient. The same steps give $q^{(p)}_j=a^2(pC_{2j}+(1-p)C_{2j+1})$ and, with $s_j=B_{2j}-2B_{2j+1}+B_{2j+2}$ and $S_k=\sum_jz^js_j$,
 $$[H_N,P^{(p)}_{k,N}]=\bar\gamma\,W_{k,N}+i\kappa^2a^3\big(\tfrac12-p\big)S_k .$$
-The extra term is a staggered second difference, not a cell gradient. At $k=0$ it gives $[H_N,P^{(p)}_{0,N}]=2i\kappa^2a^3(\tfrac12-p)\sum_j(B_{2j}-B_{2j+1})$, which is nonzero in the diagnostic below. In (R$_k$) it enters as $\gamma$ times this term, that is a staggered mode with one more factor of $\kappa$ than $D_{k,N}$. Equivalence with one $k$-independent local defect is therefore proved only at $p=\tfrac12$. Nothing here shows that $p\ne\tfrac12$ must fail, since the staggered term could vanish on the relevant lifts.
+The extra term is a staggered second difference and its sum can be nonzero. At $k=0$ it gives $[H_N,P^{(p)}_{0,N}]=2i\kappa^2a^3(\tfrac12-p)\sum_j(B_{2j}-B_{2j+1})$, which is nonzero in the diagnostic below. In (R$_k$) it enters as $\gamma$ times this term, that is a staggered mode with one more factor of $\kappa$ than $D_{k,N}$. Equivalence with one $k$-independent local defect is therefore proved only at $p=\tfrac12$. The [filter test](filter.md) treats the vacuum spectral targets separately. For any fixed split the energy filter has span at most three, so those targets at nonzero charge are excluded under its ground-state and translation hypotheses.
 
-## 6. Diagnostics
+## 6. Half-$E_8$ and scope
 
-A scratch script (not committed) built the XXZ representation of the periodic algebra on $2N=8,10$ qubits, with $d=2.069$ and with complex $q=e^{i\pi/30}$, $d=2\cos(\pi/30)$, and $a\in\{0.7,-1.1,0.9\}$. It matched (1), (2), (3) at $k=1,2$, R15, and the $p=0.2$ formula to $10^{-14}$, and found $[H_N,P^{(0.2)}_{0,N}]\ne0$. This tests algebra only, not any state.
+[H12](two-edges.md) supplies $U_i$ on the even-based $E_8$ paths with $d=2\cos(\pi/30)$, and [H14](parity.md) supplies a unique ground state for the negative sign. The [exact checks](../tests/test_flux.py) cover the seam, the local identities, and a failure of conservation after an asymmetric split on selected paths. They use $p=2/3$ for the asymmetric case.
 
-## Open, and what does not follow
-
-- *Motivation.* For half-$E_8$ the cell object $Y=1+x$ is two fundamental $E_8$ edges, since $F_A(V_1)^{\otimes2}=1\oplus x$ ([H1](half-e8.md)), with $d=2\cos(\pi/30)$. That this cell chain realises the categorical input is left to a separate study. Here $h$ is only a natural candidate.
-- No criticality, no $c=8$ identification and no strip, wave or flux estimate follows. R14 reduces (R$_k$) to $D_{k,N}\to0$ in forms but does not prove it.
-- Whether some $a$ and vacuum family make $D_{k,N}$ vanish, and whether any $p\ne\tfrac12$ works.
-
-## References
-
-- [bridge.md](bridge.md) §1 and Lemma 0 for $\kappa$, $\gamma$ and $h^s$.
-- [two-bounds.md](two-bounds.md) (H3) for (R$_k$).
-- [balance.md](balance.md) R5(b) for the four-site limit.
-- [half-e8.md](half-e8.md) H1 for $F_A(V_1)^{\otimes2}=1\oplus x$.
-- [chiral-energy.md](chiral-energy.md) R10 for $c\ge0$.
+R14 reduces the wave equation to one density. It establishes no scaling estimate, criticality or value of $c$. R15 is conditional on the vacuum commutators.

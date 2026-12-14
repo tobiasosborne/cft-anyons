@@ -4,7 +4,7 @@
 
 **Question.** On the cyclic chain of $2N$ odd strands $u$ of the $E_8$ fusion category, the shift by one fine edge exchanges the even and odd sectors. Is the ground state of $S=-\sum_iU_i$ in the even sector nevertheless invariant under that shift, on every Temperley–Lieb word?
 
-**Answer in brief.** Yes (H14). The even ground state is unique by Perron–Frobenius. Left multiplication by $u$ commutes with every $U_i$, including the seam, and is invertible because $u^8-7u^6+14u^4-8u^2+1=0$ in the fusion ring. Its unitary polar part, composed with the shift, is a unitary on the even sector that moves every $U_i$ one step. The fold of [R16] needs exactly this invariance.
+**Answer in brief.** Yes (H14). The even ground state is unique by Perron–Frobenius. Left multiplication by $u$ commutes with every $U_i$, including the seam, and is invertible because $u^8-7u^6+14u^4-8u^2+1=0$ in the fusion ring. Its unitary polar part, composed with the shift, is a unitary on the even sector that moves every $U_i$ one step. In particular the three-letter expectations are invariant, as needed for the [folded vacuum test](folding.md).
 
 ## 1. Setting
 
@@ -16,7 +16,7 @@ Let $P$ be the orthogonal projection of $u\otimes u$ onto its unit summand. The 
 
 ## 2. Result
 
-**H14 (proposed result).** Put $S=-\sum_{i\in\mathbb Z/L}U_i$.
+**H14.** Put $S=-\sum_{i\in\mathbb Z/L}U_i$.
 
 1. The lowest eigenvalue of $S$ on $K_{\rm even}$ is simple. For a suitable choice of the $w_{ba}$ its eigenvector $\Omega$ has strictly positive coordinates.
 2. There is a unitary $W$ on $K_{\rm even}$ with $W^*U_iW=U_{i+1}$ for every $i$.
@@ -28,7 +28,9 @@ Item 2 does not use the sign of $S$. Item 3 therefore holds for every simple eig
 
 **Step 1 (signs).** Fix a simple $b$. The image of $1_b\otimes P$ in $\mathrm{Hom}(b,b\otimes u\otimes u)$ is one-dimensional, because $b$ is simple and $u\otimes u$ contains $1$ once. Let $v_b$ be a unit vector in it and expand $v_b=\sum_{a\sim b}c_{b,a}(w_{ba}\otimes1_u)w_{ab}$. On the span of walks with $a_{i-1}=a_{i+1}=b$ and the other labels fixed, $U_i$ is $d\,|v_b\rangle\langle v_b|$. It vanishes on walks with $a_{i-1}\ne a_{i+1}$, since $\mathrm{Hom}(a_{i+1},a_{i-1})=0$.
 
-Each $c_{b,a}$ is nonzero. Indeed $(w_{ba}^*\otimes1_u)v_b=c_{b,a}w_{ab}$ by orthonormality, and the left side is the image of $w_{ba}^*\ne0$ under the Frobenius reciprocity map $\mathrm{Hom}(b\otimes u,a)\to\mathrm{Hom}(b,a\otimes u)$, $g\mapsto(g\otimes1_u)(1_b\otimes\mathrm{coev}_u)$, rescaled by $d^{-1/2}$ up to a phase. Rigidity makes this map bijective.
+Each $c_{b,a}$ is nonzero. Indeed $(w_{ba}^*\otimes1_u)v_b=c_{b,a}w_{ab}$ by orthonormality, and the left side is the image of $w_{ba}^*\ne0$ under the Frobenius reciprocity map $\mathrm{Hom}(b\otimes u,a)\to\mathrm{Hom}(b,a\otimes u)$, $g\mapsto(g\otimes1_u)(1_b\otimes\mathrm{coev}_u)$, rescaled by $d^{-1/2}$ up to a phase. Rigidity makes this map bijective. In fact, taking the spherical trace of
+$$|c_{b,a}|^2\,1_b=v_b^*((w_{ba}w_{ba}^*)\otimes1_u)v_b$$
+gives $d_b|c_{b,a}|^2=d_a/d$. Contracting the last cup and cap traces out $u$ and supplies the normalisation $1/d$. Thus the positive gauge below gives precisely the [height-model matrix](ade.md).
 
 Now remove the phases. Replacing $w_{ba}$ by $e^{i\varphi_{ba}}w_{ba}$ multiplies $c_{b,a}$ by $e^{-i\psi_{ab}}$ with $\psi_{ab}=\varphi_{ab}+\varphi_{ba}$, and replacing $v_b$ by $e^{i\alpha_b}v_b$ multiplies every $c_{b,\cdot}$ by $e^{i\alpha_b}$ and leaves $U_i$ unchanged. With $\theta_{ba}=\arg c_{b,a}$ we need $\theta_{ba}+\alpha_b=\psi_{ab}=\theta_{ab}+\alpha_a$ on every edge. That is $\alpha_a-\alpha_b=\theta_{ba}-\theta_{ab}$, a condition on edges only. As $E_8$ is a tree, put $\alpha_1=0$ and propagate outwards, then read off $\psi_{ab}$ and take $\varphi_{ab}=\varphi_{ba}=\psi_{ab}/2$. Every $c_{b,a}$ is then positive. Since the rule for $U_i$ is local and the gauge depends only on the oriented edge, $R$ is still the basis permutation.
 
@@ -56,12 +58,11 @@ where $\alpha_j$ runs over an orthonormal basis of $\mathrm{Hom}(a'_j,w\otimes a
 - Other inputs. The proof uses that the fusion graph of $u$ is a tree (Steps 1 and 2) and has no zero eigenvalue (Step 4). For Ising, with graph $A_3$, $T_\sigma$ is singular and Step 4 fails as written. For the negative sign [the disk argument](disk.md) proves item 3 on all trees, including this case.
 - Whether $W$ is a polynomial in $T_u$ times $R$ with a closed form, and its order, are not examined.
 
-## Diagnostics
+## Checks
 
-A scratch script, not committed, built $K$ from the Perron dimensions in the positive gauge with $c_{b,a}=\sqrt{d_a/(d\,d_b)}$. These moduli are the standard ones and were not rederived here, and by Step 1 only the moduli matter on a tree. For $L=4,6,8$ each sector has dimension $21,73,269$. The two sectors have the same lowest eigenvalue and gap, as $T_u$ predicts, and the six words tested agree under every shift to $10^{-10}$. The characteristic polynomial and $\det M=1$ were checked exactly. These are checks, not part of the proof.
+The [path tests](../tests/test_flux.py) use the positive-gauge formula up to a diagonal similarity. Positivity and the spectral argument here are analytic.
 
 ## References
 
 - [half-e8.md](half-e8.md), §1 and H1, for $\mathcal B_A$, the $E_8$ adjacency and the dimensions. These rest on [KO] A. Kirillov Jr., V. Ostrik, [arXiv:math/0101219v3](https://arxiv.org/pdf/math/0101219v3#page=28), Thm 6.1, p. 28, and p. 30.
 - The Perron–Frobenius theorem for irreducible nonnegative matrices and the polar decomposition are standard. No source was consulted.
-- [R16] The fold that consumes item 3 is studied elsewhere and was not read here.

@@ -11,6 +11,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
 from pathlib import Path
 
@@ -78,6 +79,15 @@ class Editions(unittest.TestCase):
     def test_math_parsed(self):
         for n in EDITIONS:
             self.assertEqual(scan(self.html(n)).bad_math, [], n)
+
+    def test_illustrated_notes_keep_accessible_svg(self):
+        for name in ("overview", "disk"):
+            figures = re.findall(r"<svg\b.*?</svg>", self.html(name), re.S)
+            self.assertTrue(figures, name)
+            for raw in figures:
+                root = ET.fromstring(raw)
+                for tag in ("title", "desc"):
+                    self.assertTrue(root.findtext("{*}" + tag), f"{name} missing {tag}")
 
     def test_no_network_assets(self):
         for n in EDITIONS:

@@ -32,3 +32,7 @@
 ## Diagnostics
 
 A scratch script, not committed, built the $E_8$ walk space with Pasquier's entries for $N=3,4$. Every Temperley–Lieb relation, the seam included, held to $10^{-14}$. The open two-cell blocks from the unit vertex have ranks $1,1,0$, with walk-basis diagonals agreeing with $1/d^2$ and $1-1/d^2$. Floating point only.
+
+## Integration check
+
+Astra fixed the intermediate normalisation $PU_{\rm left}P=P/d$, since $P=U_{\rm mid}/d$. Thus $P(v\otimes1)P=P/d^2$ as used in the review. The two disjoint pairs in distant commutation need not fit in one short arc, so their two block actions are now treated separately. The unitary-isomorphism condition is explicit and the Frobenius identities are included. [H15](../multiplication.md) settles the uniqueness question under the stated normalisation.

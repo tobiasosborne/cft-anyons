@@ -70,6 +70,19 @@ class RegisterTest(unittest.TestCase):
         for node in graph:
             visit(node)
 
+    def test_reviewed_claims_have_reviews_and_consistent_status(self):
+        for label, _, _, _, status, links in rows():
+            if status != "reviewed":
+                continue
+            targets = [target.partition("#")[0] for target in LINK.findall(links)]
+            self.assertTrue(any(t.startswith("reviews/") for t in targets), label)
+            study = next(t for t in targets if not t.startswith("reviews/"))
+            text = (REGISTER.parent / study).read_text()
+            # Match this specific theorem, allowing separate unreviewed claims.
+            marker = (r"(?im)^(?:#+\s+|\*\*)(?:theorem |proposition )?"
+                      + re.escape(label) + r"(?=[\s.(\[])[^*\n]*\b(?:proposed|unreviewed)\b")
+            self.assertNotRegex(text, marker, f"{label} marked reviewed in the register")
+
     def test_local_links_resolve(self):
         for doc in (REGISTER, ROOT / "README.md"):
             for target in LINK.findall(doc.read_text()):
