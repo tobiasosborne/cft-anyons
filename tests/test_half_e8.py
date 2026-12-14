@@ -207,6 +207,27 @@ class Sectors(unittest.TestCase):
             self.assertEqual(sum(m*m for m in site), site_dim)
             self.assertEqual(sum(m*m for m in mul(site, site)), bond_dim)
 
+    def test_first_extra_local_channel(self):
+        # Walk on A_29 for the unfused TL block multiplicities. At six
+        # fine strands only the last label branches, V6 → y+t.
+        site = add(E[ONE], E[X])
+        counts = [1] + [0] * 28
+        for n in range(1, 7):
+            counts = [0] + counts + [0]
+            counts = [counts[j-1] + counts[j+1] for j in range(1, 30)]
+            if n % 2:
+                continue
+            block = power(site, n // 2)
+            restriction = tuple(sum(counts[j] * V[j][b] for j in range(0, n+1, 2))
+                                for b in range(4))
+            self.assertEqual(restriction, block)
+            excess = sum(m*m for m in block) - sum(m*m for m in counts)
+            self.assertEqual(excess, 11 if n == 6 else 0)
+        self.assertEqual(counts[:7:2], [5, 9, 5, 1])
+        self.assertEqual(V[6], add(E[Y], E[T]))
+        # d_y + d_t = (1 + d_x) d_t, fixing the trace subtraction.
+        self.assertEqual(mul(site, E[T]), V[6])
+
     def test_vacancy_tiles_on_the_ring(self):
         # R6′. Each tile contributes one x after choosing xx → x inside xx0.
         words = {0: {()}, 1: set()}
