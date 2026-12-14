@@ -76,10 +76,14 @@ For half-$E_8$, a first candidate fails for a particularly simple reason. Let ev
 - [Fendley](https://arxiv.org/abs/2008.02292) constrains weights by a conserved current. Could discrete holomorphicity constrain a lattice stress tensor?
 - Where interfaces carry a probability law, do a domain Markov property and martingale observables identify an [SLE limit](https://arxiv.org/abs/1312.0533)?
 
-## What remains open
+## The next calculation
 
-We still need a category-wide prescription for local Hamiltonians and physical vacua, a proof of convergence of the dynamics, and two commuting Virasoro actions with the right central terms and sectors.
+Start with a bounded two-cell energy $h_j$ on a ring of $N$ cells. Its current $q_j=i[h_j,h_{j+1}]$ is fixed. Give both Fourier sums the same factor $N/(2\pi)$ and call them $E_k$ and $P_k$. With $H=E_0$ and positive Fourier phase, nearest-neighbour locality gives the [exact continuity identity](../research/bridge.md)
+$$[H,E_k]=\gamma_N(k)P_k,$$
+$$\gamma_N(k)=-i\frac{N}{2\pi}(e^{2\pi i k/N}-1).$$
+For each fixed $k$ this coefficient tends to $k$. The missing equation goes the other way. Does the energy propagate at unit speed after a single choice of time scale? In matrix elements on the same lifted vectors we need
+$$[H,[H,E_k]]-k^2E_k\longrightarrow0.$$
 
-## Next question
+The [two-bound criterion](../research/two-bounds.md) spells out the other hypotheses. They include convergence of positive strip profiles, energy bounds through two commutators, conservation of the total current in the limit, first-mode normalisation and locality of the limiting averages. Together these would give both Virasoro actions, [positive chiral energies](../research/chiral-energy.md) and a [projective action](../research/integration.md) on the universal covers of the two circle diffeomorphism groups.
 
-Can one local sewing rule both assign an amplitude to a thin Euclidean strip, compatibly with $\alpha$, and produce the vacuum as its long-time limit? Cell geometry would then set the local thickness of the strip, and varying it would give the energy density whose Fourier modes we need.
+The task is to derive those estimates and the physical vacuum from a simple local rule, and to recover the intended sectors. A representation of the stress tensor alone cannot identify the theory.
