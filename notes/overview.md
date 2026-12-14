@@ -6,14 +6,18 @@ How much information about anyons suffices to construct a conformal field theory
 
 By *canonical* we mean a particularly simple ultraviolet realisation, one whose ingredients earn their place in the proof. Unique recovery can fail. The Leech lattice and moonshine chiral algebras share $c=24$ and a trivial representation category, yet they are inequivalent ([Möller and Rayhaun](https://arxiv.org/pdf/2408.07117#page=37), after Theorem 4.8). Our [research register](../research/README.md) records the hypotheses and reviews of the results below.
 
-## A running example
+## One species and a vacancy
 
-Take [half-$E_8$](../research/half-e8.md), the standard unitary even part. Number the graph as a chain from 0 to 6 with vertex 7 attached to 4. The even vertices $0,2,4,6$ give four simple charges $1,x,y,t$. A cell contains one copy of each, with the unit as the empty cell. This minimises the Frobenius–Perron dimension among sites containing every simple. Two cells already show why the vacuum needs care.
-$$X=1\oplus x\oplus y\oplus t$$
-$$X\otimes X=4\cdot1+9x+14y+6t.$$
-Only one of the four channels with trivial total charge is empty. The others contain pairs $x\otimes x$, $y\otimes y$ and $t\otimes t$.
+Take [half-$E_8$](../research/half-e8.md), the standard unitary even part. Number the graph as a chain from 0 to 6 with vertex 7 attached to 4. The even vertices $0,2,4,6$ give four simple charges $1,x,y,t$. Which of them must be available on a single cell?
 
-## What we have gained
+Keep only an empty slot and one species, $Y=1\oplus x$. The fusion rules $x^2=1+x+y$ and $xy=x+2y+t$ give
+$$Y^2=2\cdot1+3x+y,$$
+$$Y^3=5\cdot1+9x+6y+t.$$
+Three cells see every charge. This is the [smallest generator with a vacancy](../research/generator.md) by Frobenius–Perron dimension. The labels $1,t$ close under fusion, so a generator needs $x$ or $y$, and $x$ is the smaller one. In general we minimise the growth rate of the fusion spaces subject to generation and a central vacancy. The same test can have several minimisers.
+
+The two-cell algebra is $M_2\oplus M_3\oplus M_1$. The first block mixes two vacancies with two particles of total charge $1$. The second allows hopping and fusion. Removing a constant and a telescoping difference leaves [12 real Hamiltonian parameters](../research/finite-density.md). Giving every cell all four labels, $X=1\oplus x\oplus y\oplus t$, gives 325. Both counts retain site gauge and the choice of time scale.
+
+## The refinement
 
 Split a cell of length $\ell$ into children. Give the child of length $s$ amplitude $\sqrt{s/\ell}$ to carry the parent's anyon. The empty cell stays empty. Probabilities add and the amplitudes multiply correctly through any sequence of subdivisions. A particle in a cell is now just its normalised indicator function.
 
@@ -23,9 +27,9 @@ Indeed, the products of indicators on distinct cells span a dense subspace as th
 
 Observables pose a different problem. Conjugating by the refinement isometry sends the identity to a projection onto its range. Instead, keep the complementary degrees of freedom. On a fixed binary hierarchy a [Haar rotation](../research/wavelets.md) separates the retained and detail channels, and a braid gathers the detail strands. For the resulting unitary $U$, the map $\alpha(T)=U^*(T\otimes1)U$ is unital and local.
 
-Half-$E_8$ has no braiding. We can still move a detail strand past a block by lifting the site to the quantum double. A [two-cell argument](../research/central-vacuum.md) forces the empty inclusion to be central for the prescribed insertion. The [branching table](../research/half-e8-lifts.md) gives ten possible lifts up to isomorphism. Just one has only two summands, $1\oplus(12,1)$. It lets us keep the original four labels.
+Half-$E_8$ has no braiding. Lift just the cell to the quantum double so that a detail strand can pass a block. A [single two-cell move](../research/central-vacuum.md) forces the empty inclusion to pass through the crossing unchanged. The [branching table](../research/half-e8-lifts.md) gives one possible lift of $Y$, namely $1\oplus(2,1)$. The larger site $X$ has ten lifts with central vacancy.
 
-Why allow the details to carry charge? If every interval kept its charge projection exactly, that projection would commute with both the interior and exterior observables. Under [the patch hypotheses](../research/intervals.md) it survives in every global representation. This obstructs a jointly irreducible pair. Letting charges mix removes this particular obstruction.
+Why let the details carry charge? Exact preservation of the charge of every aligned interval would leave its projection commuting with all interior and exterior observables. Under [the patch hypotheses](../research/intervals.md) for full-support sites, that projection survives in every global representation and prevents joint irreducibility.
 
 ## The four-tap wavelet
 
@@ -35,7 +39,7 @@ Daubechies' four-tap filter $h$ is smoother than Haar and comes from two stagger
 
 *Proof.* Take one gate. With both cells empty nothing moves. One anyon hops into the neighbouring empty cell without passing another, so labels and fusion vector stay fixed and the amplitudes are those of the rotation. With both occupied the two particles are adjacent in the wedge, and $\Lambda^2R_\theta$ multiplies $e_k\wedge e_{k+1}$ by $\det R_\theta=1$. That is exactly the identity the gate applies. □
 
-The determinant acts on positions. Braiding acts on fusion spaces. In the [interactive plate](wavelets.html), two particles start at coarse sites 0 and 1. Their amplitude at fine sites 1 and 2 is $3/16-(-1/16)=1/4$. Insert the [full turn from the quantum double](../research/half-e8-channel.md) and each of the three occupied vacuum channels acquires the same phase $e^{2\pi i/5}$ in our orientation. The [four-tap construction](../research/four-tap.md) gives the same ordered Hilbert limit as Haar. The [general lift](../research/lift.md) works for any finite-range unitary bank on the line, with the scalar approximation property required for the continuum identification.
+The determinant acts on positions. Braiding acts on fusion spaces. In the [interactive plate](wavelets.html), two particles start at coarse sites 0 and 1. Their amplitude at fine sites 1 and 2 is $3/16-(-1/16)=1/4$. An optional [full turn from the quantum double](../research/half-e8-channel.md) multiplies the occupied neutral pair by $e^{-4\pi i/15}$ for $Y$, or by $e^{2\pi i/5}$ in all three occupied neutral channels for the two-summand lift of $X$. The [four-tap construction](../research/four-tap.md) gives the same ordered Hilbert limit as Haar. The [general lift](../research/lift.md) works for any finite-range unitary bank on the line, with the scalar approximation property required for the continuum identification.
 
 Even the gate on a doubly occupied pair can be replaced by an arbitrary unitary in the shifted layer. Once all gaps are at least three sites the particles never meet again under refinement. At each step the probability that a given gap remains at most two sites contracts by a factor at most $15/16$. The [common subspace](../research/collisions.md) on which the gates agree is therefore dense in the limit. Energy rescaling can still magnify rare collisions.
 
@@ -51,7 +55,7 @@ For $A\in\mathcal{A}_n$ and lattice vacua $\omega_m$ the first analytic task is 
 $$\omega_n^{\infty}(A)=\lim_{m\to\infty}\omega_m\big(\alpha_{m,n}(A)\big)$$
 exists. Coherence then gives $\omega_n^{\infty}=\omega_m^{\infty}\circ\alpha_{m,n}$. These compatible states define one state on the inductive limit. Its GNS representation is where the dynamics must converge.
 
-This distinction matters even for half-$E_8$. In the empty Fock representation each bounded interval carries [four type I blocks](../research/local-net.md), one for each charge. Changing the density matrix in that representation still gives a type I local GNS algebra. A nontrivial irreducible chiral conformal net has type III interval factors. Reaching that target requires a different scaling state.
+This distinction matters even for half-$E_8$. For the four-label site $X$ in the empty Fock representation each bounded interval carries [four type I blocks](../research/local-net.md), one for each charge. Changing the density matrix in that representation still gives a type I local GNS algebra. A nontrivial irreducible chiral conformal net has type III interval factors. Reaching that target requires a different scaling state.
 
 Even exact consistency can be misleading. A [uniform weight per occupied site](../research/vacuum.md) is exactly compatible with refinement, yet factorises on separated patches. Conversely, local cyclicity forces the [compatible restrictions](../research/rank.md) to have exponentially growing rank under the full-stage hypotheses. This says nothing about entropy density. Pure lattice ground states can still give mixed restrictions after refinement.
 
@@ -65,9 +69,24 @@ Convergence of individual modes can miss a term in the commutator. We have two s
 
 If each lattice mode is the Fourier sum of one fixed short-range density of norm at most $CN$, a fourth difference in the mode number suppresses the commutator by a factor of order $1/N$. The [short proof](cubic.html) shows how the Möbius Ward identities against every mode, convergence on a common invariant domain and irreducibility of local observables then force the Virasoro relations. An [alternative proof](../research/transport.md) uses positive energy, exact chiral transport, the first-mode normalisation and locality across scales.
 
-This gives a practical obstruction. A two-cell chiral density cannot have the normalised vacuum commutators at modes one and two with nonzero central charge. A nearest-neighbour Hamiltonian can still work because its energy current occupies three cells. For the [known realisation of the double](../research/half-e8-channel.md) with $c=8$, there is a specific four-site expectation to test.
+The [two-bound criterion](../research/two-bounds.md) combines the second route with the energy estimates. It requires a wave equation, approximate conservation of the total current and first-mode normalisation on common lifts. The resulting [positive chiral energies](../research/chiral-energy.md) yield [projective actions](../research/integration.md) of the universal covers of the two circle diffeomorphism groups. Given a vacuum, the two stress tensors generate precisely the [product of Virasoro vacuum nets](../research/stress-net.md) on their cyclic subspace. Inclusion in the ambient local net needs additional uniform smearing and localisation estimates.
 
-For half-$E_8$, a first candidate fails for a particularly simple reason. Let every bond penalise only its vacuum fusion channel. Colour the path so that labels two steps apart differ. Such a path exists on every ring of at least three cells, and a vacuum channel cannot connect different endpoint labels. The energy is zero. Positivity now forces [every ground vector](../research/vacuum-bond.md) to be killed by every bond, hence also by the current. A [second test](../research/bond-rank.md) excludes some low-rank penalties even when all four channels participate.
+## A distinguished Hamiltonian
+
+The site $Y$ resolves into [two steps on the $E_8$ graph](../research/two-edges.md). Each pair of consecutive steps has a projection onto trivial total charge. Multiply it by $d=2\cos(\pi/30)$ to get $U_r$. Inside a cell this is $d$ times the vacancy projection. At a boundary it couples two cells. The full $E_8$ category supplies the multiplication that defines this boundary term. [One associativity equation](../research/multiplication.md) fixes the normalised multiplication up to site gauge.
+
+The uniform Temperley–Lieb Hamiltonian is $S=a\sum_rU_r$. On the negative branch the finite ring has a [unique ground state](../research/parity.md) in the even sector. Its expectations are invariant under shifting the bonds by one fine step. The [height-model literature](../research/ade.md) points to the $(A_{28},E_8)$ minimal model with $c=144/145$. The [known realisation of the quantum double](../research/half-e8-channel.md) has $c=8$. We have derived neither continuum theory from the lattice.
+
+## Same Hamiltonian, different stress tensor
+
+Share each internal term equally between the two neighbouring boundaries. The resulting three-tap density has [exactly conserved total energy current](../research/flux.md). Yet its ground-state spectral weights, with $H$ and $E_k$ the rescaled Hamiltonian and energy modes, obey
+$$F_k=\langle[E_{-k},[H,E_k]]\rangle,$$
+$$0\le F_2\le28F_1.$$
+A conformal vacuum with equal chiral charges needs $F_1\to0$ and $F_2\to2c$. Thus [three taps fail](folding.html) for every nonzero $c$. The high-frequency contribution from grouping pairs of edges has a positive sign.
+
+For a fixed finite filter of fine bond terms, the spectral targets together with bounds through two commutators force a [fourth-order zero](../research/moments.md) at the alternating frequency. The shortest weights are
+$$\frac18(1,4,6,4,1).$$
+They give back the same $S$ when summed over cells. They weight the energy density, while the four-tap wavelet moves particles. Suppressing this high-frequency term leaves the low-frequency estimates open.
 
 ## Possible sources of dynamics
 
@@ -78,12 +97,11 @@ For half-$E_8$, a first candidate fails for a particularly simple reason. Let ev
 
 ## The next calculation
 
-Start with a bounded two-cell energy $h_j$ on a ring of $N$ cells. Its current $q_j=i[h_j,h_{j+1}]$ is fixed. Give both Fourier sums the same factor $N/(2\pi)$ and call them $E_k$ and $P_k$. With $H=E_0$ and positive Fourier phase, nearest-neighbour locality gives the [exact continuity identity](../research/bridge.md)
-$$[H,E_k]=\gamma_N(k)P_k,$$
+For the five-tap energy, [local conservation](../research/filter.md) fixes current modes $P_k$ and flux modes $R_k$. Scale each sum by $N/(2\pi)$ on a ring of $N$ cells and put
 $$\gamma_N(k)=-i\frac{N}{2\pi}(e^{2\pi i k/N}-1).$$
-For each fixed $k$ this coefficient tends to $k$. The missing equation goes the other way. Does the energy propagate at unit speed after a single choice of time scale? In matrix elements on the same lifted vectors we need
-$$[H,[H,E_k]]-k^2E_k\longrightarrow0.$$
+Then the two identities
+$$[H,E_k]=\gamma_N(k)P_k,$$
+$$[H,P_k]=\overline{\gamma_N(k)}R_k$$
+hold exactly. For fixed $k\ne0$, $\gamma_N(k)\to k$. The energy wave equation therefore asks whether $R_k-E_k$ tends to zero in matrix elements on the same lifts, once the energy matrix elements converge.
 
-The [two-bound criterion](../research/two-bounds.md) spells out the other hypotheses. They include convergence of positive strip profiles, energy bounds through two commutators, conservation of the total current in the limit, first-mode normalisation and locality of the limiting averages. Together these would give both Virasoro actions, [positive chiral energies](../research/chiral-energy.md) and a [projective action](../research/integration.md) on the universal covers of the two circle diffeomorphism groups.
-
-The task is to derive those estimates and the physical vacuum from a simple local rule, and to recover the intended sectors. A representation of the stress tensor alone cannot identify the theory.
+That is a concrete test for this Hamiltonian. We still need the physical vacuum, the strip and locality estimates, and a way to recover the other fields and sectors. At $c=8$, for instance, the proposed target has weight-one currents and the Virasoro vacuum module has none.

@@ -77,4 +77,6 @@ The test reads only four-site marginals of a proposed family of states. If $T_N$
 
 A [second argument](../research/transport.md) starts from energy transport and positivity. It replaces the all-mode Möbius assumptions above by a first-mode normalisation and requires locality of the limiting averages across scales.
 
+For the smaller [two-label site](../research/generator.md), the uniform Temperley–Lieb chain offers a further test. The [two-mode inequality](folding.html) rules out its symmetric three-tap density at nonzero central charge, even though its total current is conserved.
+
 Back to the [overview](overview.html).
