@@ -504,5 +504,43 @@ class Spectra(unittest.TestCase):
             self.assertEqual(classes(lab), labelled)
             self.assertEqual(classes(unl), heat)
 
+@unittest.skipIf(np is None, "NumPy unavailable")
+class FluxChartChecks(unittest.TestCase):
+    def test_exact_orbital_sea_at_negative_exponent(self):
+        from scripts import variable_bank as bank
+
+        def sea(n, shift):
+            levels = np.arange(-n//4, n//4) + 0.5 + shift
+            return np.exp(-2j*np.pi*np.outer(np.arange(n), levels)/n) / np.sqrt(n)
+
+        for shift in (-0.25, 0., 0.25, 0.5):
+            n, m = 12, 24
+            coarse, filled, _ = bank.layout(n, m)
+            inserted = np.zeros((m, m//2), complex)
+            inserted[coarse, :n//2] = sea(n, shift)
+            inserted[filled, n//2:] = np.eye(len(filled))
+            twist = (0.5 - shift) % 1 or 1.0
+            out = bank.ring_operator(n, m, twist, balanced=True) @ inserted
+            ref = sea(m, shift)
+            np.testing.assert_allclose(out @ out.conj().T, ref @ ref.conj().T, atol=1e-12)
+
+    def test_an_empty_and_a_filled_packet_read_the_seam(self):
+        # The idealised packet compression before the group average in W63.
+        f0, f1, h0, h1 = jw_ops(4)
+        f, h = (f0, f1), (h0, h1)
+        empty = np.eye(16)[:, 0]
+        ready = h0.T @ h1.T @ empty
+        for group_name in ("D8", "Q8"):
+            for V in group(group_name):
+                wrapped = sum(V[i, j] * (f[i].T @ h[j])
+                              for i in range(2) for j in range(2))
+                np.testing.assert_allclose(wrapped @ empty, 0, atol=1e-12)
+                for i, j in itertools.product(range(2), repeat=2):
+                    readout = h[j].T @ f[i] @ wrapped
+                    np.testing.assert_allclose(readout @ ready, V[i, j] * ready, atol=1e-12)
+                    np.testing.assert_allclose(readout.conj().T @ ready,
+                                               V[i, j].conj() * ready, atol=1e-12)
+
+
 if __name__ == "__main__":
     unittest.main()
