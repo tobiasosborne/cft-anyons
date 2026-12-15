@@ -16,7 +16,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 
 NOTES = Path(__file__).resolve().parents[1] / "notes"
-GENERATED = ("overview", "cubic", "folding", "disk", "construction", "annulus", "banks")
+GENERATED = ("overview", "cubic", "folding", "disk", "construction", "annulus", "banks", "fine-graining")
 EDITIONS = GENERATED + ("wavelets",)
 
 
@@ -81,7 +81,7 @@ class Editions(unittest.TestCase):
             self.assertEqual(scan(self.html(n)).bad_math, [], n)
 
     def test_illustrated_notes_keep_accessible_svg(self):
-        for name in ("overview", "disk", "construction"):
+        for name in ("overview", "disk", "construction", "fine-graining"):
             figures = re.findall(r"<svg\b.*?</svg>", self.html(name), re.S)
             self.assertTrue(figures, name)
             for raw in figures:
@@ -92,6 +92,11 @@ class Editions(unittest.TestCase):
     def test_no_network_assets(self):
         for n in EDITIONS:
             self.assertEqual(scan(self.html(n)).remote, [], n)
+
+    def test_no_dollars_next_to_rendered_math(self):
+        for name in GENERATED:
+            # A missing closing dollar can silently turn a display into inline maths.
+            self.assertNotRegex(self.html(name), r"\$\s*<math\b|</math>\s*\$", name)
 
     def test_no_formula_dropped(self):
         for n in GENERATED:

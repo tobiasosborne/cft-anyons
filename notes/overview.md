@@ -1,6 +1,6 @@
 # From anyons to conformal fields
 
-*Research programme, 14 December 2026*
+*Research programme, 15 December 2026*
 
 How much information about anyons suffices to construct a conformal field theory? We seek one analytic prescription that assigns local lattice models to *each* admissible category, with admissibility stated on the input, and a proof that their operator-algebraic scaling limit is a rigorous CFT in $1+1$ dimensions.
 
@@ -18,6 +18,8 @@ Three cells see every charge. This is the [smallest generator with a vacancy](..
 The two-cell algebra is $M_2\oplus M_3\oplus M_1$. The first block mixes two vacancies with two particles of total charge $1$. The second allows hopping and fusion. Removing a constant and a telescoping difference leaves [12 real Hamiltonian parameters](../research/finite-density.md). Giving every cell all four labels, $X=1\oplus x\oplus y\oplus t$, gives 325. Both counts retain site gauge and the choice of time scale.
 
 ## The refinement
+
+[Fine-graining an anyon chain](fine-graining.html) works through the general construction in both directions. Its example takes two coarse modes and one detail to three fine sites.
 
 Split a cell of length $\ell$ into children. Give the child of length $s$ amplitude $\sqrt{s/\ell}$ to carry the parent's anyon. The empty cell stays empty. Probabilities add and the amplitudes multiply correctly through any sequence of subdivisions. A particle in a cell is now just its normalised indicator function.
 
@@ -100,7 +102,15 @@ The vector $Z\Omega$ is orthogonal to the entire span generated from the ground 
 
 Refinement need not double. The minors of any isometry from $N$ to $M$ cells give a particle-preserving morphism $V_S$ with $V_{S'S}=V_{S'}V_S$, and columns inside windows complete to a banded bank of two layers ([W9](../research/rectangular.md), [W10](../research/anyon-bank.md)). Gates on inserted empty pairs then add particles with a binomial law, and the density of the cup vacuum fixes their angle ([W16](../research/pair-wavelet.md), [W16′](../research/pair-density.md)).
 
-Can such a bank carry the vacuum at size $N$ to the vacuum at size $M$? Not with empty details and bounded spread. The cup vacuum gives every projection on an arc of $k$ strands a weight at least $\kappa_k(d)$ times its trace, uniformly in the ring size. A vacancy moved by a circuit of bounded depth, through the seam or not, leaves a projection on one arc that kills the image ([W17](../research/faithful.md)). So norm convergence forces the spread to grow, at least like $\log\log N$. The constant is doubly exponentially small. Entangled details of full rank, convergence on fixed observables and the dynamics remain open. On a ring around a central puncture, [W18](../research/periodic-bank.md) gives one embedding of the algebra of all punctures for any cyclic choice of retained cells and details. Local observables do not depend on where the ring is cut, and coarse arcs through the seam land in fine arcs, while vectors carry a monodromy. The empty detail with a bounded circuit stays under W17 for the negative cup vacuum. The [reading note](banks.html) collects these results.
+Can such a bank carry the vacuum at size $N$ to the vacuum at size $M$? Not with empty details and bounded spread. The cup vacuum gives every projection on an arc of $k$ strands a weight at least $\kappa_k(d)$ times its trace, uniformly in the ring size. A vacancy moved by a circuit of bounded depth, through the seam or not, leaves a projection on one arc that kills the image ([W17](../research/faithful.md)). So norm convergence forces the spread to grow. An error falling as a power of $N$ requires at least order $\log\log N$. The constant is doubly exponentially small. Entangled details of full rank, convergence on fixed observables and the dynamics remain open. On a ring around a central puncture, [W18](../research/periodic-bank.md) gives one embedding of the algebra of all punctures for any cyclic choice of retained cells and details. Local observables do not depend on where the ring is cut, and coarse arcs through the seam land in fine arcs, while vectors carry a monodromy. The empty detail with a bounded circuit stays under W17 for the negative cup vacuum. The [reading note](banks.html) collects these results.
+
+## A wavelet that carries the dynamics
+
+The antiperiodic hopping chain in $\operatorname{Vec}_{ℤ_2}$ gives us one complete test. At half filling, doubling four sites to eight requires two new occupied modes. We can match the filled spaces exactly and still lose excitations. With [the first filter](../research/fermi-bank.md), holes near the band bottom [stay there](../research/fermi-dynamics.md) as the energy scale grows.
+
+[The second filter](../research/fermi-routing.md) sends every mode near a Fermi point in a single step. Each later step halves the distance to that point. Circuits of fixed depth approximate this map with summable errors. Their blocks grow in site count while their physical lengths shrink.
+
+The [interval algebras and vacuum](../research/fermi-net.md) and [time evolution and rotations](../research/fermi-limit.md) identify the [even Dirac net](../research/dirac-net.md), with central charge one per chirality. Here the algebra retains both antiperiodic punctures, the vacuum is in the neutral one, and rotations are limits of shifts by multiples of four sites. This calculation covers the free model and leaves the categorical sector question open.
 
 ## From one example to a family
 
