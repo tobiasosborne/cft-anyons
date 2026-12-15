@@ -72,6 +72,8 @@ where $h$ sums the internal cups and $E_L,E_R$ trace out an end strand. Let a po
 $$\| q\,E_L(X)\,q\|_2^2\le2(1+4k)\,d^{2k-2}\varepsilon.$$
 The eigenvalue of order $N$ cancels, because cups beyond the arc lie in the range of $E_k$. So $E_L(q)$, a contraction on $k-1$ strands, nearly annihilates $X$, with $\| E_L(q)X\|_2\le C_k\varepsilon^{1/8}$. After $k$ steps only the scalar $d^{-k}\operatorname{Tr}q$ remains.
 
+A [second proof](../research/seam-derivatives.md) uses the left seam cup at $k$ ordered imaginary times. The derivative of order $j-1$ of its boundary map first reaches strand $j$. Together these maps can trace out all $k$ strands. For $d>1$ this gives a lower bound of $\exp(-C_d k^2\log(k+1))$ times the trace, with a constant independent of the ring. At polynomial accuracy the spread must therefore grow at least as fast as a constant times $\sqrt{\log N/\log(\log N)}$. The [golden chain](tricritical.html#what-about-the-golden-chain) is one example.
+
 ## Around the seam
 
 [W18](../research/periodic-bank.md) asks for one embedding of coarse observables into fine ones on a ring with a central puncture, for any cyclic choice of retained cells and details and wherever the ring is cut. Gather the details to the right with the half-braiding of the central lift $D$ of $Y$ and bend $E=D^{\otimes K}$ into the source. A fine sector $z$ then acts as a coarse puncture $z\otimes\bar E$, which splits into the coarse sectors $w$ with $z\subset w\otimes E$. The embedding $\iota$ is a unital injective $*$-homomorphism on natural families, the algebra of all punctures at once. It does not map one sector into one sector and it does not keep the sector label. No braiding of the input category is used.
@@ -82,7 +84,7 @@ This is kinematics, with no Hamiltonian, vacuum or limit. It does not reopen W17
 
 ## What is not claimed
 
-The theorem concerns a local annihilator of the image. Where the bank sits does not matter, and a bank on the line, a periodic bank or a circuit through the seam is covered whenever its annihilator lies on one arc. A detail prepared from empty cells by such a circuit is covered too. The theorem is silent on arbitrary entangled details of full rank, nonlocal detail columns, spread growing with scale, weak convergence on fixed observables, other representations, heat collars and charge sectors other than the unit. The vacua are those of the periodic ring and the seam terms are essential, so open-chain vacua are not covered. It says nothing about dynamics or a continuum limit. The empty detail is the simplest choice, and bounded spread does not suffice with it.
+The theorem concerns a local annihilator of the image. A bank on the line, a periodic bank or a circuit through the seam is covered whenever its annihilator lies on one arc of the allowed length. A detail prepared from empty cells by such a circuit is covered too. The estimate leaves open the sufficient spread, arbitrary entangled details of full rank, nonlocal detail columns, weak convergence on fixed observables, other representations, heat collars and charge sectors other than the unit. The vacua are those of the periodic ring and the seam terms are essential. Open-chain vacua and continuum dynamics require separate arguments.
 
 *Diagnostics.* For the spin-$\tfrac12$ ring the least eigenvalue of the vacuum density on two strands was $0.0943$, $0.0979$, $0.0995$ at $N=3,4,5$, far above $\kappa_2\approx10^{-146}$, probably an artefact of the eighth roots. For half-$E_8$ open-chain numbers suggest $\nu_\infty\approx0.306$, an extrapolation.
 

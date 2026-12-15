@@ -194,7 +194,7 @@ when $P>0$ and the right-hand side lies in $[0,2P]$. For the uniform cup vacuum,
 
 ## Where locality bites
 
-Can a bank of bounded spread carry the cup vacuum to the cup vacuum with empty details, however it is dressed by circuits of fixed depth? [W17](../research/faithful.md) says no. The vacuum of the negative cup ring gives every projection on an arc of $k$ strands a weight at least $\kappa_k(d)$ times its trace, uniformly in the ring size. An empty detail pushed through a circuit of bounded depth leaves a nonzero projection on one arc that kills the whole image. So in the unit sector the image stays a fixed distance from the fine vacuum. If the vacuum error is to fall like a power of $N$, the arc must grow at least like $\log\log N$. Merely tending to zero forces growth with no rate. The constant is doubly exponentially small. Entangled details of full rank are not covered.
+Can a bank of bounded spread carry the cup vacuum to the cup vacuum with empty details? [W17](../research/faithful.md) says no. The vacuum of the negative cup ring gives every projection on an arc of $k$ strands a weight at least $\kappa_k(d)$ times its trace, uniformly in the ring size. An empty detail pushed through a local circuit leaves a nonzero projection on one arc that kills the whole image. In the unit sector at fixed spread the image stays a fixed distance from the fine vacuum. For polynomial accuracy [W57](../research/seam-derivatives.md) forces at least order $\sqrt{\log N/\log(\log N)}$ strands. The [golden-chain example](tricritical.html#what-about-the-golden-chain) tests larger circuits. Entangled details of full rank are outside this bound.
 
 ## Around a puncture
 

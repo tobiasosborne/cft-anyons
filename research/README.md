@@ -1,6 +1,6 @@
 # Research register
 
-The goal is to construct a critical family and prove the limit. For free antiperiodic hopping the wavelet limit identifies the even Dirac net. A fixed local fusion penalty gives a two-band conformal limit for self-dual noninvertible simple particles in the finite-energy sector. A construction retaining the input category as the sector theory remains open.
+The goal is to construct a critical family and prove the limit. The [Fibonacci construction](../notes/tricritical.html) gives the two chiral tricritical Virasoro vacuum nets on the physical space of an engineered family. The [golden chain](golden-refinement.md) remains open. Free antiperiodic hopping gives the even Dirac net. Local fusion penalties give other conformal limits on the finite-energy space, with primary dimensions depending on the chosen neutral clusters. A general construction recovering the input category as the sector theory remains open.
 
 - For the general construction, begin with [alternating duals](alternating.md), [the graph criterion](fork.md) and [the uniform theorem](construction.md). The [examples](scope.md) separate lattice existence from criticality.
 - For the half-$E_8$ model, read [one species and a vacancy](generator.md), [two edges](two-edges.md), [uniqueness of the multiplication](multiplication.md) and [the disk proof](disk.md).

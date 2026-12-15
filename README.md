@@ -1,11 +1,14 @@
 # cft-anyons
 
-We seek a uniform way to turn categorical data into local lattice models with a rigorous conformal scaling limit in 1+1 dimensions. One construction works for a unitary fusion category with a chosen simple self-dual particle of quantum dimension greater than one. Hopping plus a local test for neutral pairs gives a conformal net on the finite-energy space of the neutral ring, with central charge one in each chirality. The continuum theory is the same across this class. Recovering the input category as the sector theory remains open.
+We seek a uniform way to turn categorical data into local lattice models with a rigorous conformal scaling limit in 1+1 dimensions. On [Fibonacci fusion rings](notes/tricritical.html), an engineered Hamiltonian and a doubling wavelet give the product of the two chiral Virasoro vacuum nets at $c=7/10$ on the space selected by positive-time heat. The interaction range grows logarithmically in sites and vanishes in angle. The nearest-neighbour golden chain and the full diagonal tricritical Ising theory remain open here.
+
+For a noninvertible simple self-dual particle in a unitary fusion category, hopping plus a test for neutral pairs gives a [two-band conformal limit](notes/paired-chain.html) at $c=1$ per chirality. Selecting [larger neutral clusters](research/cluster-net.md) can change the primary weights at the same central charge. Recovering the input category as the sector theory remains open.
 
 Read the [overview](notes/overview.html) offline ([editable source](notes/overview.md)) and the [research register](research/README.md) of claims, scopes and dependencies.
 
 The running example is [half-$E_8$](research/half-e8.md). [One species and a vacancy](research/generator.md) generate all four charges in three cells. Its [quantum double](research/half-e8-lifts.md) supplies crossings. The [two-edge Hamiltonian](research/two-edges.md) gives a concrete test of the programme.
 
+- [From Fibonacci fusion to tricritical Ising](notes/tricritical.html) gives the analytic construction, the locality estimates and the first tests of larger wavelets on the golden chain.
 - [Fine-graining an anyon chain](notes/fine-graining.html) builds the general wavelet from a two-to-three example, then follows the occupied orbitals from 13 to 27 sites. It explains the inverse, crossings, neutral pairs and the one-site update.
 - [A hopping chain that reads its fusion state](notes/paired-chain.html) follows the paired vacuum through the wavelet and extracts conformal weights from a two-site measurement.
 - [From a fork to a local observable](notes/construction.html) gives the general finite-ring construction, its hypotheses and the ground-state bound.
@@ -16,7 +19,16 @@ The running example is [half-$E_8$](research/half-e8.md). [One species and a vac
 - [What an annulus can test](notes/annulus.html) says what rotation and heat on a punctured ring certify, and what they cannot.
 - [Can a larger wavelet carry the vacuum?](notes/banks.html) reads the banks of any ratio, pair creation and the faithful vacuum that defeats banks of bounded spread with empty details.
 
-All nine companion notes work offline. The reference routines in [scripts/anyon_bank.py](scripts/anyon_bank.py) check the ordered-position part of W9 to W12 and W16 in floating point. They carry no categorical data and do not implement W15. The [hopping calculations](scripts/fermi_bank.py) compare two ways to refine the occupied orbitals. These are finite checks.
+All ten companion notes work offline. The reference routines in [scripts/anyon_bank.py](scripts/anyon_bank.py) check the ordered-position part of W9 to W12 and W16 in floating point. They carry no categorical data and do not implement W15. The [hopping calculations](scripts/fermi_bank.py) compare two ways to refine the occupied orbitals. These are finite checks.
+
+## Try the golden-chain comparison
+
+The [path calculation](scripts/golden_chain.py) measures which low levels a bond probe excites. The [wavelet calculation](scripts/golden_wavelet.py) replays a fit on 8 to 16 Fibonacci strands at larger sizes. Both use NumPy and SciPy. Add 14 to the test sizes for the largest [reported experiment](research/golden-refinement.md#5-a-finite-transport-diagnostic). The sparse matrices at 28 strands take considerably more memory.
+
+~~~
+python3 -B -m scripts.golden_chain 12 16 20 --conformal-fit
+python3 -B -m scripts.golden_wavelet --replay --test 10 12 --levels 24
+~~~
 
 ## Try the orbital examples
 
@@ -48,5 +60,6 @@ python3 notes/render.py notes/annulus.md notes/annulus.html
 python3 notes/render.py notes/banks.md notes/banks.html
 python3 notes/render.py notes/fine-graining.md notes/fine-graining.html
 python3 notes/render.py notes/paired-chain.md notes/paired-chain.html
+python3 notes/render.py notes/tricritical.md notes/tricritical.html
 python3 -B -m unittest discover -s tests
 ```

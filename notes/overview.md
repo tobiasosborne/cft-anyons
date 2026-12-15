@@ -6,7 +6,7 @@ How much information about anyons suffices to construct a conformal field theory
 
 By *canonical* we mean a particularly simple ultraviolet realisation, one whose ingredients earn their place in the proof. Unique recovery can fail. The Leech lattice and moonshine chiral algebras share $c=24$ and a trivial representation category, yet they are inequivalent ([Möller and Rayhaun](https://arxiv.org/pdf/2408.07117#page=37), after Theorem 4.8). Our [research register](../research/README.md) records the hypotheses and reviews of the results below.
 
-There is a [uniform example](paired-chain.html) for a unitary fusion category with a chosen simple self-dual particle of quantum dimension greater than one. Hopping and a test for a neutral pair suffice. The neutral ring gives a conformal net on its finite-energy space. The same theory emerges across the class, leaving open how to retain the input category in the continuum sectors.
+Three constructions separate the roles of the category, the Hamiltonian and the wavelet. A [uniform pairing rule](paired-chain.html) for noninvertible simple self-dual particles gives the same conformal theory throughout its class. Choosing [larger neutral clusters](../research/cluster-net.md) can change the primary weights. On [Fibonacci rings](tricritical.html) a different Hamiltonian gives the tricritical Virasoro vacuum product. The examples identify the local algebras on the finite-energy space. Recovering a prescribed sector category remains open.
 
 ## One species and a vacancy
 
@@ -104,7 +104,9 @@ The vector $Z\Omega$ is orthogonal to the entire span generated from the ground 
 
 Refinement need not double. The minors of any isometry from $N$ to $M$ cells give a particle-preserving morphism $V_S$ with $V_{S'S}=V_{S'}V_S$, and columns inside windows complete to a banded bank of two layers ([W9](../research/rectangular.md), [W10](../research/anyon-bank.md)). Gates on inserted empty pairs then add particles with a binomial law, and the density of the cup vacuum fixes their angle ([W16](../research/pair-wavelet.md), [W16′](../research/pair-density.md)).
 
-Can such a bank carry the vacuum at size $N$ to the vacuum at size $M$? Not with empty details and bounded spread. The cup vacuum gives every projection on an arc of $k$ strands a weight at least $\kappa_k(d)$ times its trace, uniformly in the ring size. A vacancy moved by a circuit of bounded depth, through the seam or not, leaves a projection on one arc that kills the image ([W17](../research/faithful.md)). So norm convergence forces the spread to grow. An error falling as a power of $N$ requires at least order $\log\log N$. The constant is doubly exponentially small. Entangled details of full rank, convergence on fixed observables and the dynamics remain open. On a ring around a central puncture, [W18](../research/periodic-bank.md) gives one embedding of the algebra of all punctures for any cyclic choice of retained cells and details. Local observables do not depend on where the ring is cut, and coarse arcs through the seam land in fine arcs, while vectors carry a monodromy. The empty detail with a bounded circuit stays under W17 for the negative cup vacuum. The [reading note](banks.html) collects these results.
+Can such a bank carry the cup vacuum at size $N$ to the vacuum at size $M$? The answer depends on its spread. The fine vacuum gives every nonzero local projection a positive weight, uniformly in the ring size at fixed support. An inserted vacancy pushed through a local circuit leaves a projection on one arc that kills the entire image ([W17](../research/faithful.md)). Norm convergence therefore requires increasing spread. A [stronger estimate](../research/seam-derivatives.md) using repeated applications of the seam cup requires at least order $\sqrt{\log N/\log(\log N)}$ strands for a polynomially small error. This leaves open the sufficient width, entangled details of full rank and convergence on fixed observables.
+
+On a ring around a central puncture, [W18](../research/periodic-bank.md) gives one embedding of the algebra of all punctures for any cyclic choice of retained cells and details. Local observables are independent of where the ring is cut. Coarse arcs through the seam land in fine arcs, while vectors carry a monodromy. The [reading note](banks.html) collects these results.
 
 ## A wavelet that carries the dynamics
 
@@ -121,6 +123,22 @@ On the half-$E_8$ ring hopping alone has [25 neutral ground states on 16 sites](
 The [paired chain](paired-chain.html) has two low-energy bands. The two ways of pairing consecutive particles around the ring give, by sum and difference, antiperiodic and periodic hopping. A [uniform energy estimate](../research/hopping-gap.md) excludes every other fusion state at finite rescaled energy. A wavelet can insert new pairs coherently, using a local test to decide where they belong in the ordered word.
 
 The [bond modes](../research/dimer-stress.md) give two Virasoro actions with $c^+=c^-=1$. A [local change of boundary condition](../research/dimer-twist.md) joins the bands. Together these give the [interval algebras](../research/dimer-net.md) and a [local conformal net](../research/dimer-conformal.md). For the specified insertion on sparse blocks, the [rest of the wavelet tower](../research/dimer-complement.md) is infinite dimensional. Its contribution to the [thermal trace](../research/dimer-character.md) disappears in the limit at every positive heat time.
+
+## When the input changes the answer
+
+The value $c=1$ above comes from a single complex hopping mode per chirality. At that same central charge, different neutral fusion tensors can give different primary weights. The space of neutral tensors on four copies of $x$ in half-$E_8$ has dimension three. The two planar pairings leave one [orthogonal line](../research/cluster-gap.md#5-the-four-particle-line-of-half-e_8). In Fibonacci the two pairings exhaust the space.
+
+Choose the line when available and the ordinary cup in the Fibonacci example. On half-$E_8$ a [seven-site interaction](../research/cluster-range.md) selects the four possible alignments of the quartet. The [first scalar dimension](../research/cluster-net.md) is $1/16$, compared with $1/4$ for pairs. A [fixed local observable](../research/cluster-probe.md) sees the factor $2^{-1/16}$ across a doubling. Matching a [pair creation rate](../research/ascending.md) alone can still give vanishing overlap. A separate [finite-group example](../research/symmetry-hopping.md) distinguishes primary multiplicities even when the fusion coefficients agree.
+
+## Fibonacci and the tricritical vacuum
+
+The fourth Fibonacci power has two paths to the unit and three to $\tau$. The latter split as $2+1$ at the previous fusion step. Using both path actions on a two-by-three matrix gives eight currents. We penalise these currents in a six-flavour hopping model on the original Fibonacci strands. The [remaining stress](../research/tricritical-currents.md) has central charge $6-9/5-3/2-2=7/10$ per chirality.
+
+The [operator-algebraic limit](../research/tricritical-oar.md) on the support of the positive-time heat is the product of two Virasoro vacuum nets. The interaction reaches $O(\log n/n)$ in angle. All later wavelet steps combined enlarge each arc by $O((\log n)^2/n)$ on either side. The [propagation theorem](../research/tricritical-locality.md) controls spacelike commutators on bounded-energy inputs. Some couplings grow, and infinitely many vectors in the larger vacuum representation disappear under positive heat.
+
+The [reading note](tricritical.html) explains the construction and compares it with the nearest-neighbour golden chain. That chain remains open. Its [simplest trees](../research/fibonacci-tree.md) miss the vacuum exponentially. [Overlapping gates](../research/golden-refinement.md) give high finite-size overlaps, with appreciable rescaled energy errors. The full diagonal tricritical Ising theory also remains open.
+
+For the Haagerup double at $c=8$, a [weight-two test](../research/haagerup-current-test.md) rules out a direct reuse of the unextended fermion current kernel with total number gauged, assuming the proposed low-weight spectrum. A lattice construction would need a way to include the missing high-spin fields.
 
 ## One site at a time
 

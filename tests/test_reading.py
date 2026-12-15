@@ -18,7 +18,7 @@ from pathlib import Path
 NOTES = Path(__file__).resolve().parents[1] / "notes"
 GENERATED = (
     "overview", "cubic", "folding", "disk", "construction", "annulus",
-    "banks", "fine-graining", "paired-chain",
+    "banks", "fine-graining", "paired-chain", "tricritical",
 )
 EDITIONS = GENERATED + ("wavelets",)
 
@@ -84,7 +84,7 @@ class Editions(unittest.TestCase):
             self.assertEqual(scan(self.html(n)).bad_math, [], n)
 
     def test_illustrated_notes_keep_accessible_svg(self):
-        for name in ("overview", "disk", "construction", "fine-graining", "paired-chain"):
+        for name in ("overview", "disk", "construction", "fine-graining", "paired-chain", "tricritical"):
             figures = re.findall(r"<svg\b.*?</svg>", self.html(name), re.S)
             self.assertTrue(figures, name)
             for raw in figures:
