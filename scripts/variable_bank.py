@@ -88,24 +88,37 @@ def symbol(n, m, alpha=NS, *, balanced=False):
     if n == m:
         return np.eye(n, dtype=complex)
 
+    return _run_symbol(n, m, alpha, balanced)
+
+
+def _run_symbol(n, m, alpha, balanced):
+    """Two momentum runs for a validated 4-site input grid and a larger grid.
+
+    W42 has two equally long detail streams. W48 assigns the remaining
+    m % 4 slots to the vacant stream and moves that run's upper edge.
+    """
+    np = _np()
     a, b = n // 4, m // 4
     d = b - a
     h = a * d / (4 * b)
     phase_sign = (-1)**(d + 1)
     matrix = np.zeros((m, m), dtype=complex)
     for run in (0, 1):
+        extra = run * (m % 4)
+        length = 2 * d + extra
         run_phase_sign = -2 - phase_sign if balanced and run == 1 else phase_sign
         coarse_offset, fine_offset = 2 * run * a, 2 * run * b
         detail_offset = n + 2 * run * d
-        # Start with the detail representatives in (-D, D]. In a mixing block
-        # the column at k+D modulo 2D replaces its single default entry.
-        for k in range(-d, d):
-            matrix[(k + fine_offset) % m, detail_offset + k % (2 * d)] = 1
+        # A mixing block replaces the default entry of the detail column
+        # at k+D+extra modulo the length of this stream.
+        for k in range(-d, d + extra):
+            matrix[(k + fine_offset) % m, detail_offset + k % length] = 1
 
         for k in range(-a, a):
             j = k + alpha
             coarse = (k + coarse_offset) % n
-            left, right = (k - d + fine_offset) % m, (k + d + fine_offset) % m
+            left = (k - d + fine_offset) % m
+            right = (k + d + fine_offset + extra) % m
             if j <= -h:
                 matrix[left, coarse] = 1
             elif j >= h:
@@ -114,7 +127,7 @@ def symbol(n, m, alpha=NS, *, balanced=False):
                 g = _cutoff(j / h)
                 c, s = cos(pi * g / 2), sin(pi * g / 2)
                 phase = np.exp(1j * pi * run_phase_sign * g)
-                detail = detail_offset + (k + d) % (2 * d)
+                detail = detail_offset + (k + d + extra) % length
                 matrix[left, coarse], matrix[right, coarse] = c, s
                 matrix[left, detail], matrix[right, detail] = -phase * s, phase * c
     return matrix
@@ -134,8 +147,14 @@ def ring_operator(n, m, alpha=NS, *, balanced=False):
     if n == m:
         return np.eye(n, dtype=complex)
 
-    result = _waves(m, range(m), alpha) @ symbol(n, m, alpha, balanced=balanced)
-    slots = layout(n, m)
+    return _site_matrix(_run_symbol(n, m, alpha, balanced), layout(n, m), alpha)
+
+
+def _site_matrix(momentum, slots, alpha):
+    """Use physical output coordinates and interleave three input site streams."""
+    np = _np()
+    m = momentum.shape[0]
+    result = _waves(m, range(m), alpha) @ momentum
     bank = np.empty_like(result)
     start = 0
     for stream_slots in slots:
