@@ -85,12 +85,18 @@ Scratch scripts, not committed.
 - *Item 4.* For half-$E_8$, $x^{\otimes3}=(1,3,3,1)$ in the basis $(1,x,y,t)$ and $\dim\mathrm{Hom}(1,x^{\otimes p})\,\dim\mathcal C/d^p\to1$, already $1.0002$ at $p=12$.
 - *Item 5.* For $n=8,12,16$ and $\alpha$ on a grid of 401 points, the least sum of one-body energies over all subsets is at least $E_n$, with equality only at $\alpha=\frac12$ and $n/2$ particles. For $s_z\in\{0,0.4,0.6\}$ and $m\in\{-1,0,1,2\}$ the filled vectors are eigenvectors with the energies and rotation phases of (b).
 
-None of this tests a category beyond $\mathrm{Rep}(S_3)$, and nothing tests items 6 and 7.
+The orbital calculations do not test items 6 and 7.
+
+### Exact check on the running example
+
+The [integer regression](../tests/test_half_e8.py) uses the [branching table](half-e8-lifts.md) and [twists](half-e8-channel.md). For $h\mid p$ the neutral trace $\mathrm{Tr}\,C^{-h}$ is the indicator $\nu_{p/h}(x^h)$ by [Ng–Schauenburg, Proposition 2.8](https://arxiv.org/pdf/0806.2493v3#page=12). Their [indicator formula, Theorem 4.1](https://arxiv.org/pdf/math/0601012v3#page=10) evaluates this as
+$$\frac{1}{\dim\mathcal C}\sum_z d_z\,\theta_z^{p/h}\,\dim\mathrm{Hom}(Fz,x^h).$$
+The test clears the denominator and works modulo the thirtieth cyclotomic polynomial. At $p=4$ the traces for $h=1,2,4$ are $1,3,3$. At $p=8$ the traces for $h=1,2,4,8$ are $1,3,23,167$. Powers with the same gcd give Galois conjugates of these integers and hence agree. Item 2 gives the multiplicities of $+1,-1$ as $(2,1)$ and $(25,24)$. In particular the neutral free ground ranks on eight and sixteen sites are $2$ and $25$. These counts assume the stated double data.
 
 ## Open
 
-- The exact multiplicities for half-$E_8$, which need the modular data of its centre.
-- Whether any dynamics acting on words lifts the degeneracy at fixed spin, and how fast.
+- Explicit multiplicities for other punctures and spin labels of half-$E_8$.
+- The [paired Hamiltonian](dimer-spectrum.md) lifts the neutral degeneracy. What happens to nontrivial punctures under an interaction?
 - A version of item 7 at spin zero, bounding how many orthonormal ground vectors can survive.
 
 ## References

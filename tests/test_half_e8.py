@@ -16,6 +16,7 @@ import unittest
 from collections import Counter
 from fractions import Fraction
 from itertools import combinations
+from math import gcd
 
 EDGES = [(0, 1), (1, 2), (2, 3), (3, 4), (4, 5), (5, 6), (4, 7)]  # chain 0..6, edge 4-7
 EVEN = (0, 2, 4, 6)
@@ -299,6 +300,54 @@ class Sectors(unittest.TestCase):
         occupied = (0, 1, 1, 1)
         self.assertEqual(tuple(sum(s.values()) for s in spectra), mul(occupied, occupied))
         self.assertEqual(set().union(*spectra), {Fraction(j, 15) for j in (1, 3, 4, 6, 9, 13)})
+
+
+class NeutralHopping(unittest.TestCase):
+    def test_free_ground_multiplicity(self):
+        # Dimensions as Laurent polynomials at z = exp(2 pi i / 30), in basis order.
+        dim = ((0,), (-1, 0, 1), (-2, -1, 0, 1, 2), (-3, 3))
+
+        def reduce_at_z(terms):
+            coeffs = [0] * 30
+            for exponent, coefficient in terms:
+                coeffs[exponent % 30] += coefficient
+            # Subtract multiples of Phi_30, whose leading coefficient is 1.
+            phi = (1, 1, 0, -1, -1, -1, 0, 1, 1)
+            for degree in range(29, 7, -1):
+                leading = coeffs[degree]
+                for i, coefficient in enumerate(phi):
+                    coeffs[degree - 8 + i] -= leading * coefficient
+            return tuple(coeffs[:8])
+
+        global_dim = reduce_at_z((a + b, 1) for exponents in dim for a in exponents for b in exponents)
+        self.assertTrue(any(global_dim))
+
+        def indicator_numerator(word, m, t_twist=-12):
+            terms = []
+            for (j, label), image in COLS:
+                twist = j * (j + 2) // 4 + (t_twist if label.startswith("t") else 0)
+                multiplicity = sum(a * b for a, b in zip(word, image))
+                for count, exponents in zip(image, dim):
+                    terms.extend((m * twist + k, multiplicity * count) for k in exponents)
+            return reduce_at_z(terms)
+
+        for sites, expected, multiplicities in (
+            (8, {1: 1, 2: 3, 4: 3}, (2, 1)),
+            (16, {1: 1, 2: 3, 4: 23, 8: 167}, (25, 24)),
+        ):
+            p = sites // 2
+            # W26 and Ng–Schauenburg, Thm. 4.1 (arXiv:math/0601012v3, p. 10).
+            # For h|p, Tr(C^-h) = nu_(p/h)(x^h). Check its numerator exactly.
+            for h, trace in expected.items():
+                self.assertEqual(indicator_numerator(power(E[X], h), p // h),
+                                 tuple(trace * c for c in global_dim), (sites, h))
+            self.assertEqual(expected[p], power(E[X], p)[ONE])
+            # Traces with the same gcd are Galois conjugate, hence equal here.
+            # The +1 bend gives the unique filled antiperiodic sea (W26).
+            for sign, multiplicity in zip((1, -1), multiplicities):
+                self.assertEqual(sum(sign ** k * expected[gcd(p, k)] for k in range(p)),
+                                 p * multiplicity, (sites, sign))
+        self.assertNotEqual(indicator_numerator(E[X], 4, t_twist=0), global_dim)
 
 
 if __name__ == "__main__":
