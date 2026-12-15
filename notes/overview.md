@@ -6,6 +6,8 @@ How much information about anyons suffices to construct a conformal field theory
 
 By *canonical* we mean a particularly simple ultraviolet realisation, one whose ingredients earn their place in the proof. Unique recovery can fail. The Leech lattice and moonshine chiral algebras share $c=24$ and a trivial representation category, yet they are inequivalent ([Möller and Rayhaun](https://arxiv.org/pdf/2408.07117#page=37), after Theorem 4.8). Our [research register](../research/README.md) records the hypotheses and reviews of the results below.
 
+There is a [uniform example](paired-chain.html) for a unitary fusion category with a chosen simple self-dual particle of quantum dimension greater than one. Hopping and a test for a neutral pair suffice. The neutral ring gives a conformal net on its finite-energy space. The same theory emerges across the class, leaving open how to retain the input category in the continuum sectors.
+
 ## One species and a vacancy
 
 Take [half-$E_8$](../research/half-e8.md), the standard unitary even part. Number the graph as a chain from 0 to 6 with vertex 7 attached to 4. The even vertices $0,2,4,6$ give four simple charges $1,x,y,t$. Which of them must be available on a single cell?
@@ -55,7 +57,7 @@ Plate. **Observables** refine from coarse to fine along $\alpha_{m,n}$, and **st
 
 For $A\in\mathcal{A}_n$ and lattice vacua $\omega_m$ the first analytic task is to prove that
 $$\omega_n^{\infty}(A)=\lim_{m\to\infty}\omega_m\big(\alpha_{m,n}(A)\big)$$
-exists. Coherence then gives $\omega_n^{\infty}=\omega_m^{\infty}\circ\alpha_{m,n}$. These compatible states define one state on the inductive limit. Its GNS representation is where the dynamics must converge.
+exists. Coherence then gives $\omega_n^{\infty}=\omega_m^{\infty}\circ\alpha_{m,n}$. These compatible states define one state on the inductive limit. To get dynamics on its entire GNS space one must also rule out states that escape to infinite energy. The paired chain below shows why one may have to restrict to the finite-energy space.
 
 This distinction matters even for half-$E_8$. For the four-label site $X$ in the empty Fock representation each bounded interval carries [four type I blocks](../research/local-net.md), one for each charge. Changing the density matrix in that representation still gives a type I local GNS algebra. A nontrivial irreducible chiral conformal net has type III interval factors. Reaching that target requires a different scaling state.
 
@@ -112,7 +114,15 @@ The antiperiodic hopping chain in $\operatorname{Vec}_{ℤ_2}$ gives us one comp
 
 The [interval algebras and vacuum](../research/fermi-net.md) and [time evolution and rotations](../research/fermi-limit.md) identify the [even Dirac net](../research/dirac-net.md), with central charge one per chirality. Here the algebra retains both antiperiodic punctures, the vacuum is in the neutral one, and rotations are limits of shifts by multiples of four sites. This calculation covers the free model and leaves the categorical sector question open.
 
-## From one example to a family
+## A local interaction that selects two pairings
+
+On the half-$E_8$ ring hopping alone has [25 neutral ground states on 16 sites](../research/hopping-spin.md). To distinguish fusion states, add one projector on each fully occupied triple. It penalises the complement of the span of the two ways to put a neutral pair inside that triple. At quantum dimension $\sqrt2$ this projector vanishes and the [four-site version](../research/dimer-range.md) takes its place.
+
+The [paired chain](paired-chain.html) has two low-energy bands. The two ways of pairing consecutive particles around the ring give, by sum and difference, antiperiodic and periodic hopping. A [uniform energy estimate](../research/hopping-gap.md) excludes every other fusion state at finite rescaled energy. A wavelet can insert new pairs coherently, using a local test to decide where they belong in the ordered word.
+
+The [bond modes](../research/dimer-stress.md) give two Virasoro actions with $c^+=c^-=1$. A [local change of boundary condition](../research/dimer-twist.md) joins the bands. Together these give the [interval algebras](../research/dimer-net.md) and a [local conformal net](../research/dimer-conformal.md). For the specified insertion on sparse blocks, the [rest of the wavelet tower](../research/dimer-complement.md) is infinite dimensional. Its contribution to the [thermal trace](../research/dimer-character.md) disappears in the limit at every positive heat time.
+
+## The negative cup family
 
 [The general construction](construction.html) starts with an object $u$ and its dual, or a generating arrow between two sectors. Pair the two orientations into $Y=u\bar u$ and use the negative uniform sum of cup operators. If the first forward choice in the rooted fusion graph is at step $s$, the first extra observables occur on $\lceil s/2\rceil$ cells. Subtract the categorical trace projection onto the internal bonds. Every self-adjoint direction left over creates a vector orthogonal to the bond orbit with a [uniform lower bound](../research/construction.md) on its norm at fixed trace normalisation.
 
@@ -125,7 +135,7 @@ For half-$E_8$ this improves the threshold to seven cells and covers all eleven 
 - [Fendley](https://arxiv.org/abs/2008.02292) constrains weights by a conserved current. Could discrete holomorphicity constrain a lattice stress tensor?
 - Where interfaces carry a probability law, do a domain Markov property and martingale observables identify an [SLE limit](https://arxiv.org/abs/1312.0533)?
 
-## The next calculation
+## The open test for the cup chain
 
 For the five-tap energy, [local conservation](../research/filter.md) fixes current modes $P_k$ and flux modes $R_k$. Scale each sum by $N/(2\pi)$ on a ring of $N$ cells and put
 $$\gamma_N(k)=-i\frac{N}{2\pi}(e^{2\pi i k/N}-1).$$
@@ -140,4 +150,6 @@ There is a shorter preliminary test. Both vacuum targets can be checked using [t
 
 ## What an annulus can test
 
-A central puncture gives an exact [annulus on the lattice](annulus.html). A rotation with $U^N=\theta_z$ commutes with the heat semigroup of any Hamiltonian built from translates of one bond. Three widths test whether prepared vectors have energy near prescribed weights. Two widths test only whether low-energy weight survives, and this is the check that the uniform norm bound of the first extra observable lacks. A twist fixes spin modulo one and never the weights, and the vacua of rings of different size do not converge under count-preserving maps or independent blocks. I judge the bounded two-width survival test a high-value next test, alongside the vacuum targets above. A pass would construct no criticality.
+A central puncture gives an exact [annulus on the lattice](annulus.html). A rotation with $U^N=\theta_z$ commutes with the heat semigroup of any Hamiltonian built from translates of one bond. A twist fixes spin modulo one. Three widths test whether prepared vectors have energy near prescribed weights. Two widths test only whether low-energy weight survives, the check still missing for the first extra observable of the negative cup chain.
+
+For paired hopping a [fixed two-site observable](../research/dimer-probe.md) gives an explicit answer. Its [heated vacuum vector](../research/dimer-annulus.md) retains two primaries with $h=\bar h=1/8$ and their translation descendants. The full angular two-point law follows from the same calculation.

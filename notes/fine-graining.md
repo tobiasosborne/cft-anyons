@@ -218,6 +218,6 @@ Along this doubling sequence, the [limiting arc algebras and vacuum](../research
 
 ## What generality buys us
 
-The position transform works for every finite $N\le M$. A local filter admits a local completion on a line. A suitable half-braiding makes the interleaved construction local on observables. The remaining choices are physical. Which modes should survive refinement? Which neutral states should the new modes carry? For nonabelian particles we must also control how a new pair joins the old fusion word. That is the subject of the dimer studies.
+The position transform works for every finite $N\le M$. A local filter admits a local completion on a line. A suitable half-braiding makes the interleaved construction local on observables. Which modes should survive refinement? Which neutral states should the new modes carry? For nonabelian particles we also have to decide where a pair joins the fusion word. [The paired chain](paired-chain.html) does this with a local test and carries two boundary conditions together.
 
 For the wider programme see the [overview](overview.html) and the [research register](../research/README.md). The [interactive plate](wavelets.html) follows two particles through a four-tap wavelet, and [the vacuum note](banks.html) gives the quantitative obstruction for the cup chain.
