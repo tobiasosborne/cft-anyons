@@ -6,7 +6,7 @@ Read the [overview](notes/overview.html) offline ([editable source](notes/overvi
 
 The running example is [half-$E_8$](research/half-e8.md). [One species and a vacancy](research/generator.md) generate all four charges in three cells. Its [quantum double](research/half-e8-lifts.md) supplies crossings. The [two-edge Hamiltonian](research/two-edges.md) gives a concrete test of the programme.
 
-- [Fine-graining an anyon chain](notes/fine-graining.html) builds the general wavelet from a two-to-three example, with the inverse, crossings, neutral pairs and a worked route to the free limit.
+- [Fine-graining an anyon chain](notes/fine-graining.html) builds the general wavelet from a two-to-three example, then follows the occupied orbitals from 13 to 27 sites. It explains the inverse, crossings, neutral pairs and the one-site update.
 - [A hopping chain that reads its fusion state](notes/paired-chain.html) follows the paired vacuum through the wavelet and extracts conformal weights from a two-site measurement.
 - [From a fork to a local observable](notes/construction.html) gives the general finite-ring construction, its hypotheses and the ground-state bound.
 - [What the energy bonds miss](notes/disk.html) shows why the ground state on $E_8$ agrees with that on $A_{29}$ on all bond words, and constructs a three-cell observable outside their reach.
@@ -17,6 +17,18 @@ The running example is [half-$E_8$](research/half-e8.md). [One species and a vac
 - [Can a larger wavelet carry the vacuum?](notes/banks.html) reads the banks of any ratio, pair creation and the faithful vacuum that defeats banks of bounded spread with empty details.
 
 All nine companion notes work offline. The reference routines in [scripts/anyon_bank.py](scripts/anyon_bank.py) check the ordered-position part of W9 to W12 and W16 in floating point. They carry no categorical data and do not implement W15. The [hopping calculations](scripts/fermi_bank.py) compare two ways to refine the occupied orbitals. These are finite checks.
+
+## Try the orbital examples
+
+The [variable-ratio transform](scripts/variable_bank.py) matches the occupied modes of two rings. The [nested schedule](scripts/consecutive_bank.py) uses a common reference grid across many sizes. The [one-site update](scripts/every_site_bank.py) transports both reference seas through every integer size. It uses a small [onsite energy](research/every-site-spectrum.md) between multiples of four. The [proof](research/every-site-bank.md) treats the full neutral Hilbert spaces, including the fusion states. These examples use NumPy and work with the dense orbital matrices alone.
+
+```
+python3 -B -m scripts.variable_bank       # 12 to 20
+python3 -B -m scripts.consecutive_bank    # 12 to 32
+python3 -B -m scripts.every_site_bank     # 13 to 27
+```
+
+## Earlier work
 
 The previous project is **retired**. Its [archive](archive/2026-12-14/README.md)
 preserves the work through commit `c599fb755edef9fe379d4cb55e6d183a09f97107`.

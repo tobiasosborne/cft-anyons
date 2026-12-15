@@ -216,8 +216,74 @@ Now take a half-filled antiperiodic ring in the two-charge category $\operatorna
 
 Along this doubling sequence, the [limiting arc algebras and vacuum](../research/fermi-net.md), together with [time evolution and rotations](../research/fermi-limit.md), identify the [even Dirac net](../research/dirac-net.md) with central charge one per chirality. The calculation uses the even part of the canonical anticommutation relations. The [orbital routines](../scripts/fermi_bank.py) reproduce the finite-size tests.
 
-## What generality buys us
+## From free to paired hopping
 
 The position transform works for every finite $N\le M$. A local filter admits a local completion on a line. A suitable half-braiding makes the interleaved construction local on observables. Which modes should survive refinement? Which neutral states should the new modes carry? For nonabelian particles we also have to decide where a pair joins the fusion word. [The paired chain](paired-chain.html) does this with a local test and carries two boundary conditions together.
 
-For the wider programme see the [overview](overview.html) and the [research register](../research/README.md). The [interactive plate](wavelets.html) follows two particles through a four-tap wavelet, and [the vacuum note](banks.html) gives the quantitative obstruction for the cup chain.
+The [interactive plate](wavelets.html) follows two particles through a four-tap wavelet. The [overview](overview.html), [vacuum note](banks.html) and [register](../research/README.md) give the wider picture.
+
+## Matching both seas
+
+What would go wrong if we just added two particles anywhere? In the [paired hopping model](paired-chain.html), the occupied particles can pair in two orders around the ring. The sum and difference of those orders see different boundary conditions. Take a superposition of the two states. A filter that transports each up to an independent phase can change the outcome of a local measurement that connects them.
+
+Consider first $N=4a$ and $M=4b$, with $D=b-a>0$. We need $2D$ filled and $2D$ vacant details. In momentum space the filled modes on the coarse ring are the indices in $(-a,a]$. The periodic grid uses integers, the antiperiodic grid half-integers. On the fine ring the ends of the interval move to $\pm b$. Near either end the rule is simply
+$$\epsilon a+j\ \longmapsto\ \epsilon b+j,$$
+with $\epsilon=\pm1$. A mode one step from a Fermi point is still one step from that Fermi point. Its physical excitation energy stays finite after rescaling.
+
+How do we join the two rules in the middle? For an index $v$ near the centre, mix the two possible outputs $v-D$ and $v+D$. If the coarse column has coefficients
+$$(\cos t,\ \sin t),$$
+use the orthogonal column
+$$e^{i\varphi}(-\sin t,\ \cos t)$$
+for a detail. The angle $t$ rises smoothly from $0$ to $\pi/2$. Outside the transition, the coarse modes simply shift left or right. Details fill the gap between the two shifted sets. Apply the same construction at the centre of the vacant modes. The [exact formula](../research/variable-bank.md) chooses the phase so that the two filled seas pick up **the same** factor $(-i)^D$. These factors multiply correctly through intermediate sizes.
+
+There is one more freedom. A shift can carry a whole mode through each cut of the infinite line. A circuit of local block rotations has zero net flow. The [cut index](../research/variable-circuit.md) counts this flow. For the original completion it is zero for even $D$ and $-2$ for odd $D$. Changing just the phase of the **vacant** detail columns [makes it zero](../research/variable-routes.md). Concretely, put $b_0=(-1)^{D+1}$. Use $\varphi=2b_0t$ on the filled details and $\varphi=2(-2-b_0)t$ on the vacant ones. The reference states never use the latter columns.
+
+For ratios bounded above and separated from one, [two layers of orbital gates](../research/variable-tower.md) now approximate the transform for both boundary conditions. The first layer acts inside blocks. The second mixes across their boundaries. The number of layers stays fixed, and each gate covers at most order $(\log N)^2$ sites. The physical length of that support tends to zero.
+
+The new pairs enter through a separate gate. On a run of occupied particles, project the first $2k$ labels onto $k$ neutral pairs. One pairing order passes with certainty. For the other, the norm of the component that passes is $d^{-k}$, where $d>1$ is the particle dimension. Use the two outcomes coherently to insert the new pairs after label $2k$ or $2k+1$. The cut thus falls between existing pairs up to an error that decreases exponentially in $k$.
+
+## From 13 to 27 sites
+
+How can we add just one site when the new particles have to come in pairs? Let [nearby sizes share a reference grid](../research/consecutive-bank.md). Analyse the current ring, keeping all its modes. Add one slot in that basis. Then synthesise the next ring. If $U_n$ is the synthesis circuit and $B_n$ inserts the slot, the step is
+$$V_{n+1,n}=U_{n+1}B_nU_n^*.$$
+Choose a power of two $k$ with $2k\le n<4k$. The reference grid has $k$ modes. On the way from 13 to 27 sites we use four reference modes up to 16 sites, then eight. Each group of four reference modes has a group of four details beside it. Add new details to these cells in a spread-out order. With four cells, for instance, visit $0,2,1,3$ twice, reversing the two bits of each cell number.
+
+Within a common grid the intermediate $U_n^*U_n$ cancel exactly. Insertions stay inside fixed blocks. The support cost is paid once for a whole range of sizes. Every completed detail group already supplies two occupied slots in this basis, giving the pairing gate enough labels to test in a long block.
+
+<figure>
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="slotTitle slotDesc" viewBox="0 0 344 180">
+<title id="slotTitle">How a four-slot group fills one site at a time</title>
+<desc id="slotDesc">At thirteen, fourteen and fifteen sites the growing group has one, two and three vacant modes. At sixteen sites a new first slot and the old first slot hold a neutral pair. The occupied count goes from six to eight.</desc>
+<g text-anchor="middle" class="strong">
+<text x="34" y="16" class="strong">Sites</text>
+<text x="161" y="16" class="strong">New detail group</text>
+<text x="297" y="16" class="strong">Particles</text>
+</g>
+<path d="M7 26H337 M7 133H337" class="guide"/>
+<g text-anchor="middle">
+<text x="34" y="49">13</text><text x="297" y="49">6</text>
+<text x="34" y="83">14</text><text x="297" y="83">6</text>
+<text x="34" y="117">15</text><text x="297" y="117">6</text>
+<text x="34" y="164" class="strong">16</text><text x="297" y="164" class="strong">8</text>
+</g>
+<g fill="var(--paper)" stroke="var(--obs)" stroke-width="1.7">
+<circle cx="142" cy="44" r="7"/>
+<circle cx="142" cy="78" r="7"/><circle cx="180" cy="78" r="7"/>
+<circle cx="142" cy="112" r="7"/><circle cx="180" cy="112" r="7"/><circle cx="218" cy="112" r="7"/>
+<circle cx="180" cy="159" r="7"/><circle cx="218" cy="159" r="7"/>
+</g>
+<g stroke="var(--state)" stroke-width="2">
+<path d="M104 156C104 134 142 134 142 156" fill="none"/>
+<circle cx="104" cy="159" r="7" fill="var(--state)"/><circle cx="142" cy="159" r="7" fill="var(--state)"/>
+</g>
+</svg>
+<figcaption><span class="label">After analysis.</span> Only the growing group is drawn. Open circles are vacant modes. The last slot arrives on the left and completes a neutral pair. The count on the right includes the rest of the sea.</figcaption>
+</figure>
+
+The first three steps add vacancies. If all three slots are still empty, the fourth step fills two. If any was occupied, keep the old state and leave the new site empty. The two outputs are orthogonal because the new site records which case occurred. This makes the [one-site map](../research/every-site-bank.md) an isometry on the whole space. The pairing gate tests nearby particles to decide where the pair belongs in the fusion order.
+
+At size $n=4a+s$ with $0\le s<4$ the [onsite energy](../research/every-site-spectrum.md) is $2\cos(2\pi a/n)$ per particle. This keeps the reference count at $2a$. At multiples of four it vanishes. At the other sizes a current also corrects the phase when comparing rotations.
+
+From 13 to 27 the count goes from six to twelve. Three pairs enter, at 16, 20 and 24. Both reference phases are $(-i)^3=i$. Run `python3 -B -m scripts.every_site_bank` from the project root for the [orbital example](../scripts/every_site_bank.py). The local circuit estimates concern large rings.
+
+For every sufficiently large $N$ and every later $M$, these steps compose exactly. On a growing window of low-energy states the error after the common phase falls faster than any power of $1/N$. The total angular enlargement is $O((\log N)^2/N)$. The [paired-chain guide](paired-chain.html) explains why the resulting conformal dynamics lives on the finite-energy part of the tower.

@@ -122,6 +122,12 @@ The [paired chain](paired-chain.html) has two low-energy bands. The two ways of 
 
 The [bond modes](../research/dimer-stress.md) give two Virasoro actions with $c^+=c^-=1$. A [local change of boundary condition](../research/dimer-twist.md) joins the bands. Together these give the [interval algebras](../research/dimer-net.md) and a [local conformal net](../research/dimer-conformal.md). For the specified insertion on sparse blocks, the [rest of the wavelet tower](../research/dimer-complement.md) is infinite dimensional. Its contribution to the [thermal trace](../research/dimer-character.md) disappears in the limit at every positive heat time.
 
+## One site at a time
+
+For the [paired ring at every integer size](../research/every-site-spectrum.md), put $n=4a+s$ with $0\le s<4$. An energy $2\cos(2\pi a/n)$ per occupied site keeps the reference count at $2a$. This term vanishes at multiples of four. For the other three sizes a current corrects the phase when comparing rotations.
+
+The [wavelet](../research/every-site-bank.md) analyses nearby sizes on a common grid, retains every slot, inserts one more and synthesises the next ring. Three steps add vacancies. The fourth can put a neutral pair in the new group. The [13-to-27 example](fine-graining.html#from-13-to-27-sites) illustrates this in the analysis basis. The maps compose exactly. The error on the two low-energy bands falls faster than any power of $1/N$ on a growing window. The angular support cost to all later sizes together is $O((\log N)^2/N)$ because the intermediate orbital circuits cancel.
+
 ## The negative cup family
 
 [The general construction](construction.html) starts with an object $u$ and its dual, or a generating arrow between two sectors. Pair the two orientations into $Y=u\bar u$ and use the negative uniform sum of cup operators. If the first forward choice in the rooted fusion graph is at step $s$, the first extra observables occur on $\lceil s/2\rceil$ cells. Subtract the categorical trace projection onto the internal bonds. Every self-adjoint direction left over creates a vector orthogonal to the bond orbit with a [uniform lower bound](../research/construction.md) on its norm at fixed trace normalisation.
