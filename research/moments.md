@@ -65,7 +65,7 @@ The left side is fixed, so $\mu$ is bounded below by a positive constant. Then $
 
 ## 5. The running example
 
-[H12](two-edges.md) realises the fine bonds on the two-label half-$E_8$ site. For the negative sign [H14](parity.md) supplies an exact ground state invariant on words of every length. It supplies neither the spectral targets nor the relative energy bounds. The choice of five taps removes the staggered obstruction at order two. The small-momentum estimates remain open.
+[H12](two-edges.md) realises the fine bonds on the two-label half-$E_8$ site. For the negative sign [H14](parity.md) supplies an exact ground state invariant on words of every length. Five taps remove the staggered obstruction at order two. [R21](flux-obstruction.md) finds a separate obstruction on the smooth branch even at the first vacuum moment.
 
 ## References
 

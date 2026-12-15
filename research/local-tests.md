@@ -58,7 +58,7 @@ Taylor gives $m_B(0)\le m_B(\frac\pi N)+\frac K2(\frac\pi N)^2$. Finally $m_B(0)
 
 **Diagnostic.** The [exact coefficient test](../tests/test_filter.py) takes $U_i$ to be identity minus the adjacent transposition on a ten-qubit ring, so $d=2$. In a translation-invariant orbit sum it expands all commutators and checks both nonconstant Fourier coefficients directly. This checks signs and factors. The vector need not be a ground vector.
 
-**Open.** Whether the negative half-$E_8$ ring of [H14](parity.md) meets the limits of item 2 or the tests of items 3 and 4. H14 supplies (G) and (T). By [the disk argument](disk.md) every quantity tested here agrees exactly with its $A_{29}$ counterpart at each size and the same negative $a$.
+**Later development.** [R21](flux-obstruction.md) rules out the joint limits of item 2 and the stationarity condition of item 3 for the negative half-$E_8$ and Fibonacci chains. The witness contradicts stationarity for a fixed combination of local words. The specific decay rate for the double commutator of item 4 is a separate question. [H14](parity.md) supplies (G) and (T) for half-$E_8$. By [the disk argument](disk.md) every quantity tested here agrees exactly with its $A_{29}$ counterpart at each size and the same negative $a$.
 
 ## References
 

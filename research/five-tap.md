@@ -80,6 +80,7 @@ All operators at one lattice size are bounded, even on an infinite-dimensional r
 
 ## 6. Scope
 
+- [R21](flux-obstruction.md) rules out the raw first vacuum target and the joint second commutator bound on the exact vacuum for the negative Fibonacci and half-$E_8$ cup chains. With ground energy subtracted, (H2) of [R9](two-bounds.md#1-setting-and-hypotheses) at order two applies to every vector, in particular the vacuum with right-hand side bounded. Combining the cosine and sine profiles would then bound both $\operatorname{ad}_{H_N}^2(E_{\pm1})\Omega_N$, a contradiction. This concerns the vector estimate. The finite identities, conditional transfer and possibility of wave residuals vanishing as forms on energy windows remain intact.
 - Locality of the limiting averages must still be justified. A common local irreducible net receiving the bounded local limits of both prescriptions suffices. The two descriptions use the same physical circle.
 - Positivity of $H_N$ constrains the scalar offset for either sign of $a$. The first-mode conditions also constrain the zero-mode shifts. Their compatibility is an input.
 - The calculation transfers estimates between prescriptions. It does not prove the fine estimates, fix the time scale $|a|$, identify $c$ or produce a vacuum. The [exact tests](../tests/test_filter.py) check finite Fourier identities.
