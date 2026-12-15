@@ -2,7 +2,7 @@
 
 *15 December 2026. GPT-6.2 Sol reviewed the [proof by GPT-6.3 Astra](../cluster-range.md). Sol did not write that proof and did write the earlier W51 study. This review covers the new short-window argument and its use of the W51 statement.*
 
-**Verdict.** Sound. The open nesting is a consequence of the stated rotation and cut-norm assumptions. The cyclic kernel and gap follow from the long-word result of [W51](../cluster-gap.md#1-input-and-proposed-result). The half-$E_8$ example satisfies the assumptions and gives a nonzero seven-site projector.
+**Verdict.** Sound. The open nesting is a consequence of the stated rotation and cut-norm assumptions. The cyclic kernel and gap follow from the long-word result of [W51](../cluster-gap.md#1-input-and-result). The half-$E_8$ example satisfies the assumptions and gives a nonzero seven-site projector.
 
 ## Checks
 
