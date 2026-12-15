@@ -143,6 +143,44 @@ def cell_shift(ws):
     return sp.csr_matrix((np.ones(len(ws)), (rows, range(len(ws)))), shape=(len(ws),) * 2)
 
 
+def label_ten_test_ring(mirror):
+    """H22 in the 11-dimensional A29 endpoint-10 walk block at 12 strands."""
+    import numpy as np
+    # Exactly one down step, at any position except the first.
+    ws = [tuple(i if i < j else i-2 for i in range(13)) for j in range(2, 13)]
+    dim = len(ws)
+    rank = {p: i for i, p in enumerate(ws)}
+    seed = np.array([np.sqrt(qint(p[11]+1) / qint(11)) if p[10] == 10 else 0
+                     for p in ws], dtype=complex)
+    root = np.exp(1j * mirror * np.pi/60)
+    bend = np.eye(dim, dtype=complex) * root**-3
+    ops = [None]
+    for i in range(1, 12):
+        c = np.zeros((dim, dim))
+        for j, p in enumerate(ws):
+            a = p[i-1]
+            if a != p[i+1]:
+                continue
+            for b in (a-1, a+1):
+                if b >= 0:
+                    row = rank[p[:i] + (b,) + p[i+1:]]
+                    c[row, j] = np.sqrt(qint(p[i]+1)*qint(b+1))/qint(a+1)
+        ops.append(c)
+        # Inverse of root I - U_i / root.
+        bend = (np.eye(dim)/root - root*c) @ bend
+    ops[0] = bend.conj().T @ ops[-1] @ bend
+    return seed, ops, bend @ bend
+
+
+def cyclic_columns(seed, operators):
+    """Pull the last cup left by successive open generators."""
+    import numpy as np
+    columns = [seed]
+    for i in range(10, 0, -1):
+        columns.append(operators[i] @ columns[-1])
+    return np.column_stack(columns)
+
+
 @unittest.skipUnless(find_spec("numpy") and find_spec("scipy"), "NumPy and SciPy required")
 class TenLeg(unittest.TestCase):
     @classmethod
@@ -233,6 +271,15 @@ class TenLeg(unittest.TestCase):
                 np.testing.assert_allclose(sectors, sectors[0], rtol=1e-9)
                 self.assertEqual(s.shape[1], a29(12, 10))
                 self.assertLess(leak, 1e-10)
+                sign = -1 if vals[k].imag > 0 else 1
+                seed, projected, rot = label_ten_test_ring(sign)
+                columns = cyclic_columns(x, caps)
+                model = cyclic_columns(seed, projected)
+                change = columns @ np.linalg.inv(model)
+                np.testing.assert_allclose(change.conj().T @ change, np.eye(11), atol=1e-10)
+                for full, small in zip(caps + [shift], projected + [rot]):
+                    np.testing.assert_allclose(full @ change, change @ small, atol=1e-10)
+                self.assertGreater(np.linalg.norm(shift @ change - change @ rot.conj()), 0.1)
             else:
                 self.assertGreater(leak, 0.1)
 
