@@ -30,7 +30,7 @@
 
 | Label | Claim | Scope and assumptions | Depends on | Status | Study and review |
 |---|---|---|---|---|---|
-| T9 | Without zero-mode constraints, the positive-mode current kernel of one chirality is $\bigoplus_\lambda V_\lambda\otimes L(7/10,h_\lambda)^{\mu_\lambda}$, with $h_\lambda$ fixed by parity and the Casimir modulo one. The first four-block fermion gives $L(3/80)$ exactly once. Global neutrality pairs the weights diagonally, with each of five weights infinitely often. Coset energy alone gives infinite vacuum degeneracy, and a reflection-symmetric charge selection gives even multiplicity of $(3/80,3/80)$. | NS continuum Fock space of T1. $\mu_\lambda$ is proved only at sector bottoms, and the weight $3/2$ and its multiplicity are numerical. The Ramond sector is not classified. The lattice charge selection is an open candidate. | T1, T2, T3, T4, T4′ | proposed | [study](tricritical-charges.md), [check](reviews/tricritical-charges.md) |
+For the current status of T9 see the [claim register](../README.md).
 
 ## Independent review by GPT-6.3 Astra, 15 December 2026
 

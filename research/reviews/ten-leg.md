@@ -28,9 +28,7 @@ It takes about 70 s. The full suite was not run, as instructed.
 - $Z_q$ was not built at heights $b\neq1$. That would need $1_b\otimes p_t$, so the ring diagnostics fit within the transported span.
 - No seam formula on $\mathrm{Hom}_{\mathcal B}(V_{10},V_1^{2N})$ in terms of braiding past $V_{10}$ was written out, and no eigenvalue of $H$ on $\iota W_{10}$ was computed.
 
-## Suggested register row
-
-| H21 | Through the free-module functor every morphism of $u$-words has a charge grade in $\{0,10,18,28\}$. Caps, seam and rotation have grade $0$. The total-unit disk space splits orthogonally into open Temperley–Lieb modules $W_a\cong\mathrm{Hom}(V_a,V_1^{2N})$, with $W_0$ the disk span. On five strands grade $10$ is the line of the uncappable box $Z_5=p_5-\frac{d_5}{[6]}f_5$, and $Z=\frac{[6]}{d_5}f_6(Z_5\otimes1)f_6$. The weights $d_b$ give an isometry, up to scale, onto the H19 ring that intertwines all caps and the cell rotation. So the orbit of $Z_q\Omega$ under the ring algebra is exactly $\iota W_{10}$. | Half-$E_8$ as $SU(2)_{28}$ modules over the commutative $E_8$ algebra, even H19 ring, $N\ge6$. Uses the KO monoidal structure of $F$, not page-checked. The cell-rotation phase on the box, $e^{\pm2\pi i/5}$, is numerical and its sign depends on chirality. No energies and no continuum statement. Settles the seam question of G3 §4. | H16, H18, H19, G3, G7 | proposed | [study](ten-leg.md), [checks](reviews/ten-leg.md) |
+For the current status of H21 see the [claim register](../README.md).
 
 ## Independent review by GPT-6.3 Astra, 15 December 2026
 

@@ -24,9 +24,7 @@
 - Tests after the prime test (3-adic, field, weight, size) do not exclude the survivor. Since it sits inside $E_{8,1}$, Witt-type tests cannot exclude it either.
 - No branching of $E_{8,1}$ under $T_\ast$ was computed.
 
-## Suggested register row
-
-| HJ3 | Under conformal extension of $L_{k_1}\otimes L_{k_2}\otimes C'$ with $\operatorname{Rep}\simeq Z(\mathcal H_3)$, $117$ divides $D^2(\operatorname{Rep}T)$, with exact $\ell$-adic valuations. Every complement $C'$ that is a product of $SU(2)_k$ and unitary minimal models is excluded at $(1,39)$. At $(3,13)$ all are excluded except $C_\ast=M(4,5)M(12,13)M(13,14)M(14,15)$. This survivor passes the field, $(1,7)$-weight and size tests. $L_3L_{13}C_\ast\subset E_{8,1}$ conformally. | (E), (T), (C) and (D) as hypotheses. Exact enumeration. Cyclotomic and conformal-embedding facts are unsourced. No existence claim, and other complements and embeddings are not covered. | HJ2, HJ1 | proposed | [study](haagerup-primes.md), [writer's check](reviews/haagerup-primes.md) |
+For the current status of HJ3 see the [claim register](../README.md).
 
 Next decisive test: the $T_\ast$-branching of $E_{8,1}$, and whether an intermediate $T_\ast\subset A\subset E_{8,1}$ with weight-one $\mathfrak{sl}_2^{\oplus2}$ has local modules $Z(\mathcal H_3)$.
 

@@ -11,9 +11,7 @@
 - **§3.** The class counts come from sampling the characters at three points, which does not prove identities. The near coincidence of $(1,V)$ and $(r,\pm i)$, at relative order $10^{-6}$, shows that sampling at high temperature could mislead. The lowest-level table comes from a scratch expansion and is not in the test file.
 - **Not done.** No vector step or arc transport for twisted punctures. No operator-algebraic limit, DHR property or sector equivalence for twisted punctures. No independent review. No external source was opened.
 
-## Proposed register row
-
-| W61 | For every simple $(g,\pi)$ of $Z(\operatorname{Rep}G)$ on the W50 ring, the A1 rotation on the $g$-fibre $\operatorname{Hom}_{C_G(g)}(\pi,\mathcal F_n)$ is $\Gamma(u_S)$, where $u_S$ is the free shift with seam $S=(-1)^{a+1}V(g)$, and $U^n=\pi(g)$. The A2 Hamiltonian is the free hopping Hamiltonian with that seam. Its ground energy is $\sum_j-2\cos(2\pi\alpha_j/n)\csc(\pi/n)\ge E_n$, so A1 positivity holds with $c_z=0$ for all charges and twists. The scaled sea cost is $\sum\alpha_j^2$. The centraliser-projected heat characters converge, in trace and in trace norm on a mode-labelled space, to explicit twisted-fermion products with spins in $s_\theta+\mathbb Z$. $D_8$ gives 13 distinct labelled characters from 22 punctures and $Q_8$ gives 10. | W50 input with $n\in4h\mathbb Z$. Spectral statements only for twisted punctures: no arc transport, no OAR or DHR limit, no sector equivalence. Character coincidences are sampled numerically. | A1, A2, W50, W59 | proposed | [study](equivariant-flux.md), [review](reviews/equivariant-flux.md) |
+For the current status of W61 see the [claim register](../README.md).
 
 ## Independent review by GPT-6.3 Astra, 15 December 2026
 

@@ -40,9 +40,7 @@ I found no gap in Astra's steps beyond the missing statement of (F) on the whole
 3. Check that every use of R24 Steps 5–8 survives with $\mathcal D$ replaced by $\mathcal D_{\rm fin}$ in the second slot. In particular check that $X\Omega=0$ still pairs against all of $\mathcal D$.
 4. Decide whether R24 should be restated with (C) removed and its conclusion on $\mathcal D_{\rm fin}$.
 
-## Proposed register row
-
-| R25 | Locality of limit modes, the adjoint relation and finite energy give per-vector polynomial bounds on all fixed-length products, by Dong's lemma and a positivity identity. Hence R24's closure condition (C) holds on the span of energy eigenvectors, and R24's Virasoro relations hold there without (C). | Abstract limit statement. The exponent depends only on the locality order and the word length; the constant depends on the vector. No energy bound, no uniformity in $N$ and no smeared invariant domain. Finite energy (F) is essential (counterexample in §4). No model is verified. | R1, R23, R24 | proposed | [study](local-mode-bounds.md), [review](reviews/local-mode-bounds.md) |
+For the current status of R25 see the [claim register](../README.md).
 
 ## Independent review by GPT-6.3 Astra, 15 December 2026
 

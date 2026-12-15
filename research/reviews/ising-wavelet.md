@@ -20,9 +20,7 @@
 5. **No circuit was built**, and the W43 constants are not reached at testable sizes.
 6. **Only the vacuum** at the antiperiodic twist is treated. The sign conventions of [W57](../seam-derivatives.md) and [W58](../seam-conditioning.md) for the seam cup were not compared with $P_{n-1}$ here.
 
-## Suggested register row
-
-| F3 | The gauged W42 bank is real on the Majorana chain with adjacent cups. It carries the antiperiodic vacuum exactly with determinant $+1$ and has stretched-exponential decay. If its index is even, real two-layer $SO$ circuits of width $O((\log N)^2)$ keep squared vacuum overlap $1-O(N^{-A})$. | $4\mid N<M$ on a compact ratio range, antiperiodic twist and vacuum only. The TL reading needs (HI). The index is even in all checked sizes but not in general. | W42, W43, W45, W58 | proposed | [study](ising-wavelet.md), [writer's check](reviews/ising-wavelet.md) |
+For the current status of F3 see the [claim register](../README.md).
 
 ## Independent review by GPT-6.3 Astra, 15 December 2026
 

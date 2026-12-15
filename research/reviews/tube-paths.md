@@ -26,9 +26,7 @@ The cut label $a$ is on the left. The seam $d$ enters the source on the left, $x
 5. **Closed line.** That $\tau_{1_\tau}$ equals the script's $D_L$ is not shown. Only the eigenvalues $\varphi$ and $-\varphi^{-1}$ on the blocks $1$ and $(\tau,\tau)$ are derived, matching L1's ranks $p$ and $p+q$.
 6. **Seam bonds.** $H_{d,N}$ is defined by conjugation with $T$. A comparison with a local path formula for bonds across the seam is not made.
 
-## Suggested register row
-
-| L3 | The seam-$d$ path space $\bigoplus_a\operatorname{Hom}(d a,aX)$ is the sum of the punctured spaces $\operatorname{Hom}(Fz,X)$ with multiplicity spaces $\operatorname{Hom}(d,Fz)$, by an explicit isometry natural in the word. It carries the A1 bend to an explicit seam move, so full twist, translated Hamiltonians and local embeddings match blockwise. Single tubes act on multiplicities only. On Fibonacci the seam move is the `move` matrix of the diagnostic. | Unitary fusion category, A1 conventions, path closure $x_L\subset d\otimes x_0$. Unitarity uses the cited induction count. No tube algebra product, junctions, boundaries or limits. Does not use L1. | A1, A2 | proposed | [study](tube-paths.md), [checks](reviews/tube-paths.md) |
+For the current status of L3 see the [claim register](../README.md).
 
 ## Independent review by GPT-6.3 Astra, 15 December 2026
 

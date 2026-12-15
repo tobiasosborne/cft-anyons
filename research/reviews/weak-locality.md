@@ -42,9 +42,7 @@ R24 drops (N$_\Omega$), the von Neumann algebras, affiliation, cyclicity for eve
 2. Confirm that (C) is used in exactly the two orders stated, and that $\langle X^\dagger\zeta,\zeta'\rangle=X(\zeta,\zeta')$.
 3. Decide whether (C) at $\Omega$ alone follows from (B), (P) and Step 1.
 
-## Proposed register row
-
-| R24 | Lattice locality at range $o(N)$ and uniform single-mode bounds give finite bracket degree. Weak locality of lattice observables then forces the Virasoro brackets without affiliation or smeared domains. | Conditional on one-mode limits, Möbius brackets against all modes, uniform polynomial lattice single-mode bounds with vector-independent exponent, positive unique vacuum, totality of $Y\Omega$ for WOT limits of observables from one complementary arc per short arc, and the closure-domain condition (C). No model satisfies them yet. | R1, R23 | proposed | [study](weak-locality.md), [review](reviews/weak-locality.md) |
+For the current status of R24 see the [claim register](../README.md).
 
 ## Independent review by GPT-6.3 Astra, 15 December 2026
 

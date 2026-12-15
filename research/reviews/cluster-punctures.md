@@ -24,9 +24,7 @@
 
 The finite tests use $q=2$ in Rep$(S_3)$ at $p\le6$, with the three-letter penalty. That is below the W51 $p_0$, so they test the conclusion and not the block proof. There are no half-$E_8$ categorical numerics beyond the dimension and weight consistency. No heat trace was attempted. Hoeffding's inequality, the adjunction and the $SU(2)_{28}$ weights were not checked against sources.
 
-## Suggested register row
-
-| L5 | Around a simple central puncture $z$ the cyclic cluster penalty has kernel $q$ copies of $\operatorname{Hom}(Fz,1)$, permuted by the bend, and is otherwise uniformly gapped. Punctures with $\operatorname{Hom}(Fz,1)=0$ have no finite-energy states. The others have $\theta_z=1$, and polar maps identify their bands exactly with $h$ copies of the neutral bands. Compressions of arc operators with a fraction $\delta$ outside agree with neutral $\otimes1$ on stable labels up to $e^{-cn}$, so strong$^*$ label limits and W52 interval algebras are those of the neutral sector tensored with $1$. Fibonacci keeps $(1,1),(\tau,\tau)$ and half-$E_8$ keeps $(0,1),(10,1),(6,t),(12,t)$. | Simple $z$, one species, even $q$, W51 inputs (W51′ or W28′ Step 5 for short windows), $2q\mid n$. The identification is not canonical, since the cluster Gram matrix differs from the neutral one. The local comparison is on labels and finite spans. No heat trace, no sector completeness, no modified seams. | A1, A2, W11, W28′, W30, W51, W51′, W52, H3 | proposed | [study](cluster-punctures.md), [check](reviews/cluster-punctures.md) |
+For the current status of L5 see the [claim register](../README.md).
 
 ## Independent review by GPT-6.3 Astra, 15 December 2026
 

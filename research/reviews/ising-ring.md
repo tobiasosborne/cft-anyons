@@ -30,9 +30,7 @@
 
 Nothing else in F3 was found to be wrong. F3.2 and F3.4 item 2 were not rechecked.
 
-## Suggested register row
-
-| F4 | The real Ising bank has $\det O_1=+1$ for every $a<b$, so its cut index is even. On $\mathrm{Hom}(1,\sigma^{\otimes n})$ the bonds $2P_x-1$ generate the even Clifford algebra, and the total-unit TL ring is unitarily the even NS Majorana ring, the seam included. A normalised cup insertion is a Majorana pair insertion up to a phase. The squared Gaussian overlap is at least $1-\frac18\|\Gamma_1-\Gamma_2\|_2^2$. Given F3.2 and F3.4, two layers of TL arc unitaries of width $O((\log N)^2)$ keep squared vacuum overlap $1-O(N^{1-2A})$. | Every even $n$ and every gap. Ising fusion rules with either Frobenius–Schur sign, under G3 (P). NS vacuum only. The exact index and the R sector are open. The final corollary is conditional on F3.2 and F3.4. | F3, G3, W42, W43, W45 | proposed | [study](ising-ring.md), [writer's check](reviews/ising-ring.md) |
+For the current status of F4 see the [claim register](../README.md).
 
 ## Independent review by GPT-6.3 Astra, 15 December 2026
 

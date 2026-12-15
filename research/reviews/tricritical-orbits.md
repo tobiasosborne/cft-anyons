@@ -38,7 +38,7 @@ The suite was not run, as instructed.
 
 | Label | Claim | Scope and assumptions | Depends on | Status | Study and review |
 |---|---|---|---|---|---|
-| T11 | In one NS chirality, the positive-mode current kernel is $\bigoplus_{\lambda\in\mathsf L}V_\lambda\otimes L(7/10,h_\lambda)$, with every $\lambda$ allowed by centre parity and $j_3\le\frac32$, $j_c\le1$ occurring once. Two Fermi-level shifts commute with the coset modes and act freely by $\mathbb Z^2$, with six orbits carrying the six weights. Globally neutral pairs give $\bigoplus_{\lambda}L(h_\lambda)\otimes L(h_\lambda)$, and the paired shifts commute exactly. | Continuum NS Fock space of T1. No lattice selection or quotient. Ramond sector untreated. | T1, T9 | proposed | [study](tricritical-orbits.md), [check](reviews/tricritical-orbits.md) |
+For the current status of T11 see the [claim register](../README.md).
 
 ## Independent review by GPT-6.3 Astra, 15 December 2026
 

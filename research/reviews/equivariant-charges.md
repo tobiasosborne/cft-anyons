@@ -19,9 +19,7 @@
 - The DHR category obtained is the symmetric category $\operatorname{Rep}(G,z)$. The input's centre $Z(\operatorname{Rep}G)$ is not recovered, and its non-central-flux objects appear, if at all, as solitons.
 - **Next exact test.** Take a non-central flux $g$ with centraliser representation $\pi$. Compute A1's $L_Y$ on $\operatorname{Hom}_G(\operatorname{Ind}\pi,\mathcal F_n)$. Show it is $\Gamma(s_-\otimes g)$ on the moved cell up to the induced-representation bookkeeping. Then check whether the ground energy of the twisted one-body problem is at least $E_n$ for every flux, and whether its scaled gap equals the orbifold twisted-sector weight $\sum_\lambda\frac12\alpha_\lambda(1-\alpha_\lambda)$, with $e^{2\pi i\alpha_\lambda}$ the eigenvalues of $-g$ on $V$, up to the sea's convention. This is a finite free-fermion computation.
 
-## Proposed register row
-
-| W59 | With flux $z^a$ on $\rho$, every irreducible puncture of the W50 ring sees the antiperiodic seam, with full turn $(-1)^a$ and the free Hamiltonian on its isotypic block, and A1's positivity holds with $c_z=0$. The puncture spaces, energies, arc representations and dynamics converge together to the $\rho$-isotypic multiplicity space. It is an irreducible positive-energy representation of the fixed-point net, inequivalent for distinct $\rho$, and carried by local isometry multiplets that make it localized and transportable. Fusion follows $\operatorname{Rep}(G)$, the exchange sign is $(-1)^{a_\rho a_\sigma}$ and the statistics phase equals the lattice twist. | W50 input. Hypothesis (T), type III for the chiral fixed-point arc algebra, is cited and not proved. Without the lift odd punctures are periodic. No completeness of sectors, no twisted fluxes, and W18's bend is not identified with the W50 step. | A1, A2, W18, W23, W24, W25, W50 | proposed | [study](equivariant-charges.md), [review](reviews/equivariant-charges.md) |
+For the current status of W59 see the [claim register](../README.md).
 
 ## Independent review by GPT-6.3 Astra, 15 December 2026
 

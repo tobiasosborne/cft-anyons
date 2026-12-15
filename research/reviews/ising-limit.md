@@ -20,9 +20,7 @@ The coordinator's plan holds. The changes and additions are these.
 4. Everything is conditional on F3.1, F3.2, F3.4 and F4.1 to F4.3. F3 has an independent review recorded in its review file, and F4 does not.
 5. The F3.4 check (§5 of F5) found no defect. It lists seven inherited assumptions.
 
-## Suggested register row
-
-| F5 | Along any chain $4\mid N_i$ with ratios in $[1+\delta,C]$, pure cup insertion followed by two layers of real $SO$ TL arc gates of width $O((\log N)^2)$ sends every stable label of the even NS TL space to the same label with one phase. The error is $O(N^{1-A})$ in operator norm on the whole space. The limit is unitarily the whole even two-branch NS Majorana Fock space, with no heat-lost complement. Heat converges in trace norm, and real time and even rotations converge strongly. The collared arc algebras are the even real CAR algebras $\mathrm{Cl}_+(L^2(I;\mathbb R^2))$, sketched. | Ising fusion rules, NS twist only, compact ratio range, $N\ge N_*$. Sector $\lvert\chi_0\rvert^2+\lvert\chi_{1/2}\rvert^2$, not diagonal Ising, with no $\sigma$ and no R sector. Evolved observables, double cones and Virasoro are not treated. | F3, F4, W23, W42, W43, W44 | proposed | [study](ising-limit.md), [writer's check](reviews/ising-limit.md) |
+For the current status of F5 see the [claim register](../README.md).
 
 ## Independent review by GPT-6.3 Astra, 15 December 2026
 

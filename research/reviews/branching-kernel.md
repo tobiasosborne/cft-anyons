@@ -31,9 +31,7 @@
 - The constant $c_{m,\mathbf r}$ and the 21-flavour version of the T4 §5 estimates are not written out.
 - No lattice, net or limit statement is made.
 
-## Proposed register row
-
-| T10 | Through grade two the doubly constrained chiral kernel of $m\times\sum r_i$ NS fermions (diagonal row, separate column and number currents) is spanned by the $s(s-1)/2$ pairwise coset stresses: three states for half-$E_8$ $(3;1,3,3)$, only the stress for $(2;1,2)$. On the even periodic seam sector the diagonal zero modes exclude it iff $m$ or $R$ is odd; for $(2;1,1)$ a periodic state survives all imposed modes. | One chirality, $r_i\ge1$, $m\ge2$; FS indicator $+1$ for the seam. All-grade kernel and R branching conditional on cited level-rank decomposition. No net or limit. | T1, T4, T8 | proposed | [study](branching-kernel.md), [check](reviews/branching-kernel.md) |
+For the current status of T10 see the [claim register](../README.md).
 
 ## Independent review by GPT-6.3 Astra, 15 December 2026
 

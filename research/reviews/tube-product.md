@@ -31,9 +31,7 @@ No numerics were run, and no script or test was added.
 5. **Scope of "C\*-algebra".** The norm is transported through $\rho$. No intrinsic norm on $\mathrm{Tube}_S$ is claimed.
 6. **Literature.** [ENO, Prop. 5.4, p. 21](https://arxiv.org/pdf/math/0203060#page=21), $I(V)|_{\mathcal C}=\bigoplus_YY\otimes V\otimes Y^*$, combined with the adjunction gives L3's Input (I) directly. The counting proof makes this citation unnecessary. Agreement with the normalisation of the tube algebra in Izumi or Müger is not checked.
 
-## Suggested register row
-
-| L6 | The L3 isometry is unitary by a dimension count weighted by $d_dd_X$. Tubes from $d$ to $d'$ correspond bijectively, and unitarily up to $\sqrt{d_z}/D$, to matrices $\bigoplus_z\operatorname{Hom}(M^d_z,M^{d'}_z)$. Stacking with the joined label resolved into simples is matrix product. The bent adjoint is the matrix adjoint. Explicit matrix units and central projections are the free endpoint intertwiners. On a ring a block acts as zero exactly when its puncture space vanishes. On Fibonacci a free $1\to\tau$ endpoint kills the disk block, and the pinned junction of L1 is not a tube. | Unitary fusion category, A1 conventions, finite rings. Items 4 to 6 checked only by their writer. $D_L=\tau_{1_\tau}$ relies on L1's verification. No local seam bonds, boundaries, survival or limits. | L3, A1, L1 (item 6 only), ENO Lemma 8.3 and Prop. 8.12 | proposed | [study](tube-product.md), [checks](reviews/tube-product.md) |
+For the current status of L6 see the [claim register](../README.md).
 
 ## Independent review by GPT-6.3 Astra, 15 December 2026
 

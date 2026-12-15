@@ -20,9 +20,7 @@
 
 There are no numerics for Lemma 1, Theorem A, the weights or Corollaries 1–3. The tests cover finite-$n$ algebra for $q=4$ twists without categorical data. No source check of standard facts.
 
-## Suggested register row
-
-| W60 | Between two positive heat collars, $n^{1/q^2}$ times the fixed cluster probe converges in operator norm on the whole ring, and in trace norm, to the Hilbert–Schmidt operator of W56. The discarded heat is $O_t(n^{-2})$ in trace norm. Matrix elements obey $C\exp(C\sqrt{1+E}\log(2+E))$ uniformly up to $E\le n/8$. | Even $q\ge4$, $4q\mid n$, W51 or W51′, fixed positive coupling, angle zero, sites $0,\ldots,q-1$. No unheated, real-time, locality or doubling statement. $c_l$ and $C_*$ are not explicit. | W30, W37, W40, W51, W51′, W52, W56 | proposed | [study](cluster-heat.md), [check](reviews/cluster-heat.md) |
+For the current status of W60 see the [claim register](../README.md).
 
 ## Independent review by GPT-6.3 Astra, 15 December 2026
 

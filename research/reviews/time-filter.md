@@ -38,9 +38,7 @@ Compute the spectral measure of $E_{\pm1}\Omega$ in $H$ on the Fibonacci and hal
 
 `python3 -B -m unittest tests.test_time_filter` runs three diagnostics on a Temperley–Lieb ring at $d=2$, $L=8$ strands (Heisenberg representation): the continuity equation, the divergence form with exact sum after truncation and monotone decay of the truncation error in $\ell$, and the compressed moment bound of part 2 for $K=1$ and $K=3$. All pass. They are sanity checks of signs and conventions and do not test Lemma 4.
 
-## Suggested register row
-
-| R22 | Averaging the bond density over microscopic time with a real compactly supported kernel of width $L^\beta$, $0<\beta<1$, written as a divergence of Lieb–Robinson-truncated currents, gives a local density of range $O(L^\beta)$ with exactly the Hamiltonian sum. With $K>2/(1-\beta)$ vanishing moments, compressed modes on fixed windows match the raw ones in norm, leakage above scaled energy $L^{1-\beta+\delta}$ is superpolynomially small, and the R21 tail is suppressed. The smoothed vacuum moment vanishes only if the energy-weighted weight of $E_{\pm1}\Omega$ vanishes on scaled windows up to $L^{1-\beta}$, and does vanish if this holds up to $L^{1-\beta+\delta}$ given the low-window target. | Arc locality and a finite-range density only. The low-window target (W0) is assumed, not proved. R1 does not apply as stated, because the range grows. No mode convergence or CFT claim. | R1, R17, R21 | proposed | [study](time-filter.md), [writer's check](reviews/time-filter.md) |
+For the current status of R22 see the [claim register](../README.md).
 
 ## Independent review by GPT-6.3 Astra, 15 December 2026
 

@@ -90,7 +90,9 @@ class RegisterTest(unittest.TestCase):
                                              for link in links if "PLAN.md" in link])
 
     def test_local_links_resolve(self):
-        for doc in (REGISTER, ROOT / "README.md", ROOT / "PLAN.md", ROOT / "AGENTS.md"):
+        docs = [REGISTER, ROOT / "README.md", ROOT / "PLAN.md", ROOT / "AGENTS.md"]
+        docs.extend((REGISTER.parent / "reviews").glob("*.md"))
+        for doc in docs:
             for target in LINK.findall(doc.read_text()):
                 if re.match(r"[a-z]+:", target):
                     continue

@@ -26,9 +26,7 @@
 - T5 §2's insertion position for the fusion word against the slot order was taken from the reviewed T5 and was not re-derived.
 - No net, local generators or limit of charged sectors.
 
-## Proposed register row
-
-| T12 | For the T8 chain with $f=mR$ slots, the T4′ three-slot fusion cost and the T2 filter, the positive-time heat converges in trace norm on labels to $e^{-tD}$ on the NS joint kernel $\mathcal K\otimes\mathcal K$ of the imposed currents. The ground state is unique. The T5 doubling with $f$ slots gives the GNS representation, support of the heat, real-time dynamics and rotations. Half-$E_8$, with $f=21$ and $(3;1,3,3)$, is included, with periodic constant $c_*=7/12$. | $d_b>\sqrt2$ (or four slots at equality), $m$ or $R$ odd, $4\mid n$, filled cells in adjacent pairs, and a central lift with central vacancy for the embeddings. The kernel is not identified, and there is no net or local generator. The constants $c_{\rm loc}$ and $C_*$ are not evaluated. The first level $2$ with multiplicity $s(s-1)$ is conditional on T10.1. | T2, T4, T4′, T5, T8, T10, W18, W28, W28′, W30, W37, H10 | proposed | [study](branching-limit.md), [check](reviews/branching-limit.md) |
+For the current status of T12 see the [claim register](../README.md).
 
 ## Independent review by GPT-6.3 Astra, 15 December 2026
 

@@ -20,9 +20,7 @@
 
 Nothing numerical was used as evidence. No VOA existence is claimed.
 
-## Suggested register row
-
-| HJ2 | (a) In a real NS Majorana kernel with compact quadratic constraints $\mathfrak h$ (possibly $0$) and invariants under a compact $G$ commuting with $\mathfrak h$, weight one is the skew commutant of $\langle G,\exp\mathfrak h\rangle$ orthogonal to $\mathfrak z(\mathfrak h)$. Its derived algebra is that of the commutant. (b) If this is $\mathfrak{sl}_2^{\oplus2}$, with any abelian part, there is no $(1,7)$ at grade two. With odd levels $a+b\le2E$. (c) An extension of $L_3\otimes L_{13}\otimes C$ with $\mathrm{FPdim}\operatorname{Rep}C=(5+\sqrt5)^2$ containing $(1,7)\otimes M$ cannot have $\operatorname{Rep}\simeq Z(\mathcal H_3)$, since the required $\mathrm{FPdim}A\approx7.18$ is less than the single summand ($\ge7.74$, and $20.26$ for $M=(2,2)$). | (a,b) Unextended kernel, inherited grading, quadratic constraints only. (c) Conformal extension, HKL hypotheses, DMNO Cor. 3.32. Quantum-dimension data are hypotheses. Other embeddings are not covered. No statement about existence of the Haagerup net. | HJ1, T1 | proposed | [study](haagerup-majorana.md), [writer's check](reviews/haagerup-majorana.md) |
+For the current status of HJ2 see the [claim register](../README.md).
 
 ## Independent review by GPT-6.3 Astra, 15 December 2026
 
