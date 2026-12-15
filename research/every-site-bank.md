@@ -81,3 +81,5 @@ The W36 net is recovered on this physical space by the same time evolution and t
 ## 5. Diagnostics
 
 The [orbital reference](../scripts/every_site_bank.py) gives a small example from $13$ to $27$ sites. The sea has six occupied modes at the start and twelve at the end. Three new pairs give phase $(-i)^3=i$ on each band. The [checks](../tests/test_every_site_bank.py) compare individual steps with the grouped transport, check the columns and phases in all four residues, and sample the determinant winding. This uses dense orbital matrices in floating point. The small example illustrates the exact orbital formula. It gives no size threshold for the local circuit or the spectral theorem.
+
+The [block check](../tests/test_dimer_fusion.py) uses the two-dimensional irreducibles of $S_3$ and $Q_8$. With three occupied labels following the pending slots, it tests the last step on all 216 input columns. The gate fills two slots on the empty branch and leaves every other pending configuration unchanged. Filling only old slots instead produces a collision. This checks a finite block for each cup sign.

@@ -1,4 +1,4 @@
-"""Finite numerical diagnostics for W20, W27, W28, W28', W31 and W38.
+"""Finite numerical diagnostics for W20, W27, W28, W28', W31, W38 and W48.
 
 B is a two-dimensional irreducible representation of a finite group, realised by
 explicit matrices: the real standard representation of S3 (Frobenius-Schur +1) and
@@ -211,6 +211,45 @@ class W20BlockInsertion(unittest.TestCase):
                 norm = np.linalg.norm(eta(name, 8) + s * zeta(name, 8))
                 error = fine[:, 0] + s * fine[:, 1] - eta(name, 12) - s * zeta(name, 12)
                 self.assertLessEqual(np.linalg.norm(error) / norm, 4 * d ** -k)
+
+    def test_w48_last_slot_swap_on_all_pending_configurations(self):
+        # Three pending Y sites followed by three occupied B sites. The new
+        # site is prepended. Trit 0 is vacant, trits 1 and 2 are the B basis.
+        dim = 3**3 * 2**3
+        vacancy = np.eye(3 * dim, dim)
+        empty = vacancy[:, :8]
+        for name in NAMES:
+            word = self.block_map(name, 3, 1, 1)[0]
+            for g in group(name):
+                np.testing.assert_allclose(kr(*([g] * 5)) @ word,
+                                           word @ kr(g, g, g), atol=TOL)
+
+            def insert(first, second):
+                # Put the five output labels in ordered occupied slots.
+                target = np.zeros_like(empty, dtype=complex)
+                tensor = target.reshape(3, 3, 3, 3, 8, 8)
+                for a, b in itertools.product(range(2), repeat=2):
+                    trits = [0] * 4
+                    trits[first], trits[second] = a + 1, b + 1
+                    tensor[tuple(trits)] = word.reshape(2, 2, 8, 8)[a, b]
+                return target
+
+            target = insert(0, 1)
+            # W48 Lemma 2 in low-rank form, U = 1 - (vp-t)(vp-t)*.
+            difference = empty - target
+
+            def gate(vectors):
+                return vectors - difference @ (difference.conj().T @ vectors)
+
+            image = gate(vacancy)
+            np.testing.assert_allclose(image[:, :8], target, atol=TOL)
+            np.testing.assert_allclose(image[:, 8:], vacancy[:, 8:], atol=TOL)
+            np.testing.assert_allclose(image.conj().T @ image, np.eye(dim), atol=TOL)
+            np.testing.assert_allclose(gate(image), vacancy, atol=TOL)
+            # Filling only old slots would collide with the unchanged branch.
+            wrong = insert(1, 2)
+            self.assertAlmostEqual(np.linalg.norm(vacancy[:, 8:].T @ wrong),
+                                   math.sqrt(8), places=11)
 
 
 @unittest.skipIf(np is None, "NumPy not installed")
