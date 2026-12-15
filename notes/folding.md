@@ -74,7 +74,13 @@ with weights $(1,4,6,4,1)/8$. For any $W$ with $W(-1)=0$ the current comes from 
 $$Q(t)=t^{-1}(1+t)^3/8,$$
 $$R(t)=t^{-1}(1+t)^2/8 .$$
 
-This is the shortest filter that removes the staggered obstruction at order two. Its five terms sum to the same Hamiltonian after translating by cells. The [five-tap criterion](../research/five-tap.md) transfers the wave equation as a statement about matrix elements and the positive strip estimates from the fine chain. The low-frequency estimate on that chain and the physical scaling vacuum remain open.
+This is the shortest filter that removes the staggered obstruction at order two. Its five terms sum to the same Hamiltonian after translating by cells. The [five-tap criterion](../research/five-tap.md) transfers the wave equation as a statement about matrix elements and the positive strip estimates from the fine chain, conditional on their validity there.
+
+## What the smooth mode contributes
+
+On the antiferromagnetic Fibonacci chain and the negative half-$E_8$ cup chain a [local inequality](../research/flux-obstruction.md) gives a second obstruction. Even the smooth part of the first energy mode gives a vacuum moment bounded away from zero. The [certificate](../scripts/flux_certificate.py) uses eleven or ten strands, respectively. If the moment remains bounded, a positive part comes from states whose energies above the ground stay above a fixed threshold in microscopic units.
+
+Thus extending the spatial filter cannot give the required raw vacuum bracket. It remains meaningful to test a different density or to restrict intermediate energies in a product. Such a restriction changes what has to be proved about locality.
 
 These binomial filters weight local energy terms. The [four-tap wavelet](wavelets.html) acts on particle positions and builds a refinement. They serve different purposes.
 

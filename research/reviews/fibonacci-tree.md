@@ -4,11 +4,11 @@
 
 ## Verdict
 
-**F1 is accepted** for the homogeneous product isometries $v^{otimes L}$ from $	au$ to $	au^k$, with $k=2,3$ and sufficiently large even $L$. Both the extensive compression loss and the exponential bound on squared vacuum overlap are uniform in $v$, including complex ternary tensors and choices that vary with $L$. I found no gap in either estimate. The two qualifications below concern the closed-path comparison and the labels used in the literature.
+**F1 is accepted** for the homogeneous product isometries $v^{\otimes L}$ from $\tau$ to $\tau^k$, with $k=2,3$ and sufficiently large even $L$. Both the extensive compression loss and the exponential bound on squared vacuum overlap are uniform in $v$, including complex ternary tensors and choices that vary with $L$. I found no gap in either estimate. The two qualifications below concern the closed-path comparison and the labels used in the literature.
 
 ## Compression and the unital embedding
 
-The dimensions of the two spaces of tensors are one and two by fusion. In the ternary case the Gram matrix of $l,h$ has diagonal entries $1$ and off-diagonal entries $r$. Its eigenvalues $1pm r$ are positive. Thus $al+bh$ exhausts the tensors over $mathbb C$, and its norm is one exactly when $T+2r\operatorname{Re}(\bar a b)=1$. The sum of the internal expectations is $(1+r^2)T+4r\operatorname{Re}(\bar a b)=2-rT$.
+The dimensions of the two spaces of tensors are one and two by fusion. In the ternary case the Gram matrix of $l,h$ has diagonal entries $1$ and off-diagonal entries $r$. Its eigenvalues $1\pm r$ are positive. Thus $al+bh$ exhausts the tensors over $\mathbb C$, and its norm is one exactly when $T+2r\operatorname{Re}(\bar a b)=1$. The sum of the internal expectations is $(1+r^2)T+4r\operatorname{Re}(\bar a b)=2-rT$.
 
 For a test $C\in\operatorname{End}(\tau X)$ on the last leg and an auxiliary object $X$, the $ll$ contraction gives $C$. Pulling $l$ or $l^*$ across the test gives $rC$ in each mixed contraction. The $hh$ contraction gives $1_\tau\otimes\operatorname{tr}_{\tau}^{\rm norm}(C)$, with the normalized left partial trace. The coefficients therefore combine to $1-|b|^2$ on the identity map and $|b|^2$ on the normalized partial-trace map. Interchanging $a,b$ gives the first-leg version. Applied to the two legs of the crossing projection, both partial traces with the trivial leg restored give $r^2 1$. This proves the claimed crossing formula with its signed $\lambda$. In the binary case the squared overlap in total unit is $r$ from the boundary cup, and taking the trace of the two exterior legs gives categorical trace one for the full compression. The eigenvalue on total $\tau$ is consequently $(1-r)/d=r^3$.
 

@@ -73,7 +73,7 @@ The three-width residual is equivalent to the resolvent residual $\|(1+D)^{-1}Y\
 
 ## What to do next
 
-The annulus does not construct criticality. It supplies measurements that can fail. I judge the bounded, spin-resolved two-width survival test of the G8 fields a high-value next test. I would run it in parallel with [R20](../research/local-tests.md) and with state consistency across scales. R20 checks the two vacuum targets of the stress tensor, A7 and A8 check the vacua across scales, and the annulus is the one that probes fields.
+The annulus supplies measurements that can fail. I would run the bounded, spin-resolved two-width survival test of the G8 fields in parallel with state consistency across scales. [R21](../research/flux-obstruction.md) obstructs a raw stress moment of the negative half-$E_8$ chain. The positive-time annulus test of a field outside the bond algebra remains available.
 
 The explicit measurement is as follows.
 

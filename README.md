@@ -4,7 +4,7 @@ We seek a uniform way to turn categorical data into local lattice models with a 
 
 For a noninvertible simple self-dual particle in a unitary fusion category, hopping plus a test for neutral pairs gives a [two-band conformal limit](notes/paired-chain.html) at $c=1$ per chirality. Selecting [larger neutral clusters](research/cluster-net.md) can change the primary weights at the same central charge. Recovering the input category as the sector theory remains open.
 
-Read the [overview](notes/overview.html) offline ([editable source](notes/overview.md)) and the [research register](research/README.md) of claims, scopes and dependencies.
+Start with the [programme assessment](notes/programme.html) for the main results, gaps and next tests. The [overview](notes/overview.html) explains the construction ([editable source](notes/overview.md)). The [research register](research/README.md) records claims, scopes and dependencies.
 
 The running example is [half-$E_8$](research/half-e8.md). [One species and a vacancy](research/generator.md) generate all four charges in three cells. Its [quantum double](research/half-e8-lifts.md) supplies crossings. The [two-edge Hamiltonian](research/two-edges.md) gives a concrete test of the programme.
 
@@ -13,13 +13,13 @@ The running example is [half-$E_8$](research/half-e8.md). [One species and a vac
 - [A hopping chain that reads its fusion state](notes/paired-chain.html) follows the paired vacuum through the wavelet and extracts conformal weights from a two-site measurement.
 - [From a fork to a local observable](notes/construction.html) gives the general finite-ring construction, its hypotheses and the ground-state bound.
 - [What the energy bonds miss](notes/disk.html) shows why the ground state on $E_8$ agrees with that on $A_{29}$ on all bond words, and constructs a three-cell observable outside their reach.
-- [Why three taps fail](notes/folding.html) explains why an exactly conserved current can still give the wrong vacuum brackets, and how the five-tap candidate emerges.
+- [Why three taps fail](notes/folding.html) distinguishes the staggered and smooth contributions to the vacuum brackets. The [integer certificate](scripts/flux_certificate.py) tests the latter on the golden and half-$E_8$ chains.
 - [Two anyons, four taps](notes/wavelets.html) is an interactive plate showing interference and the double braiding of two half-$E_8$ particles. Its wavelet acts on positions.
 - [Why the central term is cubic](notes/cubic.html) gives the finite-difference proof and a four-site test.
 - [What an annulus can test](notes/annulus.html) says what rotation and heat on a punctured ring certify, and what they cannot.
 - [Can a larger wavelet carry the vacuum?](notes/banks.html) reads the banks of any ratio, pair creation and the faithful vacuum that defeats banks of bounded spread with empty details.
 
-All ten companion notes work offline. The reference routines in [scripts/anyon_bank.py](scripts/anyon_bank.py) check the ordered-position part of W9 to W12 and W16 in floating point. They carry no categorical data and do not implement W15. The [hopping calculations](scripts/fermi_bank.py) compare two ways to refine the occupied orbitals. These are finite checks.
+The assessment, overview and ten companion notes work offline. The reference routines in [scripts/anyon_bank.py](scripts/anyon_bank.py) check the ordered-position part of W9 to W12 and W16 in floating point. They carry no categorical data and do not implement W15. The [hopping calculations](scripts/fermi_bank.py) compare two ways to refine the occupied orbitals. These are finite checks.
 
 ## Try the golden-chain comparison
 
@@ -52,6 +52,7 @@ do not carry over to new work.
 
 ```
 python3 notes/render.py                    # needs fmd installed, rewrites notes/overview.html
+python3 notes/render.py notes/programme.md notes/programme.html
 python3 notes/render.py notes/cubic.md notes/cubic.html
 python3 notes/render.py notes/folding.md notes/folding.html
 python3 notes/render.py notes/disk.md notes/disk.html
@@ -61,5 +62,6 @@ python3 notes/render.py notes/banks.md notes/banks.html
 python3 notes/render.py notes/fine-graining.md notes/fine-graining.html
 python3 notes/render.py notes/paired-chain.md notes/paired-chain.html
 python3 notes/render.py notes/tricritical.md notes/tricritical.html
+python3 -B -m scripts.flux_certificate
 python3 -B -m unittest discover -s tests
 ```

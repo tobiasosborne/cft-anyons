@@ -6,7 +6,7 @@ How much information about anyons suffices to construct a conformal field theory
 
 By *canonical* we mean a particularly simple ultraviolet realisation, one whose ingredients earn their place in the proof. Unique recovery can fail. The Leech lattice and moonshine chiral algebras share $c=24$ and a trivial representation category, yet they are inequivalent ([Möller and Rayhaun](https://arxiv.org/pdf/2408.07117#page=37), after Theorem 4.8). Our [research register](../research/README.md) records the hypotheses and reviews of the results below.
 
-Three constructions separate the roles of the category, the Hamiltonian and the wavelet. A [uniform pairing rule](paired-chain.html) for noninvertible simple self-dual particles gives the same conformal theory throughout its class. Choosing [larger neutral clusters](../research/cluster-net.md) can change the primary weights. On [Fibonacci rings](tricritical.html) a different Hamiltonian gives the tricritical Virasoro vacuum product. The examples identify the local algebras on the finite-energy space. Recovering a prescribed sector category remains open.
+Three constructions separate the roles of the category, the Hamiltonian and the wavelet. A [uniform pairing rule](paired-chain.html) for noninvertible simple self-dual particles gives the same conformal theory throughout its class. Choosing [larger neutral clusters](../research/cluster-net.md) can change the primary weights. On [Fibonacci rings](tricritical.html) a different Hamiltonian gives the tricritical Virasoro vacuum product. The examples identify the local algebras on the finite-energy space. Recovering a prescribed sector category remains open. The [programme assessment](programme.html) sets out the most promising next tests.
 
 ## One species and a vacancy
 
@@ -90,7 +90,7 @@ A conformal vacuum with equal chiral charges needs $F_1\to0$ and $F_2\to2c$. Thu
 
 For a fixed finite filter of fine bond terms, the nonzero vacuum targets and bounds through two commutators in this ground state force a [fourth-order zero](../research/moments.md) at the alternating frequency. The shortest weights are
 $$\frac18(1,4,6,4,1).$$
-They give back the same $S$ when summed over cells. They weight the energy density, while the four-tap wavelet moves particles. Suppressing this high-frequency term leaves the low-frequency estimates open.
+They give back the same $S$ when summed over cells. They weight the energy density, while the four-tap wavelet moves particles. The [smooth branch](../research/flux-obstruction.md) still gives a strictly positive first vacuum moment on the negative Fibonacci and half-$E_8$ chains. Increasing the order of the staggered zero cannot fix this.
 
 ## What the bonds miss
 
@@ -159,7 +159,7 @@ For half-$E_8$ this improves the threshold to seven cells and covers all eleven 
 - [Fendley](https://arxiv.org/abs/2008.02292) constrains weights by a conserved current. Could discrete holomorphicity constrain a lattice stress tensor?
 - Where interfaces carry a probability law, do a domain Markov property and martingale observables identify an [SLE limit](https://arxiv.org/abs/1312.0533)?
 
-## The open test for the cup chain
+## What survives the stress test
 
 For the five-tap energy, [local conservation](../research/filter.md) fixes current modes $P_k$ and flux modes $R_k$. Scale each sum by $N/(2\pi)$ on a ring of $N$ cells and put
 $$\gamma_N(k)=-i\frac{N}{2\pi}(e^{2\pi i k/N}-1).$$
@@ -170,7 +170,7 @@ hold exactly. For fixed $k\ne0$, $\gamma_N(k)\to k$. The energy wave equation th
 
 The [five-tap criterion](../research/five-tap.md) proves that the wave equation in this form is equivalent to the corresponding equation before grouping the edges. The positive strip estimates transfer with a fixed adjustment to the energy offsets.
 
-There is a shorter preliminary test. Both vacuum targets can be checked using [three local expectations](../research/local-tests.md) on at most three consecutive fine bonds. We still need the physical vacuum, the strip and locality estimates, and a way to recover the other fields and sectors. At $c=8$, for instance, the proposed target has weight-one currents and the Virasoro vacuum module has none.
+Both vacuum targets reduce to [three local expectations](../research/local-tests.md). For the two negative cup chains above, [R21](../research/flux-obstruction.md) rules out the first target for the unprojected linear bond modes. It also rules out the second commutator bound on the true vacuum. The exact conservation law still holds. An energy projection between operators or a changed local density would need its own product and locality estimates.
 
 ## What an annulus can test
 
