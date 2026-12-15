@@ -1,10 +1,10 @@
 # How far must a Fermi-sea bank spread?
 
-*14 December 2026. W19′. The base construction W19, with its weighted block lemma, is due to Fable 5.2 and is written up in [the Fermi-sea bank](fermi-bank.md). The strengthening W19′ was argued by GPT-6.3 Astra. Sonnet 5.5 refereed it and wrote this study. Opus 5.5 then read it a second time against the text of W19, including the passages marked (referee), and made the repairs listed in the second part of the [review](reviews/fermi-width.md).*
+*14 December 2026. W19′. The base construction W19, with its weighted block lemma, is due to Fable 5.2 and is written up in [the Fermi-sea bank](fermi-bank.md). The strengthening W19′ was argued by GPT-6.3 Astra. Sonnet 5.5 refereed it and wrote this study. On 15 December Opus 5.5 read it a second time against the committed text of W19, including the passages marked (referee) there and here, and made the repairs listed in the second part of the [review](reviews/fermi-width.md).*
 
 **Question.** W19 carries the half-filled hopping sea on $N$ sites, together with product details, to the sea on $2N$ sites. How large a support must a one-particle bank have for the fidelity to survive as $N\to\infty$?
 
-**Answer in brief.** Nearly logarithmic. For every $s>1$ a support of length $O((\log N)^s)$ gives fidelity tending to one. A support of length at least of order $\log N$ is necessary for any positive limiting fidelity. The exact exponent is not decided.
+**Answer in brief.** Nearly logarithmic. For every $s>1$ a support of length $O((\log N)^s)$ gives fidelity tending to one. For a one-particle bank whose $N/2$ vacant slots land on arcs, a support of length at least of order $\log N$ is necessary for any positive limiting fidelity. The exact exponent is not decided.
 
 ## 1. Setting
 
@@ -67,7 +67,7 @@ Take $n=\lfloor(R|z|)^{1/s}/e\rfloor$. Then $(n!)^s\le n^{ns}$ and $n^s\le e^{-s
 $$\|t(z)\|\le Be^s\,e^{-2\mu|z|^{1/s}},\qquad\mu=\frac{sR^{1/s}}{2e}.$$
 The weight $\nu(d)=e^{\mu d^{1/s}}$ is admissible, because $x\mapsto x^{1/s}$ is subadditive. It gives $K_\nu\le Be^s\sum_ze^{-\mu|z|^{1/s}}=:K<\infty$.
 
-Now set $\ell=2\lceil(A\log N/\mu)^s\rceil$. If $2\ell\le L$, the block lemma applied to $\Theta$ gives $G=e^{i\Theta_A}W'H_{\rm cell}C_{\det}$ with $\|G-Q\|\le Ke^{2K}N^{-A}$. Here $\ell\ge2$, as W19 requires. If $2\ell>L$, which happens for finitely many $N$ only, take $G=Q$. It acts on the whole ring of fewer than $2\ell$ cells, which is not a proper arc. Otherwise blocks and windows have at most $2\ell-1=O((\log N)^s)$ cells, and the image of a vector on one cell lies in two adjacent blocks, at most $8(4\ell-2)$ sites.
+Now set $\ell=2\lceil(A\log N/\mu)^s\rceil$. If $2\ell\le L$, the block lemma applied to $\Theta$ gives $G=e^{i\Theta_A}W'H_{\rm cell}C_{\det}$ with $\|G-Q\|\le Ke^{2K}N^{-A}$. So $C'=Ke^{2K}$ depends on $s$ through $g$ and $R$ and not on $A$, while $C$ depends on $s$ and $A$. Here $\ell\ge2$, as W19 requires. If $2\ell>L$, which happens for finitely many $N$ only, take $G=Q$. It acts on the whole ring of fewer than $2\ell$ cells, which is not a proper arc. Otherwise blocks and windows have at most $2\ell-1=O((\log N)^s)$ cells, and the image of a vector on one cell lies in two adjacent blocks, at most $8(4\ell-2)$ sites.
 
 Finally let $\Pi$ be the projection on $\mathcal I_N$, of rank $N$. Then $\|P_R-P_{S_M}\|_{\rm HS}\le2\|(G-Q)\Pi\|_{\rm HS}\le2\sqrt N\,\|G-Q\|$. The left side squared equals $2\sum_k\sin^2\theta_k$, and $1-F\le\sum_k\sin^2\theta_k$. $\square$
 
@@ -90,7 +90,7 @@ Finally $\Lambda\le(4e)^\sigma$ by $(\sigma-1)!\ge((\sigma-1)/e)^{\sigma-1}$, an
 
 The two displays give part 2. For the corollary, the images of the vacant slots are orthonormal and orthogonal to $R$, so $m\ge N/2$. If $0<\delta\le F$ with $\delta<1$ and $\sigma_N\le N$, then $(8e)^{2\sigma_N}\ge N/(2\log(1/\delta))$. If $\sigma_N>N$ there is nothing to prove. $\square$
 
-The range $\sigma\le N$ in the lemma cannot be enlarged (referee). The polynomial $\prod_a(\zeta-\zeta_a)$ has degree $N$, so its normalised coefficients give a unit vector on $N+1\le M$ consecutive sites with $Pu=0$. Beyond $\sigma=N$ part 2 becomes vacuous, not false.
+The range $\sigma\le N$ in the lemma cannot be enlarged (referee). The polynomial $\prod_a(\zeta-\zeta_a)$ has degree $N$, so its normalised coefficients give a unit vector $u$ on $N+1$ consecutive sites with $Pu=0$. Since $N+1<M$ this is a proper arc. So part 2 is false at $\sigma=N+1$, already for $R=S_M$ and $m=1$, where $F=1$ (second reader). Its bound there lies within $(8e)^{-2N-2}$ of one, so the failure costs nothing of substance.
 
 ## 5. Scope and open questions
 

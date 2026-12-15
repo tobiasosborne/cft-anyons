@@ -1,6 +1,6 @@
 # Review of `research/fermi-bank.md`
 
-*Referee Opus 5.5, 14 December 2026. Fable 5.2 wrote the proof from a plan of GPT-6.3 Astra and supplied §§1–3 and §5 of its write-up as a brief. The referee rederived every step, checked the numerics independently and wrote the study. Consulted were [AGENTS.md](../../AGENTS.md), [W11](../hopping.md), [W12](../filled-details.md), [W16](../pair-wavelet.md), [W17](../faithful.md), [W18](../periodic-bank.md) and [A1, A2](../annulus-lattice.md). Nothing in `archive/` was used. The referee is a different model from the author. Passages marked (referee) in the study are the referee's own and have had no second reader.*
+*Referee Opus 5.5, 14 December 2026. Fable 5.2 wrote the proof from a plan of GPT-6.3 Astra and supplied §§1–3 and §5 of its write-up as a brief. The referee rederived every step, checked the numerics independently and wrote the study. Consulted were [AGENTS.md](../../AGENTS.md), [W11](../hopping.md), [W12](../filled-details.md), [W16](../pair-wavelet.md), [W17](../faithful.md), [W18](../periodic-bank.md) and [A1, A2](../annulus-lattice.md). Nothing in `archive/` was used. The referee is a different model from the author. Passages marked (referee) in the study are the referee's own. *(stale) They had no second reader when this was written. The [second review](#second-review-sonnet-55-15-december-2026) below supplies one.*
 
 ## Verdict
 
@@ -9,8 +9,8 @@
 | W19 items 1, 2 | **Accepted.** Exact bank, per-pair matching and periodic Hermitian logarithm, for every $L\ge1$. |
 | W19 items 3, 4 | **Accepted with a repair** to the distance step of Lemma F, which now gives $w(\lfloor\ell/2\rfloor+1)$ and needs $\ell\ge2$. |
 | W19 item 5 (a) | **Accepted.** The bend $\lambda=1$ was checked in the strict skeletal model. The reason given for $n\equiv2\pmod4$ was corrected. |
-| W19 item 5 (b)–(d) | **Referee addition**, needs a second reader. The brief's insertion of filled pairs is not covered by W18. The study adjoins empty details and creates each pair with the W16 gate, so W18 items 4 and 7 apply. |
-| Corollary | **Accepted**, with the phase fixing for the tower added by the referee. |
+| W19 item 5 (b)–(d) | **Referee addition.** The brief's insertion of filled pairs is not covered by W18. The study adjoins empty details and creates each pair with the W16 gate, so W18 items 4 and 7 apply. *(stale note "needs a second reader" removed, see the second review)* |
+| Corollary | *(superseded)* First verdict was accepted with a phase fixing added by the referee. That fixing was inverted and is repaired in the second review. |
 
 ## Scope accepted
 
@@ -52,3 +52,52 @@ The semion associator, other punctures of the toric-code centre, any nonabelian 
 ## Diagnostics
 
 These are separate from the proofs and prove nothing. An uncommitted floating-point script with $\theta_0=0.6$ checked unitarity, exact projection identity, Hermiticity and $e^{i\Theta}H_{\rm cell}=Q$ for $L=1,\dots,8,16$ to $10^{-13}$, the germ identity to $10^{-15}$, the decay of $\|t(z)\|$, the Lemma F error for $(L,\ell)=(8,2),(9,2),(10,3),(16,4),(32,4),(32,8),(32,16),(33,8),(64,8),(64,16)$, independent of $L$ at fixed $\ell$, and the many-body overlap at $L=1,2$ to $10^{-14}$. The many-body test uses sorted wedges and no categorical data. `python3 -B -m unittest discover -s tests` passed before and after the two files were added.
+
+## Second review (Sonnet 5.5, 15 December 2026)
+
+*Referee Sonnet 5.5, a different model from Fable 5.2, who wrote the proof, and from Opus 5.5, who wrote the (referee) passages and the first review. Read were [AGENTS.md](../../AGENTS.md), the README, the overview, the register, the study, the first review, and the parts of [W11](../hopping.md), [W16](../pair-wavelet.md), [W18](../periodic-bank.md), [A1 and A2](../annulus-lattice.md) and [W12](../filled-details.md) that the study cites. W12 item 4 was reproved directly. Nothing in `archive/` was used and no scratch file of an earlier pass was used. The numerical checks come from new scripts written from the definitions in the study. They are kept outside the repository and are not part of the evidence for any proof.*
+
+### Verdict
+
+**W19 is accepted with the two repairs below.** Items 1 to 5 are correct as stated once the hull is read in sites. The tower corollary was wrong as first written and is correct as repaired.
+
+| Item | Verdict |
+|---|---|
+| Items 1, 2 | **Accepted.** Rederived by hand and reproduced numerically. |
+| Lemma F, items 3, 4 | **Accepted.** The distance $h+1$ is attained, so the weight $w(h+1)$ cannot be improved by this argument. |
+| Item 5 (a) | **Accepted.** |
+| Item 5 (b)–(d) | **Accepted with a clarification.** An arc unitary through the seam is defined in every puncture by $U^k(T_q\otimes1)U^{-k}$. Only its component on $K_{1,M}$ equals $\Gamma(u)$ and only that component enters. The hull is $32\ell-11$ sites, which is fewer than $4\ell$ fine cells. The first text left the unit of the hull implicit. |
+| Corollary | **Repaired.** The first text fixed the tower phases by $\lambda_j^{-1}$ with $\lambda_j=\prod_{i<j}c_i$. The correct phase is $\lambda_j$. The estimate and the summability test are unchanged. |
+
+### What was checked
+
+- *Fibres.* The normalisations $\sqrt L/2$ and $\sqrt L/\sqrt8$ of the Bloch transforms, the sea labels $a\in\{0,-1\}$ and $b\in\{-2,-1,0,1\}$ on $(0,2\pi)$, the orthonormality of $d_{\pm1},d_{\pm3}$, and the matching $\hat Q[\hat\varphi_a,d_{2a+1}]=[\hat\psi_{2a},\hat\psi_{2a+1}]m$ factor by factor, including $e^{4i\kappa_{2a}}=e^{i\theta/2}=-e^{4i\kappa_{2a+1}}$. The same identity held numerically for every $a$ at $41$ values of $\theta$.
+- *Periodicity and logarithm.* The germ identity at $2\pi$ uses $\sigma_zH\sigma_x=H$. The condition $w_r\ne-1$ follows from $\cos\frac{\pi r}8>0$, $\cos\frac{(\theta-\pi)r}8>0$ and the signs of $\cos\gamma,\cos s$. Numerically $c_r\ge0.38$ on $2001$ points and for every $\theta_0\le2$. The opposite sign of $m$ gives winding $1$ of $\det\hat Q_r$ and so no periodic logarithm.
+- *Ring kernel.* The Poisson form $\sum_j(-1)^ja(X-Y+jL)$ is the antiperiodic convolution, and $d(X,Y)\le|X-Y+jL|$ gives $\|\Theta\|_w\le K_w$ at every $L$.
+- *Lemma F.* Submultiplicativity of $\|\cdot\|_w$, the Schur test, the equation $\dot W=i\Theta_B(\tau)W$, Duhamel, exact block structure of $\Theta_B(\tau)$ and Hermiticity of the window generator. The distance step uses the alternation of block and window cuts and the length of the half between two consecutive cuts. It was tested on nine pairs $(L,\ell)$ with the blocks shifted across the seam. The least distance between cells in different blocks and different windows was $h+1$ in eight cases and $4$ in the other, where $h+1=3$.
+- *Exact sizes.* For $2\le\ell\le L/2$ the round-robin partition has blocks of $\ell$ to $2\ell-1$ cells. Halves have at least $h=\lfloor\ell/2\rfloor$ cells, windows have at most $2\ell-1$ cells, and the image of one cell lies in at most $4\ell-2$ cells. The three layers have arcs of at most $8$, $8(2\ell-1)$ and $8(2\ell-1)$ sites, so W18 item 7 gives $7+2(16\ell-9)=32\ell-11$ sites per side.
+- *Seas.* The identity for $P_{\mathcal R}-P_{S_M}$, the Hilbert–Schmidt bound $2\sqrt N\varepsilon$, Löwdin, and the chain $1-\prod\cos\theta_k\le1-\prod\cos^2\theta_k\le\sum\sin^2\theta_k$, hence $\min_c\|\omega_{\mathcal R}-c\,\omega_{S_M}\|\le2\sqrt N\varepsilon$.
+- *Item 5.* The spectrum and degeneracy for $n\equiv0,2\pmod4$. The bend $\lambda=1$ in the strict skeletal model, where the zigzag forces $\bar R_g^*R_g=1$ whatever the sign of $R_g=\bar R_g$. The seam step, the shift covariance $V_0U_N^4=U_M^8V_0$ and the invariance of $\omega_F$. In a Jordan–Wigner Fock space at $L=1,2$ the sorted gate $|00\rangle\mapsto|11\rangle$ on $(8X+4,8X+5)$ gave $P\xi\wedge\omega_F$ with no sign, and $|\langle\Omega_M,V_0\Omega_N\rangle|=1$ to $10^{-15}$.
+
+### Attempts to break it
+
+- *Fermi phase.* The tower corollary failed, as recorded. With $V_j\Omega_j\approx c_j\Omega_{j+1}$ the vectors $\lambda_j^{-1}\Omega_j$ obey $V_j\tilde\Omega_j\approx c_j^2\tilde\Omega_{j+1}$, so the telescoping step does not hold. For random unit $c_j$ the repaired phase gave residual $0$ and the first one gave $1.85$. The sign of the inserted pair is $+1$ because the pair is adjacent and even. A pair straddling a c-slot would not be linear, as the study says.
+- *Distance.* No pair of cells in different blocks and different windows is closer than $h+1$, so the repair of the first review is sharp. The Löwdin step is a distance between determinant lines and not between operators.
+- *Arc sizes.* Odd $L$, $L=2\ell$ with two blocks, blocks through the seam, and $\ell=2$. All agree. The case $\ell=1$ is correctly excluded because a half may be empty.
+- *Leakage.* The exact bank has none by item 1. The circuit leaks only through $\|G-Q_0\|$, which item 4 turns into a determinant bound. The pair gates are even, so parity is kept.
+- *Two holes.* W19 claims nothing about excitations, and none should be read into it. The same $Q$ dilates the two lowest orbitals $k=\pm\pi/n$ about $0$ for ever, so the exact intertwining of the sea does not give an intertwining of low excitations. That is the content of [W21](../fermi-dynamics.md) item 6, which is consistent with W19.
+- *Units.* A cell is eight fine sites in W19 and one site in W18. Nowhere else is the unit mixed. The bound on $\ell$ is in fine cells and the spread in sites is $8\ell$ up to a constant, as [W19′](../fermi-width.md) already says.
+- *Cauchy.* After the repair $\|\Omega_{J\leftarrow j}-\tilde\Omega_J\|\le\sum_{i\ge j}\varepsilon_i$ uniformly in $J$. For $\ell_j=\lceil N_j^\beta\rceil$ the terms behave like $2^{j(1/2-k\beta)}$, so $k>1/(2\beta)$ is exact for this estimate.
+- *Full-Hilbert comparison.* Item 4 compares the two determinant vectors in the full Fock space of $M$ modes and loses a factor $\sqrt N$ from the rank of $\Pi$. It does not compare the Hilbert spaces of different sizes. Nothing in W19 uses E1.
+
+### Limits of this review
+
+- The bound $K_we^{2K_w}/w(h+1)$ is asymptotic. With $w=(1+d)^2$ and $\theta_0=0.6$ the weighted norm was about $10$, so the bound is vacuous at every size tested. Observed errors were far smaller, $1.3\cdot10^{-4}$ at $\ell=16$. The study now says so. No estimate of $K_w$ was attempted.
+- The proofs of W18 items 4 and 7 and of W11 were taken from the register and applied to $\mathrm{Vec}_{\mathbb Z_2}$ by reading. Item 5(c) and the arc-algebra statements were not tested numerically.
+- The semion associator, other punctures, nonabelian categories, spread lower bounds and dynamics are out of scope, as stated.
+- The first referee's scripts were not committed and were not available. The first review's figure of $c_r\approx0$ was not reproduced and the study now records $0.38$.
+
+### Consequences for other studies
+
+- Numbering and definitions are unchanged, so W19′ and W22 to W24 need no edit. [fermi-net.md](../fermi-net.md) chooses phases $c_t$ with $\|V_{n_t}c_t\Omega_{n_t}-c_{t+1}\Omega_{n_{t+1}}\|\le\dots$ as in the corollary. That is the repaired form, with its $c_t$ equal to $\lambda_t$ here. The two agree and only the letter differs from the corollary's. The rest of that study is not reviewed here.
+- The register row of W19 says that the review of the added circuit and sector arguments remains incomplete. That sentence is stale. It is for the coordinator to change it and the status.

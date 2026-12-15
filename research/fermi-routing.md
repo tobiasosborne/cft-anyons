@@ -98,9 +98,9 @@ $V_{\infty\leftarrow j}$ maps the stable words onto $\mathrm{span}\{e_\lambda:\l
 
 ## 5. Dependencies
 
-- [W19](fermi-bank.md), with [its review](reviews/fermi-bank.md). §1 notation, item 1 (fibres to ring), item 2 (uniform weighted bound), Lemma F, and item 5 (bend, sign of the filled pair and seam-arc lift). Items 1 to 7 above are one-body and Fock-space statements and do not use item 5(b). The reading of $J$ and $G$ as layers of arc algebras does, and that part of W19 is its referee's addition with no second reader.
+- [W19](fermi-bank.md), with [its review](reviews/fermi-bank.md). §1 notation, item 1 (fibres to ring), item 2 (uniform weighted bound), Lemma F, and item 5 (bend, sign of the filled pair and seam-arc lift). Items 1 to 7 above are one-body and Fock-space statements and do not use item 5(b). The reading of $J$ and $G$ as layers of arc algebras does, and the second review of W19 checks that step.
 - [W11](hopping.md) items 1 to 3 for the categorical ring and the seam twist.
-- [W21](fermi-dynamics.md), proposed, motivates the question and is not used.
+- [W21](fermi-dynamics.md) motivates the question and is not used.
 
 ## 6. Diagnostics
 
