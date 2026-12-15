@@ -19,7 +19,7 @@ The coordinator updates this table when results land. Keep one row per project. 
 | Stress | [R22](research/time-filter.md) preserves the Hamiltonian and removes the fixed-energy tail of [R21](research/flux-obstruction.md). [R23](research/growing-range.md) allows growing ranges under independent local affiliation. | Measure the intermediate spectral weight. Try to replace affiliation by weak commutation with local observables on lifts. |
 | Wavelets | [W58](research/seam-conditioning.md) forces growth for vacancy circuits. The [golden fit](research/golden-refinement.md) has increasing rescaled residuals. | Establish a positive upper bound in a solvable control, then try bands and endpoint states on the golden chain. |
 | Probe | [G8](research/construction.md) gives weight outside the bond orbit. It could all escape. | Find the half-$E_8$ probe's sector and use [A6](research/annulus-fields.md) to test bounded-energy survival. |
-| Haagerup | [HJ1](research/haagerup-current-test.md) excludes a number-preserving bilinear parent under its hypotheses. | Test pairing terms and the necessary weight-two $(1,7)$ multiplet before attempting a wavelet. |
+| Haagerup | [HJ2](research/haagerup-majorana.md) rules out pairing as a repair of [HJ1](research/haagerup-current-test.md) in the unextended Majorana kernel. The proposed small affine complement fails an independent dimension test. | Use the prime 13 in the dimension of the double to screen rational tensor complements before trying new fields. |
 
 ## Decisions across projects
 
