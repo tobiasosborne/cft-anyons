@@ -114,10 +114,14 @@ The positive element is $Q$, the occupied projection in the frame moved by $W$. 
 
 **Not excluded.** Banks with unrestricted, dense or nonlocal detail columns, where $Q$ is not local. Spread that grows with scale, including spread of order $\log\log N$. Maps normalised by a heat collar. Convergence of states on fixed observables, or in a different GNS representation. W17 bounds only the norm distance in $K_M$.
 
+## Later improvement
+
+[W57](seam-derivatives.md) uses Steps 1 to 3 to give a stronger lower bound of $\exp[-C_d k^2\log(k+1)]$ times the trace for $d>1$. It treats all $k$ strands together by differentiating the seam contributions, with no iteration of the eighth root. The explicit estimate here remains available with its stated constant.
+
 ## Open
 
 - A realistic constant. The eighth root per strand comes from the square in the pairing and two uses of Step 4 (b), and is probably an artefact. The numerics below suggest a floor of order $10^{-1}$ on two strands, not $10^{-146}$.
-- Whether the $\log\log N$ lower bound on the spread is anywhere near sharp.
+- The sharp spread needed for polynomial accuracy. W57 gives a lower bound of order $\sqrt{\log N/\log\log N}$.
 - Whether the determinant map of a matrix with blocks that wrap the seam is a circuit of arc unitaries. If it is, the Proposition applies to it.
 - The sectors $z\ne1$.
 - The positive sign $+L$.

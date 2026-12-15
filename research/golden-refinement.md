@@ -98,4 +98,4 @@ The eigensolver uses the first 24 levels counted with multiplicity, discards the
 
 ## 6. What is still needed
 
-For any schedule of boundedly many layers at fixed width with empty inserted details, [W17](faithful.md) precludes norm convergence of the vacuum images. The gate family here permits widths growing through additional layers. A finite fit does not prove a summable transport error, a bound on the rescaled Hamiltonian, or the Virasoro relations for the nearest-neighbour sum.
+For any schedule of boundedly many layers at fixed width with empty inserted details, [W17](faithful.md) precludes norm convergence of the vacuum images. For the gates of §3, [W57](seam-derivatives.md) now forces depth at least of order $\sqrt{\log L/\log\log L}$ if the infidelity is to decay as a power of $L$. A finite fit does not prove a summable transport error, a bound on the rescaled Hamiltonian, or the Virasoro relations for the nearest-neighbour sum.
