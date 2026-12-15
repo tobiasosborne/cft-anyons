@@ -128,7 +128,7 @@ The [bond modes](../research/dimer-stress.md) give two Virasoro actions with $c^
 
 The value $c=1$ above comes from a single complex hopping mode per chirality. At that same central charge, different neutral fusion tensors can give different primary weights. The space of neutral tensors on four copies of $x$ in half-$E_8$ has dimension three. The two planar pairings leave one [orthogonal line](../research/cluster-gap.md#5-the-four-particle-line-of-half-e_8). In Fibonacci the two pairings exhaust the space.
 
-Choose the line when available and the ordinary cup in the Fibonacci example. On half-$E_8$ a [seven-site interaction](../research/cluster-range.md) selects the four possible alignments of the quartet. The [first scalar dimension](../research/cluster-net.md) is $1/16$, compared with $1/4$ for pairs. A [fixed local observable](../research/cluster-probe.md) sees the factor $2^{-1/16}$ across a doubling. Matching a [pair creation rate](../research/ascending.md) alone can still give vanishing overlap. A separate [finite-group example](../research/symmetry-hopping.md) distinguishes primary multiplicities even when the fusion coefficients agree.
+Choose the line when available and the ordinary cup in the Fibonacci example. On half-$E_8$ a [seven-site interaction](../research/cluster-range.md) selects the four possible alignments of the quartet. The [first scalar dimension](../research/cluster-net.md) is $1/16$, compared with $1/4$ for pairs. A [fixed local observable](../research/cluster-probe.md) sees the factor $2^{-1/16}$ across a doubling. With [positive heat on both sides](../research/cluster-heat.md), this scaling holds in trace norm. Matching a [pair creation rate](../research/ascending.md) alone can still give vanishing overlap. A separate [finite-group example](../research/symmetry-hopping.md) distinguishes primary multiplicities even when the fusion coefficients agree.
 
 In the finite-group model we can follow a [charged puncture](../research/equivariant-charges.md) too. Lift an odd charge with the central involution as its flux. This cancels the extra fermionic sign and gives every charge the same antiperiodic hopping problem. [Local packets](../research/charge-packets.md) give bounded lattice fields whose products and adjoints converge strongly. Their continuum charges fuse by the group tensor product, with a minus sign when two odd charges are exchanged. This recovers a symmetric family of charges. Completeness and the other fluxes are separate questions.
 
@@ -144,9 +144,11 @@ The [reading note](tricritical.html) explains the construction and compares it w
 
 The [branching conjecture](../research/branching-coset.md) uses the vacuum multiplicity at four strands as the number of rows. The last fusion step groups the columns. Each group contributes a row current whose level is the number of columns in that group. Remove their common diagonal current. Fibonacci gives two rows and groups of sizes one and two, reproducing the tricritical example.
 
-For half-$E_8$, the paths ending in $x$ give three rows and groups of sizes one, three and three. This predicts a diagonal $SU(3)$ coset at $c=22/5$ and three chiral states at weight two. Testing the extra states is a first check on the conjecture. This would be a third model, distinct from both the Pasquier chain and the realisation of the double.
+For half-$E_8$, the paths ending in $x$ give three rows and groups of sizes one, three and three. This predicts a diagonal $SU(3)$ coset at $c=22/5$ and three chiral states at weight two. [Counting the states](../research/branching-kernel.md) gives exactly three. The [21-slot Hamiltonian](../research/branching-limit.md) has a trace-norm heat limit on the joint current kernel. Its first positive level has energy two and multiplicity six, counting both chiralities. Identifying the entire kernel and its interval algebras with the proposed coset remains open. This chain is distinct from the Pasquier chain and the central-charge-eight benchmark.
 
 For the Haagerup double at $c=8$, a [weight-two test](../research/haagerup-current-test.md) rules out a direct reuse of the unextended fermion current kernel with total number gauged, assuming the proposed low-weight spectrum. A lattice construction would need a way to include the missing high-spin fields.
+
+The [Majorana test](../research/haagerup-majorana.md) also excludes adding pairing to that quadratic kernel. A separate [dimension and stress count](../research/haagerup-primes.md) constrains other parents. Under the quoted weight-space assumptions only two independent weight-two singlets are available after accounting for the two affine stresses.
 
 ## One site at a time
 
@@ -184,11 +186,15 @@ Both vacuum targets reduce to [three local expectations](../research/local-tests
 
 A [local time average](../research/time-filter.md) keeps the Hamiltonian sum exact and suppresses the high-energy term that caused the obstruction. The remaining test concerns states at intermediate energies. A [growing-range criterion](../research/growing-range.md) recovers the Virasoro brackets if the mode limits, Möbius relations, energy and local domain assumptions can be proved independently.
 
+The [weak locality argument](../research/weak-locality.md) uses complementary lattice observables with a total vacuum orbit in place of assumed local affiliation. On the energy eigenvector span, [formal locality](../research/local-mode-bounds.md) supplies the necessary product bounds. One still needs the single-mode estimates and the Möbius brackets.
+
 ## Lines, endpoints and boundaries
 
 The [Fibonacci symmetry line](../research/golden-lines.md) acts on the full ring of closed paths. Its matrix elements are products of local recoupling coefficients. The winding operator satisfies $D^2=1+D$. It has eigenvalues $\varphi$ and $-1/\varphi$, where $\varphi=(1+\sqrt5)/2$. In the neutral disk copy only the first is visible. A bond word applied to the vacuum stays in that copy.
 
 The [finite calculation](../research/golden-lines.md#3-cutting-the-line) keeps an extra line at a marked gap, moves it by local changes of fusion basis and absorbs it at another gap. Only the end bonds detect the open string through a commutator. The [small-ring diagnostic](../scripts/golden_strings.py) finds nonzero weight outside the disk and tests transport of both ends through the wavelet. Whether the extra weight survives at finite rescaled energy is open.
+
+A [change of basis on the seam](../research/tube-paths.md) splits a closed path space into central punctures with explicit multiplicities. In the one-species cluster chain, [putting in a puncture](../research/cluster-punctures.md) while keeping the penalty unchanged gives copies of the neutral bands or removes the whole sector. This explains why a change to the interaction near a defect may matter.
 
 Module categories let us ask where a line can end. In the regular Fibonacci module a $\tau$ line takes a unit boundary to a $\tau$ boundary. At a $\tau$ boundary it can end in either channel. With the bond at the cut deleted, the [strip spectrum](../research/strip-junctions.md) for two $\tau$ boundaries splits into the spectra for $(1,1)$ and $(1,\tau)$. The strip wavelet preserves the junctions if gates using the deleted bond are omitted. Convergence of the boundary dynamics remains open. The resulting boundary fields are a separate question from the spin structures of paired hopping.
 

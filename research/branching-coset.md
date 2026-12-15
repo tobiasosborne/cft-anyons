@@ -77,6 +77,8 @@ This is distinct from the $144/145$ height-model comparison and the $c=8$ realis
 
 ## 5. What would settle it?
 
+**Update, 15 December 2026.** [T10](branching-kernel.md) checks the first grades and the parity test. [T12](branching-limit.md) establishes the heat limit on the joint kernel when one matrix dimension is odd, including the 21-slot choice. The remaining questions concern identification at every grade and the local net.
+
 - Establish the gap and trace bounds on the full fusion ring with $f$ flavours. Check the periodic zero modes afresh. For half-$E_8$ the three block sizes $3,9,9$ suggest half-integral number offsets. Other branchings can have only even sizes. The six-flavour exclusion is not automatic.
 - Identify the complete joint nonnegative-mode kernel and establish all of its local generators. At $c>1$ the integer-grade argument of T1 no longer rules out extra modules.
 - Verify common phases, locality, heat convergence and both inclusions for the physical arc algebras. Give an input condition or a modified construction if a step fails.
