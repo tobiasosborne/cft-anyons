@@ -1,5 +1,7 @@
 # cft-anyons
 
+For ongoing work, see the [live research plan and handoff](PLAN.md). It links each project's current evidence and next test.
+
 We seek a uniform way to turn categorical data into local lattice models with a rigorous conformal scaling limit in 1+1 dimensions. On [Fibonacci fusion rings](notes/tricritical.html), an engineered Hamiltonian and a doubling wavelet give the product of the two chiral Virasoro vacuum nets at $c=7/10$ on the space selected by positive-time heat. The interaction range grows logarithmically in sites and vanishes in angle. The nearest-neighbour golden chain and the full diagonal tricritical Ising theory remain open here.
 
 For a noninvertible simple self-dual particle in a unitary fusion category, hopping plus a test for neutral pairs gives a [two-band conformal limit](notes/paired-chain.html) at $c=1$ per chirality. Selecting [larger neutral clusters](research/cluster-net.md) can change the primary weights at the same central charge. Recovering the input category as the sector theory remains open.

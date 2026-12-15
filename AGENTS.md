@@ -4,6 +4,14 @@
 
 Find an analytic prescription that takes admissible categorical input (a modular tensor category, perhaps with module categories and further data to be determined) to families of local lattice models, and prove that their operator-algebraic scaling limit is a rigorous CFT in 1+1 dimensions. The prescription must be uniform across the class, with admissibility stated on the input. Begin with `README.md`, then `notes/overview.md`, then the register `research/README.md`.
 
+## Active programme
+
+After the three starting documents, read [PLAN.md](PLAN.md) before assigning work. It contains the live handoff, the decisions across projects and the full research plan. Start from the next unanswered question in its table. Check the linked studies, current worktree and active assignments to avoid duplicating work after a restart.
+
+Run the ten projects in parallel as capacity permits. They cover lines, module boundaries, charged sectors, paired and clustered chains, the tricritical extension, branching cosets, stress regulators, wavelets, half-$E_8$ probes and the Haagerup double. Advance each through finite algebra, survival at finite energy, transport of operators and products, and identification of the physical theory. Prioritise existence over ultraviolet simplification. Check what is lost under the physical projection, especially when composing endpoint operators.
+
+The coordinator owns the handoff. As results land, update the affected rows in [PLAN.md](PLAN.md) with a link, the actual scope, any failed approach and the next decisive test. Date decisions that change other projects. Leave unfinished work and outstanding reviews explicit at session end. Keep the claim register authoritative for mathematical status. Session-specific deadlines and quota allowances expire with that session.
+
 ## Taste
 
 - Seek the simplest elegant ultraviolet family for each category. Unique recovery of a theory is not the aim.

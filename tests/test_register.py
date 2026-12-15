@@ -1,4 +1,4 @@
-"""Standard-library checks on research/README.md and the root README.
+"""Standard-library checks on the claim register and research handoff.
 
 Run python3 -B -m unittest discover -s tests.
 """
@@ -83,8 +83,14 @@ class RegisterTest(unittest.TestCase):
                       + re.escape(label) + r"(?=[\s.(\[])[^*\n]*\b(?:proposed|unreviewed)\b")
             self.assertNotRegex(text, marker, f"{label} marked reviewed in the register")
 
+    def test_plan_discoverable_from_entry_points(self):
+        for doc in (REGISTER, ROOT / "README.md", ROOT / "AGENTS.md"):
+            links = LINK.findall(doc.read_text())
+            self.assertIn(ROOT / "PLAN.md", [(doc.parent / link.partition("#")[0]).resolve()
+                                             for link in links if "PLAN.md" in link])
+
     def test_local_links_resolve(self):
-        for doc in (REGISTER, ROOT / "README.md"):
+        for doc in (REGISTER, ROOT / "README.md", ROOT / "PLAN.md", ROOT / "AGENTS.md"):
             for target in LINK.findall(doc.read_text()):
                 if re.match(r"[a-z]+:", target):
                     continue

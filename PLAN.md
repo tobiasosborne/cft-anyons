@@ -1,0 +1,128 @@
+# Parallel research plan
+
+*Started 15 December 2026. Working aim and current handoff for cft-anyons.*
+
+Can we transport a lattice charge through operator-algebraic renormalisation (OAR) and recover its localised representation, fusion and exchange? Run the charged, natural-chain and coset constructions in parallel. Seek existence first, then simplify the microscopic design. The long-term target is an OAR construction of a chiral net at central charge eight with the Haagerup double as its representation category.
+
+## Current handoff
+
+The coordinator updates this table when results land. Keep one row per project. Record the evidence, its limitation and the next question that can change the direction. Link the study or test and check its status in the [claim register](research/README.md). Pending work and conjectures must stay distinguishable from results. Use the dated notes below for decisions affecting several projects. Read [AGENTS.md](AGENTS.md) before allocating work.
+
+| Project | Evidence and scope | Next decision |
+|---|---|---|
+| Lines | [L1–L2](research/golden-lines.md) propose finite loop and endpoint identities. The [small-ring checks](tests/test_golden_strings.py) pass. | Referee L1. Intertwine the actual twisted paths with the puncture spaces, including translation and the seam. |
+| Boundaries | [L2](research/golden-lines.md) gives the regular Fibonacci selection rules. Boundary scaling is open. | Glue two finite strips and reconcile the junction maps with the two fusion channels. |
+| Charges | [W50](research/symmetry-hopping.md) identifies the neutral fixed-point net. | Retain nontrivial multiplicity spaces with the correct parity lift. Check transportability, fusion and singlet exchange. |
+| Paired chain | [W31](research/dimer-spectrum.md), [W35–36](research/dimer-conformal.md) and [W37](research/dimer-character.md) reach the physical net and trace. [W56](research/cluster-probe.md) concerns fixed labels. | Assemble the fixed-range proof. Seek a heat estimate for the quartet probe on a growing window. |
+| Tricritical | [T5](research/tricritical-oar.md) gives the physical Virasoro vacuum product. The weight $3/80$ is excluded there. | Identify the missing multiplets, then isolate one local scalar of total energy $3/40$. |
+| Cosets | [T8](research/branching-coset.md) predicts $22/5$ for half-$E_8$. | Test the full weight-two space and the periodic zero modes before attempting the 21-slot proof. |
+| Stress | [R21](research/flux-obstruction.md) rules out raw linear bond filters on two chains. | Localise a time average and isolate the intermediate-energy estimate. Test projected products separately. |
+| Wavelets | [W58](research/seam-conditioning.md) forces growth for vacancy circuits. The [golden fit](research/golden-refinement.md) has increasing rescaled residuals. | Establish a positive upper bound in a solvable control, then try bands and endpoint states on the golden chain. |
+| Probe | [G8](research/construction.md) gives weight outside the bond orbit. It could all escape. | Find the half-$E_8$ probe's sector and use [A6](research/annulus-fields.md) to test bounded-energy survival. |
+| Haagerup | [HJ1](research/haagerup-current-test.md) excludes a number-preserving bilinear parent under its hypotheses. | Test pairing terms and the necessary weight-two $(1,7)$ multiplet before attempting a wavelet. |
+
+## Decisions across projects
+
+- **15 December 2026.** Start with the charged tower, the missing tricritical scalar and a stress regulator as the highest-priority analytic proofs. Pursue the finite algebra, the other discriminating tests and the paired-chain paper concurrently. Compare the composition of junctions before and after the physical projection. See the [programme assessment](notes/programme.md) for the reasoning.
+
+## Four rounds, with independent starts
+
+**1. Find the first place a proposal can fail.** Work in parallel on a finite junction identity, a free charged tower, a low-grade coset calculation, a stress regulator, a wavelet bound and a Haagerup generator test. Each should end in an exact example, an obstruction or a clearly isolated unknown. No project needs to wait for the nearest-neighbour scaling limit.
+
+**2. Prove survival at finite energy.** Choose the normalisation, seam, time scale and energy subtraction before fitting. Test a nonzero vector, then a whole low-energy band. Failure of a sufficient test is inconclusive. An upper bound forcing escape to infinite energy is decisive.
+
+**3. Transport operators and their products.** Compare adjacent scales on common states. Check junction compositions, adjoints, relative phases, endpoint support and leakage. Separate vector convergence from convergence of the states pulled back along the observable inclusions.
+
+**4. Identify the physical theory.** Compare interval algebras, covariance and sectors. Show which fields generate the target and exclude extra fields. Only then ask for shorter interactions, cheaper wavelets or a simpler input rule.
+
+## How to run the work
+
+Start all ten first problems together when resources permit. Move each forward as soon as its own input is available. If effort is limited, put most of it into charged sectors, the missing tricritical scalar and the new stress prescription. Keep the finite calculations running alongside them.
+
+At each round compare what survives on the physical space with what survives on the entire tower. If $P$ projects onto the support of the limiting heat, the difference between the two ways of multiplying bounded operators is
+$$PXY P-PXPYP=PX(1-P)YP.$$
+For $X=Y^*$ this detects leakage directly. A successful theory of charged endpoints may need a larger sum of sectors for $P$ than the neutral vacuum alone.
+
+Keep a one-page record per question with the exact statement, weakest hypotheses used, one attempted counterexample and the decision it changes. Numerical checks should target a sign, multiplicity, leakage estimate or competing asymptotics. Submit proof claims to an independent reader. The [assessment](notes/programme.md) and [register](research/README.md) give the starting evidence. These milestones describe the intended experiments. The table above and register track their outcomes.
+
+## Symmetry lines and physical boundaries
+
+**Lines 1 · Complete the finite Fibonacci calculation.** Independently referee [L1](research/golden-lines.md). Use the full closed-path space, the neutral disk copy and the space twisted by a single Fibonacci line. Prove the loop projector identity, sliding through a seam, and the intertwining of a cut string under cup insertion and the overlapping gates. Track how much dressing is confined to each end. In the neutral space alone the loop can act by a scalar.
+
+**Lines 2 · Recover the tube action.** Construct the junction maps between twisted spaces and verify multiplication, adjoints and the two fusion channels of a pair of lines. Test the decomposition with multiplicities $\dim\operatorname{Hom}(Fz,d)$ for seam $d$ and central puncture $z$, with $F$ the forgetful functor. Require agreement with the physical translation and arc actions. If only dimensions agree, determine which choice of seam or orientation fails. Do not equate the closed-loop algebra with the whole tube algebra.
+
+**Lines 3 · Transport endpoints.** Retain both free endpoint indices before choosing a junction. Derive a wavelet intertwiner for each allowed junction and its adjoint, then test products in both fusion orders. Transfer this construction to the solvable charged model in the charge project. In the golden chain check which endpoint pairs retain weight at positive heat time. A nonzero unscaled norm alone is insufficient.
+
+**Boundaries 1 · Start strips immediately.** For a right module category $\mathcal{M}$ use interval spaces $\operatorname{Hom}_{\mathcal{M}}(v,u\triangleleft Y^{\otimes L})$. In the regular Fibonacci module a $\tau$ line takes $1$ to $\tau$ and takes $\tau$ to either $1$ or $\tau$. Write the three junctions and verify their associativity. For general modules distinguish the acting category from its category of module endofunctors.
+
+**Boundaries 2–3 · Turn the selection rules into boundaries.** First solve an open free chain with explicit end terms. Separate the bulk energy, boundary self-energies and $1/L$ gaps by one consistent convention. Build a boundary refinement and recover a strip character and a boundary-changing matrix element. Then try the regular Fibonacci strip and one nonregular example such as the [Potts module](research/scope.md). If two end terms on the same module lead to different spectra, make the end interaction part of the input.
+
+**Numerical check.** On small rings compare [the line contraction](scripts/golden_strings.py) with direct recoupling, including a cut that crosses the seam. A pinned junction taken around the circle is a useful negative control for a freely closed line.
+
+**First joint result.** Give the same junction two descriptions, as a change of boundary label on an interval and as a cut string on the ring. Glue two intervals and compare the resulting channel projectors with the tube calculation. If they disagree, the problem is already finite dimensional. Resolve it before adding a boundary scaling hypothesis.
+
+## A solvable charged tower and the first paper
+
+**Charges 1 · Keep the charge before taking invariants.** Start from [W50](research/symmetry-hopping.md) for the dihedral and quaternion groups of order eight. The full fermionic wavelet is equivariant. On each irreducible charge $\rho$, try to pass from the lattice multiplicity space $\operatorname{Hom}_G(\rho,\mathcal{F}_n)$ to its continuum counterpart. First resolve the central involution, fermionic parity, the half-braiding and the sign of a full turn. Check the even and odd cases against W23. Give all sectors one vacuum subtraction.
+
+**Charges 2 · Show the charges survive.** Establish convergence of heat, spatial translations and the action of invariant interval observables on each candidate space. Construct localised charge creation maps, possibly as limits of string endpoints, and show equivalence to the vacuum representation outside the chosen interval. If an isotypic space survives spectrally but cannot be localised, report a representation result and isolate the failure of transportability.
+
+**Charges 3 · Recover a piece of the tensor category.** Fuse two copies of the two-dimensional charge. Identify all four character channels, including their intertwiners. Determine the exchange on the singlet and separate the fermion sign from the distinction between real and quaternionic representations. Compare the resulting associativity and exchange with the explicit finite data. State the actual tensor or braided subcategory obtained. The full double also requires the flux sectors and a completeness argument.
+
+**Paired chain 1 · Consolidate the paired chain independently.** Assemble the fixed-range model with a single doubling schedule. The proof should expose the [gap transfer](research/hopping-gap.md), the [common phase](research/dimer-tower.md), the full-ring [heat trace](research/dimer-character.md), and the [sector-changing unitary](research/dimer-twist.md) in one convention. Reproduce the local net and the two-site field before adding other ratios. This is the first paper to prepare for external scrutiny.
+
+**Paired chain 2 · Test how much of a field survives.** Upgrade [the quartet probe](research/cluster-probe.md) from fixed-label matrix elements to uniform estimates between positive heat times, using the [paired-chain proof](research/dimer-matrix.md) as a control. Seek a common energy bound for smeared products. If the bound fails, identify which fields only exist as forms. Use this distinction in the endpoint programme.
+
+**Numerical check.** Recover the known weight-one multiplicities one and three before testing charged fusion. A program that sees identical answers in the two models has discarded the distinguishing data.
+
+**First joint result.** Use the paired chain’s local change of spin structure to calibrate the criterion for an operator moving between sectors. Then demand the same estimates for a nontrivial group charge. The spin-structure swap is a control for the analysis. It does not by itself implement the charge of a noninvertible particle.
+
+## Two independent coset problems
+
+**Tricritical 1 · Find the missing tricritical scalar.** Keep the [six-flavour model](research/tricritical-fib.md) as the vacuum control. In a separate calculation classify the joint positive-mode highest spaces before setting all number and spin zero modes to zero. Test the four-flavour block first. A lowest fermion with spin and colour both doublets has the candidate chiral weight
+$$\frac12-\frac3{20}-\frac3{16}-\frac18=\frac3{80}.$$
+Track both fermion parities, the other chirality and the multiplicity left by the current action. The existing [vacuum kernel](research/tricritical-currents.md) excludes this weight by construction.
+
+**Tricritical 2 · Engineer a local sector selection.** Pair the two chiral candidates to give one scalar of energy $3/40$. Realise the subtraction of the current energy and the pairing locally, with an energy floor uniform in size after scaling. Simply removing a constraint leaves the wrong free energy. If the scalar is accessible only through a seam, work in the appropriate defect space first.
+
+**Tricritical 3 · Build the extension.** Produce a local lattice operator coupling that scalar to the vacuum and verify the corresponding stress relations on a common domain. Extend to the other four nonvacuum weights, check all six diagonal multiplicities and identify the enlarged local algebras. A character with the six right terms is an intermediate milestone.
+
+**Cosets 1 · Test the general rule immediately.** For [T8](research/branching-coset.md), half-$E_8$ with $a=b=x$ predicts $m=3$ and levels $1,3,3$ with diagonal level seven. Compute the full joint kernel at the first grades and compare with the candidate coset character. Look for three chiral weight-two states, including two outside the stress line. Check the periodic zero-mode offsets of the three blocks of sizes $3,9,9$.
+
+**Cosets 2–3 · Establish the second example.** If the counts pass, generalise the fusion gap and trace estimates to 21 slots per cell. Prove the common-phase wavelet estimate, construct local representatives of the additional coset fields and prove equality of interval nets. A mismatch separates a wrong kernel from a missing local generator. Only then generalise by stating a sufficient condition on the branching data. The $22/5$ prediction and the diagonal tricritical extension can succeed or fail independently.
+
+**Numerical check.** Use exact linear algebra on small grades. Compare the full fermion kernel with a separate numerator and denominator calculation before attempting a large chain.
+
+**First joint result.** Extract a general theorem taking a specified finite list of current multiplets and uniform control of the discarded heat trace to a physical representation on the wavelet tower. Test it on the existing [tricritical vacuum](research/tricritical-oar.md). If the proof uses the absence of other integral weights below central charge one, isolate that argument and replace it before applying the theorem to half-$E_8$.
+
+## The natural chains need two new estimates
+
+**Stress 1 · Change the stress prescription.** [R21](research/flux-obstruction.md) obstructs the raw first vacuum moment of normalised linear bond filters on both the golden and negative half-$E_8$ chains. Start with a smooth compactly supported time average of a bond density $e_j$, using the unscaled Hamiltonian $S$,
+$$e_j^{(r)}=\int f(t)e^{irtS}e_j e^{-irtS}\,dt,$$
+where $\int f=1$, $r\to\infty$ and $r/L\to0$. Prove preservation of the sum, control of the spatial truncation and the action on each fixed rescaled-energy window. The crucial range is between energies of order $1/L$ and $1/r$ in microscopic units.
+
+**Stress 2 · Test products in the correct order.** As a separate diagnostic insert a projection below rescaled energy $\Lambda$ between successive modes. Take $L\to\infty$ first and $\Lambda\to\infty$ second. Check the vacuum targets zero and $2c$ at modes one and two, with the velocity fixed independently. Compare the time average against these products. A discrepancy directs attention to the intermediate-energy tail. A pass still requires the wave equation, domain bounds and locality for the modified prescription. Recheck the hypotheses of [R9](research/two-bounds.md) for growing support.
+
+**Wavelets 1 · Start wavelet transport in parallel.** Use the free Ising example to calibrate the width problem. On Fibonacci use the [overlapping rotations](research/golden-refinement.md) and include at least one band selected by an open string. Try growing widths, including $L^\beta$ with $0<\beta<1$. The [lower bound](research/seam-conditioning.md) concerns vacancy insertion with local conjugated tests. It gives no sufficient width.
+
+**Wavelets 2 · Build a tower.** Fix velocity and align phases across sectors. On every fixed band seek summable errors along doublings for transporting vectors and intertwining the rescaled Hamiltonians. Include a growing common window as the stronger target. If pure-state transport fails, test convergence of lifted local expectations and positive-time matrix elements in their own GNS representation. Establish nonzero low-energy weight and control lost heat separately.
+
+**Numerical check.** On small rings compare exact band projectors, signed field amplitudes and rescaled residuals at held-out sizes. Keep one excitation entirely outside the fit. Large vacuum fidelity with a growing energy residual fails this design criterion. The stress and wavelet problems meet only when their estimates hold on the same states.
+
+**First joint result.** With $V_L$ the step isometry and $\Pi_{L,E}$ a band below fixed rescaled energy $E$, seek a summable bound along doublings on
+$$\|(K_{2L}V_L-V_LK_L)\Pi_{L,E}\|.$$
+Also bound the part of the corresponding fine band missed by the image. Test cutoffs away from limiting levels. These conditions address dynamics and missing states separately. Local products and the physical net remain to be identified.
+
+## Half-E8, Haagerup and the final comparison
+
+**Probe 1 · Look where the energy bonds cannot see.** The negative half-$E_8$ and $A_{29}$ chains agree on the vacuum bond words. Use the independent [three-cell probe](research/field.md). Fix its spin, velocity and normalisation before measuring. For the resulting vector define $M_L(b)=\langle v_L,e^{-bK_L}v_L\rangle$, with $K_L$ the rescaled ground-subtracted energy. Try to prove for some fixed $b,t,E>0$ that $M_L(b)$ stays bounded and
+$$\liminf_L[M_L(b+t)-e^{-tE}M_L(b)]>0.$$
+By [A6](research/annulus-fields.md) this would prove survival below $E$. Use the paired probe as a control. An inconclusive lower bound justifies testing other independent directions or an upper bound on escape.
+
+**Probe 2 · Resolve the surviving field.** If it survives, determine its angular character, descendant tower and action of the lines $x,t$. Compare the proposed height-model spectrum with these data. Keep this chain, the T8 coset and the central-charge-eight double target separate. Test inverse annulus inequalities only with independently prepared columns.
+
+**Haagerup 1 · Give Haagerup a concrete task from the outset.** Take the proposed $(3,13)$ affine levels as a first target. Seek microscopic representatives for the six currents and the weight-two $(1,7)$ multiplet. Check their zero-mode actions and first operator products. [HJ1](research/haagerup-current-test.md) excludes the unextended number-preserving bilinear kernel with total number gauged and inherited grading. A missing multiplet rules out that parent. Test an extension or another parent before designing a large wavelet.
+
+**Haagerup 2–3 · Join the results.** Use the tricritical extension as a rehearsal for adding fields, the finite-group tower for charged transport and the Fibonacci tube calculation for junctions. For a surviving Haagerup candidate construct one noninvertible line, two junctions and their fusion maps. Prove survival and local reconstruction before attempting all sectors. A full theory carrying Haagerup symmetry and a chiral net with representation category equal to the double require separate identifications.
+
+**Final decision.** The decisive experiment is to compare composing two junctions before refinement with refining them separately and composing on the physical space. If the two disagree, measure the contribution through its orthogonal complement. If they agree for the generating junctions with controlled products, proceed to associativity, exchange, locality and completeness. This is the test I would use to decide whether the programme is recovering the categorical input.

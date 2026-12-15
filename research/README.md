@@ -1,5 +1,7 @@
 # Research register
 
+The [live research plan](../PLAN.md) tracks the next questions and cross-project decisions. The table here records mathematical status and scope.
+
 The goal is to construct a critical family and prove the limit. The [Fibonacci construction](../notes/tricritical.html) gives the two chiral tricritical Virasoro vacuum nets on the physical space of an engineered family. The [golden chain](golden-refinement.md) remains open. Free antiperiodic hopping gives the even Dirac net. Local fusion penalties give other conformal limits on the finite-energy space, with primary dimensions depending on the chosen neutral clusters. A general construction recovering the input category as the sector theory remains open.
 
 - For the general construction, begin with [alternating duals](alternating.md), [the graph criterion](fork.md) and [the uniform theorem](construction.md). The [examples](scope.md) separate lattice existence from criticality.
