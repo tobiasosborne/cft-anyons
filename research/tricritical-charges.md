@@ -102,7 +102,7 @@ The [finite checks](../tests/test_tricritical_charges.py) check the residue arit
 - $(1,1,-1)$: one copy each of $(0,\frac12)$ and $(1,\frac12)$.
 - $(2,0,0)$: one copy each of $(0,0),(1,0),(1,1),(0,1)$.
 
-The last line shows one new highest-weight copy of $\lambda=(0,1,0,0)$ at $D=2$, of weight $\frac32$. The other three copies are coset descendants at levels two, one and one. Within this note the evidence for $\mu=1$ at $\frac32$ is numerical. The argument uses no branching theorem.
+The last line shows one new highest-weight copy of $\lambda=(0,1,0,0)$ at $D=2$, of weight $\frac32$. The other three copies are coset descendants at levels two, one and one. Within this note the evidence for $\mu=1$ at $\frac32$ is numerical. [T11](tricritical-orbits.md) proves the count and classifies all NS charges. The argument uses no branching theorem.
 
 ## Scope
 
