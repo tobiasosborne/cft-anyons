@@ -150,6 +150,31 @@ class TestIsingWavelet(unittest.TestCase):
             self.assertAlmostEqual(wind, 2 * ((b - a) % 2), places=6)
             self.assertAlmostEqual(ds[-1].real, 1.0, places=8)
 
+    def test_branch_routing_and_contraction(self):
+        import numpy as np
+        for a, b in SIZES:
+            n, m = 4*a, 4*b
+            u = a / b
+            rho = u * (5-u) / (3+u)
+            O, retained = majorana_bank(a, b, 0.5)
+            offsets = np.arange(a) + 0.5
+            labels = np.r_[offsets, n/2-offsets]
+            target = np.arange(m//2) + 0.5
+            basis = np.exp(2j*np.pi*np.outer(np.arange(n), labels)/n) / np.sqrt(n)
+            fine = np.exp(2j*np.pi*np.outer(np.arange(m), target)/m) / np.sqrt(m)
+            image = O[:, retained] @ basis
+            # A creator stays in the creator plane at either branch.
+            self.assertLess(np.linalg.norm(fine.T @ image), 1e-10)
+            transform = fine.conj().T @ image
+            for col, p in enumerate(np.tile(offsets, 2)):
+                occupied = target[np.abs(transform[:, col]) > 1e-10]
+                self.assertGreater(len(occupied), 0)
+                spread = np.minimum(occupied, m/2-occupied)
+                self.assertLessEqual(max(spread)/m, rho*p/n + 1e-12)
+                if p <= a - a*(b-a)/(4*b):
+                    expected = p if col < a else m/2-p
+                    self.assertAlmostEqual(transform[int(expected), col], 1, places=10)
+
     def test_pair_shift_keeps_cups(self):
         """Shifting the detail strands by two maps the cup covariance to itself."""
         import numpy as np
@@ -179,13 +204,23 @@ class TestIsingWavelet(unittest.TestCase):
         g = [kron([Z] * k + [P] + [I] * (L - k - 1)) for k in range(L) for P in (X, Y)]
         d = 2 ** L
 
-        def ground():
+        def spectrum():
             H = np.zeros((d, d), complex)
             for x in range(n):
                 s = 1 if x < n - 1 else -1
                 H -= (np.eye(d) + 1j * s * g[x] @ g[(x + 1) % n]) / 2
-            return np.linalg.eigh(H)[1][:, 0]
-        psi = ground()
+            return np.linalg.eigh(H)
+        energies, vectors = spectrum()
+        self.assertAlmostEqual(energies[0], -n/2 - 1/np.sin(np.pi/n))
+        psi = vectors[:, 0]
+        for p in (0.5, 1.5, 2.5, 3.5):
+            phase = np.exp(2j*np.pi*p*np.arange(n)/n)
+            creator = sum(u*x for u, x in zip(phase, g)) / np.sqrt(2*n)
+            self.assertLess(np.linalg.norm(creator.conj().T @ psi), 1e-12)
+            vec = creator @ psi
+            self.assertAlmostEqual(np.linalg.norm(vec), 1.)
+            gaps = energies - energies[0] - 2*np.sin(2*np.pi*p/n)
+            self.assertLess(np.linalg.norm(gaps * (vectors.conj().T @ vec)), 1e-11)
         G1 = np.array([[(psi.conj() @ (0.5j * (g[x] @ g[y] - g[y] @ g[x])) @ psi).real for y in range(n)] for x in range(n)])
         np.testing.assert_allclose(G1, vacuum_cov(n, 0.5), atol=1e-12)
         # Pfaffian sign via the dimerised deformation: product state with i g_2k g_2k+1 = +1

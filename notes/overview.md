@@ -162,7 +162,7 @@ The [wavelet](../research/every-site-bank.md) analyses nearby sizes on a common 
 
 For half-$E_8$ this improves the threshold to seven cells and covers all eleven directions. For the three-state Potts chain it gives one direction on one cell. The [scope examples](../research/scope.md) explain why the same rule need not give critical dynamics.
 
-There is a positive control for the width question. At $d=\sqrt2$, the [Ising ring with total charge one](../research/ising-ring.md) is exactly the even Majorana chain with an antiperiodic seam. A [real wavelet](../research/ising-wavelet.md) inserts the new cups and applies two layers of gates on $O((\log N)^2)$ strands. For a doubling the squared overlap with the fine vacuum tends to one faster than any inverse power. The proof uses the Clifford relations of Ising. A sufficient width for Fibonacci remains open.
+There is a positive control for the width question. At $d=\sqrt2$, the [Ising ring with total charge one](../research/ising-ring.md) is exactly the even Majorana chain with an antiperiodic seam. A [real wavelet](../research/ising-wavelet.md) inserts the new cups and applies two layers of gates on $O((\log N)^2)$ strands. For a doubling the squared overlap with the fine vacuum tends to one faster than any inverse power. The [whole even antiperiodic tower](../research/ising-limit.md) survives at positive heat time, with two Majorana branches. This leaves out the periodic spin sector. The proof uses the Clifford relations of Ising. A sufficient width for Fibonacci remains open.
 
 ## Possible sources of dynamics
 
