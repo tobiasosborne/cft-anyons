@@ -130,6 +130,8 @@ The value $c=1$ above comes from a single complex hopping mode per chirality. At
 
 Choose the line when available and the ordinary cup in the Fibonacci example. On half-$E_8$ a [seven-site interaction](../research/cluster-range.md) selects the four possible alignments of the quartet. The [first scalar dimension](../research/cluster-net.md) is $1/16$, compared with $1/4$ for pairs. A [fixed local observable](../research/cluster-probe.md) sees the factor $2^{-1/16}$ across a doubling. Matching a [pair creation rate](../research/ascending.md) alone can still give vanishing overlap. A separate [finite-group example](../research/symmetry-hopping.md) distinguishes primary multiplicities even when the fusion coefficients agree.
 
+In the finite-group model we can follow a [charged puncture](../research/equivariant-charges.md) too. Lift an odd charge with the central involution as its flux. This cancels the extra fermionic sign and gives every charge the same antiperiodic hopping problem. [Local packets](../research/charge-packets.md) give bounded lattice fields whose products and adjoints converge strongly. Their continuum charges fuse by the group tensor product, with a minus sign when two odd charges are exchanged. This recovers a symmetric family of charges. Completeness and the other fluxes are separate questions.
+
 ## Fibonacci and the tricritical vacuum
 
 The fourth Fibonacci power has two paths to the unit and three to $\tau$. The latter split as $2+1$ at the previous fusion step. Using both path actions on a two-by-three matrix gives eight currents. We penalise these currents in a six-flavour hopping model on the original Fibonacci strands. The [remaining stress](../research/tricritical-currents.md) has central charge $6-9/5-3/2-2=7/10$ per chirality.
@@ -177,6 +179,8 @@ hold exactly. For fixed $k\ne0$, $\gamma_N(k)\to k$. The energy wave equation th
 The [five-tap criterion](../research/five-tap.md) proves that the wave equation in this form is equivalent to the corresponding equation before grouping the edges. The positive strip estimates transfer with a fixed adjustment to the energy offsets.
 
 Both vacuum targets reduce to [three local expectations](../research/local-tests.md). For the two negative cup chains above, [R21](../research/flux-obstruction.md) rules out the first target for the unprojected linear bond modes. It also rules out the second commutator bound on the true vacuum. The exact conservation law still holds. An energy projection between operators or a changed local density would need its own product and locality estimates.
+
+A [local time average](../research/time-filter.md) keeps the Hamiltonian sum exact and suppresses the high-energy term that caused the obstruction. The remaining test concerns states at intermediate energies. A [growing-range criterion](../research/growing-range.md) recovers the Virasoro brackets if the mode limits, Möbius relations, energy and local domain assumptions can be proved independently.
 
 ## Lines, endpoints and boundaries
 
