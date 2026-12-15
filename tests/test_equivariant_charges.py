@@ -229,5 +229,51 @@ class ChargedSectorsZ4(unittest.TestCase):
                 self.assertGreaterEqual(value, 2 / np.pi * (j + 0.5) - TOL)
 
 
+@unittest.skipIf(np is None, "NumPy unavailable")
+class GroupChargeChannels(unittest.TestCase):
+    def test_singlet_exchange_and_recoupling(self):
+        # The four real Bell matrices give the character channels inside V x V.
+        identity = np.eye(2)
+        x = np.array([[0, 1], [1, 0]])
+        z = np.diag([1, -1])
+        j = x @ z
+        basis = [identity, x, z, j]
+        swap = np.eye(4)[[0, 2, 1, 3]]
+        for name, generators, expected in (("D8", (j, z), -1), ("Q8", (1j*z, -j), 1)):
+            with self.subTest(group=name):
+                channels = {}
+                for matrix in basis:
+                    vector = matrix.reshape(-1) / np.sqrt(2)
+                    signs = []
+                    for g in generators:
+                        image = np.kron(g, g) @ vector
+                        sign = round(np.vdot(vector, image).real)
+                        np.testing.assert_allclose(image, sign * vector, atol=TOL)
+                        signs.append(sign)
+                    channels[tuple(signs)] = matrix
+                self.assertEqual(set(channels), set(itertools.product((-1, 1), repeat=2)))
+                singlet = channels[1, 1]
+                np.testing.assert_allclose(-swap @ singlet.flatten(),
+                                           expected * singlet.flatten())
+                # Resolve V^3 in both orders. U sends V to character x V.
+                order = [(1, 1), (1, -1), (-1, 1), (-1, -1)]
+                left, right = [], []
+                for key in order:
+                    vector = channels[key].reshape(4, 1) / np.sqrt(2)
+                    U = channels[key] @ singlet.conj().T
+                    left.append(np.kron(vector, identity) @ U)
+                    right.append(np.kron(identity, vector) @ U)
+                    for g in generators:
+                        triple = np.kron(np.kron(g, g), g)
+                        for inclusion in (left[-1], right[-1]):
+                            np.testing.assert_allclose(triple @ inclusion, inclusion @ g, atol=TOL)
+                L, R = np.hstack(left), np.hstack(right)
+                F = np.array([[np.trace(l.conj().T @ r) / 2 for r in right] for l in left])
+                np.testing.assert_allclose(L.conj().T @ R, np.kron(F, identity), atol=TOL)
+                np.testing.assert_allclose(F.conj().T @ F, np.eye(4), atol=TOL)
+                np.testing.assert_allclose(abs(F), 0.5, atol=TOL)
+                self.assertAlmostEqual(F[0, 0], -expected / 2)
+
+
 if __name__ == "__main__":
     unittest.main()

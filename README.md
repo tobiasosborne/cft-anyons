@@ -6,6 +6,8 @@ We seek a uniform way to turn categorical data into local lattice models with a 
 
 For a noninvertible simple self-dual particle in a unitary fusion category, hopping plus a test for neutral pairs gives a [two-band conformal limit](notes/paired-chain.html) at $c=1$ per chirality. Selecting [larger neutral clusters](research/cluster-net.md) can change the primary weights at the same central charge. Recovering the input category as the sector theory remains open.
 
+The [finite-group tower](research/equivariant-charges.md) recovers a family of localised charges with group fusion and graded exchange. The [Ising cup wavelet](research/ising-limit.md) transports the entire even antiperiodic Hilbert space. For half-$E_8$ the [21-slot branching model](research/branching-limit.md) reaches a heat limit on its current kernel. The local-net identification for that kernel is [proposed](research/branching-net.md).
+
 Start with the [programme assessment](notes/programme.html) for the main results, gaps and next tests. The [overview](notes/overview.html) explains the construction ([editable source](notes/overview.md)). The [research register](research/README.md) records claims, scopes and dependencies. Current proposals include [choosing a coset from fusion paths](research/branching-coset.md) and [transporting symmetry lines and their endpoints](research/golden-lines.md).
 
 The running example is [half-$E_8$](research/half-e8.md). [One species and a vacancy](research/generator.md) generate all four charges in three cells. Its [quantum double](research/half-e8-lifts.md) supplies crossings. The [two-edge Hamiltonian](research/two-edges.md) gives a concrete test of the programme.

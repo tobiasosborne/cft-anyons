@@ -2,9 +2,19 @@
 
 *Programme assessment · 15 December 2026*
 
-We can now start with categorical input, specify local Hamiltonians and observable embeddings, and identify a conformal net on the part of the limit Hilbert space that survives at finite energy. The most important example gives the two tricritical Virasoro vacuum nets on a Fibonacci ring. The largest gap is to follow a **charge**, with its fusion and exchange laws, through the same construction.
+We can start with categorical input, specify local Hamiltonians and observable embeddings, and identify a conformal net on the part of the limit Hilbert space that survives at finite energy. The Fibonacci example gives two tricritical Virasoro vacuum nets. The question driving the next experiments is which lattice charges retain their fusion and exchange laws.
 
-## Decisions I would make now
+## What changed in the first round
+
+**The group model reaches charged representations.** The [parity-dependent puncture](../research/equivariant-charges.md) and [local packets](../research/charge-packets.md) recover group fusion and graded exchange. The singlet in the square of the two-dimensional odd charge has opposite exchange signs for the dihedral and quaternion examples. The [general flux calculation](../research/equivariant-flux.md) gives heat characters. A claim about all fluxes as localised sectors would require more.
+
+**Fibonacci now has a precise multiplicity problem.** The [six charge orbits](../research/tricritical-orbits.md) contain all six desired weights, but each orbit is infinite. An orbit quotient is one [proposed route](../research/charged-locality.md). Its local action is open. The [half-$E_8$ test](../research/branching-limit.md) reaches a heat limit with three states of energy two in each chirality. Identifying its full local net also awaits review.
+
+**The natural-chain tests have a control.** The [Ising cup wavelet](../research/ising-limit.md) transports the entire even antiperiodic space. On the Fibonacci and half-$E_8$ chains the [local time filter](../research/time-filter.md) removes one high-energy obstruction and isolates a different test at intermediate energies. Neither the filter nor the control establishes the golden-chain limit.
+
+The assessment below records the starting decisions and their rationale. The [live plan](../PLAN.md) tracks later results, next tests and pending reviews.
+
+## Starting decisions
 
 **Put the paired chain into one self-contained paper.** It has the cleanest complete argument, from a fixed microscopic interaction to local conformal symmetry and a field measured on two sites. Make the distinction between the full limit and the physical space explicit in the main theorem. Develop the [Fibonacci construction](tricritical.html) as the second paper. Put the proof of its hypotheses beside the statement, including the size dependence of the current interaction.
 
@@ -47,7 +57,7 @@ This distinction matters for wavelet design. [Matching the mean pair count](../r
 
 **What would count as recovery?** I would ask for a sequence of nonvacuum lattice representations with controlled energies, local equivalence to the vacuum outside a chosen region, transport between regions, and intertwiners implementing fusion and exchange. Distinguishing two spectra achieves an earlier step. To claim equality of sector categories one must additionally exclude missing or extra sectors. A topological symmetry of a full two-dimensional theory, the sectors of one chiral net and the category used to construct the sites should each be named explicitly.
 
-**First proposed experiment.** Take the two-dimensional charge in each order-eight example. Resolve the full equivariant Fock tower into multiplicity spaces $\operatorname{Hom}_G(\rho,\mathcal{F}_n)$ before taking invariants. Test the central lift and the seam sign for odd parity, using the [two-puncture example](../research/fermi-net.md#4-the-finite-rings-are-anyon-rings) as a check. Use one vacuum energy subtraction for all charges. Then show that fusing two such transported charges gives the four character channels and compute the exchange on the singlet, tracking the fermionic sign. If the proposed seam gives the wrong spin, change the lift before attempting a general reconstruction. Flux sectors remain an additional problem.
+**Original charged experiment.** Take the two-dimensional charge in each order-eight example. Resolve the full equivariant Fock tower into multiplicity spaces $\operatorname{Hom}_G(\rho,\mathcal{F}_n)$ before taking invariants. Test the central lift and the seam sign for odd parity, using the [two-puncture example](../research/fermi-net.md#4-the-finite-rings-are-anyon-rings) as a check. Use one vacuum energy subtraction for all charges. Then show that fusing two such transported charges gives the four character channels and compute the exchange on the singlet, tracking the fermionic sign. If the proposed seam gives the wrong spin, change the lift before attempting a general reconstruction. Flux sectors remain an additional problem.
 
 ## The Fibonacci existence result and the missing scalar
 

@@ -130,6 +130,17 @@ The coefficient $1/8$ is the same weight that appears in the annulus. At a point
 
 The input category supplies the cup and the local moves. The weight here comes from the boundary conditions selected by this Hamiltonian. Recovering the input category as a sector theory is a separate open problem.
 
+## One proof with one choice of sizes
+
+For a first reading of the proofs, fix the coefficient of hopping to one and the coefficient of the occupied-window projection to any fixed positive number. Use the three-slot projector for $d>\sqrt2$ and the four-slot one for $d=\sqrt2$. Start at a sufficiently large multiple of eight and double. The [more flexible size schedules](../research/variable-tower.md) can be left aside for this argument.
+
+1. **Keep the subtraction common.** The [word gap](../research/dimer-gap.md) and [short-window comparison](../research/dimer-range.md) feed the [hopping comparison](../research/hopping-gap.md). The latter also bounds the word cost itself. Both bounds are used in the [heat proof](../research/dimer-character.md). In the [spectrum](../research/dimer-spectrum.md) the two bands share $E_n$. Subtracting a separate ground energy in the periodic band would erase the first scalar.
+2. **Choose one phase.** Write $n=4L$. Use the [block insertion](../research/dimer-bank.md) with insertion at the first gap on sparse blocks, followed by the [shared orbital circuit](../research/dimer-tower.md). Multiply the next comparison map by the previous phase times the antiperiodic sea phase. The relative sea phase approaches $(-1)^L=1$ faster than any power. Thus the comparison also fixes matrix elements between the two bands. The [complement estimate](../research/dimer-complement.md) uses the specified sparse-block choice.
+3. **Prove both inclusions of local algebras.** The [local reconstruction](../research/dimer-local.md) supplies even fermion operators. The [local change of spin structure](../research/dimer-twist.md) supplies an off-diagonal operator. The [interval proof](../research/dimer-net.md) then uses the complementary arc to bound every compression. This step is essential because compression alone need not preserve multiplication.
+4. **Recover the geometry and test a field.** The [bond proof](../research/dimer-stress.md) controls exponentials of real smooth stress smearings. The [conformal extension](../research/dimer-conformal.md) uses their locality on the physical Hilbert space. For the two-site field above, the sign $(-1)^L$ is one on this schedule. Its two positive heat times must stay strictly positive for the trace-norm statement.
+
+An independent check on the interpretation comes from [puncturing the same locked chain](../research/cluster-punctures.md). Each surviving puncture gives copies of the neutral bands, and bounded arc operators act alike on those copies in the limit. A different seam interaction is needed if this test is to distinguish nontrivial local charges in that construction.
+
 ## Related constructions
 
 Three-anyon dimer interactions appear in [Trebst and collaborators, pp. 2–3](https://arxiv.org/pdf/0801.4602#page=2). Removing vacancies to study the ordered particles is the squeezed-chain construction in [Poilblanc and collaborators, p. 11](https://arxiv.org/pdf/1210.5605#page=11). The results above concern the specific penalty, vacuum and operator limit described here. No claim of priority is intended.
