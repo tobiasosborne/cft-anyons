@@ -4,7 +4,8 @@ import unittest
 from importlib.util import find_spec
 
 from scripts.golden_chain import GoldenChain
-from scripts.golden_wavelet import JOINT_24, R, Sweep, compare, cup_insertion, low_states, ring_pair
+from scripts.golden_wavelet import (JOINT_24, R, Sweep, compare, cup_insertion, image_weight,
+                                    low_states, ring_pair)
 
 
 @unittest.skipUnless(find_spec("numpy") and find_spec("scipy"), "NumPy and SciPy required")
@@ -15,8 +16,11 @@ class TestGoldenWavelet(unittest.TestCase):
         coarse, fine = GoldenChain(4), GoldenChain(8)
         insertion = cup_insertion(coarse, fine).toarray()
         np.testing.assert_allclose(insertion.T @ insertion, np.eye(len(coarse.paths)), atol=1e-12)
+        image = np.eye(len(fine.paths))
         for site in range(3, fine.length, 4):
             np.testing.assert_allclose(fine.bond(site) @ insertion, insertion, atol=1e-12)
+            image = fine.bond(site) @ image
+        np.testing.assert_allclose(insertion @ insertion.T, image, atol=1e-12)
 
         def rotation(chain, shift):
             moved = (chain.paths << shift) & ((1 << chain.length) - 1)
@@ -47,6 +51,18 @@ class TestGoldenWavelet(unittest.TestCase):
         observed = compare(8, *ring_pair(8, 24), JOINT_24)
         np.testing.assert_allclose(observed, (.99982529, .99957825, .61441519, .76870150,
                                               .81314097, .55104835), atol=1e-7)
+
+    def test_best_image_weight(self):
+        import numpy as np
+
+        insertion, sweep, coarse, fine = ring_pair(4, 20)
+        angles = (.14, -.23, .36, -.41, .02)
+        columns = sweep.apply(insertion.toarray(), angles)
+        best = image_weight(insertion, sweep, fine, angles)
+        self.assertAlmostEqual(best, np.linalg.norm(columns.T @ fine.ground)**2)
+        self.assertGreaterEqual(best, abs(fine.ground @ (columns @ coarse.ground))**2 - 1e-12)
+        self.assertLessEqual(best, 1 + 1e-12)
+        np.testing.assert_allclose(sweep.adjoint(columns, angles), insertion.toarray(), atol=1e-12)
 
     def test_skew_generator_and_unitary_layer(self):
         import numpy as np

@@ -1,4 +1,4 @@
-"""Small path and tensor checks for the seam derivative argument in W57.
+"""Small path and tensor checks for the seam arguments in W57 and W58.
 
 All paths start at the unit. Fib uses both possible final charges. The
 two tensor examples use conjugate cups with opposite signs in the
@@ -137,6 +137,43 @@ class SeamDerivatives(unittest.TestCase):
         reversed_d = bz(u) @ np.kron(np.eye(4), bz(s))
         wrong = reversed_d @ np.kron(np.eye(16), free(t, x)) @ reversed_d.T
         self.assertGreater(np.linalg.norm(wrong - expected), 1e-3)
+
+    def test_tail_conditioning_and_time_derivatives(self):
+        c = Cups("real")
+        # Fold a ring with three tensor factors on each side.
+        h = sum(2 * c.bond(3, i) for i in (0, 1)).toarray()
+        identity = np.eye(8)
+        free = np.kron(h, identity) + np.kron(identity, h)
+
+        def partials(x):
+            left = np.kron(np.eye(2) / 2, x[:4, :4] + x[4:, 4:])
+            right = np.kron(x[::2, ::2] + x[1::2, 1::2], np.eye(2) / 2)
+            return 2 * (left + right)
+
+        edge = np.column_stack([partials(e.reshape(8, 8)).ravel() for e in np.eye(64)])
+        values, vectors = np.linalg.eigh(free + edge)
+        vacuum = vectors[:, -1]
+        x = vacuum.reshape(8, 8)
+        if x.trace() < 0:
+            x = -x
+        self.assertGreater(np.linalg.eigvalsh(x)[0], 0)
+        derivative = np.eye(64)
+        applied = vacuum
+        for _ in range(5):
+            derivative = derivative @ edge + derivative @ free - free @ derivative
+            applied = values[-1] * applied - free @ applied
+            np.testing.assert_allclose(derivative @ vacuum, applied, atol=1e-9)
+
+        # A two-strand event q and a noncommuting tail test p.
+        p = np.kron(np.eye(4), np.diag([0., 1.]))
+        q = c.bond(3, 0).toarray()
+        ex = np.kron(np.eye(4) / 4, sum(x[i:i+2, i:i+2] for i in range(0, 8, 2)))
+        y0 = p @ ex @ p
+        y = y0 / np.linalg.norm(y0)
+        self.assertGreater(np.linalg.norm(p @ x - x @ p), 1e-3)
+        self.assertGreaterEqual(np.linalg.norm(y0), np.linalg.norm(p @ x)**2 / 16)
+        self.assertAlmostEqual(np.trace(y @ q @ ex @ q), np.linalg.norm(y0) / 4)
+        self.assertLessEqual(np.trace(y @ q @ x @ q), np.linalg.norm(p @ q @ x))
 
 
 if __name__ == "__main__":

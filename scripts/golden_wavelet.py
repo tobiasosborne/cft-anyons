@@ -84,6 +84,12 @@ class Sweep:
             vector = self.rotate(vector, angle, depth % 4)
         return vector
 
+    def adjoint(self, vector, angles):
+        """Undo each layer on its original residue in reverse time order."""
+        for depth in reversed(range(len(angles))):
+            vector = self.rotate(vector, -angles[depth], depth % 4)
+        return vector
+
     def loss_gradient(self, angles, initial, target, *, hamiltonian=None, energy=0., scale=1.):
         """Minus target weight plus optional squared energy error in units of scale.
 
@@ -221,6 +227,14 @@ def ring_pair(length, levels):
             low_states(fine, levels))
 
 
+def image_weight(insertion, sweep, fine, angles):
+    """Best squared vacuum overlap allowing an arbitrary unit coarse state."""
+    import numpy as np
+
+    pulled = insertion.T @ sweep.adjoint(fine.ground, angles)
+    return float(np.vdot(pulled, pulled).real)
+
+
 def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("--train", type=int, default=8, metavar="L")
@@ -232,6 +246,8 @@ def main():
                         help="also fit the excitation and energy residuals after the vacuum fit")
     parser.add_argument("--replay", action="store_true",
                         help="use the saved 8 to 16 joint fit instead of fitting angles")
+    parser.add_argument("--image-weight", action="store_true",
+                        help="also compute the best vacuum weight over all coarse inputs")
     args = parser.parse_args()
     if args.replay and (args.train != 8 or args.depths or args.transport):
         parser.error("--replay uses a fixed 24-layer joint fit at L=8")
@@ -260,14 +276,18 @@ def main():
             print("angles", " ".join(f"{angle:.10g}" for angle in refined.x))
 
     print(" role     fit        L layers     vacuum F²    staggered F²    vacuum residual"
-          "    staggered residual    k=2 band F²    stag. ratio")
+          "    staggered residual    k=2 band F²    stag. ratio"
+          + ("    image weight" if args.image_weight else ""))
     for length in (args.train, *args.test):
         role = "train" if length == args.train else "held-out"
         pair = training if length == args.train else ring_pair(length, args.levels)
         for (objective, layers), angles in fitted.items():
             vacuum, excited, vacuum_error, excited_error, stress, ratio = compare(length, *pair, angles)
+            extra = ""
+            if args.image_weight:
+                extra = f" {image_weight(pair[0], pair[1], pair[3], angles):15.8f}"
             print(f" {role:8} {objective:7} {length:4} {layers:6} {vacuum:13.8f} {excited:15.8f}"
-                  f" {vacuum_error:18.8f} {excited_error:21.8f} {stress:14.8f} {ratio:14.8f}")
+                  f" {vacuum_error:18.8f} {excited_error:21.8f} {stress:14.8f} {ratio:14.8f}{extra}")
         source, target = pair[2:]
         print(f" staggered gaps {source.staggered_gap:.8f} → {target.staggered_gap:.8f},"
               f" multiplicities {source.staggered_band.shape[1]} → {target.staggered_band.shape[1]}")
