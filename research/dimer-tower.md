@@ -91,7 +91,7 @@ This gives the exact formula. For the asymptotics put $r(\theta)=g(\theta)-\thet
 ## 4. Scope and what is not claimed
 
 - *Inputs.* Items 1 to 4, 6 and 7 use the W20 input alone and item 5 adds (S1) to (S3). Nothing else is used from W31, and nothing from W33 to W36, so the dependencies are acyclic. W35 takes the package of item 6 and item 4 as its input (K). W33 does not enter.
-- *Range of $W$.* No claim that $W$ is onto, and none that it is not. A rank count at one stage does not decide it, because vectors outside $\mathrm{ran}\,T_n$ are not shown to stay outside later ranges. If $W$ is not onto, the limit heat of item 5(d) is not strongly continuous at $t=0$ on $\mathcal K$.
+- *Range of $W$.* With $I_0$ on the small blocks, [W32′](dimer-complement.md) proves that the range has infinite codimension. The result at positive time therefore has no strongly continuous extension with value $1$ at time zero on the whole tower. On $\mathrm{ran}\,W$ it does.
 - *Real time.* Strong convergence is claimed on $\mathrm{ran}\,W$ only. Nothing is said about $J_ne^{isK_n}J_n^*$ on its complement.
 - *Rotations.* Only shifts by multiples of four, through (S3). $V_n$ does not intertwine rotations, because the W20 blocks and the doubled partition are anchored at the reference cut.
 - *Phases.* $c_\sigma(n)$ is fixed by the exact $Q^\sigma$. One common rephase per stage suffices, and it cancels in every test of the form $J_nXJ_n^*$. For odd $L$ the bands would differ by a sign that no common rephase removes, which is why $8\mid n_0$.
