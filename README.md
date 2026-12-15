@@ -23,11 +23,11 @@ All ten companion notes work offline. The reference routines in [scripts/anyon_b
 
 ## Try the golden-chain comparison
 
-The [path calculation](scripts/golden_chain.py) measures which low levels a bond probe excites. The [wavelet calculation](scripts/golden_wavelet.py) replays a fit on 8 to 16 Fibonacci strands at larger sizes. Both use NumPy and SciPy. Add 14 to the test sizes for the largest [reported experiment](research/golden-refinement.md#5-a-finite-transport-diagnostic). The sparse matrices at 28 strands take considerably more memory.
+The [path calculation](scripts/golden_chain.py) measures which low levels a bond probe excites. The [wavelet calculation](scripts/golden_wavelet.py) replays a fit on 8 to 16 Fibonacci strands at larger sizes. The last column gives the [best squared overlap over all coarse inputs](research/seam-conditioning.md#diagnostics). Both scripts use NumPy and SciPy. Add 14 to the test sizes for the largest [reported experiment](research/golden-refinement.md#5-a-finite-transport-diagnostic). The sparse matrices at 28 strands take considerably more memory.
 
 ~~~
 python3 -B -m scripts.golden_chain 12 16 20 --conformal-fit
-python3 -B -m scripts.golden_wavelet --replay --test 10 12 --levels 24
+python3 -B -m scripts.golden_wavelet --replay --image-weight --test 10 12 --levels 24
 ~~~
 
 ## Try the orbital examples
