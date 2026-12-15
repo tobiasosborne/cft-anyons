@@ -59,11 +59,11 @@ The reduction of H19 Step 4 applies. Closing the last strand of the last cup is 
 
 ## 4. Relation to the half-$E_8$ chain
 
-Take $\mathcal C=E_8$ and $u$ its odd generator, with $\bar u=u$. Then $R$ and $\bar R$ differ by the sign $\nu_u$, every $U_i$ is $\eta\eta^*$, and $K_N=\mathrm{Hom}_{\text{half-}E_8}(1,Y^{\otimes N})$. The full cyclic space of [H12](two-edges.md) is $\bigoplus_b\mathrm{Hom}(b,b\otimes Y^{\otimes N})$ after a cut. By H19 Steps 2 and 3 its disk vectors are $\bigoplus_bc_b(1_b\otimes v_P)$ with one coefficient vector $c$. So $\iota\xi=\|c\|^{-1}\bigoplus_bc_b(1_b\otimes\xi)$ is an isometry of $K_N$ into the full space. It intertwines $U_1,\dots,U_{2N-1}$ everywhere and the seam on $V$, where both sides obey the disk rule. Thus $\iota\Omega$ is the H16 ground vector of the full chain, and G3 reproduces its word expectations. Whether $\iota K_N$ is invariant under the seam is not decided here.
+Take $\mathcal C=E_8$ and $u$ its odd generator, with $\bar u=u$. Then $R$ and $\bar R$ differ by the sign $\nu_u$, every $U_i$ is $\eta\eta^*$, and $K_N=\mathrm{Hom}_{\text{half-}E_8}(1,Y^{\otimes N})$. The full cyclic space of [H12](two-edges.md) is $\bigoplus_b\mathrm{Hom}(b,b\otimes Y^{\otimes N})$ after a cut. By H19 Steps 2 and 3 its disk vectors are $\bigoplus_bc_b(1_b\otimes v_P)$ with one coefficient vector $c$. So $\iota\xi=\|c\|^{-1}\bigoplus_bc_b(1_b\otimes\xi)$ is an isometry of $K_N$ into the full space. It intertwines $U_1,\dots,U_{2N-1}$ everywhere and the seam on $V$, where both sides obey the disk rule. Thus $\iota\Omega$ is the H16 ground vector of the full chain, and G3 reproduces its word expectations. [H21](ten-leg.md) fixes $c_b$ proportional to $d_b$ and proves invariance under the seam on all of $\iota K_N$.
 
 ## Open
 
-- Whether $\iota K_N$ is the vacuum summand of the full cyclic space under the tube algebra. Expected, not checked.
+- With the unit seam and the path normalisation of [L3](tube-paths.md), [H21](ten-leg.md) identifies this map with the trivial puncture after normalisation. The other tube blocks need their own spectral analysis.
 - For a rigid two-category one must specify compatible spherical solutions on the two shadings. This statement takes (P) as input and makes no assertion for an arbitrary pivotal structure.
 - Any gap bound uniform in $N$. The bound of Step 7 is extremely weak, see the review.
 - The positive sign $+L$, where Step 6 does not apply.
