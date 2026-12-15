@@ -50,6 +50,58 @@ class FibonacciLines(unittest.TestCase):
         # A pinned tube around the circle still has a junction.
         self.assertGreater(np.linalg.norm((emit.T @ (shift**6) @ emit).toarray() - loop(ring)), 1.)
 
+    def test_move_normalisation(self):
+        from itertools import product
+
+        for a, b, c, z in product(range(2), repeat=4):
+            if a*b or c*z or a*c or b*z:
+                continue
+            dims = (PHI, 1.)
+            ratio = (dims[a]*dims[z]/(dims[b]*dims[c]))**.5
+            self.assertAlmostEqual(_entry(b, z, a, c), ratio*_entry(a, b, c, z))
+
+    def test_junction_blocks_and_boundary_fusion(self):
+        import numpy as np
+
+        for n in (4, 6, 8, 10):
+            ring = GoldenChain(n)
+            line = loop(ring)
+            shift = move(n)
+            for gap in (0, n-1):
+                emit = junction(ring, gap)
+                one = np.diag(((ring.paths >> gap) & 1).astype(float))
+                tau = np.eye(len(one)) - one
+                phi = tau @ line @ one
+                pinned = (emit.T @ (shift**n) @ emit).toarray()
+                q = phi @ phi.T
+                np.testing.assert_allclose(one @ line @ one, 0, atol=1e-12)
+                np.testing.assert_allclose(phi.T @ phi, one, atol=1e-12)
+                np.testing.assert_allclose(tau @ line @ tau, pinned, atol=1e-12)
+                np.testing.assert_allclose(pinned, q - (tau-q)/PHI, atol=1e-12)
+                for j in range(n):
+                    if j != gap:
+                        bond = ring.bond(j)
+                        np.testing.assert_allclose(bond @ phi, phi @ bond, atol=1e-12)
+
+    def test_strips_through_one_step(self):
+        import numpy as np
+
+        for n in (4, 6):
+            old, new = GoldenChain(n), GoldenChain(2*n)
+            left, right = loop(old), loop(new)
+            j, sweep = cup_insertion(old, new).toarray(), Sweep(new)
+            raw = sweep.apply(j, JOINT_24)
+            for i in range(n):
+                anchor = 4*(i//2)+i%2
+                p = np.diag((old.paths >> i) & 1)
+                r = np.diag((new.paths >> anchor) & 1)
+                self.assertGreater(np.linalg.norm(raw @ p - r @ raw, 2), .2)
+                strip = sweep.apply(j, JOINT_24, cut=anchor)
+                np.testing.assert_allclose(strip @ p, r @ strip, atol=1e-12)
+                np.testing.assert_allclose(strip @ left, right @ strip, atol=1e-12)
+                np.testing.assert_allclose(sweep.adjoint(strip, JOINT_24, cut=anchor),
+                                           j, atol=1e-12)
+
     def test_endpoint_commutators_and_charge(self):
         import numpy as np
 

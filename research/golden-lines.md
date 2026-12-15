@@ -1,6 +1,6 @@
 # Closed lines, endpoints and boundaries on the golden chain
 
-*15 December 2026. L1 is a proposed finite calculation. L2 is an open programme. [Checks and limits](reviews/golden-lines.md).*
+*15 December 2026. L1 was written by GPT-6.3 Astra and independently reviewed by Claude Opus 5.5. L2 is an open programme. [Checks and limits](reviews/golden-lines.md).*
 
 **Question.** Does the wavelet transport the noninvertible symmetry of the golden chain? What happens if a line ends at a marked position, or on a boundary?
 
@@ -29,7 +29,7 @@ $$
 $$
 with forbidden channels zero. The internal index of a matrix product can record the neighbouring height pair.
 
-**L1, proposed.** In this representation $D_L^*=D_L$, $D_L^2=1+D_L$ and $D_L$ commutes with every bond projection $P_i$, including the seam. The projector
+**L1.** In this representation $D_L^*=D_L$, $D_L^2=1+D_L$ and $D_L$ commutes with every bond projection $P_i$, including the seam. The projector
 $$
 P_{\rm disk}=(D_L+\varphi^{-1}1)/\sqrt5
 $$
@@ -39,7 +39,7 @@ D_{2L}GJ=GJ D_L .
 $$
 Here $GJ$ acts on the full cyclic paths. This is a state-map identity. It makes no identification of the winding operator with the image of a coarse observable under W18.
 
-*Proposed verification.* On a cut word $X$ the matrix product amounts to
+*Verification.* On a cut word $X$ the matrix product amounts to
 $$
 (D_X f)_c=\sum_{a,v}(v^*\otimes1_X)(1_\tau\otimes f_a)v,
 \qquad v\colon c\to\tau\otimes a
@@ -60,11 +60,11 @@ Move the seam forward by the unitary $U$ carrying $(a,b,\ldots,c)$ to the sum ov
 $$
 O_{i,l}=C_{i+l}^* U^l C_i,\qquad 0<l<L.
 $$
-This is a contraction. Circling once with a pinned junction is a different contraction from closing the free winding line.
+This is a contraction. Circling once with a pinned junction is a different contraction from closing the free winding line. It is exactly the $(\tau,\tau)$ junction block of $D_L$ at the mark, and the two height-changing junctions make up the rest. See [L4](strip-junctions.md).
 
-**L1 continued, proposed.** $[P_j,O_{i,l}]=0$ for $j\ne i,i+l\bmod L$, with $P_j$ acting at the height between edges $j-1,j$. Consequently the commutator with the Hamiltonian is a sum of two endpoint commutators. This is a statement about where the line can be detected by bonds. The string itself can have macroscopic length.
+**L1 continued.** $[P_j,O_{i,l}]=0$ for $j\ne i,i+l\bmod L$, with $P_j$ acting at the height between edges $j-1,j$. Consequently the commutator with the Hamiltonian is a sum of two endpoint commutators. This is a statement about where the line can be detected by bonds. The string itself can have macroscopic length.
 
-*Proposed verification.* For one step the move coefficient above equals the winding tensor $(F^{\tau a\tau}_z)_{c,b}$ times $\sqrt{d_a d_z/(d_c d_b)}$, by the displayed matrix. These factors telescope to one on the segment with the chosen equal incoming and outgoing heights at both ends. The product inside the arc is therefore the action on that subword of the same extra $\tau$ line, with the two end intertwiners fixed. Postcomposing the subword by an internal morphism commutes through the line by interchange, as in §2. Outside the segment the heights are unchanged. Only a bond straddling a marked end falls outside both arguments.
+*Verification.* For one step the move coefficient above equals the winding tensor $(F^{\tau a\tau}_z)_{c,b}$ times $\sqrt{d_a d_z/(d_c d_b)}$, by the displayed matrix. These factors telescope to one on the segment with the chosen equal incoming and outgoing heights at both ends. The product inside the arc is therefore the action on that subword of the same extra $\tau$ line, with the two end intertwiners fixed. Postcomposing the subword by an internal morphism commutes through the line by interchange, as in §2. Outside the segment the heights are unchanged. Only a bond straddling a marked end falls outside both arguments.
 
 Let $a(i)=4\lfloor i/2\rfloor+(i\bmod2)$ on the integer lift. The two gap positions on the refined ring are $a(i),a(i+l)$. The same subword argument with cup insertions on each side gives
 $$

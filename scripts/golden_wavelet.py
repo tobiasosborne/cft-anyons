@@ -66,6 +66,7 @@ class Sweep:
     def __init__(self, chain):
         if chain.length % 4:
             raise ValueError("the fine length must be divisible by four")
+        self.length = chain.length
         bonds = [chain.bond(site) for site in range(chain.length)]
         self.layers = [[] for _ in range(4)]
         for site, p in enumerate(bonds):
@@ -73,21 +74,25 @@ class Sweep:
             generator = (p @ other - other @ p) / KAPPA
             self.layers[site % 4].append((generator, generator @ generator))
 
-    def rotate(self, vector, angle, residue):
+    def rotate(self, vector, angle, residue, *, cut=None):
         sine, cosine_loss = sin(angle), 1 - cos(angle)
-        for generator, square in self.layers[residue]:
+        for offset, (generator, square) in enumerate(self.layers[residue]):
+            # A strip deletes P_cut. The gate at site i uses P_i and P_(i+1).
+            if cut is not None and (cut - (4 * offset + residue)) % self.length in (0, 1):
+                continue
             vector = vector + sine * (generator @ vector) + cosine_loss * (square @ vector)
         return vector
 
-    def apply(self, vector, angles):
+    def apply(self, vector, angles, *, cut=None):
+        """For a strip, omit every gate using the bond at the given fine-ring cut."""
         for depth, angle in enumerate(angles):
-            vector = self.rotate(vector, angle, depth % 4)
+            vector = self.rotate(vector, angle, depth % 4, cut=cut)
         return vector
 
-    def adjoint(self, vector, angles):
+    def adjoint(self, vector, angles, *, cut=None):
         """Undo each layer on its original residue in reverse time order."""
         for depth in reversed(range(len(angles))):
-            vector = self.rotate(vector, -angles[depth], depth % 4)
+            vector = self.rotate(vector, -angles[depth], depth % 4, cut=cut)
         return vector
 
     def loss_gradient(self, angles, initial, target, *, hamiltonian=None, energy=0., scale=1.):

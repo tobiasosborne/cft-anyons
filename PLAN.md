@@ -10,8 +10,8 @@ The coordinator updates this table when results land. Keep one row per project. 
 
 | Project | Evidence and scope | Next decision |
 |---|---|---|
-| Lines | [L1–L2](research/golden-lines.md) propose finite loop and endpoint identities. The [small-ring checks](tests/test_golden_strings.py) pass. | Referee L1. Intertwine the actual twisted paths with the puncture spaces, including translation and the seam. |
-| Boundaries | [L2](research/golden-lines.md) gives the regular Fibonacci selection rules. Boundary scaling is open. | Glue two finite strips and reconcile the junction maps with the two fusion channels. |
+| Lines | [L1](research/golden-lines.md) is reviewed for periodic paths and pinned endpoints. [L2](research/golden-lines.md#4-physical-endpoints-and-actual-boundaries) is a programme. | Check the full twisted tube action, including translation and the seam. |
+| Boundaries | [L4](research/strip-junctions.md) gives three strip junctions and the exact boundary fusion spectrum. [Tests](tests/test_golden_strings.py) expose height mixing by unmodified ring gates. | Use the cut-preserving circuit as a baseline for strip ground-state transport. Separate boundary energies from the scaled gaps. |
 | Charges | [W50](research/symmetry-hopping.md) identifies the neutral fixed-point net. | Retain nontrivial multiplicity spaces with the correct parity lift. Check transportability, fusion and singlet exchange. |
 | Paired chain | [W31](research/dimer-spectrum.md), [W35–36](research/dimer-conformal.md) and [W37](research/dimer-character.md) reach the physical net and trace. [W56](research/cluster-probe.md) concerns fixed labels. | Assemble the fixed-range proof. Seek a heat estimate for the quartet probe on a growing window. |
 | Tricritical | [T5](research/tricritical-oar.md) gives the physical Virasoro vacuum product. The weight $3/80$ is excluded there. | Identify the missing multiplets, then isolate one local scalar of total energy $3/40$. |

@@ -182,9 +182,9 @@ Both vacuum targets reduce to [three local expectations](../research/local-tests
 
 The [Fibonacci symmetry line](../research/golden-lines.md) acts on the full ring of closed paths. Its matrix elements are products of local recoupling coefficients. The winding operator satisfies $D^2=1+D$. It has eigenvalues $\varphi$ and $-1/\varphi$, where $\varphi=(1+\sqrt5)/2$. In the neutral disk copy only the first is visible. A bond word applied to the vacuum stays in that copy.
 
-The proposed finite calculation keeps an extra line at a marked gap, moves it by local changes of fusion basis and absorbs it at another gap. Only the end bonds detect the open string through a commutator. The [small-ring diagnostic](../scripts/golden_strings.py) finds nonzero weight outside the disk and tests transport of both ends through the wavelet. Whether the extra weight survives at finite rescaled energy is open.
+The [finite calculation](../research/golden-lines.md#3-cutting-the-line) keeps an extra line at a marked gap, moves it by local changes of fusion basis and absorbs it at another gap. Only the end bonds detect the open string through a commutator. The [small-ring diagnostic](../scripts/golden_strings.py) finds nonzero weight outside the disk and tests transport of both ends through the wavelet. Whether the extra weight survives at finite rescaled energy is open.
 
-Module categories let us ask where a line can end. In the regular Fibonacci module a $\tau$ line takes a unit boundary to a $\tau$ boundary. At a $\tau$ boundary it can end in either channel. An open chain also needs boundary interactions and a compatible scaling limit. The resulting boundary fields are a separate question from the spin structures of paired hopping.
+Module categories let us ask where a line can end. In the regular Fibonacci module a $\tau$ line takes a unit boundary to a $\tau$ boundary. At a $\tau$ boundary it can end in either channel. With the bond at the cut deleted, the [strip spectrum](../research/strip-junctions.md) for two $\tau$ boundaries splits into the spectra for $(1,1)$ and $(1,\tau)$. The strip wavelet preserves the junctions if gates using the deleted bond are omitted. Convergence of the boundary dynamics remains open. The resulting boundary fields are a separate question from the spin structures of paired hopping.
 
 ## What an annulus can test
 
