@@ -138,6 +138,12 @@ The [operator-algebraic limit](../research/tricritical-oar.md) on the support of
 
 The [reading note](tricritical.html) explains the construction and compares it with the nearest-neighbour golden chain. That chain remains open. Its [simplest trees](../research/fibonacci-tree.md) miss the vacuum exponentially. [Overlapping gates](../research/golden-refinement.md) give high finite-size overlaps, with appreciable rescaled energy errors. The full diagonal tricritical Ising theory also remains open.
 
+## Can fusion paths choose the currents?
+
+The [branching conjecture](../research/branching-coset.md) uses the vacuum multiplicity at four strands as the number of rows. The last fusion step groups the columns. Each group contributes a row current whose level is the number of columns in that group. Remove their common diagonal current. Fibonacci gives two rows and groups of sizes one and two, reproducing the tricritical example.
+
+For half-$E_8$, the paths ending in $x$ give three rows and groups of sizes one, three and three. This predicts a diagonal $SU(3)$ coset at $c=22/5$ and three chiral states at weight two. Testing the extra states is a first check on the conjecture. This would be a third model, distinct from both the Pasquier chain and the realisation of the double.
+
 For the Haagerup double at $c=8$, a [weight-two test](../research/haagerup-current-test.md) rules out a direct reuse of the unextended fermion current kernel with total number gauged, assuming the proposed low-weight spectrum. A lattice construction would need a way to include the missing high-spin fields.
 
 ## One site at a time
