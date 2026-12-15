@@ -178,6 +178,14 @@ The [five-tap criterion](../research/five-tap.md) proves that the wave equation 
 
 Both vacuum targets reduce to [three local expectations](../research/local-tests.md). For the two negative cup chains above, [R21](../research/flux-obstruction.md) rules out the first target for the unprojected linear bond modes. It also rules out the second commutator bound on the true vacuum. The exact conservation law still holds. An energy projection between operators or a changed local density would need its own product and locality estimates.
 
+## Lines, endpoints and boundaries
+
+The [Fibonacci symmetry line](../research/golden-lines.md) acts on the full ring of closed paths. Its matrix elements are products of local recoupling coefficients. The winding operator satisfies $D^2=1+D$. It has eigenvalues $\varphi$ and $-1/\varphi$, where $\varphi=(1+\sqrt5)/2$. In the neutral disk copy only the first is visible. A bond word applied to the vacuum stays in that copy.
+
+The proposed finite calculation keeps an extra line at a marked gap, moves it by local changes of fusion basis and absorbs it at another gap. Only the end bonds detect the open string through a commutator. The [small-ring diagnostic](../scripts/golden_strings.py) finds nonzero weight outside the disk and tests transport of both ends through the wavelet. Whether the extra weight survives at finite rescaled energy is open.
+
+Module categories let us ask where a line can end. In the regular Fibonacci module a $\tau$ line takes a unit boundary to a $\tau$ boundary. At a $\tau$ boundary it can end in either channel. An open chain also needs boundary interactions and a compatible scaling limit. The resulting boundary fields are a separate question from the spin structures of paired hopping.
+
 ## What an annulus can test
 
 A central puncture gives an exact [annulus on the lattice](annulus.html). A rotation with $U^N=\theta_z$ commutes with the heat semigroup of any Hamiltonian built from translates of one bond. A twist fixes spin modulo one. Three widths test whether prepared vectors have energy near prescribed weights. Two widths test only whether low-energy weight survives, the check still missing for the first extra observable of the negative cup chain.
