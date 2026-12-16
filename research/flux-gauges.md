@@ -1,6 +1,6 @@
 # Can a change of flux have a phase fixed on the lattice?
 
-*16 December 2026. W64, proposed by GPT-6.3 Astra. [Review](reviews/flux-gauges.md).*
+*16 December 2026. W64, by GPT-6.3 Astra. Accepted with minor repairs by Opus 5.5 on 16 December 2026, see the [review](reviews/flux-gauges.md).*
 
 **Question.** On the two-branch rings of [W61](equivariant-flux.md), can we implement a smooth change of trivialisation between two seams so that products, adjoints and conjugations survive the limit exactly, including for noncommuting twists? A scalar ambiguity on each product would obstruct the proposed fusion argument.
 
@@ -28,7 +28,7 @@ This concerns W61 label maps. Passing to wavelet towers requires the strong comp
 
 ## 2. Reduction to loops
 
-At finite $n$ (1) is multiplicative, since the determinant on the even sublattice is a character. The range projections of $J_{T,n}$ converge strongly to one since every fixed excitation word fits eventually. Thus products of uniformly bounded convergent maps compose without a remainder. The maps $D_n(b_T)$ already match the two bases exactly on every fixed word for large $n$, by W61.2 and the phase choice. This also proves the assertion about constant conjugations, since $b_{kTk^{-1}}=k b_T k^{-1}$ and $\Gamma(k)$ on the untwisted filled sea has eigenvalue $(\det k)^{n/2}$.
+At finite $n$ (1) is multiplicative, since the determinant on the even sublattice is a character. Since $J_{S,n}^*J_{S,n}=1$, a product of compressions is exactly the compression of the product. The range projections of $J_{T,n}$ converge strongly to one since every fixed excitation word fits eventually, so strong limits of isometric compressions are unitary when their adjoints also converge. The maps $D_n(b_T)$ already match the two bases exactly on every fixed word for large $n$, by W61.2 and the phase choice. This also proves the assertion about constant conjugations, since $b_{kTk^{-1}}=k b_T k^{-1}$ and $\Gamma(k)$ on the untwisted filled sea has eigenvalue $(\det k)^{n/2}$.
 
 It suffices to treat the periodic loop $u=b_S^{-1}q b_T$. A fixed Fourier monomial times a flavour matrix shifts each fixed NS label by its integer offset, separately in both branches for large $n$. Approximation by absolutely summable Fourier series gives the corresponding strong one-particle limit on every fixed label. The CAR creators of fixed labels converge strongly with their adjoints on excitation words, with the usual test-vector norm bound. This proves the claimed conjugation formula once the implementers converge. It also permits passage from the vacuum image to every fixed excitation word.
 
@@ -61,7 +61,7 @@ Take $u_*(x)=\operatorname{diag}(e^{2\pi i x},1,\ldots,1)$. In flavour one order
 $$
  D_n(u_*)\Omega_{1,n}=a^*_{l-1}a_r\Omega_{1,n},
 $$
-a fixed particle at the negative edge and a hole at the positive one, both at offset $-1/2$. The inverse shifts up, giving $a^*_{r+1}a_l\Omega_{1,n}$ by the same sign count. Conjugation on fixed modes proves strong convergence with adjoints. Even the phase of a vacuum with zero overlap with the original sea is now fixed.
+a fixed particle at the negative edge and a hole at the positive one, both at offset $-1/2$. The inverse shifts up, giving $a^*_{r+1}a_l\Omega_{1,n}$ by the same sign count. Conjugation on fixed modes proves strong convergence with adjoints. Even the phase of a vacuum with zero overlap with the original sea is now fixed. The sign is relative to the even sublattice. The odd sublattice also cancels the scalar of §3, and the ratio of the two prescriptions tends to $(-1)^w$ on a loop whose determinant winds $w$ times. Indeed for a smooth argument $a(x)$ of $\det q(x)$ on $[0,1]$ the sum of odd-site minus preceding even-site arguments tends by Riemann summation to $(a(1)-a(0))/2$. Exponentiation gives a multiplicative ratio also for open paths. On the loops of §6 it equals $f(t)f(s)/f(ts)$ with $f(t)=e^{i\pi\operatorname{tr}A_{V(t)}}$, a coboundary, so the identity there does not depend on the sublattice.
 
 Here is an elementary reduction for an arbitrary smooth loop. In dimension at least two choose a unit vector whose antipode misses the first column curve on the sphere. Such a curve has measure zero, by covering it with $O(1/\epsilon)$ balls of radius $O(\epsilon)$. Normalised linear interpolation gives a smooth deformation $v(s,x)$ of that column to a constant. Lift it by solving $\partial_s U=K U$, starting at the original loop, with
 $$

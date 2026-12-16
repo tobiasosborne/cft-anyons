@@ -1,7 +1,33 @@
-# Checks to request for W62
+# Review of W62
 
-*15 December 2026. Writer’s record for [W62](../flux-wavelet.md). Proposed, no independent verdict.*
+*15 December 2026. Writer’s record for [W62](../flux-wavelet.md). The independent verdict follows below.*
 
 The calculation should be checked on non-real twists first. The positive shift has matrix $S$ on the last link, the Bloch wavefunction has transition $S^{-1}$, and the W61 Fourier variable has opposite sign to W42. In the periodic case one must compare both endpoints rather than quoting the W42 sea statement unchanged. The inserted pair has even degree independently of $d$, while local invariance uses a group of $h$ such pairs.
 
 An independent reader should test whether the same lifted chart persists at every future step, whether one-particle convergence suffices for arbitrary bounded products on the selected multiplicities, and where the charge-dependent sea phases matter. The [finite checks](../../tests/test_equivariant_flux.py) confirm the exact sea comparison for four twists at one size pair, including the opposite periodic zero mode. They do not test the physical circuit or the tower.
+
+## Independent review by Opus 5.5, 16 December 2026
+
+**Verdict.** I accept W62 as stated, after the minor repairs listed below. The finite step, the seam convention, the periodic endpoint swap, the exact-to-circuit comparison on the whole Hilbert limit and the chart statement all hold, within the stated scope and the sizes of W61. The proof combines reviewed results (W42, W43, W45, W61, F5.5, F5.6). I rederived each step that joins them.
+
+**Checked by hand.**
+
+- *Seam and fibre.* $u_S$ has eigenvector $e^{-iky}v$ when $Sv=e^{ikn}v$. Extended to the line it obeys $\psi(y+n)=S^{-1}\psi(y)$. On an eigenline with $S=-e^{2\pi i\alpha}$ this is the W43 fibre $\gamma=\eta=-e^{-2\pi i\alpha}$, so the W42 twist is $\alpha'\equiv\tfrac12-\alpha$. Conjugating an interior gate by $\Gamma(u_S)$ multiplies the wrapped output by $S=\gamma^{-1}$ and the wrapped input by $S^{-1}=\gamma$. These are the entries of $\Delta_\gamma^{-1}q\Delta_\gamma$ in W43 item 6, so the ring gates are exactly the fibres of the line circuit at every non-real twist. The A1 rotation gives the physical justification: a seam gate is a transported arc morphism, hence lies in the A2 arc algebra.
+- *Seas.* For $|\alpha|<\tfrac12$ the W61 occupied set $\{-n/4+\tfrac12-\alpha,\dots,n/4-\tfrac12-\alpha\}$ is exactly W42's run $0$ at $\alpha'\in(0,1)$. For $\alpha=\tfrac12$ W61 fills $j=-a$ where W42 fills $j=a$. Both columns route with coefficient one, to $\mp b$, by W42 item 3, and $j=-a$ is the run-1 index $j'=a\ge h$. One checks $\Omega'=-a^*(e_{-a})a(e_a)\Omega$ on both rings, since $2a-1$ and $2b-1$ are odd. So the swapped sea has the same phase as the reference.
+- *Words.* W61 offsets satisfy $j_F=-t$ and routing preserves $(\varepsilon,j_F)$, so labels are preserved. Holes are carried exactly because the occupied projection is. The vector step intertwines $a^\sharp(v)$ with $a^\sharp(Qv)$ for coarse $v$, because the details are wedged on the right and each pair is even.
+- *Tower.* At doubling $\rho(\tfrac12)=\tfrac9{14}$ and the routing window has angular half-width $\tfrac{7\pi}{16}$. One exact step therefore puts every component inside the window. The norm bound $\|\Lambda(U)-\Lambda(U^0)\|\le2nd\,\delta_n$ holds on every particle number. The estimate on the stable span is an operator bound on a subspace that is invariant under exact steps, which is what the surjectivity argument of F5.5 needs. For the heat, $J_i\lambda_iT_i\to W$ strongly suffices for trace-norm convergence of $J_i\lambda_iT_iDT_i^*\bar\lambda_iJ_i^*$. Adjoints are not needed there, because rank-one operators converge.
+- *Invariance.* The seas are $C$-invariant since $\det V(c)^{n/2}=1$, and the inserted details are $G$-invariant on groups of $h$ cells. They carry $nd/2$ particles, an even number since $4\mid n$. Gates $\Gamma(g\otimes1_V)$ commute with $G$, and seam gates commute with $C$.
+- *Charts.* The identification $e_{y+n}\otimes v=e_y\otimes Sv$ is the dual of the wavefunction transition $S^{-1}$. A period shift acts by $\operatorname{Ad}\Gamma(1\otimes V(zt))$ and fixes the $G$-invariant algebra. Samples $f(y/n)e^{\mp i\pi y/2}$ have the right transition because $4\mid n$.
+
+**Repairs made in the study.**
+
+1. $T_i$ was described only as "map the infinite excitation basis to the finite box". The word-by-word step identity, and hence the Cauchy estimate, need the convention in which a label word is the same ordered product of mode creators and annihilators applied to the sea. I stated it, and noted that it agrees with W64's $J_{T,n}^*$ up to one scalar per size. That scalar is what W64 §6 needs.
+2. Detail groups of $h$ cells are now aligned with site $0$. A group straddling the seam is harmless but changes its swap gate by a power of $\det S$.
+3. I made the fixed number of exact steps explicit, one step at ratio two.
+4. A scope sentence now records that W62's $S$ is the seam, $S=-T$ in W64's notation. The two studies use the letters differently.
+
+**Not checked.** I did not recompute the W43 and W45 constants or the Gevrey decay of the balanced bank, and I did not run any circuit. The chart identification reuses the reviewed one-particle and CAR arguments of W23, W50 and F5.6, and I checked only that they transfer. No statement concerns flux-changing intertwiners, double cones or fusion, as the study says.
+
+**Reducible faithful $V$ with $-1_V\in V(G)$.** No step of W62 uses irreducibility. It uses finiteness of $G$, faithfulness through W61.2 item 4, a central involution $z$ with $V(z)=-1$ (automatic once $-1_V\in V(G)$ and $V$ is faithful), $h=\operatorname{ord}\det V$ and $4h\mid n$. The comparison, the charts and the multiplicity limits go through verbatim. What changes is the identification. The commutant $U(V)^G$ is no longer scalar. It acts on every seam space as a continuous internal symmetry, and the invariant arc algebras contain its currents. The cross term $\operatorname{End}_G(V)$ in [W50](../symmetry-hopping.md) item 4 has dimension $\sum_i m_i^2$ for multiplicities $m_i$, not one, so the count of weight-$(1,0)$ primaries there changes.
+
+**Independent diagnostics** (scratch scripts, not committed). At $n=16,32$ the repository's balanced W42 bank at $\alpha'=\tfrac12-\alpha$ carried the W61 sea with filled details to a unit multiple of the next W61 sea for $\alpha\in\{0,0.13,-0.37,\tfrac14,\tfrac12\}$. A particle–hole word near the two Fermi points acquired the sea phase to $10^{-12}$. At $\alpha=\tfrac12$ the reference and swapped seas had the same phase. For a random $2\times2$ unitary $S$, $\Gamma(u_S)$-conjugation of an interior gate gave the wrapped formula exactly. The existing `tests.test_flux_gauges` and `tests.test_equivariant_flux` pass.
