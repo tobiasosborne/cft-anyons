@@ -22,6 +22,8 @@ The [Haagerup construction](research/haagerup-annulus.md) takes the finite prese
 
 The [diagonal proposal](research/haagerup-diagonal.md) puts every matched pair into one vacuum Hilbert space on a neutral ring. Its [local fields](research/net-diagonal.md) would connect these pairs, with [products on the full heat support](research/net-full-limit.md). The [charge reconstruction](research/haagerup-names.md) uses the known chiral embedding and the fact that one distinguished charge has all twelve simples in its square. The charge computation has passed conditional review as a termination argument. The full diagonal construction awaits independent review.
 
+A [separate four-point calculation](research/haagerup-assignment.md) proposes an intrinsic name for each equal-character Haagerup sector. In the [specified lattice coordinates](research/haagerup-weights.md), the interval test excludes $X_+=M_{c_0}$ under the [crossing equations](research/haagerup-blocks.md). Those equations and the exclusion await independent review.
+
 The running example is [half-$E_8$](research/half-e8.md). [One species and a vacancy](research/generator.md) generate all four charges in three cells. Its [quantum double](research/half-e8-lifts.md) supplies crossings. The [two-edge Hamiltonian](research/two-edges.md) gives a concrete test of the programme.
 
 - [From Fibonacci fusion to tricritical Ising](notes/tricritical.html) gives the analytic construction, the locality estimates and the first tests of larger wavelets on the golden chain.
