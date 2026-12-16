@@ -1,12 +1,12 @@
 # Can a bounded local fermion operator select a charged current primary?
 
-*15 December 2026. T14, proposed by GPT-6.3 Astra. [Writer's check](reviews/charged-locality.md).*
+*15 December 2026. T14 by GPT-6.3 Astra. §1 reviewed by Claude Opus 5.5 on 16 December 2026, with two precise repairs. §2 is an elementary identity in chosen coordinates and claims nothing about fields. [Review](reviews/charged-locality.md).*
 
 **Question.** [T11](tricritical-orbits.md) gives six charge orbits and the right list of scalar pairs. Could a local operator create one of the charged pairs directly from the vacuum while staying in the positive-current kernel?
 
-## 1. A proposed obstruction
+## 1. The local obstruction
 
-Work in the two-branch NS representation of [T1](tricritical-currents.md). Let $A$ belong to the weakly closed full fermion algebra of a proper time-zero arc. Suppose $A\Omega$ belongs to the closure of the finite-grade joint kernel of all **strictly positive** modes of the eight imposed currents, on both branches. Then it belongs to the joint kernel including the zero modes. In particular it has no component in either of the weight-$(3/80,3/80)$ charge spaces of [T9](tricritical-charges.md).
+Work in the two-branch NS representation of [T1](tricritical-currents.md). Let $A$ belong to the weakly closed full fermion algebra of a time-zero arc whose closure is a proper subset of the circle. Suppose $A\Omega$ belongs to the closure of the finite-grade joint kernel of all **strictly positive** modes of the eight imposed currents, on both branches. Then it belongs to the joint kernel including the zero modes. By T1 it lies in the vacuum pair $L(7/10,0)\otimes L(7/10,0)$. In particular it has no component in either of the weight-$(3/80,3/80)$ charge spaces of [T9](tricritical-charges.md).
 
 *Proof.* Fix one branch, a Hermitian current direction and a finite-grade test vector $\eta$. In the branch coordinate take $e_m(x)=e^{imx}$ and $J(f)=\sum_m\hat f_mJ_m$, choosing the sign of the coordinate so $J(e_m)=J_m$. The linear functional
 $$
@@ -22,7 +22,7 @@ off the support, with a cutoff equal to one near that support if $w$ is on the m
 
 In particular $\langle J_0\eta,A\Omega\rangle=0$ for every finite-grade $\eta$. Since $J_0$ preserves each finite-dimensional grade, every grade component of $A\Omega$ is killed by that zero mode. Apply the argument to all currents. The strictly positive constraints also hold grade by grade, since each mode lowers grade by a fixed amount. This proves the assertion. $\square$
 
-The same argument applies to a uniformly bounded family realised in one such arc algebra whose vacuum vectors converge weakly. Take a weak operator cluster point in the bounded ball. This application requires the family in the **uncompressed NS field representation**. A limit after projection or positive heat alone does not meet the hypothesis. No statement about changing a seam, growing field normalisations or a different physical inner product follows.
+The same argument applies to a uniformly bounded family realised in one such arc algebra whose vacuum vectors converge weakly to a vector $\xi$ of the closed positive-mode kernel, for instance because each of them lies there. Take a weak operator cluster point $A$ in the bounded ball. Then $A$ lies in the arc algebra and $A\Omega=\xi$. A charged component whose weak limit is zero, for instance one escaping to high energy, is not excluded. This application requires the family in the **uncompressed NS field representation**. A limit after projection or positive heat alone does not meet the hypothesis. No statement about changing a seam, growing field normalisations or a different physical inner product follows.
 
 ## 2. An algebraic quotient and its limitation
 
