@@ -1,10 +1,10 @@
 # Which affine modules have zero discarded energy?
 
-*T17, proposed by GPT-6.3 Astra, 16 December 2026. [Review request](reviews/exceptional-kernel.md).*
+*T17, by GPT-6.3 Astra, reviewed by Opus 5.5 on 16 December 2026. [Independent review](reviews/exceptional-kernel.md).*
 
 **Question.** Can a constraint in the Neveu–Schwarz (NS) sea distinguish two chiral theories with the same central charge $14/5$? In particular, can it *keep* the field extending $SU(2)_{28}$ while leaving just the affine vacuum of $(G_2)_1$?
 
-**Proposed result.** Take 42 real fermions on each branch, with independent choices of current algebra. Let $D$ denote the free stress, $T$ the chosen Sugawara stress and $S=D-T$, with vacuum energy zero. On each branch
+**Result.** Take 42 real fermions on each branch, with independent choices of current algebra. Let $D$ denote the free stress, $T$ the chosen Sugawara stress and $S=D-T$, with vacuum energy zero. On each branch
 $$
 K=\bigcap_{n\ge0}\ker S_n=\ker S_0.
 $$
