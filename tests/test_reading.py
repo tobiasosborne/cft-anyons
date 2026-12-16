@@ -1,7 +1,7 @@
 """Guard the reader-facing HTML editions in notes/.
 
 The articles in GENERATED are built by notes/render.py. The interactive
-wavelets.html plate is standalone.  These are static checks (stdlib
+wavelets.html and fibonacci.html articles are standalone.  These are static checks (stdlib
 only, no browser, no network): dead local links, unparsed math, remote assets,
 dropped formulae, and (when fmd is installed) an edition older than its source.
 """
@@ -20,7 +20,7 @@ GENERATED = (
     "overview", "cubic", "folding", "disk", "construction", "annulus",
     "banks", "fine-graining", "paired-chain", "tricritical", "programme",
 )
-EDITIONS = GENERATED + ("wavelets",)
+EDITIONS = GENERATED + ("wavelets", "fibonacci")
 
 
 class Scan(HTMLParser):

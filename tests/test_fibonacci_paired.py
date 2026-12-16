@@ -54,6 +54,20 @@ class FibonacciPaired(unittest.TestCase):
             np.testing.assert_allclose(h.T, h, atol=1e-13)
             np.testing.assert_allclose(u@h, h@u, atol=1e-13)
 
+    def test_bend_multiplicities_and_seam_windows(self):
+        for p, count in ((4, 1), (6, 2), (8, 3), (12, 10)):
+            c = fib.right_bend(p)
+            self.assertEqual(np.count_nonzero(np.linalg.eigvalsh((c+c.T)/2) > 1-1e-10), count)
+        for p in range(3, 10):
+            qs = fib.triples(p)
+            for h, (nullity, gap) in zip((sum(qs[:-2]), sum(qs)), fib.word_gaps(p)):
+                values = np.linalg.eigvalsh(h)
+                self.assertEqual(nullity, np.sum(values < 1e-9))
+                if nullity < len(values):
+                    self.assertAlmostEqual(gap, values[nullity])
+                else:
+                    self.assertIsNone(gap)
+
     def test_eight_site_near_miss(self):
         levels = fib.low_levels(8, 1, 6)
         self.assertEqual([p for e, p in levels], [4, 4, 4, 3, 5, 5])

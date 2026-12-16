@@ -1,12 +1,12 @@
 # From anyons to conformal fields
 
-*Research programme, 15 December 2026*
+*Research programme, 16 December 2026*
 
 How much information about anyons suffices to construct a conformal field theory? We seek one analytic prescription that assigns local lattice models to *each* admissible category, with admissibility stated on the input, and a proof that their operator-algebraic scaling limit is a rigorous CFT in $1+1$ dimensions.
 
 By *canonical* we mean a particularly simple ultraviolet realisation, one whose ingredients earn their place in the proof. Unique recovery can fail. The Leech lattice and moonshine chiral algebras share $c=24$ and a trivial representation category, yet they are inequivalent ([Möller and Rayhaun](https://arxiv.org/pdf/2408.07117#page=37), after Theorem 4.8). Our [research register](../research/README.md) records the hypotheses and reviews of the results below.
 
-Three constructions separate the roles of the category, the Hamiltonian and the wavelet. A [uniform pairing rule](paired-chain.html) for noninvertible simple self-dual particles gives the same conformal theory throughout its class. Choosing [larger neutral clusters](../research/cluster-net.md) can change the primary weights. On [Fibonacci rings](tricritical.html) a different Hamiltonian gives the tricritical Virasoro vacuum product. The examples identify the local algebras on the finite-energy space. Recovering a prescribed sector category remains open. The [programme assessment](programme.html) sets out the most promising next tests.
+Three constructions separate the roles of the category, the Hamiltonian and the wavelet. A [uniform pairing rule](paired-chain.html) for noninvertible simple self-dual particles gives the same conformal theory throughout its class. Choosing [larger neutral clusters](../research/cluster-net.md) can change the primary weights. On [Fibonacci rings](tricritical.html) a different Hamiltonian gives the tricritical Virasoro vacuum product. The examples identify the local algebras on the finite-energy space. Recovering a prescribed sector category from categorical input alone remains open. Recent proposals attack this question from both ends. The [programme assessment](programme.html) sets out the most promising next tests.
 
 ## One species and a vacancy
 
@@ -118,6 +118,8 @@ The [interval algebras and vacuum](../research/fermi-net.md) and [time evolution
 
 ## A local interaction that selects two pairings
 
+The [illustrated Fibonacci example](fibonacci.html) follows this construction from the first two fusion paths through the wavelet and the heat projection to the algebra of a spacetime diamond. The interactive examples include the finite Hamiltonian and the exact filter bank.
+
 On the half-$E_8$ ring hopping alone has [25 neutral ground states on 16 sites](../research/hopping-spin.md). To distinguish fusion states, add one projector on each fully occupied triple. It penalises the complement of the span of the two ways to put a neutral pair inside that triple. At quantum dimension $\sqrt2$ this projector vanishes and the [four-site version](../research/dimer-range.md) takes its place.
 
 The [paired chain](paired-chain.html) has two low-energy bands. The two ways of pairing consecutive particles around the ring give, by sum and difference, antiperiodic and periodic hopping. A [uniform energy estimate](../research/hopping-gap.md) excludes every other fusion state at finite rescaled energy. A wavelet can insert new pairs coherently, using a local test to decide where they belong in the ordered word.
@@ -151,6 +153,22 @@ For the Haagerup double at $c=8$, a [weight-two test](../research/haagerup-curre
 The [Majorana test](../research/haagerup-majorana.md) also excludes adding pairing to that quadratic kernel. A separate [dimension and stress count](../research/haagerup-primes.md) constrains other parents. Under the quoted weight-space assumptions only two independent weight-two singlets are available after accounting for the two affine stresses.
 
 For the half-$E_8$ probe a [finite reduction](../research/ten-leg.md) gives a separate route. Its whole orbit under the ring caps and cell rotations lies in one module of label ten. A [candidate seam formula](../research/probe-seam.md) would make the heat calculation possible there. Survival at finite rescaled energy is still open.
+
+## Can we prescribe the charges?
+
+Three proposals ask for a specific braided category of charges. They use different amounts of extra information. The [claim register](../research/README.md) distinguishes reviewed arguments from open steps.
+
+For a finite group, the [crossing test](../research/crossing-input.md) starts with a way of representing the objects on ordinary finite-dimensional Hilbert spaces, compatibly with tensor products. In a group double, passing one object through another lets the first object's group label act on the second. Can one read the group back from these crossings? A [finite check](../scripts/crossing_input.py) recovers the six elements of the permutation group on three letters even after changing every basis. The [transport of twisted states](../research/flux-wavelet.md) and [changes of flux](../research/flux-gauges.md) passed review. Recovering all fusion and exchange operations still needs review.
+
+For half-$E_8$, a [different hopping model](../research/exceptional-chain.md) gives the two directions of motion different constraints. One keeps the level-28 current theory with its determinant field. The other keeps the level-one $G_2$ theory. Both have central charge $14/5$. The [kernel](../research/exceptional-kernel.md) and [bounded local fields](../research/exceptional-net.md) passed review. The [proposed annular version](../research/mobile-exceptional.md) would select one of eighteen sectors according to the label from the centre inserted at the hole of the ring. The question then becomes whether local fields that change the puncture still compose correctly after removing high-energy states. [A local insertion](../research/mobile-endpoints.md) can leak out of the selected space.
+
+## Two different Haagerup targets
+
+Suppose we supply a finite presentation of a known chiral conformal net as extra input. [Arhancet's preprint, Theorem 3.1](https://hexagonmath.org/pdf/2611.00164v1#page=7), identifies twelve sectors of a chiral theory at $c=8$ with the Haagerup double. This is an external input, including computer-assisted results. Our [inverse construction](../research/haagerup-annulus.md) asks for local rings realising that theory. A [charged measurement](../research/haagerup-tops.md) distinguishes two representations with identical characters. Their intrinsic naming is a [separate proposed computation](../research/haagerup-names.md).
+
+There are two ways to get both directions of motion at central charge eight. In the [product proposal](../research/haagerup-tower.md), a right-moving $E_8$ vacuum contributes no new charges. The twelve sectors live at twelve different punctures. In the [diagonal proposal](../research/haagerup-diagonal.md), each sector is paired with its conjugate on the other ray. All twelve pairs live in one neutral ring. [Local fields](../research/net-diagonal.md) must connect them. A measurement can distinguish the proposals even at energy one. The first has six left currents and 248 right currents, the second has six in each direction.
+
+Both proposals use very sparse sizes. Local matrix algebras approximate measurements on successively smaller arcs. A moving register [collects the active sites](../research/sparse-sweep.md) so an energy matrix on all of them can be imposed by terms on two neighbouring blocks. A [unital refinement](../research/net-carriers.md) carries each local observable to the same arc at the next size. In the [proposed limit](../research/net-gns.md), one pulls back states and measures heat at the size being observed. Carrying an older heat operator along as a fixed observable gives a different answer. These arguments await review. Finding a simple microscopic Hamiltonian directly from the category remains a separate goal.
 
 ## One site at a time
 
