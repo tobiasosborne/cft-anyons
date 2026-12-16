@@ -1,10 +1,10 @@
 # Can pure microscopic sites supply all the central details?
 
-*16 December 2026. L26, proposed by GPT-6.3 Astra. [Writer's record](reviews/central-blocks.md).*
+*16 December 2026. L26, by GPT-6.3 Astra. [Review by Opus 5.5](reviews/central-blocks.md).*
 
 **Question.** Can we group a fixed number of identical slots into one [W18](periodic-bank.md) cell with a central vacancy and room in its powers for arbitrary objects of the centre?
 
-**Proposed answer.** Two pure $x$ slots suffice in half-$E_8$, and two pure $\rho$ slots suffice in $\mathcal H_3$. In the latter case adding a microscopic vacancy makes the test fail at **every** block length. There is a finite decision procedure for any unitary fusion category given the forgetful multiplicities. Even a commutative fusion ring can fail its integral test.
+**Answer.** Two pure $x$ slots suffice in half-$E_8$, and two pure $\rho$ slots suffice in $\mathcal H_3$. In the latter case adding a microscopic vacancy makes the test fail at **every** block length. There is a finite decision procedure for any unitary fusion category given the forgetful multiplicities. Even a commutative fusion ring can fail its integral test.
 
 ## 1. What is required
 
@@ -91,7 +91,7 @@ Indeed the remaining dimension is $3d$, the smallest nonunit dimension, and the 
 
 Put $K=K_0(\mathcal C)$, $r=\operatorname{rank}K$, $s=[u]$, $C=Z(K)$ the **ring** centre and $B_{az}=[Fz:a]$. The lattice $\Lambda=B\mathbb Z^{\operatorname{Irr} Z(\mathcal C)}$ is a subring of $C$. Its index is finite by [Etingof, Nikshych and Ostrik, Lemma 8.49, p. 41](https://arxiv.org/pdf/math/0203060#page=41). Explicitly, induction gives $BB^t x=\sum_a a x a^*$. On $C$ this is multiplication by $\sum_a aa^*$, a positive definite operator because the unit contributes the identity and left multiplication by $a^*$ is adjoint to that by $a$.
 
-**Proposed criterion.** Condition (1) holds if and only if
+**Criterion.** Condition (1) holds if and only if
 
 1. $d_u>1$ and some power of $u$ contains every simple of $\mathcal C$.
 2. Some positive power of $s$ belongs to the **integer span** $\Lambda$.
