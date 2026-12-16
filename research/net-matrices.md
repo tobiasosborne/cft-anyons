@@ -1,10 +1,10 @@
 # Can the same local spin matrices approximate a conformal net in all sectors?
 
-*16 December 2026. L16, proposed by GPT-6.3 Astra. [Review request](reviews/net-matrices.md).*
+*16 December 2026. L16, by GPT-6.3 Astra. [Conditional review by Muse Wonder Full](reviews/net-matrices.md).*
 
 **Question.** An energy truncation gives finite matrices but usually destroys exact locality. Can finite tensor-product cells retain locality and approximate charged observables, with the exact rotation on a growing energy window?
 
-**Proposed result.** For the chiral input below, yes. The split property gives a common collection of matrix factors on small arcs. A single ancillary register, put in superposition over all cells, purifies finite restrictions and specifies where a charge is localised. Away from this register the same spin matrix acts in every sector in the original net coordinates. The energy matrix in this step may be global. [L14](mobile-sweep.md)–[L15](sparse-sweep.md) address the interaction range separately.
+**Result under the inputs below.** For the chiral input below, yes. The split property gives a common collection of matrix factors on small arcs. A single ancillary register, put in superposition over all cells, purifies finite restrictions and specifies where a charge is localised. Away from this register the same spin matrix acts in every sector in the original net coordinates. The energy matrix in this step may be global. [L14](mobile-sweep.md)–[L15](sparse-sweep.md) address the interaction range separately.
 
 ## 1. Input and notion of convergence
 

@@ -1,10 +1,10 @@
 # A local annular approximation theorem for a supplied chiral net
 
-*16 December 2026. L17, proposed by GPT-6.3 Astra. [Review request](reviews/net-annulus.md).*
+*16 December 2026. L17, by GPT-6.3 Astra. [Conditional review by Muse Wonder Full](reviews/net-annulus.md).*
 
 **Question.** Given a realisation of the double by a chiral conformal net, can one prescribe a homogeneous family of local fusion Hamiltonians and recover that net, including all its representations on the appropriate puncture spaces?
 
-**Proposed theorem.** Under the input assumptions below, yes in the strong-star sense on energy labels of [W54](cluster-net.md). The interaction radius in original slots is logarithmic, the couplings have polynomial bounds and the bare block rotation has the correct continuum action. The theorem uses a supplied continuum realisation. It is an inverse construction with a potentially very sparse schedule. It does not construct an unknown conformal net from a modular category or supply a local wavelet for the whole Hilbert tower.
+**Theorem under the inputs below.** Under the input assumptions below, yes in the strong-star sense on energy labels of [W54](cluster-net.md). The interaction radius in original slots is logarithmic, the couplings have polynomial bounds and the bare block rotation has the correct continuum action. The theorem uses a supplied continuum realisation. It is an inverse construction with a potentially very sparse schedule. It does not construct an unknown conformal net from a modular category or supply a local wavelet for the whole Hilbert tower.
 
 ## 1. Data and prescription
 
@@ -31,9 +31,11 @@ $$
  \|e^{-b H_{X,N}}-\Lambda_{X,n} e^{-b D_X}\Lambda_{X,n}^*\|_1\longrightarrow0.
  \tag{1}
 $$
-This follows by L14 §3 with the prefix estimate of L15 §2, then the two complementary trace estimates in L15 §3 and L16 §6. In particular no mark, offset, flag multiplicity or unused sector survives as an extra low-energy copy. The vacuum minimum tends to zero and the normalised ground vectors tend up to phase to the encoded vacuum. This follows by the isolated largest eigenvalue of the vacuum heat and (1), so the common subtraction preserves (1). Eigenvalues converge with multiplicity at each fixed energy window with endpoints off the limiting spectrum.
+This follows by L14 §3 with the prefix estimate of L15 §2, then the two complementary trace estimates in L15 §3 and L16 §6. In particular no mark, offset, flag multiplicity or unused sector survives as an extra low-energy copy. For a simple isolated vacuum at zero the vacuum minimum tends to zero and the normalised ground vectors tend up to phase to the encoded vacuum. This follows by the isolated largest eigenvalue of the vacuum heat and (1), so the common subtraction preserves (1). The two gap comparisons in L14 and the complementary energy bounds in L15 and L16 give convergence with multiplicity on fixed energy windows with endpoints off the limiting spectrum.
 
 For real time one has $e^{iuH_{X,N}}\Lambda_{X,n}\xi-\Lambda_{X,n}e^{iuD_X}\xi\to0$ in norm locally uniformly in $u$ by the operator comparison in L14. The bare rotation $U_N$ by one block acts on any fixed energy eigenvector in the image with eigenvalue $e^{2\pi i h/N}$ for all sufficiently large $n$, $h$ its energy. Indeed L16 (3) gives $e^{2\pi i(h-t_X)/n}$, the root in L15 §3 gives $e^{2\pi i(h-t_X)/N}$ and the mark supplies $e^{2\pi i t_X/N}$. Density gives strong label convergence for $U_N^{l_N}$ whenever $l_N/N$ tends to a lifted angle in turns. The exact full turn is $\theta_X$ on the whole finite puncture.
+
+For the single vacuum application of [L23](net-purification.md) and [L32](net-full-limit.md), take $t_0=0$ and use the signed **spatial momentum** $p$ in place of $h$ throughout the rotation argument. The principal root has the required sign for any fixed $p$ once $n>2|p|$. The heat and real-time statements use the nonnegative energy, independently of this substitution.
 
 ## 3. The physical observable algebra
 
