@@ -2,8 +2,9 @@
 """Read-only quota pace report from the local T3 provider caches.
 
     python3 scripts/pace.py                 # reads ~/.t3/caches
-    python3 scripts/pace.py --dir DIR       # reads DIR/{codex,claudeAgent,antigravity}.json
+    python3 scripts/pace.py --dir DIR       # reads DIR/{codex,claudeAgent,antigravity,muse}.json
     python3 scripts/pace.py --now ISO       # fixes the clock, for tests
+    python3 scripts/pace.py --codex-start ISO PERCENT  # compare two weekly readings
 
 Only usageLimits.windows is used. Nothing is fetched and no account details
 are printed. For antigravity only windows whose label mentions Gemini count.
@@ -12,7 +13,8 @@ Fields that are missing are reported as unavailable, never guessed.
 Weekly windows get a pace gap, the used share minus the elapsed share, with
 elapsed measured at the snapshot time so both figures describe the same
 moment. Short windows (sessions, under a day) are caps and get headroom only.
-One snapshot cannot give a rolling daily burn, so none is shown.
+An optional starting reading gives the observed change only within the
+same weekly window. This does not estimate an unobserved rolling daily burn.
 """
 import argparse
 import json
@@ -21,7 +23,7 @@ import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-PROVIDERS = ("claudeAgent", "codex", "antigravity")
+PROVIDERS = ("claudeAgent", "codex", "antigravity", "muse")
 DEFAULT_DIR = Path.home() / ".t3" / "caches"
 STALE_MINS = 90  # display flag only, nothing is decided from it
 SHORT_MINS = 1440
@@ -30,6 +32,7 @@ TARGETS = {
     "claudeAgent": "target is to pace, used share not above elapsed share",
     "codex": "target is at most 105% of a daily allotment",
     "antigravity": "Gemini windows only, no target set",
+    "muse": "Muse provider allowance across models",
 }
 
 
@@ -118,7 +121,23 @@ def window_lines(a):
     return [head + f"  gap {g:+.1f} points, {word}"]
 
 
-def report(provider, directory, now):
+def codex_change(start, checked, now, windows):
+    """Compare like weekly readings only. Never extrapolate a daily rate."""
+    at, before = start
+    if checked and at < checked <= now:
+        for w in windows:
+            if w.get("windowDurationMins") != WEEK_DAYS * SHORT_MINS:
+                continue
+            reset = parse_time(w.get("resetsAt"))
+            after = number(w.get("usedPercent"))
+            if (reset and reset - timedelta(days=WEEK_DAYS) <= at < checked < reset
+                    and now < reset and after is not None and before <= after <= 100):
+                return (f"  change since {at.isoformat()} through the snapshot "
+                        f"({span(checked-at)}) about {after-before:.1f} weekly points")
+    return "  change unavailable, require two ordered readings in the active weekly window"
+
+
+def report(provider, directory, now, codex_start=None):
     checked, windows = load_snapshot(directory, provider)
     windows = select_windows(provider, windows)
     if checked is None:
@@ -139,6 +158,8 @@ def report(provider, directory, now):
     if not any(a["short"] for a in assessed):
         lines.append("  short window cap unavailable, none reported")
     if provider == "codex":
+        if codex_start is not None:
+            lines.append(codex_change(codex_start, checked, now, windows))
         day = 100.0 / WEEK_DAYS
         lines.append(f"  daily allotment is one seventh of the weekly budget, about {day:.1f} points, "
                      f"and 105% of that is about {1.05 * day:.1f} points")
@@ -153,7 +174,8 @@ def report(provider, directory, now):
                              f"used since reset as of the snapshot")
                 break
         else:
-            lines.append("  today's burn unavailable from one snapshot, record a starting value to compare")
+            if codex_start is None:
+                lines.append("  today's burn unavailable from one snapshot, record a starting value to compare")
     return lines
 
 
@@ -161,11 +183,23 @@ def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     p.add_argument("--dir", default=str(DEFAULT_DIR), help="cache directory")
     p.add_argument("--now", help="ISO time to use instead of the clock")
+    p.add_argument("--codex-start", nargs=2, metavar=("ISO", "PERCENT"),
+                   help="time and used weekly percentage of an earlier Codex snapshot")
     args = p.parse_args(argv)
     now = parse_time(args.now) if args.now else datetime.now(timezone.utc)
     if now is None:
         p.error("--now must be an ISO time")
-    print("\n\n".join("\n".join(report(prov, args.dir, now)) for prov in PROVIDERS))
+    start = None
+    if args.codex_start:
+        at = parse_time(args.codex_start[0])
+        try:
+            before = float(args.codex_start[1])
+        except ValueError:
+            before = None
+        if at is None or before is None or not 0 <= before <= 100:
+            p.error("--codex-start requires an ISO time and a percentage from 0 to 100")
+        start = at, before
+    print("\n\n".join("\n".join(report(prov, args.dir, now, start)) for prov in PROVIDERS))
     print("\nSome cached percentages are rounded to whole numbers, so small gaps carry no information.")
     return 0
 

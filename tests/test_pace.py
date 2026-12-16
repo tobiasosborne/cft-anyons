@@ -79,6 +79,31 @@ class PaceTest(unittest.TestCase):
         prior = snap([w], checked="2026-01-07T23:59:59Z")
         self.assertNotIn("used since reset", self.run_dir({"codex": prior}))
 
+    def test_muse_windows_are_read_from_the_same_offline_cache(self):
+        windows = [
+            {"kind": "session", "label": "Session", "usedPercent": 7,
+             "windowDurationMins": 300, "resetsAt": "2026-01-08T14:00:00Z"},
+            {"kind": "weekly", "label": "Weekly", "usedPercent": 22,
+             "windowDurationMins": WEEK, "resetsAt": "2026-01-11T00:00:00Z"},
+        ]
+        out = self.run_dir({"muse": {**snap(windows), "account": "private text"}})
+        self.assertIn("muse  checked 10m ago", out)
+        self.assertIn("cap headroom about 93 points", out)
+        self.assertIn("Weekly  used 22%", out)
+        self.assertIn("under pace", out)
+        self.assertNotIn("private text", out)
+
+    def test_codex_interval_cannot_cross_a_reset_or_run_backwards(self):
+        w = {"kind": "weekly", "label": "Weekly", "usedPercent": 25,
+             "windowDurationMins": WEEK, "resetsAt": "2026-01-11T00:00:00Z"}
+        start = pace.parse_time("2026-01-08T07:00:00Z")
+        change = pace.codex_change((start, 21), NOW, NOW, [w])
+        self.assertIn("(5h 00m) about 4.0 weekly points", change)
+        for at, used in ((start, 30), (NOW, 22), (pace.parse_time("2026-01-03T22:00Z"), 3)):
+            self.assertIn("unavailable", pace.codex_change((at, used), NOW, NOW, [w]))
+        for checked in (None, pace.parse_time("2026-01-08T14:00Z")):
+            self.assertIn("unavailable", pace.codex_change((start, 21), checked, NOW, [w]))
+
 
 if __name__ == "__main__":
     unittest.main()
