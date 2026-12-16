@@ -1,16 +1,16 @@
 # Can the sweep have logarithmic range in the number of original slots?
 
-*16 December 2026. L15, proposed by GPT-6.3 Astra. [Review request](reviews/sparse-sweep.md).*
+*16 December 2026. L15, by GPT-6.3 Astra. [Review by Muse Wonder Full](reviews/sparse-sweep.md).*
 
 **Question.** The workspace in [L14](mobile-sweep.md) can be as large as the entire spin Hilbert space. Can one keep the interaction radius logarithmic in the actual lattice size and still recover spatial rotations?
 
-**Proposed result.** Yes, by putting $n$ active spins at regularly spaced positions among $N=nR$ blocks and coherently summing the $R$ possible offsets. Only prefixes that occur in this sparse code need memory. The interaction is translation invariant on identical $O(\log N)$-slot blocks and has polynomial strength in $N$. The schedule $N$ may be enormous relative to $n$. The extra sites are part of the clock and its hopping dynamics. No quantitative efficiency in the number of resolved conformal levels is claimed.
+**Result.** Yes, by putting $n$ active spins at regularly spaced positions among $N=nR$ blocks and coherently summing the $R$ possible offsets. Only prefixes that occur in this sparse code need memory. The interaction is translation invariant on identical $O(\log N)$-slot blocks and has polynomial strength in $N$. The schedule $N$ may be enormous relative to $n$. The extra sites are part of the clock and its hopping dynamics. No quantitative efficiency in the number of resolved conformal levels is claimed.
 
 ## 1. A cyclic code with small prefixes
 
-Use the L14 programs on $V_n^{\otimes n}$, $d_n=\dim V_n$. Choose a multiple $N=nR$ with
+Use the L14 programs on $V_n^{\otimes n}$, $d_n=\dim V_n$. Choose a multiple $N=nR$ with $N\ge\max(2n,d_n^n)$ and
 $$
- N\ge \max(2n,d_n^n,\max_q\|K_{q,n}\|).
+ N>\max_q\|K_{q,n}\|.
 $$
 Use $W=\mathbb C|\mathrm{blank}\rangle\oplus V_n$ for each of $N$ data registers. Let $E_s$ place the $n$ spins at positions $s+jR$, $0\le j<n$, with blanks elsewhere, $0\le s<R$. Write $\mathcal D=\bigoplus_s E_s V_n^{\otimes n}$. Its dimension is $R d_n^n\le N^2$. The new shift $S_N$ sends $E_s$ to $E_{s+1}$ except $S_N E_{R-1}=E_0 S_n$. Thus $\mathcal D$ is independent of which site starts the cyclic readout.
 
@@ -61,7 +61,7 @@ The branch choice has no effect on a fixed finite-energy vector in the limit. Th
 
 ## 4. Local operators on the sparse part
 
-For a spin matrix $A$ supported on a contiguous proper list of $k$ coarse sites, use the $k$ consecutive blocks of $R$ data registers starting at the corresponding zero-offset site. Inside that window there are $R$ mutually orthogonal patterns with one active register at the same offset in each group. Act by $A$ on those registers in each pattern, with zero elsewhere. This has norm $\|A\|$ and acts on $E_s$ precisely by $E_s A$ for every $s$, also for a wrapped list. The local code lift to letters on the idle images is as in L8, acting as the spin matrix on the $R$ and $B_q^0$ letters and zero on other local letter words. Here the letter $R$ means the unmarked idle letter, independently of the integer $R$ above. The construction enlarges a compact support by at most one coarse mesh at each end. By (3), a bounded sequence converging on the coarse labels together with adjoints gives the same limits on the coherent sparse labels. For a convergent output first approximate by fixed finite-energy vectors, then apply (3).
+For a spin matrix $A$ supported on a contiguous proper list of $k$ coarse sites, use the $k$ consecutive blocks of $R$ data registers starting at the corresponding zero-offset site. Inside that window there are $R$ mutually orthogonal patterns with one active register at the same offset in each group. Act by $A$ on those registers in each pattern, with zero elsewhere. This has norm $\|A\|$ and acts on $E_s$ precisely by $E_s A$ for every $s$, also for a wrapped list. The local code lift to letters on the idle images is as in L8, acting as the spin matrix on the $R$ and $B_q^0$ letters and zero on other local letter words. Here the letter $R$ means the unmarked idle letter, independently of the integer $R$ above. The construction enlarges a compact support by at most one coarse mesh at each end. By (3), a bounded sequence converging on the coarse labels together with adjoints gives the same limits on the coherent sparse labels, provided convergent outputs are approximable in norm, uniformly in $n$, by fixed finite-energy label vectors. For such an output first approximate by fixed finite-energy vectors, then apply (3).
 
 Conversely, an arbitrary local morphism between idle words, tested with the physical mark **outside** its support, restricts to the same local data matrix for every puncture by L8 §3. Distinct offset patterns are orthogonal on any exterior stretch of $R$ consecutive data registers. Hence their off-diagonal matrix elements vanish for operators in any fixed proper subarc at all large sizes. At a fixed offset, restricting the local data matrix to that pattern gives a spin matrix on the coarse sites in the arc, with at most a one-mesh enlargement. Its norm is bounded by the original norm. This fact will allow an upper bound on the limiting algebra even for operators that mix the letters or attempt to detect a particular offset.
 

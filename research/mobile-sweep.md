@@ -1,10 +1,10 @@
 # Can one localise an arbitrary finite spin Hamiltonian?
 
-*16 December 2026. L14, proposed by GPT-6.3 Astra. [Review request](reviews/mobile-sweep.md).*
+*16 December 2026. L14, by GPT-6.3 Astra. [Review by Muse Wonder Full](reviews/mobile-sweep.md).*
 
 **Question.** Suppose a continuum truncation gives good finite observables but only a global spin energy matrix. Can the resulting model have an actual local Hamiltonian on a homogeneous fusion ring?
 
-**Proposed result.** Yes if the block size is allowed to grow. Use one more path out of the idle clock of [L10](mobile-selector.md). A head collects the spin copies in cyclic order, so the complete energy matrix can act at the last head position. A large penalty ensures that the low eigenvectors approach the original spin vectors with a single coherent mark. The head at its largest carries the full spin Hilbert dimension. This gives existence with a large local cost, without an efficiency bound.
+**Result.** Yes if the block size is allowed to grow. Use one more path out of the idle clock of [L10](mobile-selector.md). A head collects the spin copies in cyclic order, so the complete energy matrix can act at the last head position. A large penalty ensures that the low eigenvectors approach the original spin vectors with a single coherent mark. The head at its largest carries the full spin Hilbert dimension. This gives existence with a large local cost, without an efficiency bound.
 
 ## 1. Data
 
