@@ -1,10 +1,10 @@
 # Can every unitary fusion category carry the entire chiral tower?
 
-*16 December 2026. L48, proposed by GPT-6.3 Astra. [Review request](reviews/universal-site.md).*
+*16 December 2026. L48, by GPT-6.3 Astra. [Review by Opus 5.5](reviews/universal-site.md).*
 
 **Question.** The marked clock needs copies of the simple objects. The unital embeddings in [L24](net-carriers.md) need copies of the simple **central** objects. How many different grading components must a site have to meet both requirements?
 
-**Proposed result.** Every unitary fusion category admits a single site with a central vacancy and exponential growth of every central multiplicity in its powers. There is a sharp formula for the minimum number of occupied components of the universal grading of such a site. In particular a category with nontrivial universal grading cannot use a pure simple particle at any blocking length if every puncture must be present at the same sizes.
+**Result.** Every unitary fusion category admits a single site with a central vacancy and exponential growth of every central multiplicity in its powers. There is a sharp formula for the minimum number of occupied components of the universal grading of such a site. In particular a category with nontrivial universal grading cannot use a pure simple particle at any blocking length if every puncture must be present at the same sizes.
 
 ## 1. A fixed site
 
@@ -19,7 +19,7 @@ For $T\in Z(\mathcal C)$, rigidity and adjunction give
 $$
                   I(X\otimes FT)\simeq I(X)\otimes T.                    \tag{2}
 $$
-Indeed maps from the left side to $U$ correspond to maps from $X$ to $F(U\otimes T^*)$, then to maps from $I(X)\otimes T$ to $U$. In particular $D^{k+1}=I(X\otimes Y^k)$ up to isomorphism. If one $Y^k$ contains every simple downstairs, $D^{k+1}$ contains every central simple. For any $z$ choose a summand of $Fz$ and use adjunction again. Some power then has two copies of the central unit by taking a nonunit simple and its dual in addition to the unit pair. This works whenever $\mathcal C$ is nontrivial, since (1) makes $F$ dominant. If $D^h$ contains every simple and $D^\ell$ contains two units, $D^{h+j\ell}$ has at least $2^j$ copies of each. The central vacancy allows arbitrary padding.
+Indeed maps from the left side to $U$ correspond to maps from $X$ to $F(U\otimes T^*)$, then to maps from $I(X)\otimes T$ to $U$. In particular $D^{k+1}=I(X\otimes Y^k)$ up to isomorphism. If one $Y^k$ contains every simple downstairs, $D^{k+1}$ contains every central simple. For any $z$ choose a summand of $Fz$ and use adjunction again. Already $D^2$ has two copies of the central unit whenever $\mathcal C$ is nontrivial. Indeed (2) and adjunction give $[D^2:\mathbf1]=[X\otimes Y:\mathbf1]\ge[Y:\mathbf1]\ge\operatorname{rank}\mathcal C$, using $\mathbf1\subset X$ and the summands $s\otimes s^*$ in (1). If $D^h$ contains every simple and $D^\ell$ contains two units, $D^{h+j\ell}$ has at least $2^j$ copies of each. The central vacancy allows arbitrary padding.
 
 One can already take $X$ to be the sum of all simples of $\mathcal C$. The next choice is smaller in many examples.
 
@@ -49,4 +49,4 @@ A fixed word of simple particles has a single degree $g$, even when its tensor p
 
 For a finite abelian grading the minimum (3) is one plus the least number of generators. For $\mathrm{Vec}_{S_3}^\omega$ one transposition class suffices, so four occupied degrees are optimal. The two three-cycles alone generate only the alternating subgroup. For trivial grading one can take the canonical site $FI(\mathbf1)=\bigoplus_s s s^*$ in any nontrivial category. Having trivial grading does not by itself supply a lift of a power of a particular simple. [L26](central-blocks.md) tests that stronger requirement.
 
-**Scope.** The result optimises degree support among whole sites with a central lift and vacancy. It does not optimise quantum dimension, number of summands, interaction range or cost of a refinement. It supplies no conformal net. [Finite checks](../tests/test_universal_site.py) exercise the counting rule and failure of a homogeneous word on pointed rings.
+**Scope.** The result optimises degree support among whole sites with a central lift and vacancy, at block length one. It says nothing about a microscopic slot whose power is lifted, as [L26](central-blocks.md) and [L49](chiral-realisation.md) allow. Such a slot can occupy fewer degrees. In $\mathrm{Vec}_{S_3}^\omega$ the slot $u=\delta_e\oplus\delta_{(12)}\oplus2\delta_{(123)}$ has $u\otimes u=2\delta_e\oplus2\Sigma_{\rm tr}\oplus4\Sigma_{\rm cyc}$, a sum over whole classes with a unit. It is $FD$ for $D$ the sum of the two characters at $e$, both labels over the transpositions and four labels over the three-cycles. This $D$ has a central vacancy, and $D^2$ has two units and every central simple, the two-dimensional label at $e$ inside the square of a transposition label. Three degrees then suffice, against four in (3), while the lifted block occupies all six. No slot with two degrees works in this example. It does not optimise quantum dimension, number of summands, interaction range or cost of a refinement. It supplies no conformal net. [Finite checks](../tests/test_universal_site.py) exercise the counting rule and failure of a homogeneous word on pointed rings.
