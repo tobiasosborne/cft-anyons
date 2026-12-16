@@ -35,6 +35,17 @@ The running example is [half-$E_8$](research/half-e8.md). [One species and a vac
 
 The assessment, overview and ten companion notes work offline. The reference routines in [scripts/anyon_bank.py](scripts/anyon_bank.py) check the ordered-position part of W9 to W12 and W16 in floating point. They carry no categorical data and do not implement W15. The [hopping calculations](scripts/fermi_bank.py) compare two ways to refine the occupied orbitals. These are finite checks.
 
+## Try the paired Fibonacci ring
+
+The [finite calculation](scripts/fibonacci_paired.py) builds the hopping term and the three-particle penalty in a neutral Fibonacci fusion basis. It includes the change of fusion tree when a particle crosses the cut. Use NumPy and SciPy.
+
+~~~
+python3 -B -m scripts.fibonacci_paired 8
+python3 -B -m scripts.fibonacci_paired 12 --penalty 1
+~~~
+
+The first column counts particles. Look for two levels with half the sites occupied at scaled gap $n\tan(\pi/(2n))/(2\pi)$. At eight sites these come immediately after the vacuum. At twelve sites three other states come first. Keeping track of the pairing channel matters when following levels to larger sizes.
+
 ## Try the golden-chain comparison
 
 The [path calculation](scripts/golden_chain.py) measures which low levels a bond probe excites. The [wavelet calculation](scripts/golden_wavelet.py) replays a fit on 8 to 16 Fibonacci strands at larger sizes. The last column gives the [best squared overlap over all coarse inputs](research/seam-conditioning.md#diagnostics). Both scripts use NumPy and SciPy. Add 14 to the test sizes for the largest [reported experiment](research/golden-refinement.md#5-a-finite-transport-diagnostic). The sparse matrices at 28 strands take considerably more memory.
