@@ -29,7 +29,7 @@ In the rotated coordinates use
 $$
                  U(g)^{\otimes m} J_* U(g)^* .
 $$
-This intertwines the new charts by the affine localisation in L38 §2 and the single-copy action on cores. Choose a measurable phase by taking the first nonzero matrix coefficient in a fixed basis to be positive real. Undo the rotation on outputs and inversely on the input. With this choice the isometries obey
+This intertwines the new charts by the affine localisation in L38 §2 and the single-copy action on cores. For a genuine representation retain the displayed phase. In the projective case alone one can choose a measurable phase by taking the first nonzero matrix coefficient in a fixed basis to be positive real. Undo the rotation on outputs and inversely on the input. With either convention the isometries obey
 $$
               J(P+u)R(u)=R(u)^{\otimes P}J(P),                         \tag{1}
 $$
