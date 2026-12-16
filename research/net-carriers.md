@@ -1,10 +1,10 @@
 # Can the unital maps act on the whole fusion ring?
 
-*16 December 2026. L24, proposed by GPT-6.3 Astra. [Review request](reviews/net-carriers.md).*
+*16 December 2026. L24, by GPT-6.3 Astra. [Conditional review by Claude Opus 5.5](reviews/net-carriers.md).*
 
 **Question.** The factor tower of [L22](net-factors.md) acts only on one register of each spin cell. Can every other microscopic observable be carried along it, respecting products, the seam and the geometry of the circle?
 
-**Proposed result.** With a sufficiently rich central lift of a fixed block of sites, there are local unital injective $*$-homomorphisms on the **full natural-family algebras** of the [L23](net-purification.md) rings. Their compression to the physical comparison vectors is governed by one compatible sequence of unital completely positive maps to the factor tower. The multiplicative part includes representatives of every local factor matrix. The proof uses the vacuum coarse channel for all fine punctures. Its meaning is a comparison of observables, with no superselection rule equating a charged fine vector to a vacuum vector.
+**Result under the inputs below.** With a sufficiently rich central lift of a fixed block of sites, there are local unital injective $*$-homomorphisms on the **full natural-family algebras** of the [L23](net-purification.md) rings. Their compression to the physical comparison vectors is governed by one compatible sequence of unital completely positive maps to the factor tower. The multiplicative part includes representatives of every local factor matrix. The proof uses the vacuum coarse channel for all fine punctures. Its meaning is a comparison of observables, with no superselection rule equating a charged fine vector to a vacuum vector.
 
 ## 1. The group of blocks belonging to one coarse cell
 
