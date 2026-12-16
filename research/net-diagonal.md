@@ -1,10 +1,10 @@
 # How can the diagonal theory be given by computable bounded local fields?
 
-*16 December 2026. L31, proposed by GPT-6.3 Astra. [Review request](reviews/net-diagonal.md).*
+*16 December 2026. L31, by GPT-6.3 Astra. [Conditional review by Claude Opus 5.5](reviews/net-diagonal.md).*
 
 **Question.** The product observable net preserves every left and right charge separately. Merely putting the matched sectors in one Hilbert space leaves these projections in the commutant. Which concrete local operators connect them, and are their actions and adjoints computable?
 
-**Proposed result.** For the chiral input of [L29](net-fusion-computation.md), assume the localisers and all fusion isometries of that study can be computed, with computable statistical dimensions. The canonical Longo–Rehren extension has a computable strong-star dense list of contractions on the full diagonal vacuum space. In every small arc there is an explicit bounded local operator sending the **entire neutral product summand** isometrically onto each prescribed matched summand. Products are taken on the extended Hilbert space. The existence of the conformal extension itself is a known theorem. The issue here is access to it from the local data.
+**Result under the inputs below.** For the chiral input of [L29](net-fusion-computation.md), assume the localisers and all fusion isometries of that study can be computed, with computable statistical dimensions. The canonical Longo–Rehren extension has a computable strong-star dense list of contractions on the full diagonal vacuum space. In every small arc there is an explicit bounded local operator sending the **entire neutral product summand** isometrically onto each prescribed matched summand. Products are taken on the extended Hilbert space. The existence of the conformal extension itself is a known theorem. The issue here is access to it from the local data.
 
 ## 1. Coordinates
 
@@ -43,7 +43,7 @@ $$
         T_k^* .
  \end{split}                                                            \tag{2}
 $$
-In this convention $w^*w=x^*x=d$, $x^*w=x^*\theta(w)=1$. The sum over multiplicities is invariant under any common unitary change of frame since the right factor is conjugated. By [BKLR, Proposition 4.21, p. 54](https://arxiv.org/pdf/1407.4793#page=54) the Q-system is commutative. The two-dimensional local extension and its vacuum restriction are given by [BKLR, §5.2, pp. 78–80](https://arxiv.org/pdf/1407.4793#page=78) and [Bischoff, Kawahigashi and Longo, §6, pp. 34–35](https://arxiv.org/pdf/1410.8848#page=34). Use the diagonal extension in the unitary, local Möbius covariant sense. In particular we use the extension theorem for covariance on double cones.
+In this convention $w^*w=x^*x=d$, $x^*w=x^*\theta(w)=1$. The sum over multiplicities is invariant under any common unitary change of frame since the right factor is conjugated. By [BKLR, Proposition 4.21, p. 54](https://arxiv.org/pdf/1407.4793#page=54) the Q-system is commutative. Here the bar replaces the antilinear map $j$ of Proposition 3.19. Combined with the reflection it exchanges the two ways of moving one charge past another. So the braiding of the second light ray in the two-dimensional DHR category, [BKLR §5.2.2, p. 79](https://arxiv.org/pdf/1407.4793#page=79), is $\overline{\epsilon(\rho_i,\rho_j)}$ on $\overline{\rho_i}\,\overline{\rho_j}$. Directly, $\epsilon(R_i,R_j)$ then carries the frame sum in (2) for $(i,j)$ to the one for $(j,i)$, since $\epsilon(\rho_i,\rho_j)t_{ij}^{k,\alpha}$ is again an orthonormal frame. The coefficients are symmetric in $i,j$. This is the step where the reflection is needed. The two-dimensional local extension and its vacuum restriction are given by [BKLR, §5.2, pp. 78–80](https://arxiv.org/pdf/1407.4793#page=78) and [Bischoff, Kawahigashi and Longo, §6, pp. 34–35](https://arxiv.org/pdf/1410.8848#page=34). Use the diagonal extension in the unitary, local Möbius covariant sense. In particular we use the extension theorem for covariance on double cones.
 
 In the coordinates of (1) the local algebra is
 $$

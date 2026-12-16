@@ -1,10 +1,10 @@
 # Can the full diagonal Haagerup CFT be the vacuum limit of one local chain?
 
-*16 December 2026. HJ8, proposed by GPT-6.3 Astra. [Review request](reviews/haagerup-diagonal.md).*
+*16 December 2026. HJ8, by GPT-6.3 Astra. [Conditional review by Claude Opus 5.5](reviews/haagerup-diagonal.md).*
 
 **Question.** A right-moving $E_8$ vacuum balances central charges in [HJ6](haagerup-tower.md) but does not put the twelve charge pairs into the vacuum. Can we recover the diagonal theory, including local transitions between the pairs?
 
-**Proposed result.** With the algebraic embedding and external continuum results in [HJ4](haagerup-annulus.md), and the unitary Haagerup input of [L26 §3](central-blocks.md), the answer is yes by an inverse construction. Use a single neutral chain of $\rho$ particles in $\mathcal H_3$. The proposed operator-algebraic scaling limit is the canonical local diagonal extension of $\mathcal A_S$ and its opposite-moving copy, with $c_L=c_R=8$. In particular the twelve matched pairs form one vacuum representation. This is a different interaction from HJ6. It is conditional on the general arguments [L28](net-localisers.md)–[L29](net-fusion-computation.md) and [L31](net-diagonal.md)–[L32](net-full-limit.md), as well as their dependencies.
+**Result under the inputs below.** With the algebraic embedding and external continuum results in [HJ4](haagerup-annulus.md), and the unitary Haagerup input of [L26 §3](central-blocks.md), the answer is yes by an inverse construction. Use a single neutral chain of $\rho$ particles in $\mathcal H_3$. The proposed operator-algebraic scaling limit is the canonical local diagonal extension of $\mathcal A_S$ and its opposite-moving copy, with $c_L=c_R=8$. In particular the twelve matched pairs form one vacuum representation. This is a different interaction from HJ6. It is conditional on the general arguments [L28](net-localisers.md)–[L29](net-fusion-computation.md) and [L31](net-diagonal.md)–[L32](net-full-limit.md), as well as their dependencies.
 
 ## 1. Why the unknown ordering drops out
 
