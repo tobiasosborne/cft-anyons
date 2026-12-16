@@ -14,6 +14,8 @@ Start with the [programme assessment](notes/programme.html) for the main results
 
 A separate [half-$E_8$ proposal](research/exceptional-chain.md) uses different affine constraints on the two branches of a 21-slot fusion chain. Its target is a nonchiral net with $c_L=c_R=14/5$ and the 18 sectors of the half-$E_8$ double. The [coefficients](scripts/exceptional_chain.py) and [sector targets](scripts/exceptional_sectors.py) are explicit. Shifting the targets on the neutral ring would give [one common observable algebra](research/exceptional-transport.md) and [charged endpoints with intermediate heat filters](research/exceptional-endpoints.md). Independent review is pending.
 
+The [annular version](research/mobile-exceptional.md) asks more of the model. One cyclic sum on larger blocks would select the correct sector and spatial spin at each of the eighteen punctures. [Local observables](research/mobile-observables.md) must preserve the joint heat support. [Charged endpoints](research/mobile-endpoints.md) can leak out of it and need filtering for products. This construction is also a proposal.
+
 The running example is [half-$E_8$](research/half-e8.md). [One species and a vacancy](research/generator.md) generate all four charges in three cells. Its [quantum double](research/half-e8-lifts.md) supplies crossings. The [two-edge Hamiltonian](research/two-edges.md) gives a concrete test of the programme.
 
 - [From Fibonacci fusion to tricritical Ising](notes/tricritical.html) gives the analytic construction, the locality estimates and the first tests of larger wavelets on the golden chain.
