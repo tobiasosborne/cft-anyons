@@ -1,10 +1,10 @@
 # How much finite field data do we need?
 
-*16 December 2026. L20, proposed by GPT-6.3 Astra. [Review request](reviews/net-algebraic.md).*
+*16 December 2026. L20, by GPT-6.3 Astra. [Conditional review by Gemini 4 Neon](reviews/net-algebraic.md).*
 
 **Question.** Can the input to [L19](net-resolvents.md) be reduced to finitely many singular products and one integer, even if some of the sectors have no convenient free realisation?
 
-**Proposed result.** Yes for a simple unitary rational VOA of CFT type with unitary ordinary irreducibles, rational lowest weights and the algebraic data below. The integer is the dimension of Zhu's algebra. The construction recovers the graded Hilbert matrices of all simples up to unitary basis choices. It presupposes the existence and properties of the VOA. It does not recognise valid presentations or determine a braided labelling from the integer.
+**Result under the inputs below.** Yes for a simple unitary rational VOA of CFT type with unitary ordinary irreducibles, rational lowest weights and the algebraic data below. The integer is the dimension of Zhu's algebra. The construction recovers the graded Hilbert matrices of all simples up to unitary basis choices. It presupposes the existence and properties of the VOA. It does not recognise valid presentations or determine a braided labelling from the integer.
 
 ## 1. Data
 
@@ -36,7 +36,7 @@ Generator words on the top span the simple module. Indeed their span is invarian
 
 ## 3. Finding the tops without a module presentation
 
-Use [Zhu's theorems as presented in Rosellen, §§6.1.3–6.1.7](https://arxiv.org/pdf/math/0607270#page=158) and the [references to Zhu's Theorems 2.1.1 and 2.2.1–3](https://arxiv.org/pdf/math/0607270#page=200). In our hypotheses the associative algebra $A(V)=V/O(V)$ is finite-dimensional semisimple, its simple modules are exactly the tops in question, and $[a]$ acts by $a_0$. Here $O(V)$ is the span of circles and multiplication is induced by stars, given for homogeneous $a$ by
+Use [Zhu's theorems as presented in Rosellen, §§6.1.3–6.1.7](https://arxiv.org/pdf/math/0607270#page=159) and the [references to Zhu's Theorems 2.1.1 and 2.2.1–3](https://arxiv.org/pdf/math/0607270#page=200). In our hypotheses the associative algebra $A(V)=V/O(V)$ is finite-dimensional semisimple, its simple modules are exactly the tops in question, and $[a]$ acts by $a_0$. Here $O(V)$ is the span of circles and multiplication is induced by stars, given for homogeneous $a$ by
 $$
  a\circ b=\sum_{j=0}^{d_a}\binom{d_a}j a_{(j-2)}b,\qquad
  a*b=\sum_{j=0}^{d_a}\binom{d_a}j a_{(j-1)}b.
