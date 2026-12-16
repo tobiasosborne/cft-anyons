@@ -12,6 +12,8 @@ The [Ising cup wavelet](research/ising-limit.md) transports the entire even anti
 
 Start with the [programme assessment](notes/programme.html) for the main results, gaps and next tests. The [overview](notes/overview.html) explains the construction ([editable source](notes/overview.md)). The [research register](research/README.md) records claims, scopes and dependencies. Current proposals include [choosing a coset from fusion paths](research/branching-coset.md) and [transporting symmetry lines and their endpoints](research/golden-lines.md).
 
+A separate [half-$E_8$ proposal](research/exceptional-chain.md) uses different affine constraints on the two branches of a 21-slot fusion chain. Its target is a nonchiral net with $c_L=c_R=14/5$ and the 18 sectors of the half-$E_8$ double. The [exact coefficients](scripts/exceptional_chain.py) and [low-grade checks](tests/test_exceptional_chain.py) accompany the proposed proof. Independent review is pending.
+
 The running example is [half-$E_8$](research/half-e8.md). [One species and a vacancy](research/generator.md) generate all four charges in three cells. Its [quantum double](research/half-e8-lifts.md) supplies crossings. The [two-edge Hamiltonian](research/two-edges.md) gives a concrete test of the programme.
 
 - [From Fibonacci fusion to tricritical Ising](notes/tricritical.html) gives the analytic construction, the locality estimates and the first tests of larger wavelets on the golden chain.
