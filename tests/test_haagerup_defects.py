@@ -62,6 +62,15 @@ class Defects(unittest.TestCase):
         for z in range(1, 12):
             self.assertEqual(defects.phases(z), full)
 
+    def test_quantum_weighted_mean_of_turns(self):
+        s = central_s()
+        d = s[0]/s[0, 0]
+        theta = np.exp(2j*np.pi*np.array(defects.WEIGHTS, float))
+        for z in defects.ALL:
+            prob = self.m[z]*d[None, :]/(d[:, None]*d[z])
+            np.testing.assert_allclose(prob.sum(axis=1), 1, atol=1e-14)
+            np.testing.assert_allclose((prob@theta)/theta, theta[z]/d[z]*s[z]/s[0], atol=1e-14)
+
     def test_ground_spaces(self):
         self.assertEqual(sum(r*r for r in defects.TOPS), 36625)
         self.assertEqual([defects.ground(z)[:2] for z in defects.ALL], [

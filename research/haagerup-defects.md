@@ -33,7 +33,7 @@ This is an existence statement with the given continuum input. [HJ7](haagerup-na
 
 ## 2. Finite check on the whole defect spectrum
 
-Here are the integers used in (1). Set $A=\{a,c_0,c_1,c_2\}$, $d=(3+\sqrt{13})/2$, and write $N(x,y,z)=N_{xy}^z$, symmetric since every label is self-dual. Use the [matrix (3.2), p. 14](https://arxiv.org/pdf/2601.20012#page=14), [Gannon, Schopieray and Yadav, §§5.1–5.2, Theorem 5.1, pp. 15–16](https://arxiv.org/pdf/2609.25185v1#page=15) and the [chiral labels, Table 1, p. 60](https://hexagonmath.org/pdf/2611.00164v1#page=60). Order the last six by $h_{d_j}\equiv6j^2/13\bmod 1$. The order-thirteen metric group is cyclic and its generator may be chosen at $d_1$. Thus the normalised $d_i,d_j$ block of $S$ is $-2\cos(2\pi ij/13)/\sqrt{13}$.
+Here are the integers used in (1). Set $A=\{a,c_0,c_1,c_2\}$, $d=(3+\sqrt{13})/2$, and write $N(x,y,z)=N_{xy}^z$, symmetric since every label is self-dual. Use [Evans and Gannon, (2.5a–b), p. 20](https://arxiv.org/pdf/1006.1326#page=20), the [matrix (3.2), p. 14](https://arxiv.org/pdf/2601.20012#page=14), [Gannon, Schopieray and Yadav, §§5.1–5.2, Theorem 5.1, pp. 15–16](https://arxiv.org/pdf/2609.25185v1#page=15) and the [chiral labels, Table 1, p. 60](https://hexagonmath.org/pdf/2611.00164v1#page=60). Order the last six by $h_{d_j}\equiv6j^2/13\bmod 1$. The order-thirteen metric group is cyclic and its generator may be chosen at $d_1$. Thus the normalised $d_i,d_j$ block of $S$ is $-2\cos(2\pi ij/13)/\sqrt{13}$.
 
 * Use the unit rule and [L26 (2)](central-blocks.md). In particular $b^2$ contains every simple once, $b d_i$ contains every simple except $0,d_i$ once, and $x d_i$ for $x\in A$ contains every nonunit once.
 * For $x,y,z\in A$, $N(b,x,y)=1+\delta_{xy}$. The value of $N(x,y,z)$ is one for **exactly two** distinct labels and two otherwise. In Verlinde the first two columns contribute $11/9$ and $13/9$ respectively. The other contributions are $1/9$ times the sum of pairwise or triple products of the appropriate rows of $3S_{AA}$. Each such row has three entries $-1$ and one $2$, with the $2$ in a different column for each row.
@@ -51,6 +51,13 @@ $$
        \ \sqcup\ (D_*-1/3).                                            \tag{2}
 $$
 These are all possible differences from the chiral table. The $A,A$ pairs give zero and both thirds. Every mixed $A,d_i$ pair occurs. For a nonzero residue $s$ modulo 13 choose $i,j$ with $6(i^2-j^2)=s$. Indeed $u=i+j$ may be any nonzero residue with $v=i-j=s/(6u)$. Avoid $u=\pm v$ to keep $i,j$ nonzero, excluding at most four choices. When $z=d_k$ also avoid $u,v=\pm k$, excluding at most four more. Thus some choice among the twelve works. Forgetting the signs gives two distinct valid labels with nonzero multiplicity by §2. This proves (2). In particular all 27 phases are present and the least positive **integer** period in turns is 39. By [A1](annulus-lattice.md) the bare full turn is a single scalar on each ring at a fixed simple source. No scalar phase correction can make these full turns converge on the whole of (1). The pinning in §1 gives up that requirement.
+
+**How the turn and the loop are related.** Take the twists $\theta_i=T_{ii}/T_{00}$, cancelling any overall central-charge phase. With the convention of positive double braiding and quantum dimensions $d_i=S_{0i}/S_{00}$, the balancing identity gives
+$
+     \sum_j\frac{N_{iz}^j d_j}{d_i d_z}\frac{T_{jj}}{T_{ii}}
+        =\frac{\theta_z}{d_z}\frac{S_{zi}}{S_{0i}} .                      \tag{3}
+$
+Indeed on channel $j$ the double braiding on $i\otimes z$ has eigenvalue $\theta_j/(\theta_i\theta_z)$. Closing both legs takes its quantum trace $\mathcal D S_{zi}$, with $\mathcal D=1/S_{00}$. The coefficients on the left sum to one by dimension multiplicativity. Thus at fixed $i,z$ the weighted centre of the turn phases is a rotated, normalised [loop measurement](neutral-loop.md). The weights are categorical. They are generally different from both uniform weights and thermal probabilities.
 
 For clarity, these are the predicted lowest energies and ground multiplicities, with no central-charge subtraction. Each ordered pair contributes $N_{iz}^j r_jr_i$ at energy $h_j+h_i$, where $r$ is the [top dimension vector](haagerup-annulus.md). Take the minimum over allowed pairs and add ties.
 
