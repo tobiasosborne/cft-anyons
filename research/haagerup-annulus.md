@@ -8,7 +8,7 @@
 
 ## 1. Imported results and finite data
 
-We use the following results of Cédric Arhancet as **external preprint inputs**, including the exact computer-assisted claims. No replay of their certificates is asserted here. The application is also conditional on the general studies L14–L20, which have their own review statuses. The numbering in III refers to the linked Hexagon version v1.
+We use the following results of Cédric Arhancet as **external preprint inputs**, including the exact computer-assisted claims. See [HJ9](haagerup-replay.md) for a subsequent partial replay of the supplied computations. The analytic theorems remain external. The application is also conditional on the general studies L14–L20, which have their own review statuses. The numbering in III refers to the linked Hexagon version v1.
 
 - [I, §10.5, Theorems 10.9–10.10, pp. 32–34](https://arxiv.org/pdf/2611.01618v2#page=32) gives the weight-one and weight-two generators and unitary structure of the conformal subalgebra $S\subset V_{E_6\oplus A_2}$. Its two current levels are $(3,13)$. The generator spaces are defined over $\mathbb Q(\sqrt{13},\sqrt{-3})$ in lattice coordinates. The character in the PCT involution there has algebraic values on a lattice basis.
 - [III, Theorems 2.1–2.2, pp. 5–6](https://hexagonmath.org/pdf/2611.00164v1#page=5) collects strong generation through weight three, strong rationality, the twelve modules and $\dim A(S)=36625$. The first positive weight dimensions in the vacuum are $6,120,956,6010$. See also [I, Theorem 10.21](https://arxiv.org/pdf/2611.01618v2#page=40).

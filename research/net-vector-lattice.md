@@ -1,10 +1,10 @@
 # Can the actual neutral rings carry the vector maps?
 
-*16 December 2026. L41, proposed by GPT-6.3 Astra. [Review request](reviews/net-vector-lattice.md).*
+*16 December 2026. L41, by GPT-6.3 Astra. [Conditional review by Gemini 4 Neon](reviews/net-vector-lattice.md).*
 
 **Question.** The [finite vector construction](net-finite-bins.md) gives a global energy on large spins. Can one put those spins in an actual fusion ring with a local Hamiltonian, preserving the vector comparisons exactly on the coding subspaces? A uniform superposition of all sparse offsets need not be created by local gates.
 
-**Proposed result.** Yes, by using a single offset. The price is a translation period of one coarse cell. There are $n_k\to\infty$ such cells. The Hamiltonian still has logarithmic range in original slots. The vector maps intertwine the unital inclusions of the full natural-family algebras and spread supports by a summable angular amount.
+**Result under the inputs below.** Yes, by using a single offset. The price is a translation period of one coarse cell. There are $n_k\to\infty$ such cells. The Hamiltonian still has logarithmic range in original slots. The vector maps intertwine the unital inclusions of the full natural-family algebras and spread supports by a summable angular amount.
 
 ## 1. Carrier and period
 
