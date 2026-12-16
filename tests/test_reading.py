@@ -1,7 +1,7 @@
 """Guard the reader-facing HTML editions in notes/.
 
 The articles in GENERATED are built by notes/render.py. The interactive
-wavelets.html and fibonacci.html articles are standalone.  These are static checks (stdlib
+wavelets, fibonacci and haagerup articles are standalone. These are static checks (stdlib
 only, no browser, no network): dead local links, unparsed math, remote assets,
 dropped formulae, and (when fmd is installed) an edition older than its source.
 """
@@ -20,7 +20,7 @@ GENERATED = (
     "overview", "cubic", "folding", "disk", "construction", "annulus",
     "banks", "fine-graining", "paired-chain", "tricritical", "programme",
 )
-EDITIONS = GENERATED + ("wavelets", "fibonacci")
+EDITIONS = GENERATED + ("wavelets", "fibonacci", "haagerup")
 
 
 class Scan(HTMLParser):
@@ -84,7 +84,7 @@ class Editions(unittest.TestCase):
             self.assertEqual(scan(self.html(n)).bad_math, [], n)
 
     def test_illustrated_notes_keep_accessible_svg(self):
-        for name in ("overview", "disk", "construction", "fine-graining", "paired-chain", "tricritical"):
+        for name in ("overview", "disk", "construction", "fine-graining", "paired-chain", "tricritical", "haagerup"):
             figures = re.findall(r"<svg\b.*?</svg>", self.html(name), re.S)
             self.assertTrue(figures, name)
             for raw in figures:

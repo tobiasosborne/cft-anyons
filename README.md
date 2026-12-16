@@ -30,6 +30,7 @@ A [separate four-point calculation](research/haagerup-assignment.md) proposes an
 
 The running example is [half-$E_8$](research/half-e8.md). [One species and a vacancy](research/generator.md) generate all four charges in three cells. Its [quantum double](research/half-e8-lifts.md) supplies crossings. The [two-edge Hamiltonian](research/two-edges.md) gives a concrete test of the programme.
 
+- [Haagerup, one turn around the circle](notes/haagerup.html) lets you choose a defect, trace its allowed phases to the Evans–Gannon table and recover a closed loop from their weighted mean. The [one-loop readout](research/haagerup-readout.md) proposes a way to distinguish the twelve matched pairs on the original cyclic ring.
 - [From Fibonacci fusion to tricritical Ising](notes/tricritical.html) gives the analytic construction, the locality estimates and the first tests of larger wavelets on the golden chain.
 - [Fine-graining an anyon chain](notes/fine-graining.html) builds the general wavelet from a two-to-three example, then follows the occupied orbitals from 13 to 27 sites. It explains the inverse, crossings, neutral pairs and the one-site update.
 - [A hopping chain that reads its fusion state](notes/paired-chain.html) follows the paired vacuum through the wavelet and extracts conformal weights from a two-site measurement.

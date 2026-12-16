@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Haagerup · From turns to a loop</title>
+<style>
+:root{
+  --ink:var(--foreground,CanvasText);--paper:var(--background,Canvas);
+  --line:var(--border,color-mix(in srgb,var(--ink) 20%,transparent));
+  --quiet:color-mix(in srgb,var(--ink) 74%,var(--paper));
+  --sea:var(--chart-1,light-dark(#086c68,#71cfc3));--rust:var(--chart-2,light-dark(#a84613,#ffad7b));
+  --wash:color-mix(in srgb,var(--sea) 9%,transparent);
+  --serif:"Iowan Old Style","Palatino Linotype",Charter,Georgia,serif;
+  --sans:var(--font-sans,system-ui,sans-serif);
+  --num:var(--font-mono,ui-monospace,monospace)
+}
+body{margin:0;color:var(--ink);font:15px/1.49 var(--sans)}
+main{max-width:780px;margin:auto;padding-block:12px 20px}
+h1,h2,p{margin:0}h1{font:500 clamp(26px,4.6vw,36px)/1.13 var(--serif);letter-spacing:-.025em}
+h2{font:500 22px/1.24 var(--serif);letter-spacing:-.012em}
+p{margin-top:8px;max-width:70ch;text-wrap:pretty}
+em,i,.sym{font:italic 1.07em var(--serif)}
+a{color:inherit;text-underline-offset:.2em}
+.small,small{font-size:13px;color:var(--quiet)}
+.controls{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:end;margin:18px 0 12px}
+label{flex:1;min-width:100px;font-size:13px;font-weight:550}
+button,select{font:inherit;color:inherit;background:transparent;border:1px solid var(--line);border-radius:8px;padding:7px;min-height:40px}
+select{display:block;width:100%;margin-top:4px;padding-inline:10px;font-size:16px;background-color:var(--paper);font-weight:500}
+button,select{cursor:pointer}
+button:hover{background:var(--wash)}
+button:focus-visible,select:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+#counts{font-size:13px;flex-basis:185px;line-height:1.55;border-left:2px solid var(--sea);padding-left:12px;align-self:center}
+#counts strong{font-weight:600}
+.viz{display:grid;grid-template-columns:1fr 1.04fr;gap:4px 18px;align-items:center;margin-bottom:16px}
+.wheel{max-width:360px;width:100%;margin:auto}
+svg{display:block;width:100%;overflow:visible}
+svg text{font:13px var(--sans);fill:var(--quiet);text-anchor:middle;dominant-baseline:central}
+#turnReadout, #meanReadout{font-variant-numeric:tabular-nums}
+.aux{display:flex;gap:6px;flex-wrap:wrap;align-items:baseline;color:var(--quiet);font-size:13px}
+.aux span{flex:1 1 auto}
+.aux b{font-weight:500;color:var(--ink)}
+.key{width:9px;height:9px;background:var(--sea);display:inline-block;border-radius:100%;margin-inline:2px 3px}
+.ghost{background:var(--quiet);width:6px;height:6px;opacity:.5}
+.pivot{background:var(--rust);border-radius:0;transform:rotate(45deg)}
+#choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:9px 0 12px}
+#choices button{display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:52px;padding:4px;line-height:1.18}
+#choices button b{font:500 17px var(--serif)}
+#choices button small{font-size:12px;font-variant-numeric:tabular-nums}
+#choices button[aria-pressed=true]{border-color:var(--sea);background:var(--wash);box-shadow:inset 0 0 0 1px var(--sea)}
+#choices button[aria-pressed=true] b{font-weight:700}
+sup,sub{font-size:.76em;line-height:0}
+.panel{padding:13px 0 14px;border-block:1px solid var(--line);display:grid;gap:16px;grid-template-columns:1fr 1fr}
+.panel div+div{border-left:1px solid var(--line);padding-left:16px}
+.panel p{font-size:13px;margin-top:3px;color:var(--quiet)}
+.panel strong{display:block;font:500 22px/1.3 var(--serif);margin:5px 0;letter-spacing:-.006em;overflow-wrap:anywhere}
+.panel strong:empty{display:none}
+.mathline{font:18px/1.55 var(--serif);display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:9px 0}
+.frac{display:inline-grid;grid-template-rows:auto auto;text-align:center;line-height:1.28;vertical-align:middle}
+.frac>span:first-child{border-bottom:1px solid;padding:0 4px 1px}
+.frac>span+span{padding-top:1px}
+.note{margin:18px 0 14px}#rowList{display:grid;gap:6px;margin-top:10px}
+.row{display:grid;align-items:center;grid-template-columns:54px minmax(0,1fr) 8ch;gap:8px;font-size:13px}
+.track{background:color-mix(in srgb,var(--ink) 5%,transparent);height:7px}
+.track i{display:block;background:var(--sea);height:100%}
+.row .pct{font:12px var(--num);text-align:right}
+details{margin-top:15px;padding-block:12px;border-top:1px solid var(--line)}
+summary{cursor:pointer;font-size:14px;font-weight:550}
+footer{padding-top:12px;border-top:1px solid var(--line)}
+footer p{margin:2px 0 6px}
+@media(max-width:600px){
+  .viz{grid-template-columns:1fr;gap:10px}.panel{gap:10px}.panel div+div{padding-left:10px}
+  .panel strong{font-size:20px}.wheel{max-width:300px}#counts{flex-basis:100%}
+  #choices{grid-template-columns:repeat(4,minmax(0,1fr))} .controls{gap:10px}
+  .aux{justify-content:center}.aux span{flex:initial}
+}
+@media(max-width:380px){.panel{grid-template-columns:1fr}.panel div+div{border-left:0;border-top:1px solid var(--line);padding:10px 0 0}.mathline{font-size:16px}}
+</style>
+</head>
+<body>
+<main id="hg-turns">
+<h1>Haagerup, one turn around the circle</h1>
+<p>Choose a defect <i>z</i> and a right chiral charge <i>i</i>. The <i>S</i> matrix tells us which left charges <i>j</i> can join them. Their <i>T</i> ratios give points on the unit circle.</p>
+<div class="controls">
+<label>Defect <i>z</i><select id="defect"></select></label>
+<label>Right charge <i>i</i><select id="right"></select></label>
+<div id="counts" aria-live="polite"></div>
+</div>
+<div class="viz">
+<div>
+<div class="wheel">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 336 323" role="img" aria-labelledby="turnTitle turnDesc">
+<title id="turnTitle">Spatial phases in the complex plane</title>
+<desc id="turnDesc">Ticks mark the 39th roots of unity. Discs show the allowed phases for the chosen right charge. The diamond marks their weighted mean.</desc>
+<g id="drawing" transform="translate(168,160)"></g>
+</svg>
+</div>
+<div class="aux"><span><span class="key"></span>This <i>i</i></span><span><span class="key ghost"></span>Other <i>i</i></span><span><span class="key pivot"></span>Weighted mean</span></div>
+</div>
+<div>
+<h2>Allowed left charges <i>j</i></h2>
+<p class="small">Each fraction is a phase in turns. Select a charge to see where it lands.</p>
+<div id="choices" aria-label="Left charges and phase fractions"></div>
+<div id="selection" class="small" aria-live="polite"></div>
+</div>
+</div>
+<div class="panel" aria-live="polite">
+<div>
+<h2>Full spatial turn</h2>
+<strong id="turnReadout"></strong>
+<p id="turnDetail"></p>
+</div>
+<div>
+<h2>Closed loop</h2>
+<strong id="loopReadout"></strong>
+<p id="loopDetail"></p>
+</div>
+</div>
+<div class="note">
+<h2>The link is a weighted mean</h2>
+<p>At fixed <i>i</i>, each allowed charge contributes its fusion multiplicity times its quantum dimension. Larger dots collect more weight. The diamond is their weighted mean. Undo the defect twist and multiply by the defect dimension to get the loop value.</p>
+<div class="mathline" aria-label="Weighted mean equals the twist of the defect, divided by its quantum dimension, times the loop eigenvalue">
+<span>Mean</span> <span>=</span> <span class="frac"><span>θ<sub>z</sub></span><span>d<sub>z</sub></span></span>
+<span>×</span> <span class="frac"><span>S<sub>zi</sub></span><span>S<sub>0i</sub></span></span>
+<span id="meanReadout"></span>
+</div>
+<p id="check" class="small"></p>
+</div>
+<details><summary>Inspect the weights and the two rows of S</summary>
+<div id="rowList"></div>
+<p class="small" id="s-stats"></p>
+<p class="small">The defect twist θ<sub>z</sub> is the ratio of the defect and vacuum entries in <i>T</i>. The defect dimension d<sub>z</sub> is the ratio of their entries in the vacuum column of <i>S</i>. These weights are categorical. Thermal populations also depend on energies and degeneracies.</p>
+</details>
+<footer class="small"><p>Computed from <a href="https://arxiv.org/pdf/1006.1326#page=20">Evans and Gannon, equations (2.5a–b)</a> using the Verlinde formula. Label 0 is the vacuum. Fractions are modulo one, with 0 at the right and positive angles counterclockwise.</p>
+<p>The finite calculation uses only modular data. The lattice interpretations in <a href="../research/haagerup-defects.md">HJ21</a> and <a href="../research/haagerup-readout.md">HJ22</a> are proposals.</p></footer>
+</main>
+<script id="evans-gannon">
+"use strict";
+const labels = ["0","b","a","c₀","c₁","c₂","d₁","d₂","d₃","d₄","d₅","d₆"];
+const exponents = [0,0,0,0,13,26,18,33,6,15,21,24];
+const tau = 2*Math.PI;
+const mod = n => ((n%39)+39)%39;
+const angle = k => tau*k/39;
+const frac = e => {
+  const k = mod(e);
+  if (!k) return "0";
+  const g = k%13===0 ? 13 : k%3===0 ? 3 : 1;
+  return (k/g)+"/"+(39/g);
+};
+function entry(i,j) {
+  if(i>j) return entry(j,i);
+  const x = (13 - 3*Math.sqrt(13))/26;
+  const y = 3/Math.sqrt(13);
+  if(j<2) return (i===j ? x : 1-x)/3;
+  if(i<2) return j<6 ? 1/3 : (i===0?y:-y)/3;
+  if(j<6) return (j===[0,1,2,3,5,4][i] ? 2 : -1)/3;
+  if(i<6) return 0;
+  return -2*y*Math.cos(tau*(i-5)*(j-5)/13)/3;
+}
+const S = labels.map((_,i)=>labels.map((_,j)=>entry(i,j)));
+const dims = S[0].map(x=>x/S[0][0]);
+const N = labels.map((_,z)=>labels.map((_,i)=>labels.map((_,j)=>{
+  const raw = S[z].reduce((sum,s,k)=>sum+s*S[i][k]*S[j][k]/S[0][k],0);
+  const nearest = Math.round(raw);
+  if(Math.abs(nearest-raw)>1e-10 || nearest<0) throw new Error("Nonintegral Verlinde coefficient");
+  return nearest || 0;
+})));
+function model(z,i) {
+  const all = new Set();
+  const channels = [], mass = new Map();
+  let x=0, y=0;
+  N[z].forEach((row,k)=>row.forEach((m,j)=>{
+    if(!m) return;
+    const spin = mod(exponents[j]-exponents[k]);
+    all.add(spin);
+    if(k!==i) return;
+    const p = m*dims[j]/(dims[z]*dims[i]);
+    channels.push({j,m,spin,p});
+    mass.set(spin,(mass.get(spin)||0)+p);
+    x+=p*Math.cos(angle(spin));
+    y+=p*Math.sin(angle(spin));
+  }));
+  const loop = S[z][i]/S[0][i], phase=angle(exponents[z]);
+  const error = Math.hypot(x-loop*Math.cos(phase)/dims[z],y-loop*Math.sin(phase)/dims[z]);
+  if(error>1e-10) throw new Error("Balancing identity failed");
+  return {all,channels,mass,x,y,loop};
+}
+</script>
+<script>
+(()=>{
+const root=document.getElementById("hg-turns");
+const $=id=>root.querySelector("#"+id);
+const num=(n,d=5)=>Number(n.toFixed(d)).toString().replace("-","−");
+const complex=(x,y)=>Math.abs(y)<1e-8 ? num(x) : num(x)+(y<0?" − ":" + ")+num(Math.abs(y))+"i";
+const dot=(r,k)=>[r*Math.cos(angle(k)),-r*Math.sin(angle(k))];
+function wheel(data,chosen) {
+  const g=$("drawing"), R=125;
+  g.replaceChildren();
+  function add(tag,attrs,t) {
+    const n=document.createElementNS("http://www.w3.org/2000/svg",tag);
+    Object.entries(attrs).forEach(([k,v])=>n.setAttribute(k,v));
+    if(t!=null)n.textContent=t;
+    g.append(n);return n;
+  }
+  function line(a,b,c,width=1) {
+    add("line",{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:c,"stroke-width":width});
+  }
+  const sea="var(--sea)",rust="var(--rust)",ink="var(--ink)",rule="var(--line)";
+  line([-R,0],[R,0],rule);
+  line([0,-R],[0,R],rule);
+  add("circle",{r:R,fill:"none",stroke:rule});
+  for(let k=0;k<39;k++) {
+    line(dot(R+4,k),dot(R+(k%3===0?11:7),k),rule,1.3);
+    if(data.all.has(k)){
+      const [cx,cy]=dot(R,k);
+      add("circle",{cx,cy,r:2.5,fill:"var(--quiet)",opacity:.4});
+    }
+  }
+  for(const [text,x,y] of [["1",151,0],["−1",-150,0],["i",0,-148],["−i",0,148]]) add("text",{x,y},text);
+  line([0,0],dot(R,chosen),sea,1.9);
+  for(const [k,p] of data.mass){
+    const [cx,cy]=dot(R,k);
+    const r=3+7*Math.sqrt(p);
+    add("circle",{cx,cy,r,fill:sea});
+    if(k===chosen) add("circle",{cx,cy,r:r+3.5,stroke:sea,"stroke-width":1.5,fill:"none"});
+  }
+  const mx=data.x*R,my=-data.y*R;
+  line([0,0],[mx,my],rust,1.7);
+  add("path",{d:"M0 -6L6 0L0 6L-6 0Z",fill:rust,transform:"translate("+mx+" "+my+")"});
+  $("turnDesc").textContent=data.all.size+" phases for this defect, "+data.mass.size+" at this right charge. Selected turn "+frac(chosen)+". Weighted mean "+complex(data.x,data.y)+".";
+}
+let selected=6;
+for(const name of ["defect","right"]){
+  const element=$(name);
+  labels.forEach((l,k)=>element.add(new Option(k===0?"0 · vacuum":l,k)));
+  element.value=1;
+  element.addEventListener("change",()=>draw());
+}
+function draw(allowFocus=false){
+  const z=+$("defect").value,i=+$("right").value,data=model(z,i);
+  const {channels,mass,x,y,loop}=data;
+  const pick=channels.find(t=>t.j===selected)||channels[0];
+  selected=pick.j;
+  const j=selected;
+  const plural=(n,w)=>n+" "+w+(n===1?"":"s");
+  $("counts").innerHTML="<strong>"+plural(data.all.size,"phase")+"</strong> over all i<br>"+plural(mass.size,"phase")+" at i = "+labels[i];
+  $("choices").replaceChildren();
+  $("rowList").replaceChildren();
+  for(const t of channels){
+    const button=document.createElement("button");
+    button.type="button";button.setAttribute("aria-pressed",String(t.j===j));
+    button.setAttribute("aria-label",labels[t.j]+", phase "+frac(t.spin)+", multiplicity "+t.m);
+    button.innerHTML="<b>"+labels[t.j]+"</b><small>"+frac(t.spin)+"</small>";
+    button.onclick=()=>{selected=t.j;draw(true)};
+    $("choices").append(button);
+    const row=document.createElement("div");
+    row.className="row";
+    row.innerHTML="<span>"+labels[t.j]+" × "+t.m+"</span><span class='track'><i style='width:"+(100*t.p)+"%'></i></span><span class='pct'>"+(100*t.p).toFixed(2)+"%</span>";
+    $("rowList").append(row);
+  }
+  if(allowFocus)$("choices").querySelector('[aria-pressed="true"]').focus({preventScroll:true});
+  $("selection").textContent=labels[j]+" occurs "+(pick.m===1?"once":"twice")+" in "+labels[i]+" × "+labels[z]+". Its weight is "+(100*pick.p).toFixed(2)+"%.";
+  $("turnReadout").textContent=frac(exponents[j])+" − "+frac(exponents[i])+" ≡ "+frac(pick.spin);
+  $("turnDetail").textContent="For left "+labels[j]+" and right "+labels[i]+", the ratio of T entries is "+complex(Math.cos(angle(pick.spin)),Math.sin(angle(pick.spin)))+".";
+  $("loopReadout").innerHTML="S<sub>"+labels[z]+","+labels[i]+"</sub> / S<sub>0,"+labels[i]+"</sub> "+(Math.abs(loop-Math.round(loop))<1e-10?"= ":"≈ ")+num(loop);
+  $("loopDetail").textContent="The "+labels[z]+" loop acts by this scalar on the matched pair with charge "+labels[i]+" on both rays.";
+  $("meanReadout").textContent="≈ "+complex(x,y);
+  $("check").textContent="Defect twist "+frac(exponents[z])+" of a turn, quantum dimension "+num(dims[z])+". "+(Math.abs(loop)<1e-9?"The weighted phases cancel exactly.":"The mean has magnitude "+num(Math.hypot(x,y))+".");
+  $("s-stats").textContent="In column "+labels[i]+", row "+labels[z]+" has entry "+num(S[z][i],7)+" and the vacuum row has entry "+num(S[0][i],7)+". The weights above include all copies.";
+  wheel(data,pick.spin);
+}
+draw();
+})();
+</script>
+</body>
+</html>
