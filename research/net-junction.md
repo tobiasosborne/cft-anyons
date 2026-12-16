@@ -1,10 +1,10 @@
 # Can one split a cell by a local gate on state vectors?
 
-*16 December 2026. L38, proposed by GPT-6.3 Astra. [Review request](reviews/net-junction.md).*
+*16 December 2026. L38, by GPT-6.3 Astra. [Review by Gemini 4 Neon](reviews/net-junction.md).*
 
 **Question.** The unital observable construction [L24](net-carriers.md) compares vectors by separate isometries in [L25](net-gns.md). Can we instead put a vacuum vector in a tensor product and carry it from one partition to the next by local isometries? First allow one infinite-dimensional Hilbert space per cell.
 
-**Proposed result.** For the nets specified below one can put a copy of the vacuum representation on the cells of any sufficiently fine partition. Insertion of cuts is implemented by adjoining fresh vacuum vectors and applying gates near the old cells. The transition at any cut depends only on its location and the two neighbouring gaps. This last assertion concerns the represented observables. The chosen vacuum vector can depend on the refinement history.
+**Result.** For the nets specified below one can put a copy of the vacuum representation on the cells of any sufficiently fine partition. Insertion of cuts is implemented by adjoining fresh vacuum vectors and applying gates near the old cells. The transition at any cut depends only on its location and the two neighbouring gaps. This last assertion concerns the represented observables. The chosen vacuum vector can depend on the refinement history.
 
 ## 1. Assumptions
 
@@ -48,7 +48,7 @@ On sufficiently short intervals in $K$ this agrees with the original assignments
 
 ## 4. Refining a given partition
 
-First shrink all old middle radii to those dictated by the final list. For one cut write $r'\le r$ for the two radii. Use a smooth diffeomorphism $f$ supported in $(x-2r,x+2r)$, equal to dilation about $x$ of ratio $r'/r$ on the old middle. On the two adjacent copies use the gate
+First shrink all old middle radii to those dictated by the final list. For one cut write $r'\le r$ for the two radii. Use a smooth diffeomorphism $f$ compactly supported in $(x-2r,x+2r)$, equal to dilation about $x$ of ratio $r'/r$ on the old middle (for instance, at $x=0$, the flow at time $\log(r'/r)\le0$ of a rescaled vector field $r\,v_0(t/r)$ supported inside $(-2r,2r)$ and equal to $t$ on $[-r,r]$, with Borel phases on $0<r'\le r\le r_0$ and identity gate when $r'=r$). On the two adjacent copies use the gate
 $$
                 (U(f)\otimes U(f))\,\pi_P(U(f))^*.                       \tag{4}
 $$
@@ -59,10 +59,10 @@ $$
                    d\otimes1\mapsto W_{x,r_x}dW_{x,r_x}^*,
                    \qquad d\in A(K).
 $$
-Indeed take a unitary $T:H\otimes H\to H$ absorbing the fresh copy in $A(K)'$. In a fixed basis $(e_j)$ of the second space put $T(\xi\otimes e_j)=s_j\xi$ using orthogonal isometries in the commutant with $\sum s_js_j^*=1$. One can take fixed isometries in an interval disjoint from $( -l,l)$ and rotate them by $x$. The required gate is $W_{x,r_x} T$.
+Indeed take a unitary $T_0:H\otimes H\to H$ absorbing the fresh copy in $A((-l,l))'$. In a fixed basis $(e_j)$ of the second space put $T_0(\xi\otimes e_j)=s_j\xi$ using fixed orthogonal isometries in an interval disjoint from $(-l,l)$ with $\sum s_js_j^*=1$, and rotate the whole operator on all factors to $T_x=R(x)T_0(R(-x)\otimes R(-x))$. Then $T_x(d\otimes1)T_x^*=d$ for all $d\in A((x-l,x+l))\supset A(K)$, and the required gate is $W_{x,r_x}T_x$.
 
 The old left middle acts unchanged on its two legs. The old right middle now uses the fresh copy instead of the old one, by the right identity in (2) on that entire middle. The new transition is exactly the prescribed one. Checking on middle intervals and cores suffices by normality and strong additivity. Insert any further cuts of this cell in cyclic order, using the final small radii from the outset. Different old cells use disjoint sets of copies in this insertion step. This carries the representation exactly to that of the final partition. Applied to any old vacuum intertwiner with fresh vectors $\Omega$ it gives a new one.
 
-**Local dependence.** The transformations are Borel in the ordered cut positions and covariant under simultaneous rotation by construction. In (4) centre the template at zero and rotate the whole gate, which fixes the phase convention even as the cut passes the reference point. For a fixed local observable, its representation uses only cuts whose cells and neighbouring gaps determine its local charts. This follows by partitioning it into smaller intervals in those charts in the sense of von Neumann generation. Equality of two assignments there implies equality on the entire local algebra. For measurability on a fixed arc one may work on countably many sets admitting a fixed rational subcover by charts. On each choose a countable strong-star dense set of local generators, and approximate in the unit ball by polynomials using normality. The assignments on the generators are Borel, hence so are those on the full algebra.
+**Local dependence.** The transformations are Borel in the ordered cut positions and covariant under simultaneous rotation by construction. In (4) centre the template at zero and rotate the whole gate, which fixes the phase convention even as the cut passes the reference point. For a fixed local observable, its representation uses only cuts whose cells and neighbouring gaps determine its local charts. This follows by partitioning it into smaller intervals in those charts in the sense of von Neumann generation. Equality of two assignments there implies equality on the entire local algebra. For measurability on a fixed open arc $I$, first use inner continuity, Kaplansky density and normality of $\pi_P$ to approximate $a\in A(I)$ strongly in its norm ball by elements of $A(I_0)$ with $I_0\Subset I$. On each compact closure $\overline{I_0}$ one may work on countably many Borel sets admitting a fixed finite rational open subcover inside $I$ subordinate to the charts. On each choose a countable strong-star dense set of local generators, and approximate in the unit ball by polynomials using normality. The assignments on the generators are Borel, hence so are those on the full algebra.
 
 **Scope.** This is a Hilbert space construction with an infinite-dimensional copy at each cell. It assumes (1) and the stated covariance explicitly. The isometries are choices in Hilbert space. No effective construction of their coefficients follows from this argument.

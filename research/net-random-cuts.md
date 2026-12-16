@@ -1,10 +1,10 @@
 # Can the vector refinement respect exact cyclic symmetry?
 
-*16 December 2026. L39, proposed by GPT-6.3 Astra. [Review request](reviews/net-random-cuts.md).*
+*16 December 2026. L39, by GPT-6.3 Astra. [Conditional review by Gemini 4 Neon](reviews/net-random-cuts.md).*
 
 **Question.** Splitting every interval into two leaves a record of the older cuts. The resulting vectors need not transform under a one-site translation. Can we retain an exact rotation law and still add all new information locally?
 
-**Proposed result.** Under [L38](net-junction.md) one can do this with a coherent superposition of partitions. The positions of all cuts live in local Hilbert spaces. Rotation shifts these spaces, including their auxiliary information. The vector maps between sizes are local up to a summably small error on the encoded vectors. In this study the local spaces are separable and can be infinite-dimensional.
+**Result under the inputs below.** Under [L38](net-junction.md) one can do this with a coherent superposition of partitions. The positions of all cuts live in local Hilbert spaces. Rotation shifts these spaces, including their auxiliary information. The vector maps between sizes are local up to a summably small error on the encoded vectors. In this study the local spaces are separable and can be infinite-dimensional.
 
 ## 1. Random positions as vector coordinates
 
