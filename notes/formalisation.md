@@ -56,6 +56,36 @@ At stage $k$ use $n_k$ angular cells, $R_k$ blocks per cell, $N_k=n_kR_k$ blocks
 
 Write $\mathsf H_k$ for ring energy, $D$ for continuum energy and $P_{\rm sp}$ for signed momentum. Use $e^{-sD}$ for heat, $s>0$, $e^{itD}ae^{-itD}$ for evolution and $e^{2\pi ixP_{\rm sp}}$ for rotations in turns. Keep a time average, a spectral cutoff and a wavelet filter as three distinct operations. Use $\hat f_r=\int_0^1f(x)e^{-2\pi irx}\,dx$ and $[D,a_r]=-r a_r$ in L19. For fermions declare the boundary twist separately, with NS labels in $\mathbb Z+\tfrac12$ and R in $\mathbb Z$. Creation is linear and annihilation antilinear. State the branch orientation before changing Fourier labels.
 
+## Lamport proofs
+
+New proofs in this repository use the following structure in Markdown. The sibling project can transcribe a step to its level and number in LaTeX. Keep a lemma name, its inputs, its conclusion and the numbered proof together. In a nested proof, step numbers are local to the parent. Inside a review identify the parent as well, for example “Leakage, step ⟨1⟩2 / ⟨2⟩1”.
+
+**Example — Leakage under compression.** This illustrates the convention using the product identity above.
+
+**Inputs.** Let $J:H\to K$ be an isometry of complex Hilbert spaces, $P=JJ^*$ and $C(a)=J^*aJ$ for $a\in B(K)$. Fix $b\in B(K)$.
+
+**Output.** $C(b^*b)=C(b)^*C(b)$ if and only if $bJH\subseteq JH$.
+
+**⟨1⟩1.** Put $L=(1-P)bJ$. Then $C(b^*b)-C(b)^*C(b)=L^*L$.
+
+**Proof.** By the definition of $C$, the difference is $J^*b^*(1-JJ^*)bJ$. Since $J^*J=1$, $1-P$ is an orthogonal projection.
+
+**⟨1⟩2.** $L^*L=0$ if and only if $bJH\subseteq JH$.
+
+> **⟨2⟩1.** If $L^*L=0$, then $bJH\subseteq JH$.
+>
+> **Proof.** For every $\xi\in H$, $\|L\xi\|^2=\langle\xi,L^*L\xi\rangle=0$. Thus $bJ\xi$ belongs to $\ker(1-P)=JH$ by the definition of $L$ in ⟨1⟩1.
+>
+> **⟨2⟩2.** If $bJH\subseteq JH$, then $L=0$.
+>
+> **Proof.** The projection $1-P$ annihilates $JH$, so the formula in ⟨1⟩1 gives $L\xi=0$ for every $\xi\in H$.
+>
+> **⟨2⟩QED.** The two implications follow from ⟨2⟩1 and ⟨2⟩2, since $L=0$ implies $L^*L=0$.
+
+**⟨1⟩QED.** The equality in the output is equivalent to $L^*L=0$ by ⟨1⟩1, and ⟨1⟩2 identifies exactly when it holds.
+
+For reduction apply the same test to $b^*$ as well. A proof about products must specify which intermediate ranges satisfy this condition.
+
 ## Synchronisation
 
 Pin each module to its source SHA, section, precise hypotheses and independent report. Follow main and use **reviewed** with a signed report as the admission rule. If an accepted statement is retracted or its mathematical scope changes, the coordinator should notify the sibling project with the affected IDs and replacement revision. Report formalisation gaps back with the smallest failed implication and its hypotheses. Track quotas jointly across both projects.

@@ -40,6 +40,13 @@ Study notes live under `research/`. Each is brief, led by a question and written
 - Open claims, conjectures and hopes.
 - Diagnostics, meaning numerics, sanity checks and failed attempts.
 
+**Write every new proof in Lamport notation**, including new lemmas added to older studies. The coordinator includes this instruction in proof assignments. See the [worked example](notes/formalisation.md#lamport-proofs).
+
+- State the named inputs, their mathematical types and hypotheses, and the precise output first. Give each imported result a register ID and section or an external theorem and page.
+- Use hierarchical steps ⟨1⟩1, ⟨1⟩2, … with ⟨2⟩1, … for subproofs. Each step states one checkable claim. Give its justification in a **Proof.** line naming earlier steps or inputs. End each level with a numbered **QED** step explaining why the goal follows.
+- Scope assumptions, witnesses, cases and quantifiers explicitly. Make constants, uniformity, projections and the order of limits visible. Split a step if its justification hides another argument. Keep motivation, diagnostics and open questions outside the proof.
+- Referees check the numbered argument, cite steps in findings and sign the verdict on the exact statement reviewed. Identify any added or repaired step. Prior prose reviews cover the original argument only.
+
 A proof counts as accepted only after review by a different model than the one that wrote it. Until then it is a proposed result.
 
 Keep `notes/overview.md` readable and current. When it changes, run `python3 notes/render.py` to regenerate `notes/overview.html`.

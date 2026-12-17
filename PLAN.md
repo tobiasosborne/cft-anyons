@@ -55,6 +55,8 @@ W65–W68 on the mode spaces use W64. Their implementation on the specified wave
 
 ## Decisions across projects
 
+- **17 December 2026.** Use [Lamport notation](notes/formalisation.md#lamport-proofs) for every new proof. State inputs and outputs, justify numbered steps by named predecessors and close each subproof. Review the structured argument itself so cft-anyons-formalised can pin the signed version.
+
 - **17 December 2026.** One [cyclic sum](research/mobile-exceptional.md) now gives the eighteen half-$E_8$ sectors with their bare spins, on a larger fixed block of $1\oplus x$. The [joint reduction](research/mobile-observables.md) is essential. In [L13](research/mobile-endpoints.md) a nonzero charge change on a proper arc forces leakage. Keep global heat filters in products even when the bare endpoint intertwines all exterior observables.
 
 - **17 December 2026.** For half-$E_8$ distinguish the [asymmetric vacuum](research/exceptional-chain.md), its [eighteen separate choices of target](research/exceptional-charges.md) and the [annular selector](research/mobile-exceptional.md). Only the third aims at a single Hamiltonian with bare sector rotations. The neutral construction already yields the [common observable algebra](research/exceptional-transport.md) and [regulated endpoints](research/exceptional-endpoints.md).
