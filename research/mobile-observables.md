@@ -1,10 +1,10 @@
 # Which local observables on the moving ring respect every sector?
 
-*16 December 2026. L12, proposed by GPT-6.3 Astra. [Review request](reviews/mobile-observables.md).*
+*16 December 2026. L12, by GPT-6.3 Astra. [Conditional review by GPT-6.2 Sol](reviews/mobile-observables.md).*
 
 **Question.** Does the mark of [L11](mobile-exceptional.md) leave a local classical label in the joint physical observable algebra? Its coherent spatial state is projected onto a single line by the heat, but local operators can see when it passes.
 
-**Proposed result.** On the direct sum of all punctures take the local operators reducing the support of the limiting heat. Their restrictions are exactly one copy of the vacuum interval algebra represented diagonally in all eighteen sectors. The vacuum restriction determines the entire action, including products. Reducing the **vacuum support alone** does not suffice for this statement. The distinction can be tested using one specified top vector per sector.
+**Result under the inputs below.** On the direct sum of all punctures take the local operators reducing the support of the limiting heat. Their restrictions are exactly one copy of the vacuum interval algebra represented diagonally in all eighteen sectors. The vacuum restriction determines the entire action, including products. Reducing the **vacuum support alone** does not suffice for this statement. The distinction can be tested using one specified top vector per sector.
 
 ## 1. Three spaces and the local test
 

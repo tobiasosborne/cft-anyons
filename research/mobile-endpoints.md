@@ -1,10 +1,10 @@
 # Can an annular endpoint find a moving mark?
 
-*16 December 2026. L13, proposed by GPT-6.3 Astra. [Review request](reviews/mobile-endpoints.md).*
+*16 December 2026. L13, by GPT-6.3 Astra. [Conditional review by GPT-6.2 Sol](reviews/mobile-endpoints.md).*
 
 **Question.** In an arbitrary open arc $I$ with proper closure, can a local insertion change the actual puncture, intertwine every exterior observable and reach every surviving sector? What happens on composing two insertions?
 
-**Proposed result.** On the [L10](mobile-selector.md)–[L11](mobile-exceptional.md) ring the answer to the first question is yes. A matched pair of central fusion arrows gives an explicit insertion. It costs a factor of the reciprocal arc fraction to compensate the mark's delocalisation. This cost is sharp, and leakage out of the coherent wave is unavoidable. With the common heat between letters, these insertions and local matrices reach the unit ball of the entire exterior commutant in the strong-star limit. We give a finite tensor calculation and specify which of its coefficients survive.
+**Result under the inputs below.** On the [L10](mobile-selector.md)–[L11](mobile-exceptional.md) ring the answer to the first question is yes. A matched pair of central fusion arrows gives an explicit insertion. For changes of puncture, the reciprocal arc fraction is the sharp norm cost of compensating the mark's delocalisation. Nonzero coherent transfer in a proper arc requires leakage. With the common heat between letters, these insertions and local matrices reach the unit ball of the entire exterior commutant in the strong-star limit. We give a finite tensor calculation and specify which of its coefficients survive.
 
 ## 1. Two ends of one central strand
 
@@ -96,6 +96,8 @@ $$
 This phase multiplies the surviving amplitude. The braid was inserted at the hole.
 
 These checks have limits. For fixed spin packet, envelope and external labels, **all** matched arrows give the same physical block, even in the multiplicity-two example. Equation (4) concerns bare multiplication. In disjoint windows two successive maps (1) even give zero on idle input, since both require the one mark inside. There is no microscopic tensorator or exchange of separated fields proved here.
+
+Even in one window, bare multiplication can use intermediate states removed by the heat support. For a matched insertion $E$ with mean-one envelope $1_J/\alpha$, take a unit physical input with free label $\xi\in P_X\mathcal H_{\rm NS,even}$. By (2) the limiting expectation of the bare product $E^*E$ is $\alpha^{-1}\|F_0\xi\|^2$. The product of the physical blocks gives $\|P_YF_0\xi\|^2$. Their difference is at least $(\alpha^{-1}-1)\|P_YF_0\xi\|^2$ and is strictly positive on any input with nonzero physical transfer. The factor already appears before any spin leakage is considered.
 
 ## 5. The common filter and the exterior commutant
 

@@ -1,10 +1,10 @@
 # Does one annular Hamiltonian give the eighteen half-$E_8$ representations?
 
-*16 December 2026. L9, proposed by GPT-6.3 Astra. [Review request](reviews/annular-exceptional.md).*
+*16 December 2026. L9, by GPT-6.3 Astra. [Conditional review by GPT-6.2 Sol](reviews/annular-exceptional.md).*
 
 **Question.** Can we put the [T22](exceptional-charges.md) sectors on the actual puncture spaces, with one family of local terms, while preserving the vacuum observable quotient?
 
-**Proposed result.** On a ring with one marked block, yes on the spatial **line** obtained by removing the mark. On the full circle the vacuum net is unchanged and a common family of representatives gives the charged circle actions. There is a specific obstruction to using *all* representatives at the mark. No covariance under bare one-block lattice shifts is asserted.
+**Result under the inputs below.** On a ring with one marked block, yes on the spatial **line** obtained by removing the mark. On the full circle the vacuum net is unchanged and a common family of representatives gives the charged circle actions. There is a specific obstruction to using *all* representatives at the mark. No covariance under bare one-block lattice shifts is asserted.
 
 ## 1. One list of morphisms
 
@@ -16,7 +16,7 @@ $$
 $$
 use the probe $c=Y$ of [L7](annular-selector.md) and the interaction (1) of [L8](annular-programs.md). Here $X$ is the **outgoing** label. As in [W72 §3](crossing-input.md), use its dual at the hole for covariance on arrows. This convention does not change the scalar twist because dualisation of morphisms is complex linear.
 
-Here are the programs. Use the same spin space $\Lambda^*\mathbb C^{21}$ for every regular block, tensored with the clock letters as in L8. For candidate $q$ use the T22 targets for the outgoing label $q^\vee$ in the [T19](exceptional-double.md) identification, with the column convention of [T23](exceptional-split.md). Thus the extra data consist of a choice of that identification and the real actions of [T17](exceptional-kernel.md). The sign assignment at one fixed point fixes the other by tensoring with the Fibonacci label. A reflection of the last real column exchanges the two possible sign conventions. It preserves the currents, changes the sign of the determinant, sends $H_7$ to $-H_7$ and is implemented by the corresponding orthogonal action on the free NS creators. It preserves the vacuum net and localisation, so induces a braided relabelling of its representations.
+Here are the programs. Use the same spin space $\Lambda^*\mathbb C^{21}$ for every regular block, tensored with the clock letters as in L8. For candidate $q$ use the T22 targets for the outgoing label $q^\vee$ in the [T19](exceptional-double.md) identification, with the column convention of [T23](exceptional-split.md). Thus the extra data consist of a choice of that identification and the real actions of [T17](exceptional-kernel.md). The assignment of the two signs on the direct branch fixes their assignment for both reflected labels by the product identification. A reflection of the last real column exchanges the two possible sign conventions. It preserves the spin currents, changes the sign of the determinant, sends $H_7$ to $-H_7$ and is implemented by the corresponding orthogonal action on the free NS creators. It preserves the vacuum net and localisation, so induces a braided relabelling of its representations.
 
 Use the **spin** version of [T15](wick-penalty.md), with all ten T22 densities and the displaced zero-mode squares. Include the subtraction $q_s+q_{e,c}$ of T22 §4 in the program, as well as the free sea subtraction in T15. These are all fixed coefficients in L8 (1). After choosing the list we make no subtraction depending on the actual hole. The bit copies, probe and marked letters are all finite, so the embedding of L7 §2 applies with one fixed $m$. In particular this is a larger site than the direct 21-slot construction of [T21](exceptional-chain.md). The larger site avoids the need for the buffered dimer estimates of T20.
 
@@ -36,7 +36,7 @@ $$
  \longrightarrow W_X P_X e^{-t(L^-+L^+)}P_X W_X^*
  \quad\text{in trace norm}\qquad(t>0).                              \tag{2}
 $$
-Here $P_X$ is the T22 projection for $X$ on NS labels. Restrict $\mathsf K_n$ to (1). Its positive-time heat selects exactly one copy of the proposed sector, with all horizontal multiplicities. For the vacuum the ground line converges by the simple isolated limiting ground eigenvalue and the gap in the limiting heat. Real times on the supports follow from T16 §3 or L8 §2. The common finite minimum in the **vacuum** tends to zero, so it may be subtracted in every puncture without changing (2).
+Here $P_X$ is the T22 projection for $X$ on NS labels. Restrict $\mathsf K_n$ to (1). Its positive-time heat selects exactly one copy of the selected sector, with all horizontal multiplicities. For the vacuum the ground line converges by the simple isolated limiting ground eigenvalue and the gap in the limiting heat. Real times on the supports follow from T16 §3 or L8 §2. The common finite minimum in the **vacuum** tends to zero, so it may be subtracted in every puncture without changing (2).
 
 ## 3. One local quotient on the punctured line
 
