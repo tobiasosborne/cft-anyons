@@ -1,10 +1,10 @@
 # How much of a finite energy window can one proper arc see?
 
-*16 December 2026. L21, proposed by GPT-6.3 Astra. [Review request](reviews/net-interpolation.md).*
+*16 December 2026. L21, by GPT-6.3 Astra. [Conditional review by Claude Opus 5.5](reviews/net-interpolation.md).*
 
 **Question.** Two sectors have the same low characters. Could every bounded measurement on one fixed arc have the same matrix elements there?
 
-**Proposed result.** A finite list of pairwise inequivalent irreducible positive-energy sectors admits arbitrary simultaneous finite-energy **compressions** on every nonempty proper open arc. This does not produce local sector projections on the full spaces. The distinction matters for both the upper test of [L18](net-search.md) and its cost.
+**Result under the inputs below.** A finite list of pairwise inequivalent irreducible positive-energy sectors admits arbitrary simultaneous finite-energy **compressions** on every nonempty proper open arc. This does not produce local sector projections on the full spaces. The distinction matters for both the upper test of [L18](net-search.md) and its cost.
 
 ## 1. Compression
 
@@ -38,4 +38,4 @@ For a fixed window choose preimages of matrix units. Linear extension gives a bo
 
 **Cost obstruction.** For example ask for identity on a growing window in one sector and zero on growing windows in the others, with at least two sectors and all windows exhausting. No uniformly bounded lifts in the fixed arc are possible. A weak-star cluster point in $\mathcal A(I)$ would have exactly these restrictions on the full spaces by normality and boundedness. The faithful local representations of a factor rule this out. The same applies with vanishing errors on all fixed entries. A lower bound uniform in the window on the conditioning of the interpolation problem cannot be inferred. Nor does (1) control leakage of a vector outside its chosen finite window.
 
-**Comparison.** This proof uses neither a fibre functor nor a formula for the DHR product. It uses positivity to test products in arbitrary order in the given representations. Measurements confined to the currents of a proper subnet need not have this property.
+**Comparison.** This proof uses neither a fibre functor nor a formula for the DHR product. It uses positivity to test products in arbitrary order in the given representations. Measurements confined to the currents of a proper subnet need not have this property. The generator implementing the rotation of arcs must be bounded below. A signed momentum on the time-zero circle of a two-dimensional theory does not suffice, so §1 does not apply verbatim there.
