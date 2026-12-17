@@ -4,6 +4,8 @@ For ongoing work, see the [live research plan and handoff](PLAN.md). It links ea
 
 On a new machine, start with the [overview](notes/overview.md), [claim register](research/README.md) and [current handoff](PLAN.md#current-handoff). The notes and reviews are in the checkout. See [running the checks](#running-the-checks) for the numerical environment.
 
+For a construction starting **without a continuum Hamiltonian**, see [Selecting a local energy](research/selection.md). On the admitted untwisted finite-group doubles, a test of two cuts, a finite subdivision rule and two boundary experiments select a fixed nearest-neighbour interaction. One can read off the couplings from the group action. Under the cited analytic inputs the [scaling limit](research/faithful-double.md) has the prescribed braided sector category on a Minkowski patch. The [small example](scripts/spin_selection.py) uses the permutation group on three letters.
+
 For a worked example, start with the **[illustrated Fibonacci walkthrough](notes/fibonacci.html)**. Build a fusion path, compare spectra at 8 and 12 sites, try the actual refinement filters and follow a local operator into a conformal net. The page works offline.
 
 The [physical reconstruction project](PLAN.md#physical-reconstruction) asks which operations a region can implement once the physical states are known. The [guide to physical projection](notes/overview.html#which-operations-survive-the-physical-projection) explains how to recover their ordered products. A [two-dimensional toric-code example](research/toric-projection.md) shows why the algebras of small boxes can miss observables in a winding strip.
@@ -16,7 +18,7 @@ For a noninvertible simple self-dual particle in a unitary fusion category, hopp
 
 The [crossing test](research/crossing-input.md) reconstructs the group and prescribes the sites for untwisted finite-group doubles with a suitable unitary fibre functor. The [index calculation](research/flux-index.md) and [spin extension](research/spin-sectors.md) give the full braided sector category on a Minkowski patch. Changing the fibre functor can change whether an input passes. Nonintegral simple dimensions rule this test out.
 
-The [Ising cup wavelet](research/ising-limit.md) transports the entire even antiperiodic Hilbert space. For half-$E_8$ the [21-slot branching model](research/branching-limit.md) reaches a heat limit on its current kernel. The [row bound](research/row-charge.md) identifies its graded vacuum branching space. The [local kernel net](research/branching-net.md) gives the physical interval algebras under the lift hypothesis. Equality with a separately defined coset net remains open.
+The [Ising cup wavelet](research/ising-limit.md) transports the entire even antiperiodic Hilbert space. On the [four-source ring](research/ising-punctures.md) it carries the periodic states too. The [height-spin construction](research/spin-transport.md) recovers a local conformal net with central charge $1/2$ per ray. For half-$E_8$ the [21-slot branching model](research/branching-limit.md) reaches a heat limit on its current kernel. The [row bound](research/row-charge.md) identifies its graded vacuum branching space. The [local kernel net](research/branching-net.md) gives the physical interval algebras under the lift hypothesis. Equality with a separately defined coset net remains open.
 
 Start with the [programme assessment](notes/programme.html) for the main results, gaps and next tests. The [overview](notes/overview.html) explains the construction ([editable source](notes/overview.md)). The [research register](research/README.md) records claims, scopes and dependencies. Current proposals include [choosing a coset from fusion paths](research/branching-coset.md) and [transporting symmetry lines and their endpoints](research/golden-lines.md).
 
@@ -42,7 +44,7 @@ For the [Haagerup chiral input](research/haagerup-extensions.md), keeping the ch
 
 ### Haagerup and physical time
 
-The [static construction](research/static-limit.md) recovers the neutral vacuum and physical time without a computational clock. [Link variables](research/static-links.md) keep every spin at its site. [Intermediate sites](research/static-chain.md) let the interaction range grow logarithmically in the enlarged lattice size. This construction still uses an input Hamiltonian, extra high-energy states and growing couplings. The separate [direct search](research/annulus-spread.md) tests lattice dynamics without assuming a continuum spectrum.
+The [static construction](research/static-limit.md) recovers the neutral vacuum and physical time without a computational clock. [Link variables](research/static-links.md) keep every spin at its site. [Intermediate sites](research/static-chain.md) let the interaction range grow logarithmically in the enlarged lattice size. This construction still uses an input Hamiltonian, extra high-energy states and growing couplings. The [direct cluster rule](research/cluster-input.md) gives a neutral theory for a site in every nontrivial unitary fusion category. Applied to Haagerup pairs it gives central charge one per ray and loses some punctures. Recovering the full Haagerup theory directly remains open.
 
 The [diagonal construction](research/haagerup-diagonal.md) puts all twelve matched pairs of the $c_L=c_R=8$ theory in one vacuum space on a neutral ring of pure $\rho$ particles. Its [local fields](research/net-diagonal.md) connect the pairs. The [first tower](research/net-gns.md) gives the physical theory when heat is measured at the current size. Carrying those heat operators through the observable embeddings gives zero on the physical space.
 
@@ -60,7 +62,7 @@ The [site proof](research/central-blocks.md), [finite mode reconstruction](resea
 
 A [loop followed by time evolution](research/haagerup-readout.md) distinguishes the twelve matched pairs. Two sectors have equal characters. In the [specified root coordinates](research/haagerup-weights.md), the [crossing equations](research/haagerup-blocks.md) and [interval exclusion](research/haagerup-assignment.md) assign $X_+=M_a$ and $X_-=M_{c_0}$. This conclusion uses the imported chiral theory and two absences in its tables of lowest states. The diagonal construction works without assigning either name.
 
-The running example is [half-$E_8$](research/half-e8.md). [One species and a vacancy](research/generator.md) generate all four charges in three cells. Its [quantum double](research/half-e8-lifts.md) supplies crossings. The [two-edge Hamiltonian](research/two-edges.md) gives a concrete test of the programme.
+The running example is [half-$E_8$](research/half-e8.md). [One species and a vacancy](research/generator.md) generate all four charges in three cells. Its [quantum double](research/half-e8-lifts.md) supplies crossings. [Two cut inequalities](research/turned-strip.md) and [loss of boundary bias](research/height-balance.md) select the uniform negative [two-edge Hamiltonian](research/two-edges.md). A [bounded stack of local gates](research/annulus-spread.md) cannot repair the vacuum loss from inserting cups at positive density. A successful refinement and the continuum identification of that chain remain open.
 
 - [Haagerup, one turn around the circle](notes/haagerup.html) lets you choose a defect, trace its allowed phases to the Evans–Gannon table and recover a closed loop from their weighted mean. The [one-loop readout](research/haagerup-readout.md) distinguishes the twelve matched pairs on the original cyclic ring.
 - [From Fibonacci fusion to tricritical Ising](notes/tricritical.html) gives the analytic construction, the locality estimates and the first tests of larger wavelets on the golden chain.
@@ -121,6 +123,7 @@ From the project root, check the handoff, claim dependencies and review links us
 
 ```sh
 python3 -B -m unittest discover -s tests -p test_register.py
+python3 -B -m scripts.spin_selection
 ```
 
 For the numerical work, use Python 3.12 with the [tested dependencies](requirements.txt). In a POSIX shell with `uv`, run
@@ -130,6 +133,7 @@ uv venv --python 3.12 .venv
 . .venv/bin/activate
 uv pip install -r requirements.txt
 python3 -B -m scripts.annulus_search --response
+python3 -B -m scripts.annulus_search --couplings 1 --layers 0 --layers .25 .4 --stationarity --fit
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 -B -m unittest discover -s tests
 ```
 

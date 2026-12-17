@@ -1,7 +1,7 @@
 """Finite regressions for the faithful permutation-site example."""
 
-from itertools import permutations
-from math import sqrt
+from itertools import permutations, product
+from math import pi, sin, sqrt
 import unittest
 
 from scripts.spin_selection import (
@@ -79,3 +79,75 @@ class SpinSelectionTests(unittest.TestCase):
         self.assertEqual(set(open_chain.values()), {-1})
         with self.assertRaises(ValueError):
             cut_string(word, (0, 1), self.seam, 1)
+
+
+try:
+    import numpy as np
+except ImportError:
+    np = None
+
+
+@unittest.skipIf(np is None, "requires NumPy")
+class SpinMultiplicityTests(unittest.TestCase):
+    @staticmethod
+    def one_bit_hamiltonian(sites, ring):
+        size = 1 << sites
+        matrix = np.zeros((size, size))
+        seam = (0,) if ring else None
+        for column in range(size):
+            word = tuple((column >> site) & 1 for site in range(sites))
+            for output, coefficient in hamiltonian_action(word, 1, seam):
+                row = sum(bit << site for site, bit in enumerate(output))
+                matrix[row, column] = coefficient
+        return matrix
+
+    def test_one_site_state_and_transition_energy(self):
+        for sites in (4, 8):
+            with self.subTest(sites=sites):
+                matrix = self.one_bit_hamiltonian(sites, ring=True)
+                values, vectors = np.linalg.eigh(matrix)
+                amplitudes = vectors[:, 0].reshape(-1, 2)
+                density = amplitudes.T @ amplitudes
+                flip_mean = 1 / (sites * sin(pi / (2 * sites)))
+                expected_bit = np.array([[1, flip_mean], [flip_mean, 1]]) / 2
+                actual = np.kron(density, np.kron(density, density))
+                expected = np.kron(expected_bit, np.kron(expected_bit, expected_bit))
+                np.testing.assert_allclose(actual, expected, atol=1e-12)
+
+                plus, minus = np.array([[1, 1], [1, -1]]) / sqrt(2)
+                exterior = amplitudes @ plus
+                # P gives three plus outputs. A gives their symmetric one-minus replacement.
+                outputs = [np.outer(exterior, state).ravel() for state in (plus, minus)]
+                physical = (matrix - values[0] * np.eye(len(matrix))) * sites / (4 * pi)
+                p = ((1 + flip_mean) / 2) ** 3
+                projected = ((0, 0, 0),)
+                created = ((1, 0, 0), (0, 1, 0), (0, 0, 1))
+
+                def product_moment(terms, operators):
+                    return sum(np.prod([outputs[a] @ op @ outputs[b]
+                                        for a, b, op in zip(left, right, operators)])
+                               for left, right in product(terms, repeat=2)) / len(terms)
+
+                identity = np.eye(len(matrix))
+
+                def mean_energy(terms):
+                    return sum(product_moment(
+                        terms, [physical if bit == active else identity for bit in range(3)])
+                        for active in range(3))
+
+                self.assertAlmostEqual(product_moment(created, [identity] * 3), p)
+                self.assertAlmostEqual(mean_energy(created) - mean_energy(projected),
+                                       sites * p / (2 * pi))
+                vacuum_projector = np.outer(vectors[:, 0], vectors[:, 0])
+                self.assertAlmostEqual(product_moment(created, [vacuum_projector] * 3), 0)
+
+    def test_ring_and_strip_energy_references(self):
+        sites = 8
+        ring = np.linalg.eigvalsh(self.one_bit_hamiltonian(sites, ring=True))[0]
+        strip = np.linalg.eigvalsh(self.one_bit_hamiltonian(sites, ring=False))[0]
+        ring_reference = 2 * sites - 2 / sin(pi / (2 * sites))
+        strip_reference = ring_reference - 1 + (1 - 2 / pi)
+        self.assertAlmostEqual(ring, ring_reference)
+        self.assertAlmostEqual(strip - strip_reference,
+                               2 / pi + 2 / sin(pi / (2 * sites))
+                               - 1 / sin(pi / (4 * sites + 2)))

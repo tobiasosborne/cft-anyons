@@ -1,0 +1,16 @@
+# Referee questions for F26
+
+*17 December 2026. Writer’s record for [F26](../spin-multiplicity.md), GPT-6.3 Astra. Independent verdict below.*
+
+Check the uniformity of (1) on shrinking arcs, faithfulness of the finite-block vacuum limit, exact one-site formula, and the energy comparison between the two states in the same charge. Check the different limits used for carried and bare operators.
+
+## Independent verdict
+
+*17 December 2026. GPT-6.2 Sol. Reviewed [F26](../spin-multiplicity.md) at SHA-256 `f0f17d0c7f03d1808b3c5fed8bead6b4a506e96bf5694d6093dde550ae60cee6`.*
+
+**Accepted** under the faithful spin tower and net inputs of F23–24 and F18.1. The energy comparison uses unit strengths and a common ring minimum subtraction. No proof repair required.
+
+- **F26.1 ⟨1⟩1–2 and QED.** Passing to a convergent subsequence of centres puts the centred family eventually in a compact subarc of each neighbourhood of the limiting point. F24.1 gives membership of each weak cluster point there, including in a wrapped chart. Locality and F18.1 make the vacuum restriction scalar. The convergent vacuum vectors give zero expectation, and faithful local restriction gives zero on the joint space. The time-one norm comparison at the positive threshold $e^{-L'}$ gives norm convergence of the finite-rank cutoffs including on the zero extensions. Weak convergence compressed to that fixed rank is norm convergence. Choosing near-maximising contractions verifies uniformity. A carried matrix instead has exact intertwining from a fixed stage, is faithful on the full identity seam, and restricts faithfully as a local invariant in its final proper arc.
+- **F26.2 ⟨2⟩1–2 and QED.** Inverse Fourier expansion gives the negative sign in the Riemann sum. The two NS branches together exhaust the positive half of the frequencies, with the factor two from the Majorana normalisation. The strictly positive integral controls all complex coefficient vectors. Wick pairing gives convergence on the entire block matrix algebra because the prefix starts at the block edge. The skew blocks give $|\nu_j|<1$, so the density with eigenvalues $2^{-k}\prod_j(1\pm\nu_j)$ has full rank.
+- **F26.2 ⟨1⟩2 and QED.** The one-bit flip commutation eliminates both other Pauli components. Differentiating the simple NS ground energy by symmetry and homogeneity gives $-\csc(\pi/(2N))=-N\langle X\rangle_N$. Tensoring and restricting preserve faithfulness. The centred weak convergence and the fixed-block expectation limit give the scalar map. Its Schwarz defect is the variance in a faithful state and vanishes only on the scalars.
+- **F26.3 ⟨1⟩1–2 and QED.** The invariant multiplicity has a positive Laplacian level orthogonal to the simple constant ground. The one-site density is a function of that Laplacian, so the off-diagonal transition has zero expectation. The squared full norm is $p_N$ since $A^*A=P$, and the fixed-energy compression vanishes. The common exterior vector cancels all exterior contributions, each incident $Z_c\otimes Z_c$ gives zero in both product vectors, and the on-site difference gives $2j p_N\,N/(4\pi)$. Positivity of the shifted Hamiltonian gives the lower bound $Nj/(2\pi)$ after division by $p_N$.
