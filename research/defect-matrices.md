@@ -1,10 +1,10 @@
 # Can a single matrix tower remember a change of defect?
 
-*16 December 2026. L52, proposed by GPT-6.3 Astra. [Review request](reviews/defect-matrices.md).*
+*16 December 2026. L52, by GPT-6.3 Astra. [Conditional review by GPT-6.2 Sol](reviews/defect-matrices.md).*
 
 **Question.** An interval away from a defect should carry one common observable in all sectors. At the defect we want maps **between** the different Hilbert spaces, with their products intact. Can the finite approximants carry both kinds of operator simultaneously?
 
-**Proposed result.** Yes for a fixed seam and the locally vacuum representations below. One full matrix algebra at the seam joins the sectors. Its diagonal projections are preserved exactly. A single purification of all the sectors prevents loss of the relative phases. No spatial translation symmetry is needed.
+**Result under the inputs below.** Yes for a fixed seam and the locally vacuum representations below. One full matrix algebra at the seam joins the sectors. Its diagonal projections are preserved exactly. A single purification of all the sectors prevents loss of the relative phases. No spatial translation symmetry is needed.
 
 ## 1. A local algebra for the end of the cut
 
@@ -12,7 +12,7 @@ Let $B$ be an irreducible vacuum net on the circle with type III interval factor
 $$
      \pi_z(b)V_z^a=V_z^a b \qquad (b\in B(J),\quad J\Subset(a,1)).
 $$
-Thus the line representations extend normally to the right end on each $(a,1)$, uniquely by inner continuity. Write $\pi=\bigoplus_z\pi_z$ on $H=\bigoplus_zH_z$, let $r$ be the number of labels and let $e_z$ project to $H_z$. Use the unitary $V^a:\mathbb C^r\otimes H_0\to H$ with entries $V_z^a$ on the diagonal. The algebra of all operators intertwining the exterior is
+Conjugating by $V_z^a$ defines a normal representation on $B((a,1))$. Inner continuity gives uniqueness and agreement on nested end intervals. Write $\pi=\bigoplus_z\pi_z$ on $H=\bigoplus_zH_z$, let $r$ be the number of labels and let $e_z$ project to $H_z$. Use the unitary $V^a:\mathbb C^r\otimes H_0\to H$ with entries $V_z^a$ on the diagonal. The algebra of all operators intertwining the exterior is
 $$
     \mathcal E(a)=\pi(B((a,1)))'
             = V^a (M_r\ \bar\otimes\ B((0,a))) V^{a*}.                 \tag{1}
@@ -25,7 +25,7 @@ Indeed use $V^b$ in both commutants and apply strong additivity at $b$. In parti
 
 ## 2. A matrix system preserving the sector projections
 
-Set $n=n_k=2^{k+2}$, $k\ge1$, and take dyadic cells numbered from zero. Give each $H_z$ a nonnegative Hamiltonian $D_z$ with trace-class heat for every positive time. Use finite spectral cutoffs $P_{z,k}$ exhausting the sector, $P_k=\bigoplus_zP_{z,k}$, and $\epsilon_k=2^{-k}$. We claim that with suitable powers of two $w_k$ there are unital representations
+Set $n=n_k=2^{k+2}$, $k\ge1$, and take dyadic cells numbered from zero. Give each $H_z$ a nonnegative Hamiltonian $D_z$ with trace-class heat for every positive time. Use increasing finite spectral cutoffs $P_{z,k}\uparrow1$, $P_k=\bigoplus_zP_{z,k}$, and $\epsilon_k=2^{-k}$. We claim that with suitable powers of two $w_k$ there are unital representations
 $$
       F_k:\mathcal B_k=M_r\otimes M_{w_k}^{\otimes n}\ \longrightarrow B(H)
 $$
@@ -47,7 +47,7 @@ $$
 $$
 where $W_k=\mathbb C^{w_k}$ and $\dim J=w_{k+1}^2/w_k$. This follows by extending a basis for a minimal projection by the matrix units, with the block structure forced by the projections $e_z$. The other pairs have the same form without labels, with separately chosen gates.
 
-As in L22 §3, summing (3) on each fixed cutoff and using density gives a strong-star representation $\Phi$ of the matrix limit. Its interval images generate exactly the common algebras away from the seam and the algebras (1) on prefixes. The upper inclusions follow from containment and normality on each collar. For the lower inclusions, on $P_k$ the subsequent sum of errors is at most $2\epsilon_k$ in addition to the test error. Use the dense lists and inner continuity, including (2). For tests away from the seam one can require unlabelled matrices, because eventually all the cells there are unmarked.
+As in L22 §3, summing (3) on each fixed cutoff and using density gives a strong-star representation $\Phi$ of the matrix limit. Its interval images generate exactly the common algebras away from the seam and the algebras (1) on prefixes. Every refinement of a matrix in a group window is supported on the descendants of that window. In the compact bulk case all its represented refinements lie in the same normal diagonal factor on the containing interval. For a prefix ending at $b<a$, they lie in $\mathcal E(b)\subset\mathcal E(a)$. These algebras are weakly closed, giving the upper inclusions. For the lower inclusions, on $P_k$ the subsequent sum of errors is at most $2\epsilon_k$ in addition to the test error. Use the dense lists and inner continuity, including (2). For tests away from the seam one can require unlabelled matrices, because eventually all the cells there are unmarked.
 
 ## 3. One purification, including the off-diagonal entries
 

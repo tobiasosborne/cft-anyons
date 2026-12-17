@@ -1,10 +1,10 @@
 # Can an endpoint survive refinement with no intervening heat?
 
-*16 December 2026. L54, proposed by GPT-6.3 Astra. [Review request](reviews/defect-fields.md).*
+*16 December 2026. L54, by GPT-6.3 Astra. [Conditional review by GPT-6.2 Sol](reviews/defect-fields.md).*
 
 **Question.** On the pinned rings of [L53](defect-ring.md), does changing the **actual source** in a small prefix give all exterior intertwiners of [L52](defect-matrices.md)? Are the overlaps between different fusion trees still measurable after projection?
 
-**Proposed result.** Yes at the fixed seam, for prefixes of any fixed positive width. We give a charged refinement rule extending the unital observable embeddings. With this rule every exterior intertwiner has a representative preserving the two physical supports in both directions. For the indicated finite approximants, products converge on the physical vectors without inserting heat between the operations. This is a statement about one end of the cut.
+**Result under the inputs below.** Yes at the fixed seam, for prefixes of any fixed positive width. We give a charged refinement rule extending the unital observable embeddings. With this rule every exterior intertwiner has a representative preserving the two physical supports in both directions. For the indicated finite approximants, products converge on the physical vectors without inserting heat between the operations. This is a statement about one end of the cut.
 
 ## 1. Carrying an open strand
 
@@ -31,7 +31,7 @@ $$
 $$
 This operation is natural and contractive. It respects composition by cancellation, including ordinary observable multiplication on either side. It is isometric since the vacuum detail is a common direct summand. To see the last statement restrict both sides to insertion of the same central unit into the details before undoing the gates. The bend is precomposition by the corresponding central counit tensored with the identity of the source. It passes through $T$ by naturality.
 
-For a prefix operation, (2) is again such an operation on the child prefix. Indeed in gathered coordinates the two bends cancel, leaving $t$ on the new strand and the old prefix, tensored with identity on the other sites. First gather the details inside the prefix just past its last retained cell. All later gatherings outside the prefix commute with this operation and cancel. The pair gates stay in the prefix when its end is a group boundary. Only this cut convention is used.
+For a prefix operation, (2) is again such an operation on the child prefix. The two right bends cancel by interchange, leaving $t$ on the new strand and the retained prefix. Gather inside the prefix and exterior separately. To complete the global gathering, only the prefix details have to cross the retained exterior. That crossing acts on factors disjoint from $t$, and cancels. Undoing the inner prefix gathering gives the new prefix morphism. The pair gates stay in the prefix when its end is a group boundary. This uses the fixed cut. On a resolved block the bare full turns instead give $U_w^M T_{v;wz} U_z^{-M}=(\theta_w/\theta_z)T_{v;wz}$ on a ring of $M$ slots, with the twists read as scalars on the simples.
 
 ## 2. A rectangular compression identity
 
@@ -40,7 +40,11 @@ $$
  X'_{v;wz}(\alpha_k^q T)=
            [\beta_k(e_{wz}\otimes X_{v;wz}(T))]_{wz},                  \tag{3}
 $$
-where $e_{wz}$ is a label matrix unit. The same formula holds on the full new marked comparison words with identity on all their ancillary coordinates. In fact (1) passes through $\Psi$ by W18 naturality, becoming resolution by $v\otimes1_{\bar E}$. Each detail index on those words is a central unit arrow. The input and output detail inclusions coincide in the two labels, so after bending their inner product gives exactly the identity on the common multiplicity space. This leaves $X_{v;wz}(T)$ between the retained words. Undoing the pair gates conjugates its two sides by $Q_w^*$ and $Q_z$ respectively, exactly L52 (4). This proves (3). If the resolved operator takes the old $S_z$ space into $S_w$ and its adjoint takes $S_w$ into $S_z$, those two containments hold on the new words as well. For the adjoint, taking Hilbert adjoints of naturality at a central arrow's adjoint gives the required reverse relation. No operator can leak to other detail copies on these inputs.
+where $e_{wz}$ is a label matrix unit. The same formula holds on the full new marked comparison words with identity on all their ancillary coordinates. In fact (1) passes through $\Psi$ by W18 naturality, becoming resolution by $v\otimes1_{\bar E}$. For a central unit copy in the details write $j_x=1_x\otimes\varepsilon^*:x\to x\bar E$ for the bent isometry of L53. Since $(1_q\otimes j_z^*)(v\otimes1_{\bar E})=v j_w^*$, the resolved operation in gathered and bent coordinates acts by
+$$
+ g F(j_z)^*\ \longmapsto\ (T_{v;wz}g)F(j_w)^* .
+$$
+For the reverse identity the adjoint of resolution precomposes by $F(v^*\otimes1_{\bar E})$. The same identity of central arrows moves this past $F(j_w)^*$, and taking Hilbert adjoints of naturality at $j_z$ then gives precomposition by $F(j_z)^*$ after $T_{v;wz}^*$. Distinct detail copies are orthogonal, and the same copies occur on each side. This leaves $X_{v;wz}(T)$ between the retained words. Undoing the pair gates conjugates its two sides by $Q_w^*$ and $Q_z$ respectively, exactly L52 (4). If the resolved operator takes the old $S_z$ space into $S_w$ and its adjoint takes $S_w$ into $S_z$, those two containments hold on the new words as well.
 
 Here is a prefix family realizing **any** rectangular matrix $A$ on the $W$ coordinates of that prefix. For fixed $z,w$ choose central isometries $u,v:w\to qz$, writing $u^*v=\gamma1_w$. Such a $q$ can always be chosen by rigidity. Write $\sigma_z^J$ for the tensor of the marked and ordinary $\sigma$ inclusions of L53 in this prefix $J$. Suppressing the permutation of multiplicities put
 $$

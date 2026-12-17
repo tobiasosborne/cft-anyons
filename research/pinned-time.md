@@ -1,10 +1,10 @@
 # Can physical time survive a change of puncture?
 
-*16 December 2026. L59, proposed by GPT-6.3 Astra. [Review request](reviews/pinned-time.md).*
+*16 December 2026. L59, by GPT-6.3 Astra. [Conditional review by GPT-6.2 Sol](reviews/pinned-time.md).*
 
 **Question.** Can the actual rings with different punctures carry the same local refinement rule and retain their dynamics when we pass to the observable limit? Can one evolve, change charge and evolve again, with no energy projection in between?
 
-**Proposed result.** With a fixed pin, the isometric state limit and the observable limit agree on physical time in every sector. Their common local algebra away from the seam is exactly the given net, with all exterior intertwiners at the seam. At the vacuum we recover the net on the whole circle. All these conclusions concern the support of the limiting heat. The embeddings here replace those of [L53](defect-ring.md).
+**Result under the inputs below.** With a fixed pin, the isometric state limit and the observable limit agree on physical time in every sector. Their common local algebra away from the seam is exactly the given net, with all exterior intertwiners at the seam. At the vacuum we recover the net on the whole circle. All these conclusions concern the support of the limiting heat. The embeddings here replace those of [L53](defect-ring.md).
 
 ## 1. Programs on actual rings
 
@@ -82,7 +82,7 @@ It is compositional by cancellation and naturality. It satisfies on the entire c
 $$
         (\alpha_k^q T)_{v;wz} V_{z,k}=V_{w,k}T_{v;wz},                    \tag{5}
 $$
-also with adjoints and roles exchanged. Indeed the insertion in gathered coordinates is precomposition with $1_z$ times the same central detail counit for all $z$. Its range projection is the central detail projection acting by precomposition. Naturality carries this projection into the corresponding one for $qz$ and the resolution by $v\otimes1_{\bar E}$ also commutes with it. This proves both the restriction formula and the zero cross terms, before the unitary changes of coordinates. The resolved norms stay bounded by $\sqrt{d_z/d_w}\|T\|$ with $\|T\|$ the maximum on simple inputs. Thus (5) defines actual operators between the Hilbert limits, including their actions outside the physical subspaces.
+also with adjoints and roles exchanged. Indeed the insertion in gathered coordinates is precomposition with $1_z$ times the same central detail counit for all $z$. Its range projection is the central detail projection acting by precomposition. Naturality carries this projection into the corresponding one for $qz$ and the resolution by $v\otimes1_{\bar E}$ also commutes with it. After undoing the coordinate changes write $T'$ for the resolved fine operator and $Q_x=V_{x,k}V_{x,k}^*$ for the step range at source $x$. We have $T'Q_z=Q_wT'$, so $T'^*Q_w=Q_zT'^*$ and taking the adjoint of the restriction in (5) gives $T'^*V_{w,k}=V_{z,k}T_{v;wz}^*$. The resolved norms stay bounded by $\sqrt{d_z/d_w}\|T\|$ with $\|T\|$ the maximum on simple inputs. Thus (5) defines actual operators between the Hilbert limits, including their actions outside the physical subspaces.
 
 On a wrapped window use linear combinations of prefix operations of L54 §1 multiplied on either side by ordinary operations in that window. These intertwine every common operation on a disjoint interior line interval. Gathering carries a prefix into the corresponding child prefix by cancellation on the exterior as in L54 (2). For the bounded layers of conjugating gates, disjoint gates cancel because of the same exterior intertwining. Gates meeting the window enlarge it by their ordinary support. This proves the summable collar assertion also for these charged operations.
 
