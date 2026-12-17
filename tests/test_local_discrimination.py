@@ -1,4 +1,4 @@
-"""Localised optimisation and sector discrimination, L80–82."""
+"""Localised optimisation and sector discrimination, L80–82 and L86."""
 
 import unittest
 
@@ -20,6 +20,35 @@ def marked_pair(inside_probability):
 
 
 class Discrimination(unittest.TestCase):
+    def test_weak_reachability_does_not_give_a_common_repair(self):
+        # L86.3. Acting on either side suffices for any weak matrix.
+        # Neither side can measure the physical bit without loss.
+        v = marked_pair(0.5)
+        x = np.array([[1., 1j], [-2j, -1.]])
+        a = np.zeros((3, 3), complex)
+        a[1:, 1:] = 2*x
+        for b in (np.kron(a, np.eye(3)), np.kron(np.eye(3), a)):
+            np.testing.assert_allclose(v.T @ b @ v, x)
+        error, _ = projection_test(v, np.diag([1., 0.]), np.eye(2)/2, [(3, 3)])
+        self.assertAlmostEqual(error, 0.25)
+
+    def test_idempotent_must_sample_the_physical_copy(self):
+        # L86.2. The two left inverses split the same embedding. Only the
+        # sample aligned to the physical comparison gives the right action.
+        eye = np.eye(4)
+        v, spare = eye[:, :2], eye[:, 2:]
+        a = np.diag([1., -1., -1., 1.])
+
+        def repair(b, frame):
+            return np.kron(np.eye(2), frame.T @ b @ frame)
+
+        for frame in (v, spare):
+            out = repair(a, frame)
+            np.testing.assert_array_equal(repair(out, frame), out)
+            np.testing.assert_array_equal(repair(eye, frame), eye)
+        np.testing.assert_array_equal(repair(a, v) @ v, a @ v)
+        np.testing.assert_array_equal(repair(a, spare) @ v, -a @ v)
+
     def test_support_inequality_for_complex_bras(self):
         # All entries share one inside unitary, including different sectors.
         rng = np.random.default_rng(20261217)
