@@ -1,8 +1,10 @@
 # From anyons to conformal fields
 
-*Research programme, 16 December 2026*
+*Research programme, 17 December 2026*
 
 How much information about anyons suffices to construct a conformal field theory? We seek one analytic prescription that assigns local lattice models to *each* admissible category, with admissibility stated on the input, and a proof that their operator-algebraic scaling limit is a rigorous CFT in $1+1$ dimensions.
+
+We use one spatial dimension to test ideas for a broader programme. At each step we ask which data the category supplies, which choices of dynamics remain free and which observables survive. The [paired chain](paired-chain.html) isolates one mechanism. The [full Haagerup theory](../research/haagerup-vector.md) tests whether a single construction can recover fields that connect different sectors, their products and their time evolution.
 
 By *canonical* we mean a particularly simple ultraviolet realisation, one whose ingredients earn their place in the proof. Unique recovery can fail. The Leech lattice and moonshine chiral algebras share $c=24$ and a trivial representation category, yet they are inequivalent ([Möller and Rayhaun](https://arxiv.org/pdf/2408.07117#page=37), after Theorem 4.8). Our [research register](../research/README.md) records the hypotheses and reviews of the results below.
 

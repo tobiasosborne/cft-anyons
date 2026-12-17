@@ -1,8 +1,8 @@
 # What survives the continuum limit?
 
-*Programme assessment · 15 December 2026*
+*Programme assessment · 17 December 2026*
 
-We can start with categorical input, specify local Hamiltonians and observable embeddings, and identify a conformal net on the part of the limit Hilbert space that survives at finite energy. The Fibonacci example gives two tricritical Virasoro vacuum nets. The question driving the next experiments is which lattice charges retain their fusion and exchange laws.
+Which parts of a lattice construction can we reuse when we change the category, the target theory or eventually the spatial dimension? Our first tests are in $1+1$ dimensions. We can specify local Hamiltonians and observable embeddings, then identify a conformal net on the part of the limit Hilbert space that survives at finite energy. The hard question is how the lattice determines the fields, their products and their dynamics.
 
 ## What changed in the first round
 
@@ -12,21 +12,23 @@ We can start with categorical input, specify local Hamiltonians and observable e
 
 **The natural-chain tests have a control.** The [Ising cup wavelet](../research/ising-limit.md) transports the entire even antiperiodic space. On the Fibonacci and half-$E_8$ chains the [local time filter](../research/time-filter.md) removes one high-energy obstruction and isolates a different test at intermediate energies. Neither the filter nor the control establishes the golden-chain limit.
 
-The assessment below records the starting decisions and their rationale. The [live plan](../PLAN.md) tracks later results, next tests and pending reviews.
+**The full Haagerup example now tests the whole construction.** Given the chiral theory and its twelve sectors, the [diagonal extension](../research/net-diagonal.md) puts all twelve matched pairs in one Hilbert space. Local fields pass between the pairs. The [state refinements](../research/haagerup-vector.md) let the actual ring Hamiltonians evolve these fields on the physical space. The result is conditional on the [external chiral inputs](../research/haagerup-annulus.md). It uses sparse sizes, growing couplings and a choice of continuum theory.
 
-## Starting decisions
+The [live plan](../PLAN.md) tracks later results, next tests and pending reviews.
 
-**Put the paired chain into one self-contained paper.** It has the cleanest complete argument, from a fixed microscopic interaction to local conformal symmetry and a field measured on two sites. Make the distinction between the full limit and the physical space explicit in the main theorem. Develop the [Fibonacci construction](tricritical.html) as the second paper. Put the proof of its hypotheses beside the statement, including the size dependence of the current interaction.
+## What to consolidate
 
-**Make a charged sector the next positive target.** If we have time for only one new proof, I would carry a nontrivial representation through a solvable finite-group model. In parallel, try to retain the lowest nonvacuum scalar of tricritical Ising in the six-flavour construction. The two tasks exercise different parts of a future Haagerup construction. One tests how a lattice charge becomes a representation. The other tests how new local fields can connect representations.
+**Use the paired chain as a lemma.** Trace the fixed microscopic interaction all the way to a local field measured on two sites. Identify where the proof needs a pair, where a larger neutral cluster works and where the physical projection affects products. The [Fibonacci construction](tricritical.html) tests a different interaction whose range depends on the system size.
+
+**Test what the category controls.** In a solvable finite-group model we can follow a localised charge and measure its exchange. In the tricritical model we still want the lowest nonvacuum scalar. The first test asks how lattice charges become representations. The second asks how local fields connect representations.
 
 **Keep the nearest-neighbour chains as an independent test.** On the golden chain, wavelet width and the definition of the stress tensor are separate problems. The new [vacuum moment obstruction](../research/flux-obstruction.md) changes the priority here. I would stop extending the spatial stencil of the same linear bond sum. Test an energy cutoff between consecutive operators and a local approximation to time smearing.
 
-**Keep Haagerup active through one concrete calculation.** Require the correct multiplet at weight two from a proposed parent theory. This can rule out a design before investing in a full tower. The long-term target is a chiral sector category equivalent to the Haagerup double at central charge eight.
+**Find the general statement behind Haagerup.** Which choices of chiral data and local extension suffice for the same argument? Where are the fusion rules needed? A useful test is to run the same proof on an ordinary spin ring, then identify the extra conclusions available on a fusion ring.
 
-**How to read this assessment.** The [register](../research/README.md) records claims with their hypotheses. Reviewed means checked by a different model. This survey combines seven Sonnet readings with a cross-check of the main arguments, selected reviews and external benchmarks. The certificate and its analytic implication have separate readings. The priorities and proposed experiments below are my assessment. The underlying work still needs external mathematical scrutiny.
+**How to read this assessment.** The [register](../research/README.md) records claims with their hypotheses. Reviewed means checked by a different model. The first round drew on seven Sonnet readings, selected independent checks and external benchmarks. The certificate and its analytic implication have separate readings. The underlying work still needs external mathematical scrutiny.
 
-## The most complete result
+## What the paired-chain lemma gives us
 
 Place a vacancy and one noninvertible simple self-dual particle $B$ at each site of a unitary fusion category. On a neutral ring the occupied positions and the ordered fusion word are separate variables. A hop through the cut rotates that word. With only hopping, many fusion states have the same energy. In half-$E_8$ the [neutral ground multiplicity](../research/hopping-spin.md) is already 25 on sixteen sites.
 
@@ -41,7 +43,7 @@ Two checks make this a particularly useful reference model.
 - [The heat trace](../research/dimer-character.md) includes the entropy of discarded fusion states. At each fixed positive time the finite-ring heat differs from the comparison on labels by $O_t(n^{-2})$ in trace norm.
 - A [fixed two-site probe](../research/dimer-probe.md) has nonzero transitions to two states of weights $(1/8,1/8)$. Its [annulus amplitude](../research/dimer-annulus.md), [matrix elements](../research/dimer-matrix.md) and [Ward identity](../research/dimer-ward.md) agree. Positive heat on both sides gives control of products with positive time gaps. An unsmeared operator at a point would need more.
 
-I would publish the fixed-range model with the doubling tower first. The [one-site schedule](../research/every-site-bank.md) is a useful strengthening with its own onsite correction. A proof of independence from every possible refinement route is unnecessary for that paper.
+Use the fixed-range model with the doubling tower as the reference case. The [one-site schedule](../research/every-site-bank.md) has its own onsite correction. Comparing them tests which steps depend on the refinement route.
 
 The main risk in writing this up is the length of the dependency chain. I would check the seam and the relative phase once in a common convention, prove the trace bound on the full ring, and exhibit the sector-changing operator in the same representation as the stress tensor. These are the places where an argument about spectra alone could conceal a gap.
 
@@ -111,13 +113,13 @@ There are two distinct comparison theories. The [Pasquier torus calculation](htt
 
 The obstruction for linear filters concerns the raw stress moments. This test instead uses a field outside the bond algebra and a positive heat time. It can therefore proceed independently.
 
-## The Haagerup target
+## A direct route to the Haagerup example
 
-Aim for a chiral net of central charge eight whose representation category is the Drinfeld centre of the Haagerup fusion category. [Evans and Gannon](https://arxiv.org/pdf/1006.1326#page=22) gave character benchmarks. [Arhancet’s follow-up, Theorem 6.1](https://hexagonmath.org/pdf/2611.00164v1#page=25), reports a continuum realisation for the explicit algebra with affine levels $(3,13)$, supplying the hypothesis in the [earlier net paper](https://arxiv.org/pdf/2611.03560v2#page=7). I checked the statements and their dependency, without auditing the computer-assisted proof. A lattice vertex operator algebra here refers to a lattice of charges. It does not supply a spatial chain, a local refinement or a convergence proof.
+Can a simpler microscopic interaction give the chiral net with central charge eight and the Haagerup double as its sector category? [Evans and Gannon](https://arxiv.org/pdf/1006.1326#page=22) gave character benchmarks. [Arhancet’s follow-up, Theorem 6.1](https://hexagonmath.org/pdf/2611.00164v1#page=25), reports a continuum realisation for the explicit algebra with affine levels $(3,13)$, supplying the hypothesis in the [earlier net paper](https://arxiv.org/pdf/2611.03560v2#page=7). I checked the statements and their dependency, without auditing the computer-assisted proof. A lattice vertex operator algebra here refers to a lattice of charges. It does not supply a spatial chain, a local refinement or a convergence proof.
 
 **The first design constraint is already known.** Both proposed affine patterns in [Arhancet’s Table 2](https://arxiv.org/pdf/2611.01618v2#page=24) require a weight-two multiplet with highest weights $(1,7)$. Our [current-kernel test](../research/haagerup-current-test.md) bounds their sum by four at that grade and forces both weights even. The assumptions are a number-preserving bilinear construction on complex fermions, a gauged total number, two surviving simple current triplets, the inherited grading and no extension. Adding more flavours within those assumptions cannot work.
 
-**Proposed test.** Work backwards from one candidate algebra. Identify a parent with explicit local representatives for the six currents and the missing weight-two field. Check the levels, zero-mode action and the first operator products before building a wavelet. A mismatch rules out that parent. A match earns an attempt at the extension, sector construction and heat estimates. A full theory carrying Haagerup defects would answer a related question. The chiral representation category must still be identified for the stated target.
+**Proposed test.** Work backwards from one candidate algebra. Identify a parent with explicit local representatives for the six currents and the missing weight-two field. Check the levels, zero-mode action and the first operator products before building a wavelet. A mismatch rules out that parent. A match earns an attempt at the extension, sector construction and heat estimates. The [independent question about defects](../research/haagerup-time.md) asks what the nontrivial punctures carry in a full theory.
 
 ## What would change the priorities?
 

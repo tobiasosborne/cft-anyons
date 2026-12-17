@@ -4,6 +4,10 @@
 
 Find an analytic prescription that takes admissible categorical input (a modular tensor category, perhaps with module categories and further data to be determined) to families of local lattice models, and prove that their operator-algebraic scaling limit is a rigorous CFT in 1+1 dimensions. The prescription must be uniform across the class, with admissibility stated on the input. Begin with `README.md`, then `notes/overview.md`, then the register `research/README.md`.
 
+This is the first setting for a wider programme that extends beyond one spatial dimension. Use the paired chain as a reusable lemma and the full Haagerup CFT as an intermediate test of a more general construction. Keep separate what the category fixes, what analytic input is supplied and what survives the limit.
+
+Consolidate proofs and simplify hypotheses. Treat work with less than a month of development as incremental. Do not prepare incremental papers. A coordinated presentation across media is a separate, later project.
+
 ## Active programme
 
 After the three starting documents, read [PLAN.md](PLAN.md) before assigning work. It contains the live handoff, the decisions across projects and the full research plan. Start from the next unanswered question in its table. Check the linked studies, current worktree and active assignments to avoid duplicating work after a restart.
