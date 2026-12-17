@@ -1,14 +1,14 @@
 # Can a cyclic chiral ring realise every charged local map?
 
-*16 December 2026. L69, proposed by GPT-6.3 Astra. [Review request](reviews/chiral-endpoints.md).*
+*16 December 2026. L69, by GPT-6.3 Astra. [Conditional review by GPT-6.2 Sol](reviews/chiral-endpoints.md).*
 
 **Question.** In [L68](chiral-vector.md) a mark can be on the other side of the circle from a charged operation. In which sense can a bounded operation in a specified interval still change the **actual source** and have the desired continuum action?
 
-**Proposed result.** The compressed limits of charged local maps give precisely the intertwiners of the common exterior. A single time average of width $1/n_k$ per operation gives convergence in full output norm and products, including between different rings. There is also an equal-time product test on the unaveraged maps with one common normalisation for the whole word. Without such qualifications the distant mark prevents full output convergence.
+**Result under the inputs below.** The compressed limits of charged local maps give precisely the intertwiners of the common exterior. A single time average of width $1/n_k$ per operation gives convergence in full output norm and products, including between different rings. There is also an equal-time product test on the unaveraged maps with one common normalisation for the whole word. Without such qualifications the distant mark prevents full output convergence.
 
 ## 1. Exterior intertwiners in spin coordinates
 
-Use L68, writing $z=X^\vee,w=Y^\vee$ for the incoming sources of sectors $X,Y$. For a proper interval $I$ define
+Use L68, writing $z=X^\vee,w=Y^\vee$ for the incoming sources of sectors $X,Y$. For a nondense open interval $I$ define
 $$
    \mathcal E_{YX}(I)=\{T:H_X\to H_Y\text{ bounded}:
                T\pi_X(a)=\pi_Y(a)T\ \text{for all }a\in A(I')\}.
@@ -41,7 +41,7 @@ Indeed $\mathcal T_{Y,k}^*1_{F_k}\mathcal T_{Y,k}=\mu_k1$ by the fibre isometrie
 
 ## 2. Attaching the central strand
 
-Choose a central isometry $v:w\to qz$ for some simple $q$, possible by rigidity. Take a fixed positive length interval strictly inside the prefix and use all its whole-block positions $j$ as allowed mark positions, of fraction $\nu_k\to\nu>0$ among the $N$ blocks. On prefix idle words with the correct data pattern and a single mark at $j$ of trial $z$, use the map of [L13 §1](mobile-endpoints.md) with $u=v$. It takes the mark to the trial $w$ at that position, applies $B_{YX,k}$ to the spin multiplicities, and uses the phase $(p_{w,N}/p_{z,N})^j$. It vanishes on all other prefix letters. Use a whole-group window covering the spin operations and the allowed positions inside the prefix, starting at the cut. For a general $I$ recut before the interval as in L13 and cancel the scalar bend on the external marks in the chosen coordinates.
+Choose a central isometry $v:w\to qz$ for some simple $q$, possible by rigidity. Take a fixed positive length interval strictly inside the prefix and use all its whole-block positions $j$ as allowed mark positions, of fraction $\nu_k\to\nu>0$ among the $N$ blocks. On prefix idle words with the correct data pattern and a single mark at $j$ of trial $z$, use the map of [L13 §1](mobile-endpoints.md) with $u=v$. It takes the mark to the trial $w$ at that position, applies $B_{YX,k}$ to the spin multiplicities, and uses the phase $(p_{w,N}/p_{z,N})^j$. It vanishes on all other prefix letters. Use a whole-group window covering the spin operations and the allowed positions inside the prefix, starting at the cut. For a general $I$ the spin construction in §1 works on the cyclic bins. Take a whole-group cut at block $gR$ just before the chosen window and use the cyclic spin matrix in these recut coordinates. In each source the recut on the separation of spins and mark sends $C_{z,k}$ to $p_{z,N}^{gR} C_{z,k} S_n^{-g}$. The lifted index $j=gR+j'$ in the phase of L13 contributes $(p_{w,N}/p_{z,N})^{gR}$ in addition to the phase at the new position $j'$. Undoing the cut contributes $p_{w,N}^{-gR}$ and reverses the spin relabelling. The three scalar factors cancel. This keeps the same formula also for an interval crossing the original seam.
 
 More explicitly the prefix morphism on that summand takes the added strand and the marked object by $Fv^*:Fq\otimes Fz\to Fw$ and the remaining unit copies by the spin matrix. The full charged map $R_{YX,k}$ first tensors the input by $1_{Fq}$ on the left and precomposes by $Fv$, with normalisation $\sqrt{d_z/d_w}$. The summands for different $j$ have orthogonal inputs and outputs. The central partial trace in L13 gives $\|R_{YX,k}\|\le\|T\|$ on the full ring. Both directions intertwine **every** exterior observable exactly before any averaging. L13 (2), or cancellation of the normalised identity on the marked object, gives
 $$

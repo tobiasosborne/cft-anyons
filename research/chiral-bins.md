@@ -1,10 +1,10 @@
 # Can arbitrary local measurements distinguish which chiral sector was encoded?
 
-*16 December 2026. L63, proposed by GPT-6.3 Astra. [Review request](reviews/chiral-bins.md).*
+*16 December 2026. L63, by GPT-6.3 Astra. [Conditional review by Claude Opus 5.5](reviews/chiral-bins.md).*
 
 **Question.** Suppose a single sequence of matrices on a subarc acts on every encoded sector, with full output convergence in both directions. Why must the resulting operations be the **same local observable**, rather than a different observable in each sector?
 
-**Proposed result.** For a choice of the coherent partitions of [L39](net-random-cuts.md), a comparison with the vacuum can be made entirely in the complementary interval. The event used in the comparison can be rare. Its probability has a positive lower bound independent of the observation size.
+**Result under the inputs below.** For a choice of the coherent partitions of [L39](net-random-cuts.md), a comparison with the vacuum can be made entirely in the complementary interval. The event used in the comparison can be rare. Its probability has a positive lower bound independent of the observation size.
 
 ## 1. Common cut variables
 
@@ -28,7 +28,7 @@ $$
   (D_{X,k}\mathcal T_{0,k}\xi)(P)
        =1_{F_k}(P)\,(\mathcal T_{X,k}[V_X(x_0)\xi])(P).                 \tag{3}
 $$
-The right hand side means evaluate the fibre isometry on the indicated vector, with exactly the same scalar cut amplitude. Here $V_X$ is the strongly continuous function for this $m$ in L62 §3. Every event $F_k$ has $x_0\in B$, the fixed label $h$ and probability at least $c(B,h)>0$ in the squared cut wave. The transported localisation is disjoint from $I$.
+The right hand side means evaluate the fibre isometry on the indicated vector, with exactly the same scalar cut amplitude. Here $V_X$ is the strongly continuous function for this $m$ in L62 §3. Every event $F_k$ has $x_0\in B$, the fixed label $h$ and probability at least $c(B,h)>0$ in the squared cut wave. If the transport in L62 §3 ends in $(3/(2m),2/m)$, in coordinates at the first point, the transported localisation is also disjoint from $I$. Section 3 does not use this.
 
 **Construction.** At the initial configuration apply the first-copy unitary $T_X(x_0)^*$ in fixed coordinates. By L62 (3) this gives the required comparison. If $U_j$ is the unitary part of the exact insertion on a configuration, carry this unitary forward by
 $$
