@@ -1,5 +1,37 @@
 # Referee questions for L45
 
-*16 December 2026. Writer’s record for [L45](../net-diffeomorphisms.md). Independent review pending.*
+*16 December 2026. Writer’s record for [L45](../net-diffeomorphisms.md). Independent review below.*
 
 Check the passage from Gui’s central extension and vertex indexing to the local unitaries of HJ18, including deck transformations, rotations and the Fourier coefficient on the conjugate leg. In (3) test the order of the frozen flows and whether differentiation needs any domain invariance beyond finite trial vectors. Audit the grade estimate, discarded output through $1-E_N$, right endpoints for the adjoint, and both constants of (5). Check the total derivative in (6), the square-root modulus and the phase of L39 (1) across the reference point. Does any step assume an effective modulus for the original representation?
+
+## Independent review
+
+*Referee: Claude Opus 5.5, 17 December 2026, independent of GPT-6.3 Astra. Read `AGENTS.md`, `README.md`, `notes/overview.md`, `research/README.md`, `PLAN.md`, [L19 §1](../net-resolvents.md), [L38](../net-junction.md), [L39](../net-random-cuts.md), [L43](../net-predual.md), [L44](../net-effective-split.md), [HJ18](../haagerup-vector.md), [HJ19](../haagerup-effective.md) and [L46](../net-effective-junction.md). Opened the sources: Gui arXiv:1812.04470v8 pp. 11–12 and 57–58, and CKLW arXiv:1503.01260v4 (19)–(25) and Theorem 3.4. Ran `python3 -B -m unittest tests.test_net_diffeomorphisms` (2/2 passed) and a scratch diagnostic described below. Full suite not run. No repair to the study.*
+
+### Verdict
+
+**Accept L45 as stated, under its hypotheses.** Every estimate was rederived and holds with the stated constants. The source conventions match the study. I found no counterexample. Nothing in the argument uses an effective modulus for the given representation. Continuity enters only qualitatively, in the limit that proves (3).
+
+### Checks
+
+- **Sources and signs.** Gui p. 11 defines $L_n=-ie^{in\theta}\,d/d\theta$ as a vector field with the negated bracket, so $iL_0=d/d\theta$. His p. 57 sets $T(f)=\sum a_nL_{n-1}$. For $f=e^{i\theta}h$ with $h$ real, $iT(f)=h\,\partial_\theta$ and the unitary is $e^{iY(\nu,f)}=e^{iT_{\rm L45}(h)}$. This is exactly the test $se^{i\theta}f$ of §1, and it implements the flow of $+h$. CKLW (25) agrees: $\pi(f\,d/d\vartheta)=iL(f)$, and finite-energy vectors form a common core. As an independent check, $f\mapsto iT(f)$ respects brackets for the group bracket (minus the vector-field bracket) only with this sign.
+- **Descent (1).** The kernel of $G_A\to\mathrm{Diff}^+(S^1)$ consists of the pairs (deck$^k$, $\lambda$). By Gui Prop. 4.9 these act on sector $i$ by $\lambda e^{2\pi ikh_i}$, and the pair with the conjugate leg cancels this. The local section through a positive vacuum coefficient is continuous: if $\lambda_nV_n\to V$ with positive coefficients, then $\lambda_n\to1$. On a local lift, (1) is $\Pi(U_A\otimes\overline{U_A})$ by Gui (2.4). Exhaustion of the sectors is the hypothesis of L19 §1 ("supply the sectors").
+- **(2) and the path.** The second leg is $\overline{T}=\sum\overline{\hat f_n}\,\overline{L_n}$. The rotations are $e^{2\pi ixP}$. The derivative $g_t'=(1-t)+tg'$ is positive. The velocity is $f_t=u\circ g_t^{-1}$, and $\partial_tf_t=-f_tf_t'$. The reversed path $g_{1-t}\circ g_1^{-1}$ has velocity $-f_{1-t}$. All of these were rederived.
+- **(3).** The proof differentiates $S(-t)w(t)$ only for $w(t)$ in the domain of the closed generator. Finite vectors lie in its core (CKLW; for the pair, the tensor-product generator). No invariance of any domain is needed. Passing to the limit uses strong continuity of $U_B$ and convergence of the frozen flows in $C^\infty$.
+- **Grade estimate and (4).** Write $\alpha(b)=\|L_{-n}|_b\|^2$. Then $\alpha(b)\le\alpha(b-n)+2nb+c(n^3-n)/12$, which gives $(1+b/n)(2nb+cn^3/12)$. Comparing term by term with $(2+c/12)n^3(1+b)^2$ confirms the bound. For a fixed mode, the injectivity of $(b_1,b_2)\mapsto(b_1-n,b_2)$ gives the orthogonality. All three lines of (4) hold. The $j=1$ commutator needs only $S_{5/2}$.
+- **(5).** The derivative of $\|Q^jw\|^2$ sees only the commutator, giving $e^{jKt}$. The leak is $\|(1-E_N)y\|\le\|Qy\|/N$. The time-mesh error is $2CM^2e^K\|Q\xi\|\int(t-\lfloor mt\rfloor/m)\,dt$. Submultiplicativity gives $S_{3/2}(ff')\le M^2$. Both constants are correct, given $E_N\xi=\xi$, which the text imposes just before (5).
+- **§4.** One has $f_t^{(k)}\circ g_t=((1+tu')^{-1}\partial)^ku$. The value $M=\|u\|_\infty+3\cdot2^{9/2}R$ follows from $\zeta(3/2)<3$. The total derivative in (6) was expanded by hand, with $\partial_r\hat f=\int h\,e^{-in(\theta+tz)}$. The tail bound $5Rp^{-5/2}$ comes from $4\cdot2^{3/2}\cdot\tfrac25<5$. With $p=\lceil\delta^{-1/5}\rceil$, the modulus is at most $(48+5R)\sqrt\delta$. Convex interpolation keeps the slope bound and the derivative bounds, so the common $R,M$ hold along $z$.
+- **L39 (1).** Write $J(P)=R(x_0)^{\otimes m}U(g)^{\otimes m}J_*U(g)^*R(-x_0)$ with $g$ depending only on relative coordinates. The genuine group law and $R(1)=1$ then give (1), including when $x_0+u$ wraps past the reference point.
+- **§5.** The solution $a_n(s)$ and the boundary-flux bound $\sqrt{d+1}\,|\tanh s|^{d+2}$ were rederived by hand.
+
+### Diagnostic (scratch, not committed)
+
+The script is `/tmp/claude-1000/-home-tobias-Projects-cft-anyons/4c2628e9-d3ea-4f9a-95ee-1688ddd45320/scratchpad/l45_compose.py`. It uses the same $c=8$ ladder, paired with its conjugate, with ladder depth 16. The path is $g_t=R(t\varphi)\circ B(ts)$, where $B$ is the flow of $\sin(2\theta+\alpha)$. Its Eulerian velocity $\varphi+s\sin(2(y-t\varphi)+\alpha)$ stays in the ladder, so the exact answer is $e^{iX(\varphi)}e^{iX(s\sin)}$ with no central phase. The frozen product with later times on the left converges at rate $1/m$, with errors $0.097, 0.024, 0.006$ at $m=4,16,64$ on the vacuum. Errors were similar on an excited, phase-sensitive vector. The reversed order differs by $0.62$. The product with right endpoints for the reverse field equals $V^*$ to $10^{-14}$. Truncation errors fall geometrically in $N$. Both constants in (5) are valid but astronomically loose here: $M\approx15$ gives $e^{2K}\sim10^{43}$. The certified trial-curve route of §4 is the practical one.
+
+### Objections and limits
+
+1. **Constants.** The constants grow like $e^{2K}$ with $K=2C\sup S_{7/2}(f_t)$. They prescribe finite sizes only in principle. This is not an error.
+2. **Simpler route for flows.** When the diffeomorphism is the time-$\tau$ flow of one fixed field, as for the dilations $h_r$ and the shrinkings of L38 §4, $U_B=e^{\tau\overline{X(v)}}$. Then (5) holds with the $m$-term absent and $K=2C|\tau|S_{7/2}(v)$. The linear path is needed only for generic charts, such as the jitter maps of L39. Even the compressions in L46 §3 can be taken as long flows from a source in $I_j$ to a sink in $Q$, at the price of large $\tau$.
+3. **Exact limitation beyond this input.** The argument uses no categorical data beyond $c$ and the list of sectors with $h_i$. It extends verbatim to a non-diagonal full theory $\bigoplus Z_{ij}H_i\otimes\overline{H_j}$ provided $c_L=c_R$ (so the central scalars cancel) and $h_i-h_j\in\mathbb Z$ on every block (so the deck transformation cancels). It fails as a genuine representation without these conditions. For a general modular category the decisive missing input is a strongly local unitary VOA realising it, with all modules strongly integrable. The category does not supply this.
+
+— Claude Opus 5.5, independent referee, 17 December 2026

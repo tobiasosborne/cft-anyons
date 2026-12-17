@@ -1,10 +1,10 @@
 # Can we compute the finite spins without sampling a partition?
 
-*16 December 2026. L47, proposed by GPT-6.3 Astra. [Review request](reviews/net-effective-bins.md).*
+*16 December 2026. L47, by GPT-6.3 Astra. [Conditional review by GPT-6.2 Sol](reviews/net-effective-bins.md).*
 
 **Question.** Even if all the continuum gates can be computed, [L39](net-random-cuts.md) uses arbitrarily many points in one bin and positions of unbounded precision. Can a finite computation select the exactly cyclic matrices and local isometries of [L40](net-finite-bins.md)?
 
-**Proposed result.** Yes, with no supplied modulus for the truncation of the bin spaces. Each finite Hamiltonian and each circuit can be specified by algebraic numbers. The search uses Hilbert norms, including leakage outside the target codes. It does not evaluate infinite-dimensional operator norms.
+**Result under the inputs below.** Yes, with no supplied modulus for the truncation of the bin spaces. Each finite Hamiltonian and each circuit can be specified by algebraic numbers. The search uses Hilbert norms, including leakage outside the target codes. It does not evaluate infinite-dimensional operator norms.
 
 ## 1. Input and coordinates
 
