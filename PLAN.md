@@ -33,6 +33,8 @@ The coordinator updates this table when results land. Keep one row per project. 
 
 ## Decisions across projects
 
+- **17 December 2026.** On the physical support, use [L60](research/thermal-probes.md) to test a prescribed sequence. Use [L78](research/local-reconstruction.md) to decide whether *any* local implementation works. Include the full microscopic commutant when testing the exterior. [L79](research/positive-lifts.md) reduces products to first and second moments of individual positive lifts. Asking one map to suppress the entire high-energy complement in norm puts a size-independent ceiling on its linear range at bounded heat trace.
+
 - **17 December 2026.** A fixed nearest-neighbour Hamiltonian on blocked sites can still use growing refinement gates. State the two ranges separately. For the [ordinary cap chain](research/exceptional-fixed.md), a comparison that gets the full turn right can still reverse a single cell rotation.
 
 - **17 December 2026.** In the [fixed spin problem](research/first-band.md) the two lowest bands alone can falsify the target under local convergence to the sea. The argument permits arbitrary changes of excited-state coordinates. It does not exclude other microscopic vacua, constraints on the state space or the uniform cap chain.
