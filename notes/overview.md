@@ -51,7 +51,7 @@ Even the gate on a doubly occupied pair can be replaced by an arbitrary unitary 
 
 ## The limit we want
 
-Each mesh $n$ should carry local observables $\mathcal{A}_n$, a vacuum, a local Hamiltonian and Koo–Saleur approximants to the Virasoro generators, joined by coherent embeddings $\alpha_{m,n}\colon\mathcal{A}_n\to\mathcal{A}_m$.
+Each mesh $n$ should carry local observables $\mathcal{A}_n$, a vacuum and a local Hamiltonian, joined by coherent embeddings $\alpha_{m,n}\colon\mathcal{A}_n\to\mathcal{A}_m$. The stress-tensor approach also asks for Koo–Saleur approximants to the Virasoro generators.
 
 <!-- plate -->
 
@@ -64,6 +64,26 @@ exists. Coherence then gives $\omega_n^{\infty}=\omega_m^{\infty}\circ\alpha_{m,
 This distinction matters even for half-$E_8$. For the four-label site $X$ in the empty Fock representation each bounded interval carries [four type I blocks](../research/local-net.md), one for each charge. Changing the density matrix in that representation still gives a type I local GNS algebra. A nontrivial irreducible chiral conformal net has type III interval factors. Reaching that target requires a different scaling state.
 
 Even exact consistency can be misleading. A [uniform weight per occupied site](../research/vacuum.md) is exactly compatible with refinement, yet factorises on separated patches. Conversely, local cyclicity forces the [compatible restrictions](../research/rank.md) to have exponentially growing rank under the full-stage hypotheses. This says nothing about entropy density. Pure lattice ground states can still give mixed restrictions after refinement.
+
+## Which operations survive the physical projection?
+
+An operation can leave the physical space and a second one can bring it back. For an isometry $J$ of the physical space into the larger space, put $P=JJ^*$ and $C(A)=J^*AJ$. The missing term is
+$$C(AB)-C(A)C(B)=J^*A(1-P)BJ.$$
+A flip between a ground state and a level of diverging energy is the simplest example. Its physical matrix element vanishes. Two flips return the state with probability one.
+
+**First choose the physical states.** A trace-norm limit of positive-time heat identifies the surviving space in a given comparison. This still leaves open what can be done in a region. A [thermal test](../research/thermal-probes.md) answers whether a particular sequence of probes loses amplitude. For a desired operation with freedom to choose the probes, the [recovery theorem](../research/local-reconstruction.md) asks what can be detected by everything commuting with the microscopic region. On constrained lattices this may include more than the observables assigned to the geometric exterior.
+
+**Test the generators.** For a self-adjoint observable a [positive lift](../research/positive-lifts.md) with the right first and second moments on physical states suffices. For a projection we only need the first moment of an effect between zero and one. For a unitary we only need weak matrix elements of a contraction. These tests give the full output on every fixed physical vector, including for adjoints. Fixed ordered products then follow without estimating each correlation function separately.
+
+**Identify the algebra.** In a Haag-dual vacuum, where the desired algebra is the commutant of the exterior, lifting generating unitaries on both sides gives [both inclusions](../research/local-search.md). Across irreducible charge sectors with common lower lifts and the stated exterior hypotheses, check whether local measurements can [perfectly distinguish a partition of the sectors](../research/positive-reduction.md). For a specified local extension with its subnet already recovered, the remaining test is [one binary measurement per basis interval](../research/extension-test.md). For the pairs of Haagerup extensions with the same sector counts, [one test in any fixed arc](../research/extension-separation.md) excludes the competing extension once the exterior is realised. This assumes the chiral inclusions are fixed.
+
+On the closed half-$E_8$ paths the mark is readable far away. This forces positive error and even permits a [short-time signal](../research/marked-signal.md) when a sender can reach arbitrarily high energies.
+
+**Where almost idempotence helps.** [Kitaev's completely positive result](https://arxiv.org/pdf/2405.02434#page=44) and the [positive-map project](https://github.com/tobiasosborne/almost-idempotent-positive-maps/blob/c7aa2f03bfac91c57fc2c7ec6c826e0efca07182/lean/STATEMENTS.md#L51-L103) study recovery of algebraic structure from a map applied twice. Here the actual physical compression fixes the order of multiplication. Transposing matrices preserves their squares and reverses that order. On any recoverable finite matrix algebra we can [choose exact matrix units](../research/positive-lifts.md#2-simultaneous-local-choices-on-a-finite-algebra) on a subspace carrying asymptotically all the physical vectors. Demanding that one nearly idempotent map uniformly suppress all high energies would instead [bound the dimension of its corrected range](../research/positive-lifts.md#3-why-a-global-high-energy-test-is-too-strong) when the heat trace stays bounded.
+
+**Keep the choice of probes flexible.** In a type III interval algebra [one rule fixed at each size](../research/universal-repair.md) cannot turn every weakly convergent probe into a lossless implementation of its limit. We can choose representatives for the fields we need. With a microscopic propagation bound, [time averaging](../research/local-time-limit.md) does this inside a slightly larger region. On compact space a bounded heat trace at one temperature and the stated speed hypotheses also give a subsequential local theory in any spatial dimension. It may have only scalar local actions. We still have to establish the continuum theory, compatible refinements and the way regions fit together.
+
+**Test topology separately.** In the [square-torus example](../research/toric-projection.md) an exact positive projection removes leakage and respects all refinements. Every small box acts by scalars on the four ground states. Yet a winding strip can read a bit, and a disjoint parallel strip can read the same bit. The two representatives must differ microscopically. This is a two-dimensional test of the method with trivial physical time evolution.
 
 ## From unbounded products to bounded estimates
 

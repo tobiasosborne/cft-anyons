@@ -1,4 +1,4 @@
-"""Localised optimisation and sector discrimination, L80–82 and L86."""
+"""Localised optimisation and sector discrimination, L80–82 and L86–87."""
 
 import unittest
 
@@ -20,6 +20,44 @@ def marked_pair(inside_probability):
 
 
 class Discrimination(unittest.TestCase):
+    def test_two_commuting_measurements_on_a_finite_band(self):
+        # L87.1 with the two factors acting on different rows of a
+        # rectangular tensor product. Neither action has to be exact.
+        rng = np.random.default_rng(8701)
+        probabilities = np.array([0.6, 0.25, 0.1, 0.05])
+        rho = np.diag(probabilities)
+
+        def frame(m, r):
+            return np.linalg.qr(rng.normal(size=(m, r)) + 1j*rng.normal(size=(m, r)))[0]
+
+        for _ in range(10):
+            v = frame(6, 4)
+            swapped = v.reshape(2, 3, 4).transpose(1, 0, 2).reshape(6, 4)
+            a, b = frame(4, 2), frame(4, 1)
+            e, f = a @ a.conj().T, b @ b.conj().T
+            left, _ = projection_test(v, e, rho, [(2, 3)])
+            right, _ = projection_test(swapped, f, rho, [(3, 2)])
+            for k, w in enumerate(probabilities, start=1):
+                gamma = np.linalg.norm((e @ f - f @ e)[:k, :k], 2)
+                self.assertGreaterEqual(np.sqrt(left) + np.sqrt(right), np.sqrt(w)*gamma/2)
+
+    def test_wrong_projection_cannot_use_phase_freedom(self):
+        # Finite control only. The physical projections are on the
+        # second qubit. The exterior has a perfect detector there.
+        rho = np.eye(4)/4
+        exterior = np.diag([1., 0., 1., 0.])
+        swapped = np.eye(4)[[0, 2, 1, 3]]
+        right, _ = projection_test(swapped, exterior, rho, [(2, 2)])
+        self.assertAlmostEqual(right, 0.)
+        for phase in np.exp(2j*np.pi*np.arange(11)/11):
+            direction = np.array([1., phase])/np.sqrt(2)
+            e = np.kron(np.eye(2), np.outer(direction, direction.conj()))
+            gamma = np.linalg.norm(e @ exterior - exterior @ e, 2)
+            self.assertAlmostEqual(gamma, 0.5)
+            left, _ = projection_test(np.eye(4), e, rho, [(2, 2)])
+            self.assertAlmostEqual(left, 0.5)
+            self.assertGreaterEqual(left, gamma**2/16)
+
     def test_weak_reachability_does_not_give_a_common_repair(self):
         # L86.3. Acting on either side suffices for any weak matrix.
         # Neither side can measure the physical bit without loss.

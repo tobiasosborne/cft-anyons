@@ -4,6 +4,8 @@ For ongoing work, see the [live research plan and handoff](PLAN.md). It links ea
 
 For a worked example, start with the **[illustrated Fibonacci walkthrough](notes/fibonacci.html)**. Build a fusion path, compare spectra at 8 and 12 sites, try the actual refinement filters and follow a local operator into a conformal net. The page works offline.
 
+The [guide to physical projection](notes/overview.html#which-operations-survive-the-physical-projection) separates identifying the surviving states, testing local operations and recovering their ordered products. A [two-dimensional toric-code example](research/toric-projection.md) shows why the algebras of small boxes can miss observables in a winding strip.
+
 The longer-term aim is to understand how categorical data can control local quantum systems and their continuum limits beyond $1+1$ dimensions. We are testing that idea first in one spatial dimension. The [paired chain](notes/paired-chain.md) gives a reusable lemma. The [full Haagerup example](research/haagerup-vector.md) tests whether the construction recovers local fields, their products and time evolution together.
 
 We seek a uniform way to turn categorical data into local lattice models with a rigorous conformal scaling limit in 1+1 dimensions. On [Fibonacci fusion rings](notes/tricritical.html), an engineered Hamiltonian and a doubling wavelet give the product of the two chiral Virasoro vacuum nets at $c=7/10$ on the space selected by positive-time heat. The interaction range grows logarithmically in sites and vanishes in angle. The nearest-neighbour golden chain and the full diagonal tricritical Ising theory remain open here.
@@ -34,7 +36,7 @@ The [general chiral construction](research/chiral-realisation.md) takes a comple
 
 The [general construction](research/categorical-full.md) takes two completely rational chiral nets and a commutative Q-system specifying how their fields combine. The full centre of the unit gives the diagonal theory. [Finite two-interval index](research/rational-time-zero.md) also permits nonmaximal extensions under the stated covariance, duality and heat assumptions. The neutral construction gives interval algebras and real time on the physical space. It uses a supplied theory, sparse sizes, growing couplings and logarithmic range.
 
-For the [Haagerup chiral input](research/haagerup-extensions.md), keeping the chiral inclusions fixed gives **14 extensions** with **12 multiplicity matrices**. Forgetting the inclusions leaves **3 full nets** under the external net identifications. The [seam comparison](research/categorical-seams.md) specifies what would be needed to recover an action of the lattice loops as continuum defects.
+For the [Haagerup chiral input](research/haagerup-extensions.md), keeping the chiral inclusions fixed gives **14 extensions** with **12 multiplicity matrices**. Forgetting the inclusions leaves **3 full nets** under the external net identifications. Within either pair that shares a matrix, [one local measurement](research/extension-separation.md) excludes the competing extension under the stated exterior recovery hypothesis. The [seam comparison](research/categorical-seams.md) specifies what would be needed to recover an action of the lattice loops as continuum defects.
 
 ### Haagerup and physical time
 

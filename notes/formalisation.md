@@ -55,6 +55,15 @@ At **4c440349c66045eee36914b4a3f21826e13a0b46**, the following implications can 
 - For [HJ29](../research/haagerup-extensions.md) separate counting the triples from identifying their ambient nets. For [HJ14](../research/haagerup-assignment.md) separate the matrix norm certificate and tail inequalities from the chiral input and the two missing top weights. Neither result is a prerequisite for the diagonal vacuum.
 - [L73](../research/physical-signals.md) bounds finite operations with two tail hypotheses. [Lemma T](../research/reviews/physical-signals.md#lemma-t--local-lifts-pass-the-tail-test) concerns vanishing tails. [Lemma R](../research/reviews/terminal-pulses.md#lemma-r--the-last-block-fixes-every-low-energy-state) gives a different conclusion from first moments and a restriction on the location of the operation.
 
+## Physical projection
+
+The following finite lemmas can be pinned at **7ebcc62fed00df925a962d382d50639333ea2230**. They connect the compression identity to the positive-map tests. Each has a signed GPT-6.2 Sol review in the register.
+
+- [L78.1 ⟨1⟩1](../research/local-reconstruction.md) is a block polar decomposition for the local unitary optimisation. [L78.2](../research/local-reconstruction.md#2-a-test-on-the-other-side) compares the error to the trace distance on the commutant with a reference. Use ordinary matrix trace, including right multiplicities. L78.3 then needs weak compactness and separability.
+- [L79.1](../research/positive-lifts.md) uses a separate positive map on the functional calculus of each observable. For finite spectrum the singleton indicator functions give an exact partition of unity. Keep physical compression distinct from any auxiliary decoder. Only L79.3 invokes N1 of the positive-maps project.
+- [L81.1 ⟨1⟩1–2](../research/extension-test.md) reduces a projection test to optimising a binary measurement and a squared Hilbert–Schmidt norm. Both finite identities allow a singular comparison. The extension identification in §2 needs a concrete Q-system.
+- [L85.1](../research/toric-projection.md) averages commuting involutions. The finite circuit and stabiliser identities of §2 can be checked independently over binary masks. The two heat topologies and the distinction between the larger and physical algebras enter in §3.
+
 ## Boundaries to preserve
 
 - Use the register at the pinned revision and its linked, signed independent verdict. At the original pin the uniform intervention bounds, categorical generalisations and identification of individual Haagerup tops were unavailable or proposed. To admit any of these, use its own later revision with the corresponding signed review and hypotheses. A diagnostic or a writer's record alone carries no review status.
