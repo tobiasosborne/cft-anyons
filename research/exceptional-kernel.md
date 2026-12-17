@@ -76,7 +76,7 @@ It follows that $S_0\ge0$. Every $S_n$ with $n>0$ lowers $S_0$ by $n$ and kills 
 
 ## 3. A smaller realisation
 
-**Proposed corollary.** At level 28 the same two modules occur with just **22 real fermions** carrying two spin-two quintets and four spin-one triplets. Thus one may take eleven complex flavours, using $\mathbf 7\oplus15\cdot\mathbf1$ on the $G_2$ branch. The current on Majoranas 9 and 10 remains available there.
+**Corollary.** At level 28 the same two modules occur with just **22 real fermions** carrying two spin-two quintets and four spin-one triplets. Thus one may take eleven complex flavours, using $\mathbf 7\oplus15\cdot\mathbf1$ on the $G_2$ branch. The current on Majoranas 9 and 10 remains available there.
 
 Here is the bound for any orthogonal sum of integral spins $\ell$ with multiplicities $n_\ell$. Put
 $$

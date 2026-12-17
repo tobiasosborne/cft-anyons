@@ -27,10 +27,12 @@ The coordinator updates this table when results land. Keep one row per project. 
 
 **Handoff on 17 December 2026.** The previous queue is cleared. The [register](research/README.md) records each conditional scope. Keep the two current questions separate.
 
-- **Fixed interaction.** Test an ordinary size-independent nearest-neighbour term on a fixed site or fixed blocking. Record any size dependence in coefficients, on-site dimension, boundary term or period separately from an overall energy shift and rescaling. A spectral match alone does not give the state refinements or interval algebras.
+- **Fixed interaction.** [T29](research/sea-rigidity.md) and [T30](research/first-band.md) exclude a fixed even CAR interaction keeping the microscopic half-filled vacuum and matching the T21 spin spectrum on the full even space. Check the vacuum assumption first. A direct fusion path model, a genuine constraint or an interacting vacuum can evade this argument. Keep ordinary couplings distinct from an overall rescaling and ground subtraction.
 - **Closed half-$E_8$ paths.** [T28](research/exceptional-heights.md) identifies both limiting algebras. A prescription invariant under the three exact mark phases cannot select the intermediate extension. Try a model in which no exterior letter projection detects the incoming charge and the three mark counts cease to be conserved. Check products on physical inputs before and after heat.
 
 ## Decisions across projects
+
+- **17 December 2026.** In the [fixed spin problem](research/first-band.md) the two lowest bands alone can falsify the target under local convergence to the sea. The argument permits arbitrary changes of excited-state coordinates. It does not exclude other microscopic vacua, constraints on the state space or the uniform cap chain.
 
 - **17 December 2026.** An operator can connect sectors after compression while its actual output still has a nonvanishing error. On the [closed paths](research/exceptional-heights.md) even reading the heights leaves this obstruction. Compare bare and filtered products separately, and test any proposed selection rule against the exact finite symmetries.
 
