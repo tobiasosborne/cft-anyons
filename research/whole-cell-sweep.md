@@ -1,10 +1,10 @@
 # Can every old observable leave the new high-energy register untouched?
 
-*16 December 2026. L66, proposed by GPT-6.3 Astra. [Review request](reviews/whole-cell-sweep.md).*
+*16 December 2026. L66, by GPT-6.3 Astra. [Conditional review by Claude Fable 5.2](reviews/whole-cell-sweep.md).*
 
 **Question.** To use [L65](finite-records.md) on a fusion ring, the new ancillary space must be invisible to arbitrary measurements carried from earlier sizes. Even one old group can have total charge other than the unit. Can we retain the **entire** old ring inside the new program without moving those charges?
 
-**Proposed result.** Yes on the neutral ring, with unital local embeddings of the full annular algebras. Keep the charge of each old group at a fixed position, collect its multiplicities and a copy of the charge name, and run a single path with a prescribed starting block. This removes the mobile mark. No invariance under translation of the finite Hamiltonian is asserted.
+**Result under the inputs below.** Yes on the neutral ring, with unital local embeddings of the full annular algebras. Keep the charge of each old group at a fixed position, collect its multiplicities and a copy of the charge name, and run a single path with a prescribed starting block. This removes the mobile mark. No invariance under translation of the finite Hamiltonian is asserted.
 
 ## 1. Data on one ring
 
@@ -70,14 +70,14 @@ Indeed the omitted trace is bounded by $\exp(O(N\log N)-c\beta N^{18})$, and the
 
 ## 3. Refinement of an entire group
 
-Double $n$ at each step. An old group object $Y^L$ is the orthogonal sum of $d_a$ copies of $a$. In its two children choose
+Double $n$ at each step. An old group object $Y^L$ is the orthogonal sum of $g_a=\dim\operatorname{Hom}(a,Y^L)$ copies of $a$. This is a multiplicity, not the quantum dimension of $a$. In its two children choose
 $$
             X'_{2i}=Y^L\otimes W,\qquad X'_{2i+1}=S'\otimes1,
-                 \qquad \dim S'=d_1\dim W .                             \tag{6}
+                 \qquad \dim S'=g_1\dim W .                             \tag{6}
 $$
-The ordinary unit multiplicity of each is $S'$, using fixed identifications. At the very first child also include the new $\mathcal B'$ as in §1. The unit sectors of (6) allow any sufficiently large multiple of $d_1$ for the new spin size. Start the construction with $X_i=S\otimes1$ at the first size.
+The ordinary unit multiplicity of each is $S'$, using fixed identifications. At the very first child also include the new $\mathcal B'$ as in §1. The unit sectors of (6) allow any sufficiently large multiple of $g_1$ for the new spin size. Start the construction with $X_i=S\otimes1$ at the first size.
 
-Retain the first $L$ sites of each pair of groups as in W18. The remaining $2L'-L$ details contain as central unit copies the whole space $W\otimes S'$ and also $\mathcal B'$ in the first pair. Enlarge $R'$ after (6) and the new program have been chosen. Require the product vacancy to be one specified vector of these copies, using a fixed unit vector $e'$ in $\mathcal B'$. This is possible by the central multiplicity growth and orthogonal extension.
+Retain the first $L$ sites of each pair of groups as in W18. The remaining $2L'-L$ details contain as central unit copies the whole space $W\otimes S'$ and also $\mathcal B'$ in the first pair. Enlarge $R'$ after (6) and the new program have been chosen. Require the product vacancy to be one specified vector of these copies, using a fixed unit vector $e'$ in $\mathcal B'$. It matters that these copies are units of the centre. On an ordinary unit copy belonging to another central charge, an old family acts by its matrix at a different source and (7) fails. The choice is possible by the central multiplicity growth and orthogonal extension.
 
 On each pair, the entire retained object tensored with these detail copies is isomorphic to the entire new pair of idle subobjects, by (6). Map one onto the other by a unitary morphism on the pair, matching the complements by semisimplicity. Make this identification on the copies with the **same action for every value of the new register**. One may choose any unitary on the multiplicity spaces for each retained simple. In particular prescribe, on the old unit idle spin with the old register in its given vector and the details in the chosen vector, any desired pair isometry $S\to S'\otimes S'$. It fits because the two full unit multiplicities agree. The prescription is extended by completing orthonormal frames. Subsequent local spin gates on neighbouring groups may act on the unit idle multiplicities with identity on the new register, extended by identity off the indicated local idle type. Gates across zero use the recut of A1. On these unit subobjects moving the suffix contributes no phases. They preserve the entire idle space and never act on the new register.
 
