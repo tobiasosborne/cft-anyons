@@ -1,4 +1,5 @@
-"""Finite diagnostics for L60–L61. There is no conformal limit in these toys."""
+"""Finite diagnostics for L60–L61 and the HJ24 vacuum cutoff."""
+from fractions import Fraction
 import unittest
 
 import numpy as np
@@ -16,6 +17,32 @@ def thermal_test(e_in, e_out, a, beta, radius):
 
 
 class ThermalProbes(unittest.TestCase):
+    def test_compressed_clock_subtraction_can_exclude_the_vacuum(self):
+        # L41, uniform position wave and a spin vacuum. Only the idle
+        # component hops. In the plane (idle, equal nonidle coordinates)
+        # the two basis vectors have squared lengths 1 and r. The history
+        # is (n**2, 1). Any positive clock form killing that history is a
+        # positive multiple of (x - n**2*y)**2 on this plane.
+        for n in (4, 8, 24):
+            r = 2*n - 1
+            b = Fraction(2*r, n**4 + r)
+            for weight in (1, n**68):
+                aa = weight - b
+                ab = -weight*n**2
+                bb = weight*n**4 + r*(2-b)
+                self.assertEqual(n**4*aa + 2*n**2*ab + bb, 0)
+                # The exact sign is lost by subtracting two large floats.
+                self.assertLess(aa*bb - ab**2, 0)
+
+        # A regular cutoff inside a gap. The scalar correction restores
+        # the missing ground state without changing a single frequency.
+        e = np.array([-1.e-7, 1., 8.])
+        shifted = e - e.min()
+        band = lambda h: (0 <= h) & (h <= .5)
+        self.assertFalse(band(e).any())
+        np.testing.assert_array_equal(band(shifted), [True, False, False])
+        np.testing.assert_allclose(shifted[:, None]-shifted, e[:, None]-e)
+
     def test_autocorrelation_in_unequal_sectors(self):
         rng = np.random.default_rng(60)
         e_in = np.array([0., .5, .5, 1., 7.])
