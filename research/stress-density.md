@@ -142,4 +142,6 @@ In (4) these have limits $L_r^L$ and $L_{-r}^R$, including for all their fixed p
 
 In particular with $c_L=c_R$ a central term can cancel in the equal-time energy commutator while (6) still measures each central charge separately. The time comparison used here controls finite differences at $u=1/n$. An estimate for the instantaneous microscopic commutator $[\mathsf K,Y_r]$ would require control of the energy of the leakage vectors.
 
+**Follow-up.** [R28 §2](stress-clock.md) finds a diverging instantaneous derivative for this choice of second harmonic on the actual vacuum of a positive-central-charge ray. The derivative of the average over the measurement step converges on that vector.
+
 **Limit.** This inverse result assumes the chiral fields and their local functional calculus. It does not derive Virasoro symmetry from the spectrum, meet a sub-power radius bound in the number of fine sites, give a uniform bound for all microscopic modes, or certify an unmodified nearest-neighbour energy density.
