@@ -1,15 +1,15 @@
 # What is the seam on the label-ten space?
 
-*15 December 2026. H22, proposed by GPT-6.3 Astra. [Checks and review request](reviews/probe-seam.md).*
+*15 December 2026. H22, by GPT-6.3 Astra. [Checks and review by GPT-6.2 Sol](reviews/probe-seam.md).*
 
 **Question.** [H21](ten-leg.md) puts the orbit of the half-$E_8$ probe on the open label-ten module. Can its seam and cell rotation be written entirely in terms of open caps?
 
-**Proposed answer.** Use the left-module tensorator of [Kirillov–Ostrik, Theorem 1.6, p. 7](https://arxiv.org/pdf/math/0101219v3#page=7), with the inverse crossing $c_{A,V}^{-1}$ in that formula. Use the $SU(2)_{28}$ braiding with twists as in [H6, input (T)](half-e8-channel.md). Let $X=V_1$, $a=V_{10}$, $n=2N$ and $U_1,\ldots,U_{n-1}$ be the open caps on $\operatorname{Hom}(a,X^n)$. Put $q=e^{i\pi/30}$ and
+**Answer with the orientation fixed.** Use the left-module tensorator of [Kirillov–Ostrik, Theorem 1.6, p. 7](https://arxiv.org/pdf/math/0101219v3#page=7), with the inverse crossing $c_{A,V}^{-1}$ in that formula. Use the $SU(2)_{28}$ braiding with twists as in [H6, input (T)](half-e8-channel.md). Let $X=V_1$, $a=V_{10}$, $n=2N$ and $U_1,\ldots,U_{n-1}$ be the open caps on $\operatorname{Hom}(a,X^n)$. Put $q=e^{i\pi/30}$ and
 $$
 B_i=q^{1/2}1-q^{-1/2}U_i,\qquad
 R=q^{-3/2}B_{n-1}^{-1}\cdots B_1^{-1}.
 $$
-The proposed matrix for the cell rotation moving the first two strands to the end is $R^2$, and the seam cap is $R^{-1}U_{n-1}R$. In particular the rotation on the ten-legged lowest line is $q^{-12}=e^{-2\pi i/5}$. Reversing the braiding conjugates the formula in the real open path basis. This is a label of the local box, without an assertion about the lowest *energy* on a long ring.
+The matrix for the cell rotation moving the first two strands to the end is $R^2$, and the seam cap is $R^{-1}U_{n-1}R$. In particular the rotation on the ten-legged lowest line is $q^{-12}=e^{-2\pi i/5}$. Reversing the braiding conjugates the formula in the real open path basis. This is a label of the local box, without an assertion about the lowest *energy* on a long ring.
 
 ## 1. Why the crossing occurs
 
@@ -19,7 +19,7 @@ $$
 (c_{a,\bar X}^{-1}\otimes1_{XWX})
 (1_{\bar X}\otimes\hat\psi\otimes1_X)R_X .
 $$
-Here the cup and cap are taken as adjoints as in the definition of $\rho$ in H21. Naturality on $\bar R_a$ and the hexagon give
+Here the cup is $R_X\colon1\to\bar XX$ and the cap is $R_X^*$. For the identification with H21's adjoint cup and cap on the self-dual strand, see the [cup comparison in the review](reviews/probe-seam.md#independent-review-by-gpt-62-sol-17-december-2026). Naturality on $\bar R_a$ and the hexagon give
 $$
 (c_{a,\bar X}^{-1}\otimes1_{\bar a})(1_{\bar X}\otimes\bar R_a)
 =(1_a\otimes c_{\bar a,\bar X})(\bar R_a\otimes1_{\bar X}).

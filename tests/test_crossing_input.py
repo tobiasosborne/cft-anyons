@@ -1,11 +1,11 @@
-"""Diagnostic for the two finite tests proposed in W72 (crossing-input).
+"""Diagnostic for the two finite tests in W72 (crossing-input).
 
 All simples of the untwisted S3 double are built in a grade basis, every
 fibre is conjugated by an independent unitary, and the simultaneous grade
 eigenspaces, distinct tuples, group law and electric site are then recovered
 from the obscured crossing matrices alone.  The C3 pointed example must pass
 the first test and fail the second, as in W72 section 2.  These are finite
-NumPy checks with fixed seeds; they are not a proof of the proposed tests.
+NumPy checks with fixed seeds. The proof of the tests is in the study.
 """
 import unittest
 from collections import Counter
@@ -116,6 +116,24 @@ class S3Double(unittest.TestCase):
 
 
 class Counterexamples(unittest.TestCase):
+    def test_changing_only_the_fibre_tensorator(self):
+        # W72 §2. The same nine simple objects of D(C3), with the ordinary
+        # tensorator and with the unitary scalar tensorator J(x,y) = zeta^(ab').
+        labels = [(a, b) for a in range(3) for b in range(3)]
+        zeta = np.exp(2j * np.pi / 3)
+        for twist, expected in [(0, 3), (1, 9)]:
+            with self.subTest(twist=twist):
+                powers = [[(a*d + twist*(a*d - c*b)) % 3 for c, d in labels]
+                          for a, b in labels]
+                self.assertEqual(len(set(map(tuple, powers))), expected)
+                self.assertEqual([row[i] for i, row in enumerate(powers)],
+                                 [a*b % 3 for a, b in labels])
+                crossing = [[np.array([[zeta**e]]) for e in row] for row in powers]
+                rec = ci.recover([1]*9, crossing)
+                self.assertTrue(rec.passes_first)
+                self.assertEqual(len(rec.tuples), expected)
+                self.assertEqual(rec.passes_second, twist == 0)
+
     def test_c3_pointed_passes_first_test_alone(self):
         dims, r = ci.c3_pointed()
         rec = ci.recover(dims, r)

@@ -2,6 +2,8 @@
 
 This is a reading order for formalisation, fixed at **277bbb3be322875fb15de1745a991cc6d5f8e44e** on 17 December 2026. Each row below had status **reviewed** in the [claim register](../research/README.md) at that revision. The names link to the independent reports. Review covers the specified implication, including any repairs in that revision. Cited results and supplied data stay as hypotheses unless separately formalised.
 
+**W10 scope correction, 17 December 2026.** For W10 §2, items 1–2, pin **8d0262372e1552b601bceccb7565167440c4c4b1** or a later reviewed revision. The coisometry clause at the original pin was false. For $SS^*=1_M$ the ordered map is coisometric and fails to be monic on the whole object precisely when $M<N$ and $B\ne0$. Some simple sectors can still have zero kernel. The [corrected Lamport proof](../research/anyon-bank.md#2-results) and [independent review](../research/reviews/anyon-bank.md#independent-verdict-on-the-w10-erratum) leave the composition of minors unchanged.
+
 Start with **L8 §2, equation (3)**. It fits in finite-dimensional complex Hilbert spaces, is useful for both spin and fusion rings and exposes a common mistake in composing compressed operators.
 
 Given an isometry $U$, put $P=UU^*$. Assume $AP=0$, $A\ge\Gamma(1-P)$, $B=B^*$, $\|B\|\le\beta$, $\Gamma>4\beta$. Let $Q$ select the bottom $\operatorname{rank}P$ eigenvalues of $A+B$. First prove $\|(1-P)Q\|\le2\beta/\Gamma$ and the reverse angle estimate. Then form $V=QU(U^*QU)^{-1/2}$ and bound $\|V^*(A+B)V-U^*BU\|$ by a universal constant times $\beta^2/\Gamma$. Keep the constant independent of every dimension. Prove the heat comparison separately, with the extra trace bounds. A proof using the ambient dimension as a constant will break L14.
@@ -42,9 +44,18 @@ The order reflects reuse and the cost of getting to a first checked result. **Fi
 3. **Assembly.** L41 joins the finite carrier to L40. It replaces the offset sum of L15 §3 with a single selected offset. L42 then L57 recover the local algebras and time. Qubits suffice for this neutral argument. Add L26 §3 for the pure Haagerup carrier.
 4. **Separate branches.** L22–L25 use a different comparison and have a different represented heat limit. L43–L47 and HJ19 concern effectiveness. L49 concerns chiral realisation. W42 belongs to the direct free-fermion construction. L65 feeds L66–L67. None is a prerequisite for HJ18.
 
+## Later reviewed modules
+
+At **4c440349c66045eee36914b4a3f21826e13a0b46**, the following implications can be separated from their applications.
+
+- [L75 Proposition 2.2](../research/categorical-full.md) computes the multi-interval indices under the chiral and extension hypotheses. For Theorem 2.3 feed the duality conclusion and the heat assumption into L38–L42 and L57. For [L76](../research/rational-time-zero.md), keep the finite-index result, replace only the vacuum selection in L38 by sector absorption, and leave the rest of the vector argument unchanged. L76 does not supply the algorithm of L46.
+- [T26.1](../research/exceptional-closure.md) starts with the multiplicities of L3 and the four unit coefficients of H3. This finite step does not use a conformal net. Its heat conclusion uses L11. T26.2 separately identifies the canonical extension using the multiplication of the induced algebra. Equality of spectra alone is insufficient.
+- For [HJ29](../research/haagerup-extensions.md) separate counting the triples from identifying their ambient nets. For [HJ14](../research/haagerup-assignment.md) separate the matrix norm certificate and tail inequalities from the chiral input and the two missing top weights. Neither result is a prerequisite for the diagonal vacuum.
+- [L73](../research/physical-signals.md) bounds finite operations with two tail hypotheses. [Lemma T](../research/reviews/physical-signals.md#lemma-t--local-lifts-pass-the-tail-test) concerns vanishing tails. [Lemma R](../research/reviews/terminal-pulses.md#lemma-r--the-last-block-fixes-every-low-energy-state) gives a different conclusion from first moments and a restriction on the location of the operation.
+
 ## Boundaries to preserve
 
-- Use the register at the pinned revision and its linked, signed independent verdict. Postpone proposed claims, including uniform intervention bounds, new categorical generalisations and the identification of individual Haagerup tops. A diagnostic or a writer's record alone carries no review status.
+- Use the register at the pinned revision and its linked, signed independent verdict. At the original pin the uniform intervention bounds, categorical generalisations and identification of individual Haagerup tops were unavailable or proposed. To admit any of these, use its own later revision with the corresponding signed review and hypotheses. A diagnostic or a writer's record alone carries no review status.
 - The physical projection need not reduce arbitrary probes. The difference between compressing $ab$ and multiplying compressions is $J^*a(1-JJ^*)bJ$. L57 allows unsmoothed products for reducing lifts. A general fixed probe needs independent smoothing at each insertion. Even a vanishing commutator between physical vectors need not control a finite intervention.
 - Heat of the actual ring extended by zero converges in trace norm in L42. Heat represented through the advancing observable algebra converges strongly. Real time is asserted on the physical subspace. Keep these as distinct outputs. L25 cannot be substituted into this statement.
 

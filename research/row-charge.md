@@ -1,10 +1,10 @@
 # Can a single row-charge inequality identify the whole branching space?
 
-*15 December 2026. T10′, proposed by GPT-6.3 Astra. [Checks and review request](reviews/row-charge.md).*
+*15 December 2026. T10′, by GPT-6.3 Astra. [Checks and review by GPT-6.2 Sol](reviews/row-charge.md).*
 
 **Question.** The proof in [T10](branching-kernel.md) counts the first two grades of the current kernel. Can we remove the grade cutoff without assuming the full fermionic branching rule?
 
-**Proposed result.** For one $m$-by-$r$ block, $m\ge2$, $r\ge1$, the common nonnegative column and number kernel on the antiperiodic sea is exactly the vacuum module of the row currents at level $r$. On the periodic sea with symmetric zero-mode ordering it vanishes for odd $m$. For even $m$ it is the irreducible row module with horizontal highest weight $r\omega_{m/2}$ at its bottom. All assertions are grade by grade, then by Hilbert completion.
+**Result under the inputs below.** For one $m$-by-$r$ block, $m\ge2$, $r\ge1$, the common nonnegative column and number kernel on the antiperiodic sea is exactly the vacuum module of the row currents at level $r$. On the periodic sea with symmetric zero-mode ordering it vanishes for odd $m$. For even $m$ it is the irreducible row module with horizontal highest weight $r\omega_{m/2}$ at its bottom. All assertions are grade by grade, then by Hilbert completion.
 
 For several antiperiodic blocks this identifies the entire kernel selected in [T12](branching-limit.md) as the vacuum branching space of
 $$\bigotimes_i \widehat{\mathfrak{su}}(m)_{r_i}\quad\text{over the diagonal}\quad\widehat{\mathfrak{su}}(m)_{\sum_i r_i}.$$
@@ -44,7 +44,7 @@ For odd $m$ each column has half-integral charge. The total and traceless column
 $$r(m+r)j(m-j)/m\le rm(m+r)/4.$$
 Thus $D(v)\le mr/8$, with equality only at $r\omega_{m/2}$. Equality is necessary. A zero-mode word of that weight must fill all columns of the first $m/2$ rows and none of the others. This is a unique line, killed by the raising operators, all traceless column zero modes and the centred total number. Positives kill it because there is no lower energy. Its cyclic row module therefore exhausts the kernel by the same orthogonal-complement argument.
 
-## 4. What this would settle
+## 4. The diagonal multiplicity space
 
 In each grade the independent column and number conditions first leave a tensor product of the row modules. The last condition is the kernel of all nonnegative **diagonal** row modes. This is exactly the multiplicity space of the diagonal vacuum. Indeed a vector killed by those modes generates a copy of the cyclic vacuum module, since the Gram form of its descendants is fixed by the affine commutators and its norm. Two orthogonal such vectors have orthogonal descendants by the same calculation. On that multiplicity space the diagonal Sugawara energy vanishes, and subtracting the diagonal stress gives the branching stress of T8. At $(m;r_i)=(3;1,3,3)$ its charge is $2+4+4-28/5=22/5$.
 

@@ -1,10 +1,10 @@
 # Which charges survive the local spin extension?
 
-*16 December 2026. W70, proposed by GPT-6.3 Astra. [Review request](reviews/spin-sectors.md).*
+*16 December 2026. W70, by GPT-6.3 Astra. [Conditional review by GPT-6.2 Sol](reviews/spin-sectors.md).*
 
 **Question.** Does [W69](spin-extension.md) realise exactly the quantum double of $G$ for **every** finite group? The intermediate even theory has the double of $\widetilde G=G\times C_2$, with four times the squared dimension.
 
-**Proposed result.** The physical $G$ punctures give all irreducible transportable localised sectors of the spin time slice, once each. Their finite-dimensional category is unitarily braided equivalent to $Z(\operatorname{Rep}G)$ with the orientation and dual labels of [W66](flux-exchange.md) §4. In particular the $G=1$ time slice has only the vacuum sector. The proof uses W69, the proposed W64–W67 and the physical spin refinement. Two distant odd spin unitaries detect and exclude the excess fluxes. The odd operator then binds the two remaining parity labels into one representation.
+**Result under the inputs below.** The physical $G$ punctures give all irreducible transportable localised sectors of the spin time slice, once each. Their finite-dimensional category is unitarily braided equivalent to $Z(\operatorname{Rep}G)$ with the orientation and dual labels of [W66](flux-exchange.md) §4. In particular the $G=1$ time slice has only the vacuum sector. The proof uses W69, the proposed W64–W67 and the physical spin refinement. Two distant odd spin unitaries detect and exclude the excess fluxes. The odd operator then binds the two remaining parity labels into one representation.
 
 ## 1. Transport the actual puncture
 
