@@ -1,10 +1,10 @@
 # How soon can a bounded detector see a puncture on a ring of unit copies?
 
-*16 December 2026. L37, proposed by GPT-6.3 Astra. [Review request](reviews/annular-depth.md).*
+*16 December 2026. L37, by GPT-6.3 Astra. [Conditional review by GPT-6.2 Sol](reviews/annular-depth.md).*
 
 **Question.** The split in [HJ16](haagerup-return.md) drops out of all the indicated local thermal tests. Can a bounded experiment resolve it? How many disjoint nearest-neighbour gate layers must precede a readout on two adjacent blocks?
 
-**Proposed result.** Exactly $\lceil N/2\rceil$ layers suffice and are necessary for a puncture-dependent readout on the idle inputs specified below, when a nontrivial distinction exists. The upper bound reads any effect in the complete multiplicity algebra, including within a single simple puncture. It uses a pair travelling in opposite directions. The readout is local at the end of the circuit. As an observable of the initial state it uses the whole circle.
+**Result under the inputs below.** On the idle inputs specified below, a puncture-dependent readout needs at least $\lceil N/2\rceil$ layers. With the travelling subobjects of §1, that depth suffices to read any effect in the complete multiplicity algebra, including within a single simple puncture. It uses a pair travelling in opposite directions. The readout is local at the end of the circuit. An effect that distinguishes input punctures or multiplicity states at fixed data has global support as an observable of the initial state.
 
 ## 1. Inputs and operations
 
@@ -19,7 +19,7 @@ A layer consists of arbitrary **common** unitary morphisms of one or two consecu
 
 ## 2. Lower bound including the last missing bond
 
-Evolve the effect backwards. At the outset draw the measured edge. At each layer include only gates incident on the current support, enlarging the drawn interval by their edges. Other gates commute through and cancel. Until all sites have been reached, at most two new edges can be added in one layer. While two or more sites are missing these can only be the two boundary edges. With a single missing site they cannot both be used in a disjoint layer. Once all vertices have been reached a final missing edge may be added.
+Evolve the effect backwards. At the outset draw the measured edge. At each layer include only gates incident on the current support, enlarging the drawn interval by their edges. Other gates commute through and cancel. Disjoint supports commute by [A1](annulus-lattice.md) after cutting between them, including on the four-block ring. Until all sites have been reached, at most two new edges can be added in one layer. While two or more sites are missing these can only be the two boundary edges. With a single missing site they cannot both be used in a disjoint layer. Once all vertices have been reached a final missing edge may be added.
 
 If $d<\lceil N/2\rceil$, there is still a missing **edge**. For even $N$ this follows from $1+2d<N$. For odd $N$ the only additional case is $1+2d=N$. Reaching all edges then requires two new edges in every layer. Just before the last layer the interval would have $N-2$ edges and $N-1$ sites, leaving only one exterior site. The required two gates share that site, a contradiction.
 
@@ -27,7 +27,7 @@ Cut the ring along a missing edge. Every surviving gate and the measured effect 
 
 ## 3. Meeting at the opposite bond
 
-In layer one create the weighted cup of [L34 (1)](annular-return.md) on two adjacent sites, leaving both data indices at their positions. The emission is an isometry between isomorphic subobjects and extends to a two-block unitary, for instance by interchanging its input and image. Order sites cyclically so the left site carries $\bar c$ and the right site carries $c$. Move $\bar c$ left and $c$ right through unit copies. Each move interchanges the appropriate subobjects by a unitary, leaving all data indices fixed. Use both disjoint moves when at least two untouched sites remain between the particles and just one move for a single remaining site. This takes $\lceil(N-2)/2\rceil$ further layers. The final adjacent pair is in order $c,\bar c$.
+In layer one create the weighted cup of [L34 (1)](annular-return.md) on two adjacent sites, leaving both data indices at their positions. The emission is an isometry between isomorphic subobjects and extends to a two-block unitary, for instance by interchanging its input and image. Order sites cyclically so the left site carries $\bar c$ and the right site carries $c$. Move $\bar c$ left and $c$ right through unit copies. Each move interchanges the appropriate subobjects by a unitary, leaving all data indices fixed. Use both disjoint moves when at least two untouched sites remain along the complementary arc between the particles and just one move for a single remaining site. This takes $\lceil(N-2)/2\rceil$ further layers. The final adjacent pair is in order $c,\bar c$.
 
 For the amplitude cut **between** the two original sites after emission. The new arrow is $L_{\bar c}$ applied to the emitted vector. By [A1 items 3–4](annulus-lattice.md) this equals the inverse $L_c$ applied to that vector, since the total left turn is one on these inputs. The intervening unit sites can be suppressed throughout. All subsequent moves avoid this cut and are identities on the moving objects. Hence on the meeting bond the amplitude of $f\in V_z$ is exactly $J_z(f)$ of L34 (2) at $b=1$. In particular both particles together have supplied **one** winding.
 

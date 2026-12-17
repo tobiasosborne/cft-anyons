@@ -1,10 +1,10 @@
 # Can two local Hamiltonians agree in the diagonal vacuum and disagree at a puncture?
 
-*16 December 2026. HJ16, proposed by GPT-6.3 Astra. [Review request](reviews/haagerup-return.md).*
+*16 December 2026. HJ16, by GPT-6.3 Astra. [Conditional review by GPT-6.2 Sol](reviews/haagerup-return.md).*
 
 **Question.** How much does even the entire neutral operator-algebraic limit say about the response to an annular source? Keep the same pure Haagerup particles, the same finite spaces, the same embedding of every observable, the same continuum input and the same neutral vacuum limit. Can a choice of one local term change a punctured heat character?
 
-**Proposed result conditional on the inputs below.** Yes. Two copies of the diagonal limit at the source $c_0$ can either remain at the same energy or split by an arbitrary prescribed $\Delta>0$. The ground energy is unchanged. For example, with $Z(t)$ the diagonal vacuum partition function of [HJ8](haagerup-diagonal.md), the limiting traces are
+**Result conditional on the inputs below.** Yes. Two copies of the diagonal limit at the source $c_0$ can either remain at the same energy or split by an arbitrary prescribed $\Delta>0$. The limiting ground energy is unchanged. For example, with $Z(t)$ the diagonal vacuum partition function of [HJ8](haagerup-diagonal.md), the limiting traces are
 $$
  \begin{array}{c|ccc}
        &0&b_{\rm H}&c_0\\ \hline
@@ -12,7 +12,7 @@ $$
    \text{split energies} & Z(t)&Z(t)&(1+e^{-t\Delta})Z(t).
  \end{array}                                                           \tag{1}
 $$
-All nine other punctures have vanishing heat trace in these examples. Even normalised thermal correlations of bounded local operators at strictly separated Euclidean times agree in all three surviving punctures, in the sense of §3. They cannot see the change in (1). The extra copies here are multiplicities of a vacuum representation. They do not realise the nontrivial chiral representations of [HJ6](haagerup-tower.md).
+All nine other punctures have vanishing heat trace in these examples. Even normalised thermal correlations of bounded local operators at strictly separated Euclidean times agree in all three surviving punctures, in the sense of §3. They cannot see the change in (1). The extra factors are multiplicities of the diagonal vacuum in the common local action on the annular comparison spaces. The nontrivial chiral representations of [HJ6](haagerup-tower.md) use a different construction.
 
 ## 1. Input and two choices
 
@@ -29,7 +29,7 @@ for any fixed unit vector $v$ of $V_{c_0}$. These commute with the spin shift an
 $$
               K_{z,N}=\operatorname{Hom}(Fz,\rho^{\otimes 2m_N N}) .
 $$
-Only the return energy at the last two letters of the sweep changes. Its modification on the good sparse offset space is (2)'s extra matrix tensored with the identity there, and zero on the orthogonal offset complement. Apply the **single** local rule of [L34 (5)](annular-return.md) to that table, translated and scaled as in L36. No source-specific subtraction is made. The period is $2m_N$ original particles, range at most $4m_N=O(\log N)$ and strength polynomial. The large coefficient compensates the small probability of the return. There is no assertion of a small perturbation in microscopic norm.
+Only the return energy at the last two letters of the sweep changes. The extra matrix in (2) is tensored with the identity on $\operatorname{ran}E$ and extended by zero on $\mathcal D\ominus\operatorname{ran}E$. Apply the **single** local rule of [L34 (5)](annular-return.md) to that table, translated and scaled as in L36. No source-specific subtraction is made. The period is $2m_N$ original particles, range at most $4m_N=O(\log N)$ and strength polynomial. The large coefficient compensates the small probability of the return. There is no assertion of a small perturbation in microscopic norm.
 
 ## 2. What is held fixed in the vacuum
 
@@ -40,7 +40,7 @@ $$
 $$
 Both operators approach $F_{0,N}e^{-tK_n}F_{0,N}^*$. Their ground projections agree up to $o(1)$ in norm by the isolated simple vacuum of HJ8 and its finite heat comparison. Thus the ground states agree asymptotically on arbitrary uniformly bounded neutral observables, even ones varying with size. Identical normalised correlations also follow for arbitrary bounded neutral insertions separated by positive heat times.
 
-Here is why the **same** maps on the full observable algebras and the same physical interval algebras work. In [L24 §1](net-carriers.md) keep only the trivial mark, using $B$ of L36 for a marked idle spin and $R_0$ for an unmarked one. All these letters are unit copies. All alternatives in (1) of L24, including empty flags, are available by the definition of the idle letter subobjects. These inclusions are independent of (2). In the neutral space all idle comparison vectors belong to (2) of L24 because every arrow between units there is central. The unused letter space only enters the arbitrary unitary extension in L24 §2. Choose the same extension in both models. This fixes the unital maps $\alpha_k$ on all natural families, including across the seam. The idle action of a cell matrix is exactly that of [L23 §3](net-purification.md). In the exterior mark test the mark is still uniform, it has a single common idle letter, and an exterior stretch of one whole group still separates different offsets. Consequently the inclusions and comparisons of [L32 §2](net-full-limit.md) carry over with L36 (1) as the finite heat estimate. The state and physical-support argument of [L25](net-gns.md) now uses the same $\Xi_k$, $\Phi_k$ and vacuum in the two cases. Both have the HJ8 diagonal net, its local transitions and the same dynamics in the physical vacuum representation. The old heat images are not used in (3).
+Here is why the **same** maps on the full observable algebras and the same physical interval algebras work. In [L24 §1](net-carriers.md) keep only the trivial mark, using $B$ of L36 for a marked idle spin and $R_0$ for an unmarked one. All these letters are unit copies. All alternatives in (1) of L24, including empty flags, are available by the definition of the idle letter subobjects. These inclusions are independent of (2). In the neutral space all idle comparison vectors belong to (2) of L24 because every arrow between units there is central. The unused letter space only enters the arbitrary unitary extension in L24 §2. Choose the same extension in both models. This fixes the unital maps $\alpha_k$ on all natural families, including across the seam. The idle action of a cell matrix is exactly that of [L23 §3](net-purification.md). In the exterior mark test the mark is still uniform, it has a single common idle letter, and an exterior stretch of one whole group still separates different offsets. Consequently the inclusions and comparisons of [L32 §2](net-full-limit.md) carry over with L36 (1) as the finite heat estimate. The state and physical-support argument of [L25](net-gns.md) now uses the same $\Xi_k$, $\Phi_k$ and vacuum in the two cases. Both have the HJ8 diagonal net and its local transitions. The actual Hamiltonians at the observation size give the same physical time under the L25 comparisons.
 
 ## 3. A signal in the partition function which drops out of local measurements
 
@@ -48,7 +48,7 @@ For each of the three sources $z$, (1) of L36 gives the microscopic heat, to $o(
 $$
        F_{z,N}(e^{-tM_z}\otimes e^{-tK_n})F_{z,N}^*                      \tag{4}
 $$
-with $M=0$ in the first case. Taking traces proves (1), including independence of the lowest energy. For any common local morphism $A_N$ on a proper window, L36 §3 gives exactly
+with $M=0$ in the first case. Taking traces proves (1). The lower eigenvalue comparison of L36 gives the same limiting lowest energy in both tables. For any common local morphism $A_N$ on a proper window, L36 §3 gives exactly
 $$
                   F_{z,N}^* A_{z,N} F_{z,N}=1_{V_z}\otimes a_N
 $$

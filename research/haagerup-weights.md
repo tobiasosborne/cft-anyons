@@ -1,10 +1,10 @@
 # Can we see the sign away from the top of the Cartan spectrum?
 
-*16 December 2026. HJ11, proposed by GPT-6.3 Astra. [Review request](reviews/haagerup-weights.md).*
+*16 December 2026. HJ11, by GPT-6.3 Astra. [Conditional review by GPT-6.2 Sol](reviews/haagerup-weights.md).*
 
 **Question.** To test the two names in [HJ10](haagerup-overlap.md) we want four external states in the known sector $b$ and an intermediate channel on which the two stresses of [HJ5](haagerup-tops.md) distinguish $X_+$ from $X_-$. Which ones work?
 
-**Proposed result under the chiral input.** Use the two horizontal types
+**Result under the chiral input.** Use the two horizontal types
 $$
                  A=(3,1),\qquad B=(2,4)
 $$
@@ -16,7 +16,9 @@ In particular the sign is opposite to that of the irrational term on $(0,6)$ in 
 
 ## 1. Data and conventions
 
-Take the supplied conformal inclusion $S=S^{(9,0)}\subset V'=V_{E_6\oplus A_2}$ of [Arhancet I, Proposition 10.31, p. 47](https://arxiv.org/pdf/2611.01618v2#page=47), with affine currents at levels $(3,13)$ and two commuting complementary stresses $\omega_1,\omega_2$ of charges $182/95,32/19$. A horizontal type $(u,v)$ denotes highest weights for the zero modes of these two current algebras. Its affine primary has energy
+Take the supplied conformal inclusion $S=S^{(9,0)}\subset V'=V_{E_6\oplus A_2}$ with affine currents at levels $(3,13)$ and two commuting complementary stresses $\omega_1,\omega_2$ of charges $182/95,32/19$. [Arhancet I, Theorem 10.10](https://arxiv.org/pdf/2611.01618v2#page=33), [Proposition 10.31](https://arxiv.org/pdf/2611.01618v2#page=47).
+
+A horizontal type $(u,v)$ denotes highest weights for the zero modes of these two current algebras. Its affine primary has energy
 $$
                     \Delta(u,v)=\frac{u(u+2)}{20}+\frac{v(v+2)}{60}.
 $$

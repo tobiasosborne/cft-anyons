@@ -1,16 +1,16 @@
 # Can the winding particle collect the spins on the same trip?
 
-*16 December 2026. L36, proposed by GPT-6.3 Astra. [Review request](reviews/sparse-return.md).*
+*16 December 2026. L36, by GPT-6.3 Astra. [Conditional review by GPT-6.2 Sol](reviews/sparse-return.md).*
 
 **Question.** The [sparse construction](sparse-sweep.md) uses two paths, a label test and a spin sweep. Can the single path of [L35](mobile-return.md) do both jobs while keeping the rotation and the idle encoding needed for local refinement?
 
-**Proposed result.** Yes. Use one travelling object $c=\bigoplus_s s$ carrying a growing spin register. The final bond sees both the wound particle of [L34](annular-return.md) and the entire spin word. The mark $b$ needs no central lift. Only when adding a unital refinement do we specify additional hypotheses.
+**Result under the inputs below.** Yes. Use one travelling object $c=\bigoplus_s s$ carrying a growing spin register. The final bond sees both the wound particle of [L34](annular-return.md) and the entire spin word. The mark $b$ needs no central lift. Only when adding a unital refinement do we specify additional hypotheses.
 
 ## 1. Statement
 
 Use $V_z=\operatorname{Hom}(Fz,b)$ and the choice of $\gamma,t_z$ in L35. For each nonzero $V_z$, give a self-adjoint matrix $K_{z,n}$ on $V_z\otimes S^{\otimes n}$ commuting with $1\otimes S_n$, where $S$ can depend on $n$. Assume a common lower bound and uniformly bounded heat traces at each $t>0$. No local decomposition of this input is required. Choose $N=nR$ with
 $$
-          N\ge\max(2n,(\dim S)^n,\max_z\|K_{z,n}\|).
+          N\ge\max(4,2n,(\dim S)^n,\max_z\|K_{z,n}\|).
 $$
 Use the unit-vacancy generating site with unbounded unit multiplicity of [L7](annular-selector.md). There is one cyclic interaction on $N$ blocks of $m_N=O(\log N)$ sites, of range two blocks and polynomial strength. With $E$ the coherent sparse isometry of [L15 (2)](sparse-sweep.md) and $D_{z,N}$ the idle wave of L35 on sparse words, set $F_{z,N}=D_{z,N}(1\otimes E)$. Then
 $$
