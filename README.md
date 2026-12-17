@@ -4,7 +4,7 @@ For ongoing work, see the [live research plan and handoff](PLAN.md). It links ea
 
 For a worked example, start with the **[illustrated Fibonacci walkthrough](notes/fibonacci.html)**. Build a fusion path, compare spectra at 8 and 12 sites, try the actual refinement filters and follow a local operator into a conformal net. The page works offline.
 
-The [guide to physical projection](notes/overview.html#which-operations-survive-the-physical-projection) separates identifying the surviving states, testing local operations and recovering their ordered products. A [two-dimensional toric-code example](research/toric-projection.md) shows why the algebras of small boxes can miss observables in a winding strip.
+The [physical reconstruction project](PLAN.md#physical-reconstruction) asks which operations a region can implement once the physical states are known. The [guide to physical projection](notes/overview.html#which-operations-survive-the-physical-projection) explains how to recover their ordered products. A [two-dimensional toric-code example](research/toric-projection.md) shows why the algebras of small boxes can miss observables in a winding strip.
 
 The longer-term aim is to understand how categorical data can control local quantum systems and their continuum limits beyond $1+1$ dimensions. We are testing that idea first in one spatial dimension. The [paired chain](notes/paired-chain.md) gives a reusable lemma. The [full Haagerup example](research/haagerup-vector.md) tests whether the construction recovers local fields, their products and time evolution together.
 

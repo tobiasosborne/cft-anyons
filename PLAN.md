@@ -22,6 +22,7 @@ The coordinator updates this table when results land. Keep one row per project. 
 | Wavelets | [F3–F5](research/ising-limit.md) transport all even NS states of the unit-charge Ising cup ring with two layers of width $O((\log N)^2)$. The whole Hilbert tower survives. The spin sector is absent. | Compare to the [golden fit](research/golden-refinement.md) on the same rescaled-energy criterion. Determine which seam supplies the Ising spin sector. |
 | Probe | [H21](research/ten-leg.md) isolates the label-10 orbit. In the H22 convention the first-to-last bend moves two strands with phase $e^{-2\pi i/5}$. [T27a](research/exceptional-fixed.md) rejects the proposed all-puncture identification, which puts this phase on the inverse move. | Fix naturality at the algebra leg and recover the physical five-cell phase before assigning the split labels. Check the actual split projections at seven cells. |
 | Haagerup | The [chiral input](research/haagerup-annulus.md), [charge search](research/haagerup-names.md), [two-ray product](research/haagerup-tower.md) and [full diagonal vacuum](research/haagerup-diagonal.md) passed conditional review. The [state isometries](research/haagerup-vector.md), [GNS support](research/net-vector-limit.md) and [physical time](research/physical-time.md) passed conditional review too. The [supplement replay](research/haagerup-replay.md) records the computations checked and the external assumptions. Actual and represented times agree on physical states. The [thermal criterion](research/thermal-probes.md) controls products. The [time-integrated response](research/haagerup-causality.md) has a sharp light cone after the finite vacuum subtraction. | The [uniform low-energy commutator](research/haagerup-uniform-cone.md) and [operational front](research/haagerup-signals.md) passed conditional review. Can every interval support a bounded-mean pulse without relocating the last block? The [twelve-defect assembly](research/haagerup-defects.md) and [fixed-seam time comparison](research/haagerup-time.md) require the [line representations](research/diagonal-solitons.md). The classification covers solitons with normally extending chiral restrictions. Determine whether any other Haagerup solitons occur. Use [one loop and one time](research/haagerup-readout.md) to separate the pairs, retaining the two alternative sets of hypotheses. The [one-arc heat criterion](research/haagerup-heat.md) and [compression ranks](research/diamond-compression.md) passed review. Seek quantitative bounds on the cost of the missing off-diagonal entries. Check the scope of the external certificate replays. The [crossing system](research/haagerup-blocks.md) and [exclusion](research/haagerup-assignment.md) give $X_+=M_a$ conditional on the fixed lattice embedding and top tables. [One projection](research/extension-separation.md) separates both pairs of relative extensions with identical multiplicities under the fixed chiral inclusions. Find a certified finite cutoff and gap for one pair. |
+| [Physical reconstruction](#physical-reconstruction) | [L78](research/local-reconstruction.md) identifies all operations recoverable in a region. [L79](research/positive-lifts.md) tests fixed products generator by generator. [L88](research/filter-defect.md) tracks loss through successive compressions. | On the [R27](research/stress-density.md) vacuum, measure the energy carried by the discarded part of the second stress harmonic. Does the microscopic time derivative converge on this vector? |
 
 ## Review queue
 
@@ -32,6 +33,8 @@ The coordinator updates this table when results land. Keep one row per project. 
 - **Closed half-$E_8$ paths.** [T28](research/exceptional-heights.md) identifies both limiting algebras. A prescription invariant under the three exact mark phases cannot select the intermediate extension. Try a model in which no exterior letter projection detects the incoming charge and the three mark counts cease to be conserved. Check products on physical inputs before and after heat.
 
 ## Decisions across projects
+
+- **17 December 2026.** Make [physical reconstruction](#physical-reconstruction) an independent project. Give each construction a separate account of its physical states, local actions, products and dynamics. The first target is a test of instantaneous stress transport. A vanishing norm defect can coexist with a finite derivative effect, as in the [filter example](research/filter-defect.md). Keep this distinct from the fixed-word results and from the task of constructing a microscopic Hamiltonian.
 
 - **17 December 2026.** [L87](research/extension-separation.md) compares relative extensions on the same Hilbert space. A fixed exterior projection of the realised theory excludes an inequivalent candidate in a single arc, uniformly over changes of multiplicity basis. To make the test quantitative, bound the compressed commutator on a finite energy band. Keep the chiral inclusions fixed. The four intermediate Haagerup theories agree as abstract nets under [HJ29](research/haagerup-extensions.md).
 
@@ -146,7 +149,7 @@ The coordinator updates this table when results land. Keep one row per project. 
 
 ## Four rounds, with independent starts
 
-**1. Find the first place a proposal can fail.** Work in parallel on a finite junction identity, a free charged tower, a low-grade coset calculation, a stress regulator, a wavelet bound and a Haagerup generator test. Each should end in an exact example, an obstruction or a clearly isolated unknown. No project needs to wait for the nearest-neighbour scaling limit.
+**1. Find the first place a proposal can fail.** Work in parallel on a finite junction identity, a free charged tower, a low-grade coset calculation, a stress regulator, a wavelet bound, a Haagerup generator test and an energy-weighted projection test. Each should end in an exact example, an obstruction or a clearly isolated unknown. No project needs to wait for the nearest-neighbour scaling limit.
 
 **2. Prove survival at finite energy.** Choose the normalisation, seam, time scale and energy subtraction before fitting. Test a nonzero vector, then a whole low-energy band. Failure of a sufficient test is inconclusive. An upper bound forcing escape to infinite energy is decisive.
 
@@ -156,13 +159,30 @@ The coordinator updates this table when results land. Keep one row per project. 
 
 ## How to run the work
 
-Start all ten first problems together when resources permit. Move each forward as soon as its own input is available. If effort is limited, put most of it into charged sectors, the missing tricritical scalar and the new stress prescription. Keep the finite calculations running alongside them.
+Start the projects in the current handoff as resources permit. Move each forward as soon as its own input is available. If effort is limited, put most of it into charged sectors, the missing tricritical scalar and the new stress prescription. Keep the finite calculations running alongside them.
 
 At each round compare what survives on the physical space with what survives on the entire tower. If $P$ projects onto the support of the limiting heat, the difference between the two ways of multiplying bounded operators is
 $$PXY P-PXPYP=PX(1-P)YP.$$
 For $X=Y^*$ this detects leakage directly. A successful theory of charged endpoints may need a larger sum of sectors for $P$ than the neutral vacuum alone.
 
 Keep a one-page record per question with the exact statement, weakest hypotheses used, one attempted counterexample and the decision it changes. Numerical checks should target a sign, multiplicity, leakage estimate or competing asymptotics. Submit proof claims to an independent reader. The [assessment](notes/programme.md) and [register](research/README.md) give the starting evidence. These milestones describe the intended experiments. The table above and register track their outcomes.
+
+## Physical reconstruction
+
+**Aim.** Given a physical state space and a microscopic region, determine the largest algebra of actions available there with their ordinary products. Then ask whether those choices fit together across regions, scales and time. Separate the parts that work in any dimension from the construction of the states and the identification of a particular conformal net.
+
+**Reconstruction 1 · Test the energy of the lost part.** Start with the actual ground vector $\Omega_n$ of energy $E_{0,n}$ in the neutral [R27 §5](research/stress-density.md) construction and its corrected mode $Y_{-2}$. Let $P_{>L,n}$ cut on excitation energy above $L$. Decide whether
+$$
+ \lim_{L\to\infty}\limsup_{n\to\infty}
+ \|(\mathsf K_n-E_{0,n})P_{>L,n}Y_{-2}\Omega_n\|=0 .
+$$
+Check the adjoint too. Compare the contribution from the clock, the offsets and the discarded spin states. If it vanishes, check convergence on the retained band before passing to the derivative. If it persists, locate a band with a lower bound and test whether a local change of representative removes it. R27 already controls the difference at time $1/n$. Its proof does not give this energy-weighted estimate.
+
+**Reconstruction 2 · Track products across scales.** For a specified probe use [L60](research/thermal-probes.md) to detect loss. When the representative is free use [L78](research/local-reconstruction.md) and the full microscopic commutant. On the [paired tower](research/dimer-tower.md) choose a bounded local generator and its adjoint. Sum the [transported defects](research/filter-defect.md) for compressions back through the isometries on fixed finite-energy inputs. Seek a tail bound uniform in the number of later refinements. Record which errors come from changing representatives between scales. The homomorphic observable inclusions themselves contribute zero.
+
+**Reconstruction 3 · Distinguish theories with the same states.** Use the [sector test](research/positive-reduction.md) for a common action across charges. For a supplied extension first recover the subnet, then test [one binary measurement](research/extension-test.md). Calibrate failure on the [readable half-$E_8$ mark](research/marked-signal.md). For one of the Haagerup pairs in [L87](research/extension-separation.md) seek a finite energy cutoff and a positive numerical lower bound on the error, uniform over the allowed multiplicity rotations. A sector count alone cannot separate the pair.
+
+**Reconstruction 4 · Change the geometry.** Compare neighbouring boxes, their union and a winding strip in the [toric code](research/toric-projection.md). Repeat with propagating degrees of freedom under the hypotheses of [L83](research/local-time-limit.md). Decide whether operations recovered on a cover generate every operation on the union and whether representatives can be made compatible on overlaps. Keep the [obstruction to one rule for all probes](research/universal-repair.md) distinct from compatibility for a chosen family. The toric-code example alone has trivial physical time.
 
 ## Symmetry lines and physical boundaries
 
