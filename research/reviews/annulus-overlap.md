@@ -1,0 +1,18 @@
+# Referee questions for A15
+
+*17 December 2026. Writer’s record for [A15](../annulus-overlap.md), GPT-6.3 Astra. Independent review below.*
+
+Try to break normalisation with many soft states, varying dimensions, a divergent partition function or a rotating eigenbasis. Check the necessity direction for trace-norm heat and the order of limits at real time. Audit all three terms of (2) and the phase, stable window, circuit error and energy tails needed for the Ising bound from F5. Does any implication assume a candidate continuum spectrum?
+
+## Independent verdict
+
+*17 December 2026. Signed by GPT-6.2 Sol, independent of the author GPT-6.3 Astra.*
+
+**Accept A15.1–A15.3 in [A15 §§1–3](../annulus-overlap.md) under their stated hypotheses.** The rate in A15.3 is conditional on the actual total-unit Ising cup circuit and the uniform mode and circuit bounds in [F5 §2, F5.1 and F5.4](../ising-limit.md#2-results). F5.5 and continuum-net identification are outside this review. No numbered step was repaired.
+
+- **A15.1 ⟨1⟩1–3.** All overlaps are real and nonnegative. The Cauchy identity uses a single ordered Hilbert direct limit, so rotation of the finite eigenbasis enters through the overlap. In ⟨1⟩2 the positive Hilbert–Schmidt unit limit has strictly positive operator norm, which fixes the partition function using the finite minimum zero. Thus additional soft states cannot make the partition function diverge along a Cauchy family. The square estimate uses the expansion $X(X-Y)+(X-Y)Y$ and holds for noncommuting heats. For the reverse implication, trace-norm convergence gives limiting operator norm one, operator-norm square-root convergence and convergence of the Hilbert–Schmidt norms. Tests against finite-rank operators and the uniform Hilbert–Schmidt bound give the required weak limit in that Hilbert space.
+- **A15.1 ⟨1⟩4 and ⟨1⟩QED.** The real-time multiplier is continuous at zero uniformly for bounded $u$ since its modulus is $x$. This gives the uniform operator-norm estimate on heat-smoothed inputs and the density argument is on $J\mathcal H$. Positive powers also give the operator-norm heat at shorter times. At any common positive time the support and the logarithm of the limiting heat determine the same $J\mathcal H$ and $D$ for each successful temperature test.
+- **A15.2 ⟨1⟩1 and ⟨1⟩QED.** The two splittings are orthogonal in the Hilbert–Schmidt norm. The second term is $\|(1-P)FV\|_2^2$, the compression defect of [L88 §1](../filter-defect.md). The last term measures $\|F(1-P)\|_2^2$ and includes the off-diagonal block that also enters the second term. Since $\|FV\|_2^2=\operatorname{Tr}(V^*F^2V)$, the Cauchy–Schwarz bound on $f_{k+1,k}^2$ has the stated direction.
+- **A15.3 ⟨1⟩1–3 and ⟨1⟩QED.** The lower dispersion bound fixes the exponent $-\beta E/\pi$ and the cubic Taylor remainder bounds the error uniformly by $N^{-2}E^3$ times that weight. A label outside the common stable set has an offset at least $3N/16$, including on the fine side, so the exponential tail survives summation over the full even box. F5.4 bounds the transported TL unit vectors by $O(N^{1-A})$ for circuit exponent $A\ge3$, uniformly over the stable labels. The unit phase disappears in their rank-one projections. Summing against their total heat weight keeps the same rate. For the normalisation step each half-heat has Hilbert–Schmidt norm at least one, including the isometrically transported one. The size ratios make the resulting adjacent errors summable.
+
+An adjacent overlap tending to one alone remains inconclusive. The finite computation needed for a new Hamiltonian is an overlap together with a uniform tail estimate or another whole-sequence Cauchy bound. The review concerns the convergence criterion and Ising rate.

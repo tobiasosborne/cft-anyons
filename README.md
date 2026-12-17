@@ -2,6 +2,8 @@
 
 For ongoing work, see the [live research plan and handoff](PLAN.md). It links each project's current evidence and next test. The [formalisation guide](notes/formalisation.md) ranks reviewed results and separates the finite lemmas from the continuum inputs.
 
+On a new machine, start with the [overview](notes/overview.md), [claim register](research/README.md) and [current handoff](PLAN.md#current-handoff). The notes and reviews are in the checkout. See [running the checks](#running-the-checks) for the numerical environment.
+
 For a worked example, start with the **[illustrated Fibonacci walkthrough](notes/fibonacci.html)**. Build a fusion path, compare spectra at 8 and 12 sites, try the actual refinement filters and follow a local operator into a conformal net. The page works offline.
 
 The [physical reconstruction project](PLAN.md#physical-reconstruction) asks which operations a region can implement once the physical states are known. The [guide to physical projection](notes/overview.html#which-operations-survive-the-physical-projection) explains how to recover their ordered products. A [two-dimensional toric-code example](research/toric-projection.md) shows why the algebras of small boxes can miss observables in a winding strip.
@@ -110,6 +112,28 @@ preserves the work through commit `c599fb755edef9fe379d4cb55e6d183a09f97107`.
 
 The archive is for background only. Its assumptions, conventions and instructions
 do not carry over to new work.
+
+## Running the checks
+
+From the project root, check the handoff, claim dependencies and review links using only the Python standard library.
+
+```sh
+python3 -B -m unittest discover -s tests -p test_register.py
+```
+
+For the numerical work, use Python 3.12 with the [tested dependencies](requirements.txt). In a POSIX shell with `uv`, run
+
+```sh
+uv venv --python 3.12 .venv
+. .venv/bin/activate
+uv pip install -r requirements.txt
+python3 -B -m scripts.annulus_search --response
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 -B -m unittest discover -s tests
+```
+
+With standard Python tooling, use `python3.12 -m venv .venv` and, after activation, `python3 -m pip install -r requirements.txt` for the two setup commands.
+
+The [small half-$E_8$ example](research/detail-energy.md#diagnostics) compares bare insertion with local rotations on a four-cell ring. The full suite also checks the interactive Haagerup guide when Node.js is on the path and regenerates the Markdown editions when [franken_markdown](https://github.com/Dicklesworthstone/franken_markdown/tree/v0.11.0) (`fmd` 0.11.0) is available. The committed HTML can be read offline without either tool. Replaying external Haagerup release checks is a separate task.
 
 ## Regenerate and check
 

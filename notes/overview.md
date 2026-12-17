@@ -89,6 +89,14 @@ On the closed half-$E_8$ paths the mark is readable far away. This forces positi
 
 **Test topology separately.** In the [square-torus example](../research/toric-projection.md) an exact positive projection removes leakage and respects all refinements. Every small box acts by scalars on the four ground states. Yet a winding strip can read a bit, and a disjoint parallel strip can read the same bit. The two representatives must differ microscopically. This is a two-dimensional test of the method with trivial physical time evolution.
 
+## Searching for an interaction and a refinement together
+
+Can we recognise a promising lattice model before we know the continuum spectrum? At one fixed physical inverse temperature, take the square root of the Gibbs state on each lattice. Use the proposed isometry to put the coarse operator on the fine space, extending it by zero. The [distance between them](../research/annulus-overlap.md) measures three errors. The coarse dynamics may be wrong, heat evolution may leave the embedded space, and the fine lattice may have extra low-energy states. If the Hilbert–Schmidt distances sum to a finite number along the tower, we recover a physical space and its real-time dynamics. The Ising cup wavelet passes this test on the even antiperiodic tower.
+
+On the [half-$E_8$ cap chain](../research/detail-energy.md) with a nonzero boundary interaction, inserting a vacancy between every two old cells misses almost all the fine Gibbs weight. A successful refinement must disturb a positive fraction of those new cups. Turn off the boundary interaction and simple insertion can pass, yet only four stationary states survive.
+
+To test for motion, put two probes in separated regions and vary their separation in imaginary time around a thermal circle. Under the [observable and propagation hypotheses](../research/annulus-response.md), a change in a symmetrised correlation larger than the bound on all remaining errors certifies a real-time response. This test makes sense on compact spaces in any spatial dimension. Conformal symmetry and the identification of charges require further arguments.
+
 ## From unbounded products to bounded estimates
 
 Convergence of individual modes can miss a term in the commutator. We have two sufficient tests. One bounds ordered [differences of short Euclidean strips](../research/strips.md), uniformly in the mesh. The other controls [iterated commutators](../research/energy.md) relative to the lattice energy and uses states smoothed by Euclidean evolution. Both require compatible limits of the strips. Neither estimate follows from the wavelet transform.
