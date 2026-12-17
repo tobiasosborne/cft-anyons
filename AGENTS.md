@@ -48,6 +48,8 @@ Keep `research/README.md` current. It is the register of claims, scopes, depende
 
 ## Coordination
 
+The sibling project cft-anyons-formalised follows reviewed results on main. See the [formalisation guide](notes/formalisation.md). Coordinate on reported proof gaps and notify its owner if a reviewed result is retracted or its mathematical scope changes. Include the register IDs and the replacement revision.
+
 The coordinating agent assigns disjoint file scopes, integrates, commits and pushes small verified changes directly to `main`. Private or untracked scratch is never committed. A sub-agent edits only its assigned paths and does not stage, commit, push or delegate unless told to.
 
 ## Models and quota

@@ -1,6 +1,6 @@
 # cft-anyons
 
-For ongoing work, see the [live research plan and handoff](PLAN.md). It links each project's current evidence and next test.
+For ongoing work, see the [live research plan and handoff](PLAN.md). It links each project's current evidence and next test. The [formalisation guide](notes/formalisation.md) ranks reviewed results and separates the finite lemmas from the continuum inputs.
 
 For a worked example, start with the **[illustrated Fibonacci walkthrough](notes/fibonacci.html)**. Build a fusion path, compare spectra at 8 and 12 sites, try the actual refinement filters and follow a local operator into a conformal net. The page works offline.
 
