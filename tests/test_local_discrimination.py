@@ -1,0 +1,92 @@
+"""Localised optimisation and sector discrimination, L80–82."""
+
+import unittest
+
+import numpy as np
+
+from scripts.local_reconstruction import (
+    local_half_distance,
+    local_polar,
+    projection_test,
+)
+
+
+def marked_pair(inside_probability):
+    """One location qubit compressed to inside/outside, with two mark types."""
+    v = np.zeros((3, 3, 2))
+    v[1:, 0] = np.sqrt(inside_probability)*np.eye(2)
+    v[0, 1:] = np.sqrt(1-inside_probability)*np.eye(2)
+    return v.reshape(9, 2)
+
+
+class Discrimination(unittest.TestCase):
+    def test_support_inequality_for_complex_bras(self):
+        # All entries share one inside unitary, including different sectors.
+        rng = np.random.default_rng(20261217)
+
+        def sample(*shape):
+            return rng.normal(size=shape) + 1j*rng.normal(size=shape)
+
+        coeff = sample(3, 2, 2)
+        u = np.empty((3, 12, 2), complex)
+        v = np.empty_like(u)
+        for k in range(3):
+            u[k] = np.linalg.qr(sample(12, 2))[0]
+            v[k] = u[k] + (np.eye(12) - u[k] @ u[k].T.conj()) @ sample(12, 2)
+            np.testing.assert_allclose(v[k].T.conj() @ u[k], np.eye(2), atol=1e-14)
+        dual = sum(u[k] @ coeff[k].T @ v[k].T.conj() for k in range(3))
+        score, w = local_polar(dual, [(4, 3)])
+        entries = np.array([v[k].T.conj() @ w.T.conj() @ u[k] for k in range(3)])
+        self.assertAlmostEqual(np.sum(entries*coeff).real, score)
+        # Replacing each test bra by a comparison ket changes this functional.
+        self.assertGreater(abs(score - np.sum(coeff*np.array(
+            [x.T.conj() @ w.T.conj() @ x for x in u])).real), 1e-3)
+
+    def test_binary_optimum_with_noncommuting_density(self):
+        rng = np.random.default_rng(79081)
+        v = rng.normal(size=(11, 3)) + 1j*rng.normal(size=(11, 3))
+        # Deliberately keep a non-isometric and singular comparison.
+        v[:, 2] = 0
+        v /= 5
+        r = rng.normal(size=(3, 3)) + 1j*rng.normal(size=(3, 3))
+        r /= np.linalg.norm(r)
+        rho = r @ r.T.conj()
+        e = np.diag([1, 0, 1])
+        self.assertGreater(np.linalg.norm(e @ rho - rho @ e), 1e-3)
+        error, f = projection_test(v, e, rho, [(2, 4), (3, 1)])
+        np.testing.assert_allclose(f @ f, f, atol=1e-13)
+        np.testing.assert_allclose(f.T.conj(), f, atol=1e-13)
+        self.assertAlmostEqual(error, np.linalg.norm((f @ v - v @ e) @ r)**2)
+
+    def test_unavoidable_error_for_changing_mark(self):
+        # A two-label control for the exterior-detector bound in L81 (3).
+        # The projection has vacuum corner 1/d. No categorical input is used.
+        for d in (2, 5, 35.25):
+            for phase in (1, 1j, np.exp(0.7j)):
+                p = 1/d
+                direction = np.array([np.sqrt(p), phase*np.sqrt(1-p)])
+                e = np.outer(direction, direction.conj())
+                for alpha in (0, 0.125, 0.5, 1):
+                    v = marked_pair(alpha)
+                    rho = np.diag([0.75, 0.25])
+                    error, _ = projection_test(v, e, rho, [(3, 3)])
+                    self.assertGreaterEqual(error + 1e-14, 0.75*(1-alpha)*p*(1-p))
+                    prior = np.trace(e @ rho).real
+                    self.assertAlmostEqual(error, (1-alpha)*min(prior, 1-prior))
+
+    def test_sector_partition_and_the_common_flag_bound(self):
+        # A and C are orthogonal. B overlaps both, preventing a perfect cut.
+        states = np.array([[1., 0.], [0.5, 0.5], [0., 1.]])
+        for r in (0., 0.25, 0.875, 1.):
+            # The inside branch reveals the sector. The outside branch
+            # carries the two-dimensional common state on the window.
+            local = [np.diag(np.r_[(1-r)*s, r*tag])
+                     for s, tag in zip(states, np.eye(3))]
+            for i, j in ((0, 1), (0, 2), (1, 2)):
+                s = np.linalg.norm(states[i]-states[j], 1)/2
+                d = local_half_distance(local[i]-local[j], [(5, 1)])
+                self.assertAlmostEqual(d, r + (1-r)*s)
+            for i in range(3):
+                other = sum(local[j] for j in range(3) if j != i)/2
+                d = local_half_distance(local[i]-other, [(5, 1)])
+                self.assertEqual(d < 1, r < 1)
