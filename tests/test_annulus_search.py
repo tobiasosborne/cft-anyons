@@ -3,8 +3,11 @@
 import unittest
 
 import numpy as np
+from scipy.linalg import expm
 
-from scripts.annulus_search import HalfE8, compare, opposite_vacancies, response, step
+from scripts.annulus_search import (HalfE8, commutator_expectations,
+                                    commutator_norm, compare,
+                                    opposite_vacancies, response, step)
 
 
 class HeatSearch(unittest.TestCase):
@@ -105,6 +108,86 @@ class CupSearch(unittest.TestCase):
         self.assertGreaterEqual(bare.missed, (1-self.fine.d**-2)/2 - 1e-12)
         self.assertAlmostEqual(opposite_vacancies(4, 0., 1.), 0.)
         self.assertAlmostEqual(opposite_vacancies(4, 1., 1.), .00074319223, places=10)
+
+    def test_alternating_layers_and_cyclic_seam(self):
+        v, ring = self.v, self.fine
+        lam = ring.d**-2
+
+        def generator(boundary, internal):
+            q, p = (ring.projector(i).toarray() for i in (boundary, internal))
+            return (q @ p - p @ q)/np.sqrt(lam*(1-lam))
+
+        # Explicit path sites: new internal sites 3, 7; site 0 closes the ring.
+        left = generator(2, 3) + generator(6, 7)
+        right = generator(4, 3) + generator(0, 7)
+        angles = (.31, -.47, .23)
+        expected = v
+        for angle, k in zip(angles, (left, right, left)):
+            expected = expm(angle*k) @ expected
+        rotated = ring.rotate(v, angles)
+        np.testing.assert_allclose(rotated, expected, atol=1e-11)
+        np.testing.assert_allclose(rotated.T @ rotated, np.eye(21), atol=1e-12)
+        self.assertGreater(np.linalg.norm(rotated - ring.rotate(v, angles[::-1])), .01)
+        np.testing.assert_allclose(ring.rotate(v, .31), ring.rotate(v, [.31, 0.]),
+                                   atol=1e-12)
+
+        # K at the seam takes a cup to the normalised (q-lambda) direction.
+        k = ring.skew(3, 1).toarray()
+        np.testing.assert_allclose(k, generator(0, 7), atol=1e-12)
+        np.testing.assert_allclose(k.T, -k, atol=1e-12)
+        np.testing.assert_allclose(
+            k @ v, (ring.projector(0) @ v - lam*v)/np.sqrt(lam*(1-lam)), atol=1e-12)
+
+    def test_commutators_against_direct_trace_and_energy_slope(self):
+        ring, g = self.fine, .7
+        roots, u = self.coarse.spectrum(g, 1.)
+        inserted = self.v @ u
+        carried = ring.rotate(inserted, [.25, .4])
+        value = commutator_expectations(ring, g, carried, roots)
+        h = ring.hamiltonian(g).toarray()
+        rho = (carried*roots**2) @ carried.T
+        self.assertAlmostEqual(np.trace(rho), 1)
+        for j in range(4):
+            for side in (0, 1):
+                k = ring.skew(j, side).toarray()
+                self.assertAlmostEqual(value[j, side],
+                                       np.trace(rho @ (h @ k - k @ h)), places=10)
+        np.testing.assert_allclose(value[2:], value[:2], atol=1e-10)
+
+        # d/dangle Tr(rho_angle H) is the sum over the new cells, sign included.
+        def energy(angles):
+            w = ring.rotate(inserted, angles)
+            return np.trace((w*roots**2) @ w.T @ h)
+
+        eps = 1e-5
+        slopes = ((energy([eps]) - energy([-eps]))/(2*eps),
+                  (energy([0., eps]) - energy([0., -eps]))/(2*eps))
+        bare = commutator_expectations(ring, g, inserted, roots)
+        for side, slope in enumerate(slopes):
+            self.assertAlmostEqual(slope, bare[1::2, side].sum(), places=6)
+            self.assertLess(slope, 0)
+
+    def test_frozen_control_and_stationarity_bound(self):
+        angles = [0., .55, (.25, .4)]
+        ring = self.fine
+        steps, values = compare(2, 0., 1., angles, stationary=True)
+        np.testing.assert_allclose(values[0], 0, atol=1e-10)
+        self.assertGreater(np.abs(values[2]).max(), 1.)
+        for g in (0., 1.):
+            norm = commutator_norm(ring, g)
+            for j in range(4):
+                for side in (0, 1):
+                    self.assertAlmostEqual(commutator_norm(ring, g, j, side), norm)
+            steps, values = compare(2, g, 1., angles, stationary=True)
+            for s, value in zip(steps, values):
+                self.assertLessEqual(np.abs(value).max()/(2*norm),
+                                     np.sqrt(2*(1-s.overlap)) + 1e-12)
+
+    def test_two_sided_choice(self):
+        one, padded, two = compare(2, 1., 1., [.55, (.55, 0.), (.25, .4)])
+        self.assertAlmostEqual(one.overlap, .80183770, places=7)
+        self.assertAlmostEqual(padded.overlap, one.overlap)
+        self.assertAlmostEqual(two.overlap, .93046396, places=7)
 
     def test_frozen_partition_function(self):
         # Multiplication by x, basis (1,x,y,t).
