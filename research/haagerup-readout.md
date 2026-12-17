@@ -1,14 +1,14 @@
 # Can one loop and the lattice Hamiltonian separate all twelve chiral pairs?
 
-*16 December 2026. HJ22, proposed by GPT-6.3 Astra. [Review request](reviews/haagerup-readout.md).*
+*16 December 2026. HJ22, by GPT-6.3 Astra. [Conditional review by GPT-6.2 Sol](reviews/haagerup-readout.md).*
 
 **Question.** On the original cyclic ring of [HJ8](haagerup-diagonal.md) all pairs share one neutral vacuum space. Two even have identical top energies, dimensions and twists. Can we distinguish the pairs by a small number of loop types, with genuine orthogonal projectors on each finite ring?
 
-**Proposed result.** A single simple loop, combined with one fixed real-time evolution, suffices. The resulting twelve numbers are separated by more than $1/20$ in the normalisation below. Finite-ring projectors recover the separate thermal traces even if the two operators fail to commute at every finite size. Using only unweighted simple loop types, with no time evolution, the sharp minimum is four.
+**Result under the inputs below.** A single simple loop, combined with one fixed real-time evolution, suffices. The resulting twelve numbers are separated by more than $1/20$ in the normalisation below. Finite-ring projectors recover the separate thermal traces even if the two operators fail to commute at every finite size. Using only unweighted simple loop types, with no time evolution, the sharp minimum is four.
 
 ## 1. What one measurement sees
 
-Let $X$ be **either** of the two chiral simples called $a,c_0$. Independently of which is which, one can take for $X$ the sign-positive block of [HJ5](haagerup-tops.md), using its specified Cartan line. Write $X'$ for the other. The [neutral loop](neutral-loop.md) uses local transports of $X$ on the left ray alone. Call the resulting ring operator $D_k[X]$ and the rescaled lattice Hamiltonian with vacuum energy tending to zero $H_k$. Form the single Hermitian matrix
+Let $X$ be **either** of the two chiral simples called $a,c_0$. For example, take the block in [HJ5 (1)](haagerup-tops.md) with the positive $\sqrt{13}$ term for $o(\omega_1)$ on its specified Cartan line. Write $X'$ for the other. The [neutral loop](neutral-loop.md) uses local transports of $X$ on the left ray alone. Call the resulting ring operator $D_k[X]$ and the rescaled lattice Hamiltonian with vacuum energy tending to zero $H_k$. Form the single Hermitian matrix
 $$
       Q_k=\tfrac12\big(D_k[X]+D_k[X]^*\big)+\tfrac13\sin(4\pi H_k).
                                                                          \tag{1}
@@ -54,12 +54,12 @@ $$
 $$
 To see this first replace the ring heat by $\Lambda_k e^{-tH}\Lambda_k^*$ in trace norm. Then approximate $e^{-tH}$ by finite spectral sums and use (3) on each column and its adjoint. The trace limit uses $\Lambda_k^*\Lambda_k\uparrow1$. The same full-output estimates permit insertion of the projectors in any fixed product of the L32 representatives and allow the charges excited by a local field to be tested. For instance $P_{i,k}C_{j,k}$ on the vacuum comparison has limiting norm $\delta_{ij}$ for the operators of [L31 (4)](net-diagonal.md).
 
-The $P_{i,k}$ are global measurements. They are neither proposed Hamiltonian terms nor guaranteed exact symmetries at finite size. Replacing (1) by the same construction from [L55](defect-loop.md) gives the result also on the neutral member of the pinned family of [HJ21](haagerup-defects.md), conditional on that separate construction.
+The $P_{i,k}$ are global measurements. They are neither proposed Hamiltonian terms nor guaranteed exact symmetries at finite size. On the neutral member of the pinned family of [HJ21](haagerup-defects.md), use the charged-excursion loop of [L55](defect-loop.md) in (1). For this version use the pinned Hamiltonian and comparisons of [L53 §1](defect-ring.md), including their real-time convergence and whole-heat estimate, in (3) and (4).
 
 ## 3. If time evolution is unavailable
 
 Count **distinct simple** loop types. On a column in $A=\{a,c_0,c_1,c_2\}$ every row outside $A$ is constant across this set, and each row in $A$ singles out only one column through the value two versus minus one. At least three such rows are needed. All rows outside the six $d_j$ are constant on the six $d_i$ columns. Thus at least one $d_j$ row is also needed.
 
-Conversely take any three distinct $A$ rows and any one $d_j$ row. The three entries on columns $0,b$ are constant positive numbers, larger than two and strictly between one and two, respectively. On the four $A$ columns they are distinct triples from $\{-1,2\}$, and on the six $d_i$ columns they are all zero. The last row separates those six by $-2\cos(2\pi ij/13)$, using [Theorem 5.1, p. 16](https://arxiv.org/pdf/2609.25185v1#page=16) and the metric labels above. Hence there are exactly $4\cdot6=24$ minimal choices.
+Conversely take any three distinct $A$ rows and any one $d_j$ row. The three entries on columns $0,b$ are constant positive numbers, larger than two and strictly between one and two, respectively. On the four $A$ columns they are distinct triples from $\{-1,2\}$, and on the six $d_i$ columns they are all zero. The last row separates those six by $-2\cos(2\pi ij/13)$, since multiplication by $j$ permutes the nonzero residues modulo sign. This is the bottom block of [Evans and Gannon (2.5b), p. 20](https://arxiv.org/pdf/1006.1326#page=20), divided by $S_{0,d_i}$. Hence there are exactly $4\cdot6=24$ minimal choices.
 
 **Checks and scope.** [The finite tests](../tests/test_haagerup_readout.py) check the spacing, the simple probe count and a noncommuting finite approximation to (3). The predicted separation is for the twelve limiting responses, not a rate at which the enormous lattice Hamiltonians approach them. The work to find the required transporters is still implicit in the construction.
