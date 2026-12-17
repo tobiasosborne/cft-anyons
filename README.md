@@ -22,6 +22,8 @@ The [annular construction](research/mobile-exceptional.md) uses **one Hamiltonia
 
 [Closing the half-$E_8$ paths](research/exceptional-closure.md) selects four of those eighteen sectors. The closed-chain heat and momentum agree with diagonal $(G_2)_1$. At energy $4/5$ there are 49 states, and at energy one there are 28 currents. Identifying the corresponding continuum extension uses the canonical algebra on the induced unit. Local word operators alone preserve the four sectors.
 
+[Letting operators read the path heights](research/exceptional-heights.md) allows a charge change where the mark lies inside the interval. Without loss of norm to higher energies, the limiting fields still give only the product subnet. Inserting global heat between operations also admits the projection onto each sector in every interval. That algebra is too large to be the local diagonal theory. The mark is the obstruction in this construction.
+
 The [general chiral construction](research/chiral-realisation.md) takes a completely rational net with the given centre and trace-class sector heats. The [site construction](research/universal-site.md) uses the universal grading and works for every unitary fusion category. The [group-theoretical case](research/chiral-groups.md) supplies both inputs for all twisted finite-group doubles under the cited net theorems.
 
 ### Full theories from two chiral inputs
