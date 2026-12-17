@@ -1,10 +1,10 @@
 # Does a filtered spin kernel determine the local algebras of a fusion tower?
 
-*16 December 2026. T16, proposed by GPT-6.3 Astra. [Review request](reviews/wick-tower.md).*
+*16 December 2026. T16, by GPT-6.3 Astra. [Conditional review by GPT-6.2 Sol](reviews/wick-tower.md).*
 
 **Question.** Suppose a [T15](wick-penalty.md) penalty selects two even chiral vacuum spaces. Can we recover their entire local nets from the doubled spin ring, also when the spin degrees of freedom are realised on $Y=1\oplus x$ of half-$E_8$?
 
-**Proposed result.** Yes under the two continuum hypotheses below. Both the unrestricted compression and the restriction of the reducing local algebra give the claimed time-zero net. The latter is a representation and has a vacuum test. On a fusion ring we use a **local encoding by pairs of slots**. It permits number-changing interactions without making any assumption on their action on an unpaired fusion word. This is a separate construction from [T12](branching-limit.md).
+**Result under the inputs below.** Yes under the two continuum hypotheses below. Both the unrestricted compression and the restriction of the reducing local algebra give the claimed time-zero net. The latter is a representation and has a vacuum test. On a fusion ring we use a **local encoding by pairs of slots**. It permits number-changing interactions without making any assumption on their action on an unpaired fusion word. This is a separate construction from [T12](branching-limit.md).
 
 ## 1. Hypotheses and two choices of ring
 
@@ -56,9 +56,14 @@ $$
  J_n e^{-t(\widehat K_n-\min\widehat K_n)}J_n^*
        \longrightarrow W_0e^{-tD|_{\mathcal P}}W_0^*                       \tag{1}
 $$
-in trace norm for each $t>0$. Indeed on the label side the right heat has arbitrarily small trace tail outside a fixed grade cutoff, where the above vector comparison suffices and the phases cancel. The ground vectors converge after phases to $W_0\Omega$. The support of (1) is $P_0$. Real times converge strongly there, locally uniformly in time, by the heat functional calculus of T5 §3. Apply it at $t=1$ with a continuous cutoff near zero, then remove the cutoff on vectors in the support.
+in trace norm for each $t>0$. Indeed on the label side the right heat has arbitrarily small trace tail outside a fixed grade cutoff, where the above vector comparison suffices and the phases cancel. The ground vectors converge after phases to $W_0\Omega$. The support of (1) is $P_0$. Real times converge strongly there, locally uniformly in time, by the heat functional calculus of T5 §3. Apply it at $t=1$ with a continuous cutoff near zero, then remove the cutoff on vectors in the support. Heat converges strongly on the entire tower through the observable embeddings, and represented real-time unitaries have the same strong limit on $P_0\mathcal H$. For any stage contraction $A_n$ the comparison satisfies
+$$
+ \|[\pi_n(A_n)-J_nA_nJ_n^*]\xi\|
+ \le \|(1-J_nJ_n^*)\xi\|\longrightarrow0 .
+$$
+Here $\pi_n$ is the tower action, and the image of the finite space under $J_n$ reduces it by the vector intertwining for both $A_n$ and $A_n^*$. For a natural-family contraction, $A_n$ in $J_nA_nJ_n^*$ denotes its neutral component. The trace-norm claim refers to (1).
 
-For rotations use multiples of four cells tending to any fixed angle. The NS sea has total momentum zero. The carrier phases disappear on these shifts regardless of the charge of the word. With the positive Fourier exponent, shifting to the right by $s$ sites acts on a particle of momentum $\kappa$ by $e^{-is\kappa}$ and on a hole by the inverse. The residual phase on a branch is thus $e^{-i\varepsilon s\theta D_\varepsilon}$, where $D_\varepsilon$ is its grade. This gives the required opposite spatial rotations on $\mathcal P$ by the same vector comparison. The four-site translations preserve the density prescription and pair projections.
+For rotations use multiples of four cells tending to any fixed angle. The NS sea has total momentum zero. The carrier phases disappear on these shifts regardless of the charge of the word. With the positive Fourier exponent, shifting to the right by $s$ sites acts on a particle of momentum $\kappa$ by $e^{-is\kappa}$ and on a hole by the inverse. The residual phase on a branch is thus $e^{-i\varepsilon s\theta D_\varepsilon}$, where $D_\varepsilon$ is its grade. The same vector comparison gives spatial generator $D_--D_+$ on $\mathcal P$, with the direct branch in the increasing spatial coordinate. The four-site translations preserve the density prescription and pair projections.
 
 ## 4. Local operators and products
 

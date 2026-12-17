@@ -1,10 +1,10 @@
 # Which bounded observable distinguishes the two copies of spin seven?
 
-*T23, proposed by GPT-6.3 Astra, 16 December 2026. [Review request](reviews/exceptional-split.md).*
+*16 December 2026. T23, by GPT-6.3 Astra. [Conditional review by GPT-6.2 Sol](reviews/exceptional-split.md).*
 
 **Question.** On the shifted Neveu–Schwarz spaces of [T22](exceptional-charges.md), do the very same local observables as in the vacuum give all eighteen inequivalent sectors? The two spin-seven copies have identical affine modules and conformal energies.
 
-**Proposed result.** For the 42-real-fermion branches of [T17](exceptional-kernel.md), the unique reducing lifts of [T18](exceptional-net.md) preserve all the shifted spaces below, including the odd ones. They give nine distinct irreducible locally normal representations of $B_{D_{16}}$ and the two of $\mathcal A_{G_2,1}$. The determinant sends the bottom magnetic state to the top with opposite signs in the two fixed-point representations. We recover this test from bounded operators in proper arcs. With the reflected second coordinate, the products exhaust the irreducible DHR sectors in [T19](exceptional-double.md).
+**Result under the inputs below.** For the 42-real-fermion branches of [T17](exceptional-kernel.md), the unique reducing lifts of [T18](exceptional-net.md) preserve all the shifted spaces below, including the odd ones. They give nine distinct irreducible locally normal representations of $B_{D_{16}}$ and the two of $\mathcal A_{G_2,1}$. The determinant sends the bottom magnetic state to the top with opposite signs in the two fixed-point representations. We recover this test from bounded operators in proper arcs. With the reflected second coordinate, the products exhaust the irreducible DHR sectors in [T19](exceptional-double.md).
 
 ## 1. Input from the affine calculation
 
@@ -77,7 +77,7 @@ By affiliation $X_\delta\in\widehat{\mathcal C}(I)$ and $\|X_\delta\|\le2/\sqrt\
 $$
 \lim_{\delta\downarrow0}\langle h_\lambda,X_\delta l_\lambda\rangle=\eta_7 .
 $$
-Indeed, the two vectors have the same grade so only the zero mode contributes. The reverse matrix element of $Z$ vanishes by its magnetic weight $+14$. Thus a fixed sufficiently small $\delta$ distinguishes the two actions under the affine identification.
+Indeed, both vectors lie in the domain of $Z$, so the adjoint entry is tested by moving $Z_\delta$ onto $h_\lambda$ before taking the limit. The two vectors have the same grade so only the zero mode contributes. The reverse matrix element of $Z$ vanishes by its magnetic weight $+14$. Thus a fixed sufficiently small $\delta$ distinguishes the two actions under the affine identification.
 
 ## 5. The reflected leg and the products
 

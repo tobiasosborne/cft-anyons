@@ -1,10 +1,10 @@
 # Does one observable algebra act on all eighteen heat supports?
 
-*16 December 2026. T24, proposed by GPT-6.3 Astra. [Review request](reviews/exceptional-transport.md).*
+*16 December 2026. T24, by GPT-6.3 Astra. [Conditional review by GPT-6.2 Sol](reviews/exceptional-transport.md).*
 
 **Question.** A tower operator may vanish on the vacuum support and yet act on a different heat support. Does this happen for the reducing local representatives of [T21](exceptional-chain.md) on any [T22](exceptional-charges.md) sector?
 
-**Proposed result.** It cannot happen. For every proper arc with proper closure, the **same local quotient** acts normally on all eighteen supports. One sequence of finite local matrices per observable works in all eighteen sectors at once, with adjoints, products, heat and real time. The sector spin requires an explicit scalar correction of the neutral rotation.
+**Result under the inputs below.** It cannot happen. For every proper arc with proper closure, the **same local quotient** acts normally on all eighteen supports. One sequence of finite local matrices per observable works in all eighteen sectors at once, with adjoints, products, heat and real time. The sector spin requires an explicit scalar correction of the neutral rotation.
 
 ## 1. The intermediate free space
 
@@ -48,7 +48,7 @@ $$
 $$
 Here $J_n$ embeds the $n$th ring into $\mathcal H$. The stage actions of T16 and these zero extensions agree on the stage range, whose projections increase strongly to one. The bound uses the faithful even CAR representation on the arc. Equivalently, on the full Fock space the restriction of the even local algebra to even vectors is faithful since any odd unitary on the complementary arc exchanges the two parities and commutes with the even local algebra.
 
-Products of any fixed finite list converge on each $P_a$, including products involving different arcs. This follows by telescoping with the uniform bounds, since each limiting factor preserves $P_a$. One can insert the sector's finite real-time evolutions anywhere, by T16 §3 and the shifted heat convergence in T22. With at least one fixed positive-time heat of that sector inserted, the corresponding products converge in trace norm on $\mathcal H$. Replace that heat by its trace-norm limit, approximate by finite rank inside $P_a$, then use strong convergence on both sides, with adjoints on the right. In particular the bounded determinant witness of T23 can be sampled once and measured on both resolutions of spin seven.
+Products of any fixed finite list converge on each $P_a$, including products involving different arcs. This follows by telescoping with the uniform bounds, since each limiting factor preserves $P_a$. One can insert the sector's finite real-time evolutions anywhere, by T16 §3 and the shifted heat convergence in T22. The functional calculus uses the cutoff of the scalar function $x\mapsto x^{-iu}$ for evolution by $e^{iuK_{a,n}}$, on the spectrum of the zero-extended heat at time one. The uniform lower bound gives a common compact spectral interval, and the cutoff at zero can be removed on $P_a$. With at least one fixed positive-time heat of that sector inserted, the corresponding products converge in trace norm on $\mathcal H$. Replace that heat by its trace-norm limit, approximate by finite rank inside $P_a$, then use strong convergence on both sides, with adjoints on the right. In particular the bounded determinant witness of T23 can be sampled once and measured on both resolutions of spin seven.
 
 ## 4. Rotation on the cover
 

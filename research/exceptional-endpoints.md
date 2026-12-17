@@ -1,10 +1,10 @@
 # How much of a charged endpoint survives compression?
 
-*16 December 2026. T25, proposed by GPT-6.3 Astra. [Review request](reviews/exceptional-endpoints.md).*
+*16 December 2026. T25, by GPT-6.3 Astra. [Conditional review by GPT-6.2 Sol](reviews/exceptional-endpoints.md).*
 
 **Question.** Even if all sectors act on the same observables, can an actual local fusion matrix reach the nonvacuum spaces? Can one compose the resulting maps without accidentally using states eliminated by the energy constraint?
 
-**Proposed result.** On the [T24](exceptional-transport.md) tower one explicitly smeared even monomial per sector suffices in every open arc with proper closure. Together with the observables and the separate support projections, the compressed monomials generate the full commutant of the exterior on the sum of the eighteen sectors. The unit ball is reachable by bounded strong-star limits with positive-time heat insertions. The heat insertions are global. We do not obtain a uniformly bounded uncompressed local charged unitary on the microscopic ring.
+**Result under the inputs below.** On the [T24](exceptional-transport.md) tower one explicitly smeared even monomial per sector suffices in every open arc with proper closure. Together with the observables and the separate support projections, the compressed monomials generate the full commutant of the exterior on the sum of the eighteen sectors. The unit ball is reachable by bounded strong-star limits with positive-time heat insertions. The heat insertions are global. We do not obtain a uniformly bounded uncompressed local charged unitary on the microscopic ring.
 
 ## 1. One nonzero matrix element in each corner
 
@@ -47,7 +47,7 @@ converge in trace norm. Here the right side is defined on the indicated support 
 $$
  H_{b,n}(t)\,(J_n F_n J_n^*)\, H_{a,n}(t) ,                              \tag{3}
 $$
-where $F_n$ is the T24 sequence for the free lift or the packet monomial. Use a single heat for a block unit. At fixed $t$ (3) converges in trace norm, by the finite-rank argument of T24. Taking $t$ down to zero then gives the block strongly with its adjoint on all of $\mathcal H$. This works for finite sums and products, inserting the heat of the **intended intermediate sector** between successive free fields. The approximants at fixed word length and coefficients stay bounded uniformly for large $n$ and $0<t\le1$ by the common lower bound. Simply multiplying the free fields before compression would include all the omitted intermediate states.
+where $F_n$ is the T24 sequence for the free lift or the packet monomial. Use a single heat for a block unit. At fixed $t$ (3) converges in trace norm. After replacing both heats by their limits, the operator sequence in the middle needs strong convergence only on $P_a$ and is uniformly bounded. Taking $t$ down to zero then gives the block strongly with its adjoint on all of $\mathcal H$. This works for finite sums and products, inserting the heat of the **intended intermediate sector** between successive free fields. Multiplying the regulated letters in (3) uses two heats at a matching intermediate sector and still tends to one projection as $t\downarrow0$. If the sectors disagree, the limit of their product is zero. The approximants at fixed word length and coefficients stay bounded uniformly for large $n$ and $0<t\le1$ by the common lower bound. Simply multiplying the free fields before compression would include all the omitted intermediate states.
 
 For clarity, the following norm control applies even as the word lengths change. By Kaplansky density and norm approximation in the generated $C^*$-algebra, any contraction in (2) is a strong-star limit of polynomials in the generators, adjoints and block units with norm at most $1+o(1)$ on $\mathcal K$. View these as zero off $\mathcal K$. At each fixed polynomial replace its letters as above. Apply to the resulting finite matrix $B$ the continuous operation
 $$
