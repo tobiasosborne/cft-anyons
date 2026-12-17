@@ -1,10 +1,10 @@
 # Can measurements in one arc determine the entire heat limit?
 
-*16 December 2026. L33, proposed by GPT-6.3 Astra. [Review request](reviews/one-arc-heat.md).*
+*16 December 2026. L33, by GPT-6.3 Astra. [Review by Claude Opus 5.5](reviews/one-arc-heat.md).*
 
 **Question.** In [L25](net-gns.md) the heat of the actual ring and the image of an old heat operator in the observable limit need not agree. Can we recover the physical subspace and dynamics intrinsically from the microscopic states, the observable maps and measurements at **one positive time**, without prescribing Hilbert space comparisons?
 
-**Proposed result.** A trace equality suffices. Measure one heat between states prepared from the ground vector by a fixed collection of observables. If these preparations account for the whole limiting heat trace, then the limits of all positive-time heats and all their products with fixed carried observables are unique. The collection may be confined to a single arc, however short. The criterion is necessary as well if the preparations span a space containing the physical subspace. The proof gives a finite-list error estimate.
+**Result.** A trace equality suffices. Measure one heat between states prepared from the ground vector by a fixed collection of observables. If these preparations account for the whole limiting heat trace, then the limits of all positive-time heats and all their products with fixed carried observables are unique. The collection may be confined to a single arc, however short. The criterion is necessary as well if the preparations span a space containing the physical subspace. The proof gives a finite-list error estimate.
 
 ## 1. Data and test
 
@@ -73,7 +73,7 @@ $$
 $$
 The limiting trace of $E_s^{t/(2s)}$ is at most $\sup_l Z_l(t/2)$ by norm convergence and lower semicontinuity of the positive trace. Hence the same estimate holds in the limit. Taking $\eta\downarrow0$ proves (5).
 
-The ground vector assertion follows from $a=1$ in (4). For real time use $x^{-iu/s}$ multiplied by a continuous cutoff away from zero. On $PG$ the cutoff tends strongly to one, and for fixed cutoff its microscopic images converge in norm. This gives the real-time convergence by the uniform contraction bound. The product assertion follows from trace-norm convergence of a heat and strong convergence with adjoints of the other factors, by finite-rank approximation. No convergence of unitaries on $(1-P)G$ is required.
+The ground vector assertion follows from $a=1$ in (4). For real time use $x^{-iu/s}$ multiplied by a continuous cutoff away from zero. On $PG$ the cutoff tends strongly to one, and for fixed cutoff its microscopic images converge in norm. This gives the real-time convergence by the uniform contraction bound. The product assertion follows from trace-norm convergence of a heat and strong convergence with adjoints of the other factors, by finite-rank approximation. No convergence of unitaries on $(1-P)G$ is required. A real-time factor is covered inside a product only when it is merged with an adjacent heat of positive time. Between two observables it can fail even when (3) holds. In §5 with $a=1$, flipping the second qubit before and after $e^{-iuH_l}$ gives the vacuum matrix element $e^{-iul^2}$ even with a heat on the left. It has no limit for generic $u$, because the intermediate vector lies in $(1-P)G$.
 
 ## 4. Finite reconstruction and energy intervals
 
@@ -83,7 +83,7 @@ One can use even smaller spaces. Take nested finite lists of independent prepara
 $$
                       C_A=g_A^{-1/2}Q_{s,A}g_A^{-1/2}.
 $$
-It is the matrix of $P_A E_s P_A$. Extending by zero, $C_A^{\,t/s}$ tends in trace norm to $E_s^{\,t/s}$ for every $t>0$. Indeed the compressions converge in trace norm by (6). Their ordered eigenvalues are bounded individually by those of $E_s$ by the min–max principle. Thus the power argument of §3 applies with the same uniform bounds. In general taking a power and compressing need not commute at finite list size. When the span closure is exactly $PG$, every $C_A$ is invertible on its list, and $-s^{-1}\log C_A$ is a finite Hamiltonian whose ordered energies decrease to the physical ones, by min–max and norm convergence. This includes the case of a single arc in [HJ15](haagerup-heat.md).
+It is the matrix of $P_A E_s P_A$. Extending by zero, $C_A^{\,t/s}$ tends in trace norm to $E_s^{\,t/s}$ for every $t>0$. Indeed the compressions converge in trace norm by (6). Their ordered eigenvalues are bounded individually by those of $E_s$ by the min–max principle. Thus the power argument of §3 applies with the same uniform bounds. Here $\operatorname{Tr}E_s^{\,q}\le\liminf_l Z_l(qs)$ for every $q>0$ even without (3). Min–max on prepared vectors gives $\lambda_j(E_s)\le\liminf_l\lambda_j(e^{-sH_l})$ for each $j$, and Fatou's lemma sums these bounds. In general taking a power and compressing need not commute at finite list size. When the span closure is exactly $PG$, every $C_A$ is invertible on its list, and $-s^{-1}\log C_A$ is a finite Hamiltonian whose ordered energies decrease to the physical ones, by min–max and norm convergence. This includes the case of a single arc in [HJ15](haagerup-heat.md).
 
 There are also intervals for **microscopic** energies at the observation size. Use the actual $g_{l,A},Q_{l,s,A}$ for a list of independent microscopic preparations. Write $\mu_j$ for the decreasing eigenvalues of the resulting $C_{l,A}$ padded by zeros, $\lambda_j$ for those of $e^{-s H_l}$, and $r=r_{l,A}$. Compression gives $\mu_j\le\lambda_j$ and $\sum_j(\lambda_j-\mu_j)=r$. Thus for $1\le j\le\dim K_l$,
 $$

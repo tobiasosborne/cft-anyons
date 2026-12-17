@@ -85,12 +85,29 @@ class CanonicalAlgebra(unittest.TestCase):
 
 
 class HaagerupSpectrum(unittest.TestCase):
-    def test_low_joint_characters(self):
-        # HJ4 top data. Omitted descendants cannot reach energy <=1 or
-        # energy exactly 2, by their fractional energy modulo the integers.
+    @staticmethod
+    def nonvacuum_tops():
+        # HJ4 top data, leaving the equal-character pair unordered.
         tops = [(1, 80), (1, 81), (1, 81), (F(1, 3), 3), (F(2, 3), 27)]
         tops.extend((F(n, 13), dim) for n, dim in zip((6, 11, 15, 5, 7, 8),
                                                     (7, 42, 119, 5, 13, 14)))
+        return tops
+
+    def test_one_arc_image_dimensions(self):
+        # L21′. The vacuum block includes *both* weight-one descendants.
+        # The assertion checks the arithmetic, assuming local interpolation.
+        for energy, states, full, subnet in ((F(2, 3), 10, 100, 82),
+                                             (1, 96, 9216, 3276)):
+            blocks = [1 + (2*6 if energy >= 1 else 0)]
+            blocks.extend(d*d for h, d in self.nonvacuum_tops() if 2*h <= energy)
+            self.assertEqual(sum(blocks), states)
+            self.assertEqual(sum(blocks)**2, full)
+            self.assertEqual(sum(w*w for w in blocks), subnet)
+
+    def test_low_joint_characters(self):
+        # Omitted descendants cannot reach energy <=1 or energy exactly 2,
+        # by their fractional energy modulo the integers.
+        tops = self.nonvacuum_tops()
         self.assertEqual(1+sum(d*d for h, d in tops), 36625)
 
         def product(left, right):
