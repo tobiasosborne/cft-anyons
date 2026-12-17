@@ -10,7 +10,7 @@
 
 $\mathcal C$ is a unitary fusion category, written strictly. $Y\in\mathcal C$ with isometries $i\colon 1\to Y$ and $j\colon B\to Y$, $ii^*+jj^*=1_Y$. Here $B$ is arbitrary. It may have several labels, multiplicities and unit summands, which are occupied neutral species and not vacancies. $B$ is never decomposed into simples. Cells are numbered $1,\dots,n$ and $Y^n=Y^{\otimes n}$ in increasing order.
 
-For $J=\{j_1<\dots<j_p\}\subset[n]$ let $\iota_J\colon B^{p}\to Y^n$ place $j$ at the cells of $J$ and $i$ elsewhere. Then $\iota_J^*\iota_{J'}=\delta_{JJ'}1$, because $j^*i=0$, and $\sum_J\iota_J\iota_J^*=(ii^*+jj^*)^{\otimes n}=1$. With $\langle f,g\rangle 1_z=f^*g$ on $\mathrm{Hom}(z,Y^n)$ the map
+For $J=\{j_1<\dots<j_p\}\subset[n]$ let $\iota_J\colon B^{p}\to Y^n$ place $j$ at the cells of $J$ and $i$ elsewhere. Then $\iota_J^*\iota_{J'}=\delta_{JJ'}1$, because $j^*i=0$, and $\sum_J\iota_J\iota_J^*=(ii^*+jj^*)^{\otimes n}=1$. For simple $z$, with $\langle f,g\rangle 1_z=f^*g$ on $\mathrm{Hom}(z,Y^n)$ the map
 $$\Phi_n\colon\bigoplus_{p}\Lambda^p\mathbb C^n\otimes\mathrm{Hom}(z,B^p)\to\mathrm{Hom}(z,Y^n),\qquad e_{j_1}\wedge\dots\wedge e_{j_p}\otimes g\mapsto\iota_Jg,$$
 is unitary. Labels are kept in rank order. The wedge records ordered positions only.
 
@@ -19,10 +19,10 @@ $$V_S=\sum_{p\ge0}\ \sum_{\substack{J\subset[N],\,J'\subset[M]\\|J|=|J'|=p}}\det
 
 ## 2. Results
 
-**Theorem W10.** Let $\mathcal C$, $Y$, $i$, $j$ be as above and $1\le N\le M$.
+**Theorem W10.** Let $\mathcal C$, $Y$, $i$, $j$ be as above. Take $N,M\ge1$ in items 1–2 and $1\le N\le M$ in items 3–6.
 
 1. *Ordered map.* $V_S$ is a morphism of $\mathcal C$ and $\Phi_M^{-1}V_S\Phi_N=\bigoplus_p\Lambda^pS\otimes1$ in every sector $z$. It is the unique morphism with this property. It is unchanged under $j\mapsto ju$ for unitary $u\in\mathrm{End}(B)$, so it depends only on $(Y,i)$ and $S$, and $i\mapsto\lambda i$ with $|\lambda|=1$ multiplies it by $\lambda^{M-N}$. No crossing data is used.
-2. *Functor.* $V_{S'S}=V_{S'}V_S$, $V_{S^*}=V_S^*$, $V_{1_n}=1_{Y^n}$ and $V_{S_1\oplus S_2}=V_{S_1}\otimes V_{S_2}$ for block-diagonal $S_1\oplus S_2$ with blocks in order. Hence $V_S$ is an isometry when $S$ is, unitary when $S$ is, a contraction when $\|S\|\le1$, and it preserves particle number $p$. For $M<N$ there is no isometry $S$. A coisometry $S$ gives the analysis map $V_S=V_{S^*}^*$, which is coisometric and not injective.
+2. *Functor.* $V_{S'S}=V_{S'}V_S$, $V_{S^*}=V_S^*$, $V_{1_n}=1_{Y^n}$ and $V_{S_1\oplus S_2}=V_{S_1}\otimes V_{S_2}$ for block-diagonal $S_1\oplus S_2$ with blocks in order. Hence $V_S$ is an isometry when $S$ is, unitary when $S$ is, a contraction when $\|S\|\le1$, and it preserves particle number $p$. For $M<N$ there is no isometry $S$. For a coisometry $S$, the analysis map $V_S=V_{S^*}^*$ is coisometric. It fails to be injective as a morphism exactly when $M<N$ and $B\ne0$.
 3. *Bank.* Let $U$ be unitary on $\mathbb C^M$, $b_1<\dots<b_N$ the coarse slots, $d_1<\dots<d_K$ the detail slots, $K=M-N$, $i_b e_k=e_{b_k}$, $i_de_k=e_{d_k}$, and $S=Ui_b$. The $K$ detail columns $Ui_d$ are part of the data. Let $w\in\{c,d\}^M$ be the slot word. Assume a unitary half-braiding $e_W\colon Y\otimes W\to W\otimes Y$ with $e_W(i\otimes1_W)=1_W\otimes i$. Define $\beta_w\colon Y^M\to Y^N\otimes Y^K$ by $\beta_\emptyset=1$,
 $$\beta_{ud}=\beta_u\otimes1_Y,\qquad \beta_{uc}=\big(1_{Y^{N_u}}\otimes e^{(K_u)}_Y\big)(\beta_u\otimes1_Y),$$
 where $N_u,K_u$ count the letters of $u$ and $e^{(k)}$ is the half-braiding of $(Y,e)^{\otimes k}$. Put $\mathcal W=\beta_wV_U^*\colon Y^M\to Y^N\otimes Y^K$. Then $\mathcal W$ is a unitary morphism, and composing with the unitary fusion decomposition
@@ -41,6 +41,26 @@ Since $V_U$ is the block lift of Proposition W9.3 for $Y$ ([K11](generator.md)),
 **(1)** $V_S$ is a finite sum of scalar multiples of composites of tensor products of $i,j,i^*,j^*$, hence a morphism. By the unitary $\Phi$, $\iota_{J'}^*V_S\iota_J=\det S_{J'J}$, and $\langle e_{J'},\Lambda^pS\,e_J\rangle=\det S_{J'J}$ for ordered wedges. A morphism $Y^N\to Y^M$ is determined by its action on $\mathrm{Hom}(z,Y^N)$ for all simple $z$, by semisimplicity, which gives uniqueness. Under $j\mapsto ju$ each $\iota_J$ becomes $\iota_Ju^{\otimes p}$ and $u^{\otimes p}(u^{\otimes p})^*=1$. Under $i\mapsto\lambda i$ the term with $p$ particles gains $\lambda^{M-p}\bar\lambda^{N-p}=\lambda^{M-N}$.
 
 **(2)** $\iota_{J'}^*\iota_{K'}=\delta$ and Cauchy–Binet $\sum_{|J'|=p}\det S'_{J''J'}\det S_{J'J}=\det(S'S)_{J''J}$ give $V_{S'}V_S=V_{S'S}$. Also $\det(S^*)_{JJ'}=\overline{\det S_{J'J}}$ gives $V_{S^*}=V_S^*$, and $V_1=\sum_J\iota_J\iota_J^*=1$. For $S_1\oplus S_2$ a minor vanishes unless $J$ and $J'$ split with equal sizes over the two blocks, and then it is the product of the two minors by Laplace. Since the blocks are in order, $\iota_{J_1\cup J_2}=\iota_{J_1}\otimes\iota_{J_2}$ with no reordering of labels. Isometry follows from $V_S^*V_S=V_{S^*S}$. The contraction bound is $\|\Lambda^pS\|\le\|S\|^p$.
+
+**W10(2) — coisometries.** Corrected 17 December 2026 after the formalisation review. The criterion concerns the morphism on the whole object. A particular simple sector need not see its kernel.
+
+**Inputs.** Let $S:\mathbb C^N\to\mathbb C^M$ satisfy $SS^*=1_M$ for $N,M\ge1$. Use the site and the minor formula of §1.
+
+**Output.** $V_SV_S^*=1_{Y^M}$, and $V_S$ is non-monic if and only if $M<N$ and $B\ne0$.
+
+**⟨1⟩1.** $M\le N$ and $V_SV_S^*=1_{Y^M}$.
+
+**Proof.** The adjoint $S^*$ is an isometry, giving the dimension bound. The composition, adjoint and identity formulas of (2) give $V_SV_S^*=V_{SS^*}=V_{1_M}$.
+
+**⟨1⟩2.** If $M=N$ or $B=0$, then $V_S$ is unitary.
+
+**Proof.** In equal dimensions $S^*$ is onto, so $S^*S=1_N$ and (2) gives the other unitary identity. For $B=0$ the only surviving summand on either side is the tensor unit at particle number zero. Its empty minor is one.
+
+**⟨1⟩3.** If $M<N$ and $B\ne0$, then $V_S\iota_{[N]}=0$ with $\iota_{[N]}\ne0$.
+
+**Proof.** In §1 there is no $N$-element subset of $[M]$. The input $B^{\otimes N}$ has positive categorical dimension $d_B^N$ by positivity and multiplicativity in a unitary fusion category, so its isometric inclusion is nonzero.
+
+**⟨1⟩QED.** Step ⟨1⟩3 gives two distinct maps, the inclusion and zero, with the same composite. Step ⟨1⟩2 gives injectivity in all other cases allowed by ⟨1⟩1.
 
 **(3)** *Slide lemma.* For words $u,v$,
 $$\beta_{uv}=\big(1_{Y^{N_u}}\otimes e^{(K_u)}_{Y^{N_v}}\otimes1_{Y^{K_v}}\big)(\beta_u\otimes\beta_v).$$

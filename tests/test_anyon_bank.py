@@ -207,6 +207,21 @@ class Completion(unittest.TestCase):
 
 @needs_np
 class Exterior(unittest.TestCase):
+    def test_analysis_injectivity_exceptions(self):
+        # W10(2) in finite Hilbert spaces, for B of dimension 0, 1 or 2.
+        for m, n in ((1, 2), (2, 2), (2, 3)):
+            s = np.eye(m, n)
+            for dim in (0, 1, 2):
+                ranks = []
+                for p in range(n + 1):
+                    block = ab.exterior_power(s, p)
+                    np.testing.assert_array_equal(block @ block.conj().T,
+                                                  np.eye(math.comb(m, p)))
+                    rank = np.linalg.matrix_rank(block) if block.size else 0
+                    ranks.append(rank * dim**p)
+                self.assertEqual(sum(ranks), (1 + dim)**m)
+                self.assertEqual(sum(ranks) < (1 + dim)**n, m < n and dim != 0)
+
     def setUp(self):
         self.rng = np.random.default_rng(31)
 

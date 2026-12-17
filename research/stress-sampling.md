@@ -1,10 +1,10 @@
 # Can a local sample have no Fourier aliases on a growing band?
 
-*16 December 2026. R26, proposed by GPT-6.3 Astra. [Review request](reviews/stress-sampling.md).*
+*16 December 2026. R26, by GPT-6.3 Astra. [Conditional review by GPT-6.2 Sol](reviews/stress-sampling.md).*
 
 **Question.** On a spatial circle, measuring a field by translates at $n$ positions folds together all frequencies congruent modulo $n$. Vacuum fluctuations of the stress tensor grow at high frequencies. Does one have to take a limit before multiplying the measured modes?
 
-**Proposed result.** For finitely many unitary positive-energy Virasoro sectors as below, a single real smooth sample on $O(\log n)$ adjacent mesh cells removes **every** alias of a growing band exactly. A bounded local replacement has arbitrarily small errors on a growing energy window, even after multiplication by any fixed power of its norm bound. This uses the stress tensor of the supplied theory.
+**Result under the inputs below.** For finitely many unitary positive-energy Virasoro sectors as below, a single real smooth sample on $O(\log n)$ adjacent mesh cells removes **every** alias of a growing band exactly. A bounded local replacement has arbitrarily small errors on a growing energy window, even after multiplication by any fixed power of its norm bound. This uses the stress tensor of the supplied theory.
 
 ## 1. Exact sampling
 
@@ -50,15 +50,35 @@ $$
 $$
 on that domain. No large-frequency remainder occurs. The Fourier sign here is for right translation by increasing site number.
 
-For completeness, write $Q_E=\mathbf1_{[0,E]}(H)$. The Virasoro relations give
-$\|L_j\xi\|\le C(1+|j|)^2\|(1+H)\xi\|$.
-Indeed for $j>0$ the squared norm of $L_{-j}$ on grade $h$ is bounded by the squared norm of $L_j$ there plus $2jh+c(j^3-j)/12$, since $0\le L_0\le H$. By adjunction the latter lowering norm is bounded by the raising norm on grade $h-j$, or is zero for $h<j$. Iteration for at most $1+h/j$ steps gives the bound with a computable $C$ from an upper bound on the central charge. Distinct input grades remain orthogonal for each mode. Hence for integers $a\ge0$
+**Energy estimate.** Use the positive-energy Virasoro representations, finite $H$ grades and closed real smearings from §2. Write $Q_E=\mathbf1_{[0,E]}(H)$. For every integer $a\ge0$ the output is the bound
 $$
  \|(1+H)^a A\xi\|
    \le C\sum_j |\widehat f(j)|(1+|j|)^{a+2}
-                                     \|(1+H)^{a+1}\xi\| .             \tag{3}
+                                     \|(1+H)^{a+1}\xi\|              \tag{3}
 $$
-This first proves absolute convergence in (2). Grade truncation and closedness extend (3) to the indicated domains. Iterating shows that $A^s Q_E$ is bounded for all integers $s\ge1$. An upper bound is $(1+E)^s$ times the product of the constants in (3) for $0\le a<s$. Use $a+4$ integrations by parts for nonzero frequencies, with the $L^1$ bounds of §1. For fixed $m,s$ the resulting computable bound grows at most polynomially in $n$ and $1+E$.
+for $\xi\in\operatorname{dom}(1+H)^{a+1}$, with a computable constant $C$ uniform over the finite list.
+
+**⟨1⟩1.** On finite grades, $\|L_j\xi\|\le C(1+|j|)^2\|(1+H)\xi\|$ for each integer $j$.
+
+> **⟨2⟩1.** Fix an integer $j>0$ and a total grade $h\ge0$. Put $u_h=\|L_{-j}|_{ker(H-h)}\|^2$, with $u_h=0$ on missing or negative grades. Then $u_h\le u_{h-j}+2jh+c(j^3-j)/12$.
+>
+> **Proof.** On total grade $h$ use $\|L_{-j}\xi\|^2=\|L_j\xi\|^2+\langle\xi,(2jL_0+c(j^3-j)/12)\xi\rangle$. The lowering norm is the raising norm on total grade $h-j$ by adjunction and $0\le L_0\le H$ also holds for either ray.
+>
+> **⟨2⟩2.** Both squared mode norms on grade $h$ are bounded by $(2+c/12)(1+j)^3(1+h)^2$.
+>
+> **Proof.** At most $1+h/j$ applications of ⟨2⟩1 give an upper bound $(1+h/j)(2jh+cj^3/12)$ for $u_h$. The lowering estimate uses $u_{h-j}$ and the same bound.
+>
+> **⟨2⟩QED.** The mode $j=0$ is bounded on each grade by $h$. For each of the other modes the images of distinct total grades are orthogonal by $[H,L_j]=-jL_j$, so ⟨2⟩2 gives the asserted estimate with any computable upper bound for $c$ on the finite list.
+
+**⟨1⟩2.** For each integer $a\ge0$, (3) holds first on finite grades and then on $\operatorname{dom}(1+H)^{a+1}$.
+
+**Proof.** The energy shift bounds the extra weight on each grade by $(1+|j|)^a(1+h)^a$. Use ⟨1⟩1 and sum absolutely, using $a+4$ integrations by parts for nonzero Fourier indices and §1 for the derivative bounds. This also justifies the exchange with the finite average in (2). For general $\xi$ in the stated domain use grade truncations converging in the graph norm of $(1+H)^{a+1}$. The case $a=0$ and closedness of $A$ identify the norm limit of the smearings. Closedness of $(1+H)^a$ identifies the weighted limit.
+
+**⟨1⟩3.** For an integer $s\ge1$, an upper bound on $\|A^s Q_E\|$ is $(1+E)^s$ times the product of the constants in (3) for $0\le a<s$.
+
+**Proof.** By ⟨1⟩2 each application of $A$ maps the domain of $(1+H)^{a+1}$ into that of $(1+H)^a$. Apply these bounds in order $a=s-1,s-2,\ldots,0$, starting on $Q_E$. For fixed $m,s$ the bound grows at most polynomially in $n$ and $1+E$ by §1.
+
+**⟨1⟩QED.** Steps ⟨1⟩1–⟨1⟩3 give (3), its domain and the power estimate needed in §3.
 
 ## 3. Bounded samples and the choice of band
 

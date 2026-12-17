@@ -52,3 +52,19 @@
 - *Examples.* The minors $1/\sqrt3$, orthonormality of $S$ and the completing column $(1,-1,1)/\sqrt3$, the $\beta_w=1_Y\otimes e_Y$ for $w=cdc$, and the sector dimensions $3$ and $9$ for $z=x$ (with $x^3=1+3x+3y+t$, so $\dim\mathrm{Hom}(x,Y^3)=3+3+3$) all agree. Half-$E_8$ uses H10 as stated.
 
 **Preserved caveats.** No braiding for $V_S$. The half-braiding is a sufficient condition for $\alpha$ and its necessity is only the single-crossing statement of W13. No path independence of composites. $V_S$ preserves particle number, so A7 applies to bare banks. The infinite line is not written out. Explicit crossing matrices for half-$E_8$ are open. The diagnostics line in the study now records hand checks only.
+
+## Erratum reported by cft-anyons-formalised, 17 December 2026
+
+At 277bbb3 the last sentence of W10(2) asserted noninjectivity without both necessary hypotheses. A square coisometry is unitary. With $B=0$ even $S=[1\;0]$ induces the identity on the sole vacuum summand. The sibling project's GPT-6.2 Sol reviewer found the issue and the project owner confirmed it. The corrected clause and numbered proof by GPT-6.3 Astra make no claim of a kernel in each sector. The previous reviews cover the unchanged parts. The bank and refinement statements use isometries.
+
+## Independent verdict on the W10 erratum
+
+*GPT-6.2 Sol, 17 December 2026.*
+
+**Accepted.** With the site of W10 §1, let $N,M\ge1$ and let $SS^*=1_M$ for $S\colon\mathbb C^N\to\mathbb C^M$. Then $V_SV_S^*=1_{Y^M}$, and $V_S\colon Y^N\to Y^M$ is non-monic exactly when $M<N$ and $B\ne0$. The broadened dimension range $N,M\ge1$ is valid for W10(1)–(2). [Study](../anyon-bank.md#2-results)
+
+- In (1), the position block for each $p$ has $\binom{M}{p}$ rows and $\binom{N}{p}$ columns. The block has empty rows or columns when the corresponding dimension is zero. For simple $z$, postcomposition on $\operatorname{Hom}(z,Y^N)$ determines the matrix in that sector, and all simple sectors together determine the morphism by semisimplicity. The change of occupied inclusion cancels in each minor term, and the vacancy phase has exponent $M-N$ also when $M<N$.
+- In (2), for $S'\colon\mathbb C^M\to\mathbb C^L$, Cauchy–Binet contracts over $p$-subsets of $[M]$ for every $L,M,N\ge1$. If $p>M$, the sum is empty and the corresponding minors of $S'S$ vanish by the rank bound. The adjoint exchanges rows and columns. The identity and tensor formulas have the stated sizes, with the block order keeping the occupied labels in order. The exterior norm bound holds on every simple sector and hence on the morphism. The $p=0$ block is the identity even for $S=0$.
+- In the repaired coisometry argument, ⟨1⟩1 uses these formulas with $S^*$ in the reverse direction. In ⟨1⟩2, a square coisometry is unitary, and $B=0$ leaves the empty minor alone, giving $V_S=i^{\otimes M}(i^{\otimes N})^*$ with both tensor powers of $i$ unitary. In ⟨1⟩3, the item (1) position block at $p=N$ has zero rows when $M<N$. Positivity and multiplicativity give $d_{B^{\otimes N}}=d_B^N>0$ when $B\ne0$, so $\iota_{[N]}$ is an isometry with nonzero domain. The QED step correctly applies the definition of a monomorphism to this inclusion and the parallel zero map.
+- A single sector can have zero kernel. In $\operatorname{Vec}_{\mathbb Z_3}$ take $B$ of degree $1\in\mathbb Z_3$, $N=2$, $M=1$ and $S=[1\;0]$. The tensor-unit sector has only the $p=0$ block and its map is unitary. The top occupied summand has degree $2$ and is killed, as in ⟨1⟩3.
+- The regression uses coordinate coisometries and $\dim B=0,1,2$ in finite Hilbert spaces. It checks row coisometry on each exterior power and weights each position rank by $(\dim B)^p$ to test the full rank, including the empty minor when $B=0$. The focused run of `python3 -B -m unittest discover -s tests -p test_anyon_bank.py` passed all 43 tests. [Regression](../../tests/test_anyon_bank.py)
