@@ -1,4 +1,4 @@
-"""Finite diagnostics for A15–A17 on the even-based E8 path ring.
+"""Finite diagnostics for A15–A18 and A25 on the even-based E8 path ring.
 
     OPENBLAS_NUM_THREADS=1 python3 -B -m scripts.annulus_search
 
@@ -15,6 +15,16 @@ right, taking the largest over the cells of one parity, and r = that number
 divided by 2 ||[H,K]||. A17.1 gives r <= d = ||B_fine - W diag(c) W*||_2,
 independently of the scale of H. A small r does not show that d is small.
 
+--fit (two to four cells only) adds the A25 relative entropy fit. Each value of
+--couplings is a supplied coarse coupling g, transported by each rotation to
+sigma = W diag(c**2) W*. The fine coupling g' in [0,2] then minimises
+Phi(g') = Tr sigma log(sigma) - Tr sigma log(tau), where tau is the Gibbs state
+of H(g') at the same beta. It prints Tr sigma Q / N for the boundary sum Q and
+N = 4 fine cells, the same mean in tau at g' = 0 (the threshold of A25.3), the
+minimiser g' and Phi(g'). A difference of means within 1e-12 of zero at
+g' = 0 counts as zero. At large beta the true gap falls below that, so the
+table does not resolve the choice there.
+
 The optional --cells 3 diagonalises a 3951 by 3951 fine Hamiltonian.
 All thermal traces include every eigenvalue. No large-size extrapolation.
 """
@@ -25,7 +35,9 @@ from itertools import product
 from math import cos, sin, sqrt
 
 import numpy as np
+from scipy.optimize import brentq
 from scipy.sparse import csr_matrix
+from scipy.special import logsumexp, xlogy
 
 
 @dataclass(frozen=True)
@@ -201,6 +213,61 @@ def opposite_vacancies(cells, g, beta):
                     ring.internal[cells//2].toarray())
 
 
+@dataclass(frozen=True)
+class Fit:
+    """A25 at one step, with means of Q per cell and the objective Phi."""
+
+    mean: float
+    threshold: float
+    coupling: float
+    objective: float
+
+
+def fit_boundary(ring, beta, carried, roots, upper=2.):
+    """Fit g in [0,upper] to sigma = W diag(roots**2) W*, W = carried.
+
+    Phi is convex in g with slope beta*N*(Tr tau_g Q - Tr sigma Q), N = cells.
+    """
+    if not np.isfinite(beta) or beta <= 0 or not np.isfinite(upper) or upper < 0:
+        raise ValueError("use finite positive beta and a finite nonnegative upper bound")
+    weights = roots**2
+    internal, boundary = sum(ring.internal), sum(ring.boundary)
+
+    def mean_in_sigma(a):
+        return float(np.sum(carried.conj()*(a @ carried), axis=0).real @ weights)
+
+    def gibbs(g):
+        """Boundary mean, shifted log partition function and minimum energy."""
+        energies, u = np.linalg.eigh(ring.hamiltonian(g).toarray())
+        exponents = -beta*(energies - energies[0])
+        log_z = logsumexp(exponents)
+        diagonal = np.sum(u.conj()*(boundary @ u), axis=0).real
+        mean = float(np.exp(exponents - log_z) @ diagonal)/ring.cells
+        return mean, log_z, energies[0]
+
+    mean = mean_in_sigma(boundary)/ring.cells
+    threshold = gibbs(0.)[0]
+    if mean <= threshold + 1e-12:
+        g = 0.
+    elif gibbs(upper)[0] <= mean:
+        g = float(upper)
+    else:
+        g = brentq(lambda x: gibbs(x)[0] - mean, 0., upper, xtol=1e-12)
+    energy = -ring.cells*(mean_in_sigma(internal) + g*ring.cells*mean)
+    _, log_z, minimum = gibbs(g)
+    objective = float(xlogy(weights, weights).sum() + beta*(energy-minimum) + log_z)
+    return Fit(mean, threshold, g, objective)
+
+
+def fit_cups(g, beta, angles):
+    """A25 from two to four cells at coarse coupling g, one Fit per rotation."""
+    coarse, fine = HalfE8(2), HalfE8(4)
+    roots, u = coarse.spectrum(g, beta)
+    inserted = fine.insert(coarse) @ u
+    return [fit_boundary(fine, beta, fine.rotate(inserted, a), roots)
+            for a in angles]
+
+
 def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("--cells", type=int, choices=(2, 3), default=2)
@@ -216,7 +283,11 @@ def main():
                         help="also print the A17.1 commutator expectations")
     parser.add_argument("--response", action="store_true",
                         help="also measure opposite vacancies on four cells")
+    parser.add_argument("--fit", action="store_true",
+                        help="also fit the fine coupling by A25 (cells 2 only)")
     args = parser.parse_args()
+    if args.fit and args.cells != 2:
+        parser.error("--fit is only for --cells 2")
     if args.scan:
         sequences = list(product(args.scan, repeat=2))
     else:
@@ -247,6 +318,12 @@ def main():
                 d = sqrt(max(0., 2*(1-s.overlap)))
                 print(f"{g:g}  {label}  {d:.8f}  {norm:.8f}  " + "  ".join(
                     f"{x:.8f} ({x/(2*norm):.8f})" for x in largest))
+    if args.fit:
+        print("g  angle  Tr sigma Q/N  threshold at 0  fitted g in [0,2]  objective")
+        for g in args.couplings:
+            for label, f in zip(labels, fit_cups(g, args.beta, sequences)):
+                print(f"{g:g}  {label}  {f.mean:.8f}  {f.threshold:.8f}  "
+                      f"{f.coupling:.6f}  {f.objective:.8f}")
     if args.response:
         print("g  four-cell response score")
         for g in args.couplings:

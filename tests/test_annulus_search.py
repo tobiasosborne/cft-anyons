@@ -6,8 +6,9 @@ import numpy as np
 from scipy.linalg import expm
 
 from scripts.annulus_search import (HalfE8, commutator_expectations,
-                                    commutator_norm, compare,
-                                    opposite_vacancies, response, step)
+                                    commutator_norm, compare, fit_boundary,
+                                    fit_cups, opposite_vacancies, response,
+                                    step)
 
 
 class HeatSearch(unittest.TestCase):
@@ -188,6 +189,50 @@ class CupSearch(unittest.TestCase):
         self.assertAlmostEqual(one.overlap, .80183770, places=7)
         self.assertAlmostEqual(padded.overlap, one.overlap)
         self.assertAlmostEqual(two.overlap, .93046396, places=7)
+
+    def test_relative_entropy_fit(self):
+        beta, ring = 1., self.fine
+        bare, one, two = fit_cups(1., beta, [0., .55, (.25, .4)])
+        self.assertAlmostEqual(bare.threshold, .252898, places=6)
+        self.assertEqual(bare.coupling, 0.)
+        self.assertAlmostEqual(bare.mean, ring.d**-2, places=12)
+        self.assertGreater(bare.threshold - bare.mean, 1e-5)
+        self.assertAlmostEqual(one.coupling, .962664, places=6)
+        self.assertAlmostEqual(two.coupling, 1.030894, places=6)
+
+        # A25.3 (4) from the 4 by 4 cell matrix on the even heights.
+        adjacency = np.zeros((8, 8))
+        for a, b in [(i, i+1) for i in range(6)] + [(4, 7)]:
+            adjacency[a, b] = adjacency[b, a] = 1
+        m = (adjacency @ adjacency)[np.ix_((0, 2, 4, 6), (0, 2, 4, 6))]
+        t = m + (np.exp(4*beta) - 1)*np.eye(4)
+        excess = np.trace((m - m @ m/ring.d**2) @ t @ t)
+        self.assertAlmostEqual(
+            bare.threshold, ring.d**-2 + excess/np.trace(np.linalg.matrix_power(t, 4)),
+            places=12)
+
+        # Phi again from dense exponentials, and the bound A25.1 (2).
+        roots, u = self.coarse.spectrum(1., beta)
+        carried = ring.rotate(self.v @ u, .55)
+        sigma = (carried*roots**2) @ carried.T
+
+        def phi(g):
+            h = ring.hamiltonian(g).toarray()
+            return (np.sum(roots**2*np.log(roots**2)) + beta*np.trace(sigma @ h)
+                    + np.log(np.trace(expm(-beta*h))))
+
+        self.assertAlmostEqual(one.objective, phi(one.coupling), places=9)
+        for shift in (-.01, .01):
+            self.assertGreater(phi(one.coupling + shift), one.objective)
+        f, w = ring.spectrum(one.coupling, beta)
+        overlap = step(roots, f, w.T @ carried).overlap
+        self.assertLessEqual(-2*np.log(overlap), one.objective)
+
+        # A smaller box clips the same minimiser to its upper end.
+        clipped = fit_boundary(ring, beta, carried, roots, upper=.5)
+        self.assertEqual(clipped.coupling, .5)
+        self.assertAlmostEqual(clipped.objective, phi(.5), places=9)
+        self.assertGreater(clipped.objective, one.objective)
 
     def test_frozen_partition_function(self):
         # Multiplication by x, basis (1,x,y,t).
