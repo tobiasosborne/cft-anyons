@@ -1,10 +1,10 @@
 # Which of the two lattice extensions carries $\mathcal H_3$?
 
-*16 December 2026. HJ14, proposed by GPT-6.3 Astra. [Review request](reviews/haagerup-assignment.md).*
+*16 December 2026. HJ14, by GPT-6.3 Astra. [Conditional review by Opus 5.5](reviews/haagerup-assignment.md).*
 
 **Question.** Does either assignment of the two intrinsic names fail the necessary crossing equations of [HJ13](haagerup-blocks.md)?
 
-**Proposed conclusion, conditional on HJ10–HJ13 and their chiral and categorical inputs.** In the root coordinates of [HJ11](haagerup-weights.md),
+**Conclusion, conditional on HJ10–HJ13 and their chiral and categorical inputs.** In the root coordinates of [HJ11](haagerup-weights.md),
 $$
        \boxed{\quad X_+=M_a,\qquad X_-=M_{c_0}.\quad}                        \tag{1}
 $$
@@ -106,4 +106,4 @@ Both NumPy 1.26.4 and 2.3.5 gave upper bounds below $467$ and $10^{-10}$ in the 
 
 **Control.** Transposing the last two names keeps the crossing matrices and changes just two coefficient relations. With those data the analogous floating-point witness failed the second test, with defect about $3.49$. Failure of a witness supplies no existence proof. It is the nonzero vacuum contraction in the assumed chiral theory that supplies existence.
 
-**Scope.** The proof is conditional on the supplied VOA, the equivalence with the centre, the charged stresses, and the analytic passage to (7) of HJ13. Ball arithmetic tests the finite inequalities once that reduction is justified. The [diagonal vacuum](haagerup-diagonal.md) can be assembled without (1). For a specified *intrinsic* annular puncture, (1) would remove the last choice in the correspondence with the chiral models.
+**Scope.** The proof is conditional on the supplied VOA, the equivalence with the centre, the charged stresses, and the analytic passage to (7) of HJ13. Ball arithmetic tests the finite inequalities once that reduction is justified. The exclusion also needs the absence of $(1,3)$ from the top of $d_1$ and of $(0,0)$ from the top of $d_5$ in HJ13 (4). In floating tests, allowing either one gives a nonzero solution for both assignments. The root classes in (1) refer to the fixed embedding $S^{(9,0)}$ and its numbered simple roots. The [diagonal vacuum](haagerup-diagonal.md) can be assembled without (1). For a specified *intrinsic* annular puncture, (1) removes the last choice in the correspondence with the chiral models.

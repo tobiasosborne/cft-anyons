@@ -20,7 +20,15 @@ The [asymmetric 21-slot chain](research/exceptional-chain.md) has $c_L=c_R=14/5$
 
 The [annular construction](research/mobile-exceptional.md) uses **one Hamiltonian for all eighteen punctures**. A moving mark selects the required charge and gives the right spin under bare block rotations. This uses larger blocks of $1\oplus x$, logarithmic range and growing interaction strengths. [One local algebra](research/mobile-observables.md) acts across the sectors on the joint heat support. A [charged insertion](research/mobile-endpoints.md) confined to a proper arc can only catch the mark there. The lost amplitude rules out bare composition in disjoint arcs.
 
+[Closing the half-$E_8$ paths](research/exceptional-closure.md) selects four of those eighteen sectors. The closed-chain heat and momentum agree with diagonal $(G_2)_1$. At energy $4/5$ there are 49 states, and at energy one there are 28 currents. Identifying the corresponding continuum extension uses the canonical algebra on the induced unit. Local word operators alone preserve the four sectors.
+
 The [general chiral construction](research/chiral-realisation.md) takes a completely rational net with the given centre and trace-class sector heats. The [site construction](research/universal-site.md) uses the universal grading and works for every unitary fusion category. The [group-theoretical case](research/chiral-groups.md) supplies both inputs for all twisted finite-group doubles under the cited net theorems.
+
+### Full theories from two chiral inputs
+
+The [general construction](research/categorical-full.md) takes two completely rational chiral nets and a commutative Q-system specifying how their fields combine. The full centre of the unit gives the diagonal theory. [Finite two-interval index](research/rational-time-zero.md) also permits nonmaximal extensions under the stated covariance, duality and heat assumptions. The neutral construction gives interval algebras and real time on the physical space. It uses a supplied theory, sparse sizes, growing couplings and logarithmic range.
+
+For the [Haagerup chiral input](research/haagerup-extensions.md), keeping the chiral inclusions fixed gives **14 extensions** with **12 multiplicity matrices**. Forgetting the inclusions leaves **3 full nets** under the external net identifications. The [seam comparison](research/categorical-seams.md) specifies what would be needed to recover an action of the lattice loops as continuum defects.
 
 ### Haagerup and physical time
 
@@ -38,11 +46,11 @@ The [chiral tower](research/haagerup-chiral-time.md) has state refinements and p
 
 The [site proof](research/central-blocks.md), [finite mode reconstruction](research/net-algebraic.md), [local operator lists](research/net-resolvents.md) and [charge reconstruction](research/haagerup-names.md) passed review in their stated scopes. The [finite search](research/net-search.md) also passed. Its bound on the norm of every local test matters because a [single chiral arc](research/net-interpolation.md) can fit arbitrary finite tables at unbounded cost. The [six verified site crossings](research/haagerup-lift.md) act on pairs of pure particles. Observable maps on every puncture also need the central source data. Check their equations with `python3 -B -m scripts.haagerup_lift`.
 
-A [loop around the circle combined with time evolution](research/haagerup-readout.md) distinguishes all twelve pairs, including the two with equal characters. A [separate four-point calculation](research/haagerup-assignment.md) proposes an intrinsic name for each equal-character Haagerup sector. In the [specified lattice coordinates](research/haagerup-weights.md), the interval test excludes $X_+=M_{c_0}$ under the [crossing equations](research/haagerup-blocks.md). Those equations and the exclusion await independent review.
+A [loop followed by time evolution](research/haagerup-readout.md) distinguishes the twelve matched pairs. Two sectors have equal characters. In the [specified root coordinates](research/haagerup-weights.md), the [crossing equations](research/haagerup-blocks.md) and [interval exclusion](research/haagerup-assignment.md) assign $X_+=M_a$ and $X_-=M_{c_0}$. This conclusion uses the imported chiral theory and two absences in its tables of lowest states. The diagonal construction works without assigning either name.
 
 The running example is [half-$E_8$](research/half-e8.md). [One species and a vacancy](research/generator.md) generate all four charges in three cells. Its [quantum double](research/half-e8-lifts.md) supplies crossings. The [two-edge Hamiltonian](research/two-edges.md) gives a concrete test of the programme.
 
-- [Haagerup, one turn around the circle](notes/haagerup.html) lets you choose a defect, trace its allowed phases to the Evans–Gannon table and recover a closed loop from their weighted mean. The [one-loop readout](research/haagerup-readout.md) proposes a way to distinguish the twelve matched pairs on the original cyclic ring.
+- [Haagerup, one turn around the circle](notes/haagerup.html) lets you choose a defect, trace its allowed phases to the Evans–Gannon table and recover a closed loop from their weighted mean. The [one-loop readout](research/haagerup-readout.md) distinguishes the twelve matched pairs on the original cyclic ring.
 - [From Fibonacci fusion to tricritical Ising](notes/tricritical.html) gives the analytic construction, the locality estimates and the first tests of larger wavelets on the golden chain.
 - [Fine-graining an anyon chain](notes/fine-graining.html) builds the general wavelet from a two-to-three example, then follows the occupied orbitals from 13 to 27 sites. It explains the inverse, crossings, neutral pairs and the one-site update.
 - [A hopping chain that reads its fusion state](notes/paired-chain.html) follows the paired vacuum through the wavelet and extracts conformal weights from a two-site measurement.

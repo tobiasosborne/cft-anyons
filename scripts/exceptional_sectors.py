@@ -1,4 +1,4 @@
-"""List the proposed T22 targets and the T24 rotation correction exactly.
+"""List the T22 targets and the T24 rotation correction exactly.
 
 The affine label is twice the spin. Angles in the final column are in turns
 modulo one. The direct-edge column weight has seven entries in the order of
