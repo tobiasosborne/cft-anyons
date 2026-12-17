@@ -1,0 +1,10 @@
+# Independent review of F6
+
+*17 December 2026. GPT-6.2 Sol. Pass for [F6.1 and F6.2](../ising-selection.md) as stated.*
+
+- F6.1 ⟨1⟩1 uses the positive bend of A1 §2. The seam flip changes the old last bit, whose ratio of character factors is $\chi$ in either direction. The direct computation includes $N=4$. The stated size assumption in A2 for a two-site density starts at $N>4$, so the endpoint size is justified by A1 and the explicit seam calculation.
+- In F6.1 ⟨1⟩2 the interior bond uses $i o_j e_{j+1}$ and the seam gives $-\mathsf P X_{N-1}X_0$. Reordering into the even–odd matrix therefore yields the right shift with $\varepsilon=-s\chi$. In ⟨1⟩3, ⟨2⟩1–2 preserve the full sign spectrum and multiply the parity volume element by $\operatorname{sgn}\det C=1$ for the antiperiodic shift. In ⟨1⟩4 at equal coupling the unique periodic zero mode still flips physical parity by anticommutation with $\mathsf P$, so each parity attains the unrestricted minimum. The positive sine sums and the factor of two for a sign flip give the gap and the two scaled constants in ⟨1⟩QED.
+- F6.2 ⟨1⟩1 follows directly from the word bases. A regular word fixes its total degree from the endpoints and the one-object module allows each word once. This also follows from the elementary decomposition in the reviewed L89 §1.
+- In F6.2 ⟨1⟩2, the commutator on the coefficient of $\gamma_x$ is $-2i(w(x+1)-w(x-1))$, including the two Dirichlet endpoints. The sine index $L/2-p$ runs through $1,\ldots,N$, and normalization gives the CAR factor $1/\sqrt2$ applied to $\gamma(w_p)$. The positive commutator eigenvalue is $4\sin(\pi p/L)$. In ⟨1⟩3 the triangular matrix with unit diagonal preserves the even ground sign, and the negative half-sum of the costs gives $1-\csc(\pi/(2L))$. In ⟨1⟩QED the difference of the cosecants contributes $\pi/(8N)$ after removing $1-2/\pi$, giving $1/32$ at scale $N/(4\pi)$.
+
+The review covers the finite spectral statements and their rescaled energy consequences under the specified common subtraction.
