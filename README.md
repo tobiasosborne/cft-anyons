@@ -12,6 +12,8 @@ The [two pinned strips](research/charged-heat.md) also work for a class of **non
 
 For a worked example, start with the **[illustrated Fibonacci walkthrough](notes/fibonacci.html)**. Build a fusion path, compare spectra at 8 and 12 sites, try the actual refinement filters and follow a local operator into a conformal net. The page works offline.
 
+The **[Fibonacci clock walkthrough](notes/clock.html)** builds a Hamiltonian from local penalties and a travelling probe. Step through its five clock words, compare all four charges and watch the low energies approach a supplied spin program. The clock realises the programs you give it. Choosing a critical one is a separate problem.
+
 The [physical reconstruction project](PLAN.md#physical-reconstruction) asks which operations a region can implement once the physical states are known. The [guide to physical projection](notes/overview.html#which-operations-survive-the-physical-projection) explains how to recover their ordered products. A [two-dimensional toric-code example](research/toric-projection.md) shows why the algebras of small boxes can miss observables in a winding strip.
 
 The longer-term aim is to understand how categorical data can control local quantum systems and their continuum limits beyond $1+1$ dimensions. We are testing that idea first in one spatial dimension. The [paired chain](notes/paired-chain.md) gives a reusable lemma. The [full Haagerup example](research/haagerup-vector.md) tests whether the construction recovers local fields, their products and time evolution together.
@@ -82,7 +84,7 @@ For the uniform cup chain the [gap on the strip and the unit ring](research/path
 - [What an annulus can test](notes/annulus.html) says what rotation and heat on a punctured ring certify, and what they cannot.
 - [Can a larger wavelet carry the vacuum?](notes/banks.html) reads the banks of any ratio, pair creation and the faithful vacuum that defeats banks of bounded spread with empty details.
 
-The assessment, overview and ten companion notes work offline. The reference routines in [scripts/anyon_bank.py](scripts/anyon_bank.py) check the ordered-position part of W9 to W12 and W16 in floating point. They carry no categorical data and do not implement W15. The [hopping calculations](scripts/fermi_bank.py) compare two ways to refine the occupied orbitals. These are finite checks.
+The assessment, overview and companion notes work offline. The reference routines in [scripts/anyon_bank.py](scripts/anyon_bank.py) check the ordered-position part of W9 to W12 and W16 in floating point. They carry no categorical data and do not implement W15. The [hopping calculations](scripts/fermi_bank.py) compare two ways to refine the occupied orbitals. These are finite checks.
 
 ## Try the paired Fibonacci ring
 

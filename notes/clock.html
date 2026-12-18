@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="A step-by-step walkthrough of the clock Hamiltonian, which reads the charge in a hole with a travelling probe and then runs a supplied spin energy, built on Fibonacci anyons.">
+<title>The clock Hamiltonian, step by step with Fibonacci anyons</title>
+<style>
+:root{
+  color-scheme:light dark;
+  --fg:var(--foreground,#1e211f);
+  --mfg:var(--muted-foreground,#5b615d);
+  --rule:var(--border,#d3cfc4);
+  --c-tau:var(--chart-1,#156f69);
+  --c-cup:var(--chart-2,#b15327);
+  --c-mark:var(--chart-3,#2c5c9e);
+  --c-head:var(--chart-4,#9a7410);
+  --c-op:var(--chart-5,#8a3d83);
+  --serif:"Greek Fix","EB Garamond","Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua","URW Palladio L",Georgia,serif;
+  --sans:var(--font-sans,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif);
+  --mono:var(--font-mono,ui-monospace,"SF Mono",Menlo,Consolas,monospace);
+  --tint:color-mix(in srgb,currentColor 4.5%,transparent);
+  --paper:var(--background,Canvas);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --fg:var(--foreground,#e8e4db);
+    --mfg:var(--muted-foreground,#a7aca8);
+    --rule:var(--border,#3c403d);
+    --c-tau:var(--chart-1,#75cbb8);
+    --c-cup:var(--chart-2,#ffad78);
+    --c-mark:var(--chart-3,#93b6ec);
+    --c-head:var(--chart-4,#e3c15c);
+    --c-op:var(--chart-5,#d79bd2);
+  }
+}
+@font-face{font-family:"Greek Fix";font-style:italic;src:local("STIXGeneral-Italic"),local("STIX Two Text Italic"),local("STIXTwoText-Italic"),local("Noto Serif Italic"),local("NotoSerif-Italic"),local("DejaVu Serif Italic"),local("DejaVuSerif-Italic");unicode-range:U+0370-03FF,U+1F00-1FFF}
+@font-face{font-family:"Greek Fix";font-style:normal;src:local("EB Garamond 08 Regular"),local("EBGaramond08-Regular"),local("EB Garamond 12 Regular"),local("EBGaramond12-Regular"),local("EB Garamond Regular"),local("EBGaramond-Regular");unicode-range:U+0370-03FF,U+1F00-1FFF}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;color:var(--fg);font-family:var(--serif);font-size:19px;line-height:1.6;font-kerning:normal;font-variant-numeric:oldstyle-nums proportional-nums;hyphens:auto;-webkit-hyphens:auto}
+@media (max-width:640px){body{font-size:17.5px}}
+main.doc{max-width:44rem;margin:0 auto;padding:2.6rem 1.25rem 5rem}
+@media (max-width:640px){main.doc{padding:1.6rem 1rem 4rem}}
+p,li{text-wrap:pretty}
+a{color:inherit;text-decoration-color:color-mix(in srgb,currentColor 45%,transparent);text-underline-offset:.15em;text-decoration-thickness:1px}
+a:hover{text-decoration-color:currentColor}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--c-op);outline-offset:2px}
+h1,h2,h3,h4{font-weight:500;line-height:1.2;text-wrap:balance}
+header.top{margin-bottom:2.2rem}
+header.top .eyebrow{font:600 .74rem/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mfg);margin:0 0 1rem}
+h1{font-size:2.55rem;font-style:italic;font-weight:400;letter-spacing:-.01em;margin:0 0 .7rem}
+@media (max-width:640px){h1{font-size:2rem}}
+header.top .sub{font-size:1.18rem;color:var(--mfg);margin:0 0 1rem;max-width:36em}
+header.top .meta{font:400 .84rem/1.5 var(--sans);color:var(--mfg);margin:0}
+nav.toc{font:400 .9rem/1.5 var(--sans);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:.8rem 0;margin:1.8rem 0 2.2rem}
+nav.toc ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(13.5rem,1fr));gap:.2rem 1.2rem}
+nav.toc li{margin:0}
+nav.toc a{text-decoration:none}
+nav.toc a:hover{text-decoration:underline}
+nav.toc b{font-weight:600;color:var(--mfg);font-variant-numeric:lining-nums;margin-right:.35em}
+h2{font-size:1.85rem;margin:3.6rem 0 1rem;padding-top:1.4rem;border-top:1px solid var(--rule)}
+h2 .kicker{display:block;font:600 .74rem/1.4 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--mfg);margin-bottom:.45rem}
+h3{font-size:1.32rem;font-style:italic;font-weight:400;margin:2.4rem 0 .6rem}
+.lede p{font-size:1.14rem}
+.lede p:first-child::first-letter{float:left;font-size:3.6em;line-height:.82;padding:.06em .09em 0 0;font-style:normal}
+ul,ol{padding-left:1.3em}
+li{margin:.3rem 0}
+.mscroll{display:block;overflow-x:auto;overflow-y:hidden;max-width:100%}
+math{font-family:"STIX Two Math","Latin Modern Math","Cambria Math",math;font-size:1.04em}
+math[display="block"]{display:block math;margin:1rem 0;overflow-x:auto;overflow-y:hidden;padding:.15rem 0}
+.tablewrap{overflow-x:auto;margin:1.3rem 0}
+table{border-collapse:collapse;font-size:.88rem;font-variant-numeric:lining-nums tabular-nums;min-width:100%}
+th,td{padding:.42rem .6rem;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
+th{font:600 .74rem/1.35 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--mfg);border-bottom:1.5px solid var(--fg)}
+td.c,th.c{text-align:center}
+.path-matrix caption{font-style:italic;text-align:left;padding-bottom:.5rem}
+.path-matrix th,.path-matrix td{white-space:nowrap;text-align:center}
+.path-matrix th:first-child{text-align:left}
+.path-matrix tbody tr:nth-child(-n+2) td:nth-child(-n+3){background:var(--tint);font-weight:600}
+.box{margin:1.5rem 0;padding:.85rem 1.1rem;background:var(--tint);border-left:3px solid var(--fg);border-radius:0 3px 3px 0}
+.box > :first-child{margin-top:0}.box > :last-child{margin-bottom:0}
+.box.open{border-left-style:dashed}
+.box.diag{border-left-style:dotted;border-left-width:4px}
+.box.key{font-size:.95rem;border-left:0;background:transparent;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);border-radius:0;padding:.9rem 0}
+.boxhead{font-size:1.02rem;margin-bottom:.45rem}
+.tag{display:inline-block;font:600 .68rem/1.5 var(--sans);letter-spacing:.07em;text-transform:uppercase;padding:0 .45em;border-radius:3px;border:1px solid currentColor;color:var(--mfg);vertical-align:.12em;margin-left:.25em;white-space:nowrap}
+.tag a{text-decoration:none;color:inherit}
+.tag.res{background:var(--fg);border-color:var(--fg);color:var(--paper)}
+.tag.open{border-style:dashed}
+.tag.diag{border-style:dotted}
+.box.key .tag{margin-left:0}
+.g{display:inline-block;vertical-align:-.04em;margin:0 .12em}
+.g-tau{width:.62em;height:.62em;border-radius:50%;background:var(--c-tau)}
+.g-vac{width:.62em;height:.62em;border-radius:50%;border:1.5px solid currentColor}
+.g-cup{width:.86em;height:.46em;border:2.4px solid var(--c-cup);border-top:0;border-radius:0 0 .5em .5em;vertical-align:.08em}
+.g-mark{width:.62em;height:.62em;background:var(--c-mark);border-radius:2px}
+.g-head{width:.66em;height:.66em;border-radius:50%;background:var(--c-head)}
+.g-op{width:.46em;height:.46em;background:var(--c-op);transform:rotate(45deg);margin:0 .2em}
+.lt{display:inline-block;min-width:1.85em;padding:0 .3em;margin:.08em .06em;text-align:center;font:500 .86rem/1.7 var(--sans);border:1px solid color-mix(in srgb,currentColor 35%,transparent);border-radius:999px}
+.lt.m{border-radius:3px;background:var(--c-mark);border-color:var(--c-mark);color:var(--paper)}
+.lt.h{background:var(--c-head);border-color:var(--c-head);color:var(--paper)}
+.lt.r{color:var(--mfg)}
+.words td{vertical-align:middle;white-space:nowrap}
+figure{margin:2.2rem 0;padding:0}
+@media (min-width:860px){figure,.widget{margin-left:-3rem;margin-right:-3rem}}
+.figscroll{overflow-x:auto}
+figure svg,.widget svg{display:block;width:100%;min-width:33rem;height:auto;color:var(--fg)}
+figcaption{font-size:.93rem;line-height:1.5;margin:.8rem 0 0;max-width:40em}
+@media (min-width:860px){figcaption{margin-left:3rem}}
+svg text{font-family:var(--sans);fill:currentColor;font-variant-numeric:lining-nums}
+svg .mi{font-family:var(--serif);font-style:italic}
+svg .tb{font-weight:600}
+svg .mu{fill:var(--mfg)}
+svg .fi{fill:currentColor}svg .si{stroke:currentColor}svg .fn{fill:none}
+svg .fb{fill:var(--paper)}
+svg .fbt{fill:var(--paper)}
+svg .sm{stroke:var(--rule);fill:none}
+svg .hl{fill:var(--tint);stroke:var(--rule)}
+svg .halo{stroke:var(--paper)}
+svg .f1{fill:var(--c-tau)}svg .s1{stroke:var(--c-tau)}svg .s1t{fill:var(--c-tau)}
+svg .f2{fill:var(--c-cup)}svg .s2{stroke:var(--c-cup)}svg .s2t{fill:var(--c-cup)}
+svg .f3{fill:var(--c-mark)}svg .s3{stroke:var(--c-mark)}svg .s3t{fill:var(--c-mark)}
+svg .f4{fill:var(--c-head)}svg .s4{stroke:var(--c-head)}
+svg .f5{fill:var(--c-op)}svg .s5{stroke:var(--c-op)}
+svg .w-badt{fill:var(--c-cup)}
+.widget{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:1.1rem 0 1.2rem;margin-top:2rem;margin-bottom:2.2rem;font-variant-numeric:lining-nums proportional-nums}
+@media (min-width:860px){.widget{padding-left:3rem;padding-right:3rem}}
+.widget h4{margin:.1rem 0 .5rem;font-size:1.25rem;font-style:italic;font-weight:400}
+.w-kicker{font:650 .72rem/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mfg);margin:0}
+.w-note{font-size:.95rem;margin:.4rem 0 .7rem}
+.w-row{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1rem;margin:.6rem 0;font:500 .86rem/1.4 var(--sans)}
+.w-row input[type=range]{flex:1 1 10rem;accent-color:var(--c-op);margin:0}
+.w-row output{font-variant-numeric:tabular-nums;min-width:8rem}
+.w-lab{min-width:7.5rem}
+.widget button,.widget select{font:500 .84rem/1.3 var(--sans);color:inherit;background:transparent;border:1px solid color-mix(in srgb,currentColor 32%,transparent);border-radius:.4em;padding:.4em .7em;min-height:2.3em;min-width:2.6em;cursor:pointer}
+.widget option{background:var(--paper);color:var(--fg)}
+.w-seg{display:inline-flex}
+.w-seg button{border-radius:0}
+.w-seg button + button{border-left:0}
+.w-seg button:first-child{border-radius:.4em 0 0 .4em}
+.w-seg button:last-child{border-radius:0 .4em .4em 0}
+.widget button[aria-pressed=true]{background:var(--fg);color:var(--paper);border-color:var(--fg)}
+.w-readout{font:400 .86rem/1.6 var(--sans);font-variant-numeric:tabular-nums;background:var(--tint);padding:.6rem .8rem;border-radius:4px;margin-top:.5rem}
+.w-readout b{font-weight:600;margin-right:.4em}
+.w-readout table{font-size:.84rem;margin:.2rem 0}
+#sl-out{overflow-x:auto}
+#ck-svg,#cc-svg,#mv-svg,#pr-svg{min-width:0}
+@media (max-width:570px){
+  .figscroll:has(#sw-svg)::after,figure .figscroll::after{content:"Scroll sideways to see the full diagram.";display:block;font:400 .78rem/1.45 var(--sans);color:var(--mfg)}
+  .w-lab{min-width:6.5rem}
+  .widget button{min-width:2.4em}
+}
+.w-bad{color:var(--c-cup)}
+.w-ok{color:var(--c-tau)}
+.colophon{font:400 .82rem/1.55 var(--sans);color:var(--mfg);border-top:1px solid var(--rule);padding-top:1rem;margin-top:3rem}
+sub,sup{line-height:0}
+.nw{white-space:nowrap}
+.ob{position:relative;display:inline-block}
+.ob::after{content:"";position:absolute;left:.08em;right:.02em;top:.25em;border-top:.065em solid currentColor}
+button .ob::after{top:.12em}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media print{
+  body{font-size:11pt}
+  main.doc{max-width:none;padding:0}
+  .widget .w-row{display:none}
+  figure,.box,.widget{break-inside:avoid}
+  figure svg,.widget svg{min-width:0}
+  h2{break-after:avoid}
+}
+</style>
+</head>
+<body>
+<main class="doc">
+<header class="top">
+<p class="eyebrow">A worked example · cft-anyons reading notes</p>
+<h1>The clock Hamiltonian, step by step with Fibonacci anyons</h1>
+<p class="sub">How one local Hamiltonian finds out which charge sits in a hole, by sending a probe around it, and then runs the spin energy supplied for that charge</p>
+<p class="meta">18 December 2026 · a reading note on the reviewed studies <a href="../research/annular-selector.md">L7</a>, <a href="../research/annular-programs.md">L8</a>, <a href="../research/mobile-selector.md">L10</a>, <a href="../research/mobile-sweep.md">L14</a> and <a href="../research/sparse-sweep.md">L15</a> · companion to <a href="fibonacci.html">the Fibonacci walkthrough</a> · <a href="overview.html">overview</a></p>
+</header>
+<nav class="toc" aria-label="Contents"><ol>
+<li><a href="#answer"><b>·</b>The answer in brief</a></li>
+<li><a href="#questions"><b>·</b>Realising versus selecting</a></li>
+<li><a href="#step1"><b>1</b>Charges in a hole</a></li>
+<li><a href="#step2"><b>2</b>Letters from slots</a></li>
+<li><a href="#step3"><b>3</b>Legal words</a></li>
+<li><a href="#step4"><b>4</b>The weighted clock</a></li>
+<li><a href="#step5"><b>5</b>The charge check</a></li>
+<li><a href="#step6"><b>6</b>The program at the head</a></li>
+<li><a href="#step7"><b>7</b>A moving mark</a></li>
+<li><a href="#step8"><b>8</b>The sweep</a></li>
+<li><a href="#cost"><b>·</b>What it costs</a></li>
+<li><a href="#status"><b>·</b>Proved, open, diagnostics</a></li>
+<li><a href="#notation"><b>·</b>Notation</a></li>
+<li><a href="#sources"><b>·</b>Sources</a></li>
+</ol></nav>
+<div class="lede">
+<p>A ring of Fibonacci anyons surrounds a hole. The hole can hold one of four charges, and two of them carry the same Fibonacci particle but have different crossing phases. The clock construction is a single local Hamiltonian, the same whatever the hole holds, that does two jobs. It finds out which charge sits in the hole by sending a probe particle once around it. Then it runs whichever spin Hamiltonian was handed to it for that charge. This note builds the construction on a ring of a few blocks and shows the arithmetic at every step. It assumes the Fibonacci fusion rule and the idea of a Hamiltonian as a sum of local terms. Everything else is introduced where it is first used.</p>
+</div>
+<div class="box key">
+<p class="boxhead"><strong>How to read the marks.</strong> Each kind of object keeps one colour in every figure. <span class="g g-tau" role="img" aria-label="particle"></span> a Fibonacci particle τ, <span class="g g-vac" role="img" aria-label="empty slot"></span> an empty slot, <span class="g g-cup" role="img" aria-label="probe pair"></span> the probe pair and its path, <span class="g g-mark" role="img" aria-label="mark"></span> the mark and its label, <span class="g g-head" role="img" aria-label="head"></span> the travelling head, <span class="g g-op" role="img" aria-label="spin or energy term"></span> spins and the supplied energy. <span class="tag res">reviewed</span> marks a result proved in a study and checked by a second model, <span class="tag open">open</span> a question left open, and <span class="tag diag">diagnostic</span> a number computed for this note, which illustrates and proves nothing.</p>
+</div>
+<figure id="fig-pipeline">
+<div class="figscroll"><svg viewBox="0 0 680 256" role="img" aria-labelledby="pipe-t pipe-d" xmlns="http://www.w3.org/2000/svg">
+<title id="pipe-t">Three words of the same four-block clock</title>
+<desc id="pipe-d">At left an idle mark sits on top of a ring of four blocks. In the middle one probe stays by the mark and the travelling head has reached the opposite block. At right the head has returned, leaving a loop around the hole.</desc>
+<g transform="translate(113 109)" text-anchor="middle">
+<circle r="82" class="sm" stroke-width="1.5"/><circle r="20" class="fb s3" stroke-width="2"/><text y="6" class="mi" font-size="21">z</text>
+<g transform="translate(0 -82)"><rect x="-16" y="-16" width="32" height="32" rx="4" class="f3"/><text class="fbt tb" font-size="15" y="5">B⁰</text></g>
+<g transform="translate(82 0)"><circle r="15" class="fb si" stroke-width="1"/><text class="mu" font-size="15" y="5">R</text></g>
+<g transform="translate(0 82)"><circle r="15" class="fb si" stroke-width="1"/><text class="mu" font-size="15" y="5">R</text></g>
+<g transform="translate(-82 0)"><circle r="15" class="fb si" stroke-width="1"/><text class="mu" font-size="15" y="5">R</text></g>
+<text y="124" font-size="15" class="tb">Idle</text></g>
+<g transform="translate(340 109)" text-anchor="middle">
+<circle r="82" class="sm" stroke-width="1.5"/><circle r="20" class="fb s3" stroke-width="2"/><text y="6" class="mi" font-size="21">z</text>
+<path d="M0 -52 A52 52 0 0 1 0 52" class="fn s2" stroke-width="3"/><circle cy="-52" r="5" class="f1"/><circle cy="52" r="5" class="f1"/>
+<g transform="translate(0 -82)"><rect x="-16" y="-16" width="32" height="32" rx="4" class="f3"/><text class="fbt tb" font-size="15" y="5">A</text></g>
+<g transform="translate(82 0)"><circle r="15" class="fb si" stroke-width="1.5"/><text class="tb" font-size="15" y="5">L</text></g>
+<g transform="translate(0 82)"><circle r="15" class="f4" stroke-width="1.5"/><text class="fbt tb" font-size="15" y="5">H</text></g>
+<g transform="translate(-82 0)"><circle r="15" class="fb si" stroke-width="1"/><text class="mu" font-size="15" y="5">R</text></g>
+<text y="124" font-size="15" class="tb">Halfway round</text></g>
+<g transform="translate(567 109)" text-anchor="middle">
+<circle r="82" class="sm" stroke-width="1.5"/><circle r="20" class="fb s3" stroke-width="2"/><text y="6" class="mi" font-size="21">z</text>
+<circle r="52" class="fn s2" stroke-width="3"/>
+<g transform="translate(0 -82)"><rect x="-16" y="-16" width="32" height="32" rx="4" class="f3"/><text class="fbt tb" font-size="15" y="5">B¹</text></g>
+<g transform="translate(82 0)"><circle r="15" class="fb si" stroke-width="1.5"/><text class="tb" font-size="15" y="5">L</text></g>
+<g transform="translate(0 82)"><circle r="15" class="fb si" stroke-width="1.5"/><text class="tb" font-size="15" y="5">L</text></g>
+<g transform="translate(-82 0)"><circle r="15" class="fb si" stroke-width="1.5"/><text class="tb" font-size="15" y="5">L</text></g>
+<text y="124" font-size="15" class="tb">Closed</text></g>
+</svg></div>
+<figcaption><p><strong>One trip around the hole.</strong> The square is the marked block. Its letter changes when it sends out a pair of probes. One probe stays by the mark. The other travels with the head H. The line inside the ring traces its route around the true charge <i>z</i>. <a href="#w-clock">Step through all five words</a> in the clock below.</p></figcaption></figure>
+
+<h2 id="answer">The answer in brief</h2>
+<p>The construction takes three inputs. The first is a fusion category, here Fibonacci. The second is the list of charges that a hole in the plane can carry, each with its own rule for how strands cross it. The third is a list of spin Hamiltonians <i>K</i><sub><i>q</i></sub>, one for each charge <i>q</i>, supplied from outside. The output is one Hamiltonian made of local terms on a ring of Fibonacci slots around the hole. Its terms do not depend on what the hole holds. At low energy it behaves like <i>K</i><sub><i>z</i></sub>, where <i>z</i> is the charge actually in the hole.</p>
+<p>It works like a clock. One block of the ring is marked, and the mark carries a guess <i>q</i> for the charge. In the first tick the mark emits a pair of probe particles. One of them, the head, then walks block by block around the ring. In the last tick it rejoins its partner from the other side of the hole. A local term charges energy for a mismatch at each tick. The only way to satisfy all the ticks at once with a nonzero state is to match the guess to the true charge. While the head stands at a block it switches on the local part of <i>K</i><sub><i>q</i></sub> there. On the clock’s zero-energy state the head’s visits add up to exactly <i>K</i><sub><i>z</i></sub>. With the strong coupling in step 6, the low-energy error is at most a constant times <i>n</i><sup>−6</sup> for <i>n</i> ordinary blocks.</p>
+<p><strong>What does a tick mean?</strong> The Hamiltonian is fixed. Each position of the probe names one component of a single quantum state. The buttons below let you inspect those components one at a time. In the zero-energy state they are all present together.</p>
+
+<h2 id="questions">Realising a supplied energy is a different question from selecting one</h2>
+<p>Two questions sit side by side in the programme, and the clock answers only the first.</p>
+<ul>
+<li><strong>Realising.</strong> Given the category and a list of spin energies <i>K</i><sub><i>q</i></sub>, is there one local Hamiltonian that reproduces each energy in its own charge sector? The clock says yes, under the hypotheses of <a href="../research/annular-selector.md">L7</a>, <a href="../research/annular-programs.md">L8</a>, <a href="../research/mobile-selector.md">L10</a>, <a href="../research/mobile-sweep.md">L14</a> and <a href="../research/sparse-sweep.md">L15</a>.</li>
+<li><strong>Selecting.</strong> Which local energy should the category itself produce, so that the scaling limit is a conformal field theory? The clock is silent here. It runs whatever it is given, critical or not. For a class of untwisted finite-group doubles the direct rule <a href="../research/selection.md">A39</a> and its two-gap form <a href="../research/two-strip-gaps.md">A41</a> pick a nearest-neighbour energy from tests of two cuts, finite subdivision and two boundary experiments, with no clock at all. The <a href="../research/charged-heat.md">two pinned strips of A48</a> also select an interaction for certain nonintegral dimensions. Its conformal limit remains open in general.</li>
+</ul>
+<p>So in this note the programs <i>K</i><sub><i>q</i></sub> are inputs. The demonstration in step 6 uses a critical transverse-field Ising ring for every label, only because its spectrum is easy to check. For Fibonacci the programme has explicit critical chains built directly on the anyons, such as the paired hopping chain of the <a href="fibonacci.html">Fibonacci walkthrough</a>. Those are separate constructions. Nothing in the clock checks that a program is critical or that it belongs to the category. Inside the programme the programs come from other inputs, for example assigned affine actions for half-<i>E</i><sub>8</sub> in <a href="../research/annular-exceptional.md">L9</a> and <a href="../research/mobile-exceptional.md">L11</a>, or a supplied chiral conformal net in <a href="../research/net-matrices.md">L16</a> and <a href="../research/net-annulus.md">L17</a>.</p>
+
+<h2 id="step1"><span class="kicker">Step 1</span> Fibonacci charges in a hole</h2>
+<h3>The fusion rule and one slot</h3>
+<p>Fibonacci has two simple objects, the vacuum 1 and the particle τ, and one nontrivial fusion rule. <span class="mscroll"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>τ</mi><mo>⊗</mo><mi>τ</mi><mo>≅</mo><mn>1</mn><mo>⊕</mo><mi>τ</mi><mo>,</mo><mspace width="2em"/><msub><mi>d</mi><mi>τ</mi></msub><mo>=</mo><mi>φ</mi><mo>=</mo><mfrac><mrow><mn>1</mn><mo>+</mo><msqrt><mn>5</mn></msqrt></mrow><mn>2</mn></mfrac><mo>≈</mo><mn>1.618</mn><mo>.</mo></mrow></math></span> Two particles can fuse to nothing or to a single τ. Each slot of the lattice carries the object <span class="mscroll"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>Y</mi><mo>=</mo><mn>1</mn><mo>⊕</mo><mi>τ</mi><mo>.</mo></mrow></math></span> So a slot is either empty or holds one particle. These are the slots of the <a href="fibonacci.html">Fibonacci walkthrough</a>.</p>
+<h3>What a hole can hold</h3>
+<p>Put the slots on a ring around a hole, also called a puncture. The hole can carry a charge. A strand running past the hole has to cross the charge’s world line, so a charge is more than a Fibonacci object. It also carries a rule for how any strand crosses it. An object together with such a rule is an object of the <em>Drinfeld centre</em>, and for Fibonacci the centre has four simple charges (<a href="https://arxiv.org/pdf/1009.2117#page=5">Davydov, Müger, Nikshych and Ostrik, (11), p. 5</a>). Write <i>Fz</i> for the object underlying a charge <i>z</i>.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Charge</th><th>Object <i>Fz</i></th><th>Crossing of a passing τ</th><th>Twist θ</th><th>Spin <i>t</i></th></tr></thead>
+<tbody>
+<tr><td>1</td><td>1</td><td>nothing happens</td><td>1</td><td>0</td></tr>
+<tr><td>τ</td><td>τ</td><td>the braiding, phases <i>e</i><sup>−4π<i>i</i>/5</sup> in channel 1 and <i>e</i><sup>3π<i>i</i>/5</sup> in channel τ</td><td><i>e</i><sup>4π<i>i</i>/5</sup></td><td>2/5</td></tr>
+<tr><td><span class="ob">τ</span></td><td>τ</td><td>the reverse braiding, the conjugate phases</td><td><i>e</i><sup>−4π<i>i</i>/5</sup></td><td>−2/5</td></tr>
+<tr><td>τ<span class="ob">τ</span></td><td>1 ⊕ τ</td><td>a rule that mixes the two summands</td><td>1</td><td>0</td></tr>
+</tbody></table></div>
+<p>When a probe τ passes a hole that holds τ, the two can fuse to 1 or to τ. The crossing multiplies each of these two fusion channels by a phase. The twist θ is the phase picked up when the ring is turned once all the way round, and the spin <i>t</i> is a chosen real number with <span class="nw"><i>e</i><sup>2π<i>i</i><i>t</i></sup> = θ</span>. The values follow <a href="https://arxiv.org/pdf/0712.1377v4#page=37">Rowell, Stong and Wang, §5.3.2, p. 37</a>, up to the choice of which chiral copy is called τ. The ring of slots turns with these twists on each charge block (<a href="../research/annulus-lattice.md">A1</a>, <a href="../research/tube-paths.md">L3</a>).</p>
+<h3>Why a distant term cannot read the charge</h3>
+<p>The charges τ and <span class="ob">τ</span> have the same underlying object τ. A Hamiltonian term acting on a few blocks away from the cut only sees that underlying object, so it cannot tell τ from <span class="ob">τ</span>. The difference shows only in something that actually goes around the hole. That is the job of the probe in the clock.</p>
+<figure id="fig-cross">
+<div class="figscroll"><svg viewBox="0 0 680 252" role="img" aria-labelledby="cross-t cross-d" xmlns="http://www.w3.org/2000/svg"><title id="cross-t">Two charges with the same object and opposite crossings</title><desc id="cross-d">Left, a probe strand passes over the world line of a hole of charge tau. Right, it passes under the world line of a hole of charge tau bar. In each fusion channel of the probe and the hole the two crossings give complex conjugate phases.</desc><line x1="170" y1="44" x2="170" y2="176" class="s3" stroke-width="5" stroke-linecap="round"/><path d="M60 128 C120 128 130 92 170 92 S220 56 280 56" class="fn halo" stroke-width="12"/><path d="M60 128 C120 128 130 92 170 92 S220 56 280 56" class="fn s2" stroke-width="3.2" stroke-linecap="round"/><text x="170" y="28" font-size="14" class="tb" text-anchor="middle">hole charge τ</text><text x="58" y="146" font-size="12" class="mu">probe τ</text><text x="180" y="192" font-size="12" class="mu">world line of the hole</text><text x="170" y="216" font-size="13" class="mi" text-anchor="middle">channel 1 picks up e<tspan dy="-4.9" font-size="9.4">−4πi/5</tspan><tspan dy="4.9">&#8203;</tspan></text><text x="170" y="236" font-size="13" class="mi" text-anchor="middle">channel τ picks up e<tspan dy="-4.9" font-size="9.4">3πi/5</tspan><tspan dy="4.9">&#8203;</tspan></text><path d="M400 128 C460 128 470 92 510 92 S560 56 620 56" class="fn s2" stroke-width="3.2" stroke-linecap="round"/><line x1="510" y1="44" x2="510" y2="176" class="halo" stroke-width="13"/><line x1="510" y1="44" x2="510" y2="176" class="s3" stroke-width="5" stroke-linecap="round"/><text x="510" y="28" font-size="14" class="tb" text-anchor="middle">hole charge <tspan style="text-decoration:overline">τ</tspan></text><text x="398" y="146" font-size="12" class="mu">probe τ</text><text x="520" y="192" font-size="12" class="mu">world line of the hole</text><text x="510" y="216" font-size="13" class="mi" text-anchor="middle">channel 1 picks up e<tspan dy="-4.9" font-size="9.4">4πi/5</tspan><tspan dy="4.9">&#8203;</tspan></text><text x="510" y="236" font-size="13" class="mi" text-anchor="middle">channel τ picks up e<tspan dy="-4.9" font-size="9.4">−3πi/5</tspan><tspan dy="4.9">&#8203;</tspan></text><text x="340" y="104" font-size="12.5" class="mu" text-anchor="middle">same object τ</text><text x="340" y="121" font-size="12.5" class="mu" text-anchor="middle">different crossing</text></svg></div>
+<figcaption><p><strong>What tells τ from <span class="ob">τ</span>.</strong> Both holes hold the object τ. They differ only in how a passing strand crosses them. In each fusion channel of the probe and the hole the crossing is a phase, and the two charges give conjugate phases. Phases follow the convention with twist <i>e</i><sup>4π<i>i</i>/5</sup> for τ.</p></figcaption></figure>
+
+<h2 id="step2"><span class="kicker">Step 2</span> Letters made from a few slots</h2>
+<p>A clock needs several states in each block that can be told apart. Here a block is a group of <i>m</i> consecutive slots, with object <i>Y</i><sup>⊗<i>m</i></sup>. A <em>letter</em> is a chosen summand of that object, and different letters are chosen orthogonal, even when they are copies of the same object. The vacuum is the most useful letter because it carries no charge. Two slots already hold two orthogonal copies of the vacuum.</p>
+<figure id="fig-slots">
+<div class="figscroll"><svg viewBox="0 0 680 146" role="img" aria-labelledby="slots-t slots-d" xmlns="http://www.w3.org/2000/svg"><title id="slots-t">Two Fibonacci slots</title><desc id="slots-d">Two slots contain two orthogonal copies of the vacuum, both slots empty or two particles joined by a cup, and three copies of tau, a particle on the left, on the right, or two particles fused to tau.</desc><text x="340" y="24" font-size="15" class="mi" text-anchor="middle">Y ⊗ Y = (1 ⊕ τ) ⊗ (1 ⊕ τ) ≅ 2·1 ⊕ 3·τ</text><text x="120" y="52" font-size="12.5" class="tb" text-anchor="middle">two copies of the vacuum</text><circle cx="42" cy="78" r="10" class="fb si" stroke-width="1.5"/><circle cx="78" cy="78" r="10" class="fb si" stroke-width="1.5"/><text x="60" y="128" font-size="12" class="mu" text-anchor="middle">both empty</text><circle cx="162" cy="78" r="10" class="f1" stroke-width="1.5"/><circle cx="198" cy="78" r="10" class="f1" stroke-width="1.5"/><path d="M162 88 C162 116 198 116 198 88" class="fn s2" stroke-width="3"/><text x="180" y="128" font-size="12" class="mu" text-anchor="middle">a cup</text><line x1="262" y1="44" x2="262" y2="136" class="sm"/><text x="470" y="52" font-size="12.5" class="tb" text-anchor="middle">three copies of τ</text><circle cx="332" cy="78" r="10" class="f1" stroke-width="1.5"/><circle cx="368" cy="78" r="10" class="fb si" stroke-width="1.5"/><text x="350" y="128" font-size="12" class="mu" text-anchor="middle">left</text><circle cx="442" cy="78" r="10" class="fb si" stroke-width="1.5"/><circle cx="478" cy="78" r="10" class="f1" stroke-width="1.5"/><text x="460" y="128" font-size="12" class="mu" text-anchor="middle">right</text><circle cx="562" cy="78" r="10" class="f1" stroke-width="1.5"/><circle cx="598" cy="78" r="10" class="f1" stroke-width="1.5"/><path d="M562 88 L580 104 L598 88 M580 104 L580 116" class="fn s1" stroke-width="2.6"/><text x="592" y="118" font-size="12" class="mi">τ</text><text x="580" y="134" font-size="12" class="mu" text-anchor="middle">fused to τ</text></svg></div>
+<figcaption><p><strong>Two slots already give a bit of memory.</strong> The two copies of the vacuum carry no charge and are orthogonal, so they can serve as two different clock letters. The cup has unit norm in the normalisation used throughout.</p></figcaption></figure>
+<p>Adding one slot turns <i>a</i> copies of 1 and <i>b</i> copies of τ into <i>a</i> + <i>b</i> and <i>a</i> + 2<i>b</i>. Starting from one slot, (1, 1), this gives (2, 3), (5, 8), (13, 21) and (34, 55). These are consecutive Fibonacci numbers, so a block of <i>m</i> slots holds <i>F</i><sub>2<i>m</i>−1</sub> copies of the vacuum and <i>F</i><sub>2<i>m</i></sub> copies of τ.</p>
+<h3>The letters the clock uses</h3>
+<ul>
+<li><span class="lt r">R</span> idle. All slots empty.</li>
+<li><span class="lt ">L</span><sub><i>q</i></sub> left behind by the head. Another copy of the vacuum, one for each label <i>q</i>.</li>
+<li><span class="lt h">H</span><sub><i>q</i></sub> the head. It holds the probe object <i>c</i> = 1 ⊕ τ, one copy for each <i>q</i>.</li>
+<li><span class="lt m">B⁰</span><sub><i>q</i></sub>, <span class="lt m">A</span><sub><i>q</i></sub> and <span class="lt m">B¹</span><sub><i>q</i></sub> at the mark, before the pair is emitted, while it is out, and after it has closed. They hold <i>b</i>, <i>b</i> ⊗ <i>c̄</i> and <i>b</i>, where <i>b</i> = <i>Fq</i> is the object of the label.</li>
+</ul>
+<p>Here <i>c̄</i> is the dual of <i>c</i>, which for Fibonacci is <i>c</i> itself. The probe contains τ, whose powers contain every Fibonacci object, and the vacancy 1, which step 5 will need. Over the four labels an ordinary block needs nine copies of the vacuum, one for R, four for the L<sub><i>q</i></sub> and four inside the H<sub><i>q</i></sub>, and four copies of τ. Four slots give 13 and 21. At the mark the four choices of <i>q</i> together need nine vacuum copies and fourteen copies of τ, so the same four slots work there too. Unused summands are allowed and simply cost one unit of energy.</p>
+<section class="widget" id="w-slots" aria-labelledby="w-slots-h">
+<p class="w-kicker">Count it</p>
+<h4 id="w-slots-h">How many slots does a block need?</h4>
+<div class="w-row"><label class="w-lab" for="sl-m">Slots per block</label><input type="range" id="sl-m" min="1" max="8" step="1" value="4"><output id="sl-mval" for="sl-m"></output></div>
+<div class="w-row"><label class="w-lab" for="sl-d">Spin dimension <i>d</i></label><select id="sl-d"><option value="1">1, no spins</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></div>
+<div class="w-readout" id="sl-out" aria-live="polite"></div>
+<p class="w-note">With spins every ordinary letter is tensored with a spin space of dimension <i>d</i>, which multiplies its copies by <i>d</i> (<a href="../research/annular-programs.md">L8 §1</a>). The marked block of L8 carries no spin. In the moving version of step 7 every block holds every letter, all with spins. <span class="tag diag">diagnostic</span> These counts were made for this note.</p>
+</section>
+
+<h2 id="step3"><span class="kicker">Step 3</span> Legal words on a marked ring</h2>
+<p>Take one marked block followed by <i>n</i> ordinary blocks, closed into a ring around the hole. Cut the ring just before the mark, at the <em>seam</em>, and read the blocks from there. For each label <i>q</i> only the following words are allowed. They are shown for <i>n</i> = 3, with the label <i>q</i> dropped from the letters.</p>
+<div class="tablewrap"><table class="words">
+<thead><tr><th>Word</th><th>Meaning</th><th>Vector on it</th></tr></thead>
+<tbody>
+<tr><td><span class="lt m">B⁰</span> <span class="lt r">R</span> <span class="lt r">R</span> <span class="lt r">R</span></td><td>idle</td><td><i>f</i></td></tr>
+<tr><td><span class="lt m">A</span> <span class="lt h">H</span> <span class="lt r">R</span> <span class="lt r">R</span></td><td>pair emitted, head at block 1</td><td><i>u</i><sub>1</sub></td></tr>
+<tr><td><span class="lt m">A</span> <span class="lt ">L</span> <span class="lt h">H</span> <span class="lt r">R</span></td><td>head at block 2</td><td><i>u</i><sub>2</sub></td></tr>
+<tr><td><span class="lt m">A</span> <span class="lt ">L</span> <span class="lt ">L</span> <span class="lt h">H</span></td><td>head at block 3</td><td><i>u</i><sub>3</sub></td></tr>
+<tr><td><span class="lt m">B¹</span> <span class="lt ">L</span> <span class="lt ">L</span> <span class="lt ">L</span></td><td>pair closed</td><td><i>g</i></td></tr>
+</tbody></table></div>
+<p>These words are enforced by checking neighbouring pairs only. Between ordinary blocks the allowed pairs are RR, LL, LH and HR. Right after the mark, B⁰ must be followed by R, A by L or H, and B¹ by L. Right before the mark, across the seam, B⁰ needs R, A needs R or H, and B¹ needs L. Every forbidden pair costs one unit of energy, and so does any unused summand of a block. With A at the mark the rules allow a run of L, then one H, then a run of R. So a word with the pair out has exactly one head.</p>
+<p><strong>Two examples.</strong> Count just the letter penalties. The word <span class="lt m">A</span> <span class="lt h">H</span> <span class="lt h">H</span> <span class="lt r">R</span> contains the forbidden pair HH and costs one unit. The word <span class="lt m">A</span> <span class="lt ">L</span> <span class="lt r">R</span> <span class="lt r">R</span> has no head, and its pair LR is forbidden. These checks only read letters, so they commute with each other. The clock terms below take legal words to legal words, so the legal words can be studied on their own, and every illegal word costs at least one unit.</p>
+
+<h2 id="step4"><span class="kicker">Step 4</span> A weighted clock and its zero-energy state</h2>
+<p>On the legal words of one label the state is a list of vectors, <i>f</i> on the idle word, <i>u<sub>y</sub></i> on the word with the head at block <i>y</i>, and <i>g</i> on the closed word. The vectors <i>f</i> and <i>g</i> lie in <i>V</i> = Hom(<i>a</i>, <i>b</i>), the maps from the true charge’s object <i>a</i> = <i>Fz</i> to the label’s object <i>b</i>. The head vectors lie in the larger space <i>W</i> = Hom(<i>a</i>, <i>b</i> ⊗ <i>c̄</i> ⊗ <i>c</i>). A tick links two neighbouring letters, and its energy is the squared distance between the state after the tick and the image of the state before it. There are three kinds of tick.</p>
+<ol>
+<li><strong>Emit.</strong> B⁰R becomes AH by the map δ·<i>i</i>. The map <i>i</i> places a normalised cup of the probe <i>c</i> just to the right of <i>b</i>. The weight δ of this tick satisfies 0 &lt; δ ≤ 1.</li>
+<li><strong>Move.</strong> HR becomes LH by the identity of <i>c</i>. The head steps one block to the right and leaves a vacuum copy behind.</li>
+<li><strong>Close.</strong> On the last block and the mark, across the seam, LB¹ is linked to HA by the map <i>j</i>. It closes the pair using the crossing rule of the label <i>q</i>.</li>
+</ol>
+<p>Here is the local Hamiltonian term behind one tick. Call the two amplitudes <i>x</i> and <i>y</i>, and the map for the tick <i>D</i>. We want a cost of ‖<i>y</i> − <i>Dx</i>‖². Write the row (−<i>D</i>, 1), then multiply its adjoint by the row. The resulting block matrix acts only on the two indicated letter pairs. On all other pairs this term is zero.</p>
+<span class="mscroll"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>h</mi><mi>D</mi></msub><mo>=</mo><mo>(</mo><mtable><mtr><mtd><msup><mi>D</mi><mo>∗</mo></msup><mi>D</mi></mtd><mtd><mo>−</mo><msup><mi>D</mi><mo>∗</mo></msup></mtd></mtr><mtr><mtd><mo>−</mo><mi>D</mi></mtd><mtd><mn>1</mn></mtd></mtr></mtable><mo>)</mo><mo>.</mo></math></span>
+<p>For a move, <i>D</i> is the identity. The two diagonal entries charge for the two possible positions and the two minus signs cancel that cost when the amplitudes agree. Add the letter penalties of step 3 and all the tick matrices to get <i>H</i><sup>sel</sup>, the selector. On legal words the penalties vanish and the remaining energy is <span class="mscroll"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>ℰ</mi><mo>=</mo><msup><mrow><mo stretchy="false">‖</mo><msub><mi>u</mi><mn>1</mn></msub><mo>−</mo><mi>δ</mi><mi>i</mi><mrow><mo stretchy="false">(</mo><mi>f</mi><mo stretchy="false">)</mo></mrow><mo stretchy="false">‖</mo></mrow><mn>2</mn></msup><mo>+</mo><munderover><mo>∑</mo><mrow><mi>y</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></munderover><msup><mrow><mo stretchy="false">‖</mo><msub><mi>u</mi><mrow><mi>y</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>−</mo><msub><mi>u</mi><mi>y</mi></msub><mo stretchy="false">‖</mo></mrow><mn>2</mn></msup><mo>+</mo><msup><mrow><mo stretchy="false">‖</mo><msub><mi>u</mi><mi>n</mi></msub><mo>−</mo><mi>j</mi><mrow><mo stretchy="false">(</mo><mi>g</mi><mo stretchy="false">)</mo></mrow><mo stretchy="false">‖</mo></mrow><mn>2</mn></msup><mo>.</mo></mrow></math></span> Each square acts on two neighbouring blocks, or on the last block and the mark. Nothing in it is a projection onto a global state imposed by hand (<a href="../research/annular-selector.md">L7 §2</a>). Zero energy means that every square vanishes. The first head vector is δ<i>i</i>(<i>f</i>), every move copies it, and the last copy must equal <i>j</i>(<i>g</i>). <span class="mscroll"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>u</mi><mn>1</mn></msub><mo>=</mo><msub><mi>u</mi><mn>2</mn></msub><mo>=</mo><mo>⋯</mo><mo>=</mo><msub><mi>u</mi><mi>n</mi></msub><mo>=</mo><mi>δ</mi><mi>i</mi><mrow><mo stretchy="false">(</mo><mi>f</mi><mo stretchy="false">)</mo></mrow><mo>=</mo><mi>j</mi><mrow><mo stretchy="false">(</mo><mi>g</mi><mo stretchy="false">)</mo></mrow><mo>,</mo><mspace width="2em"/><mi>Z</mi><mo>=</mo><mn>1</mn><mo>+</mo><mrow><mo stretchy="false">(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><msup><mi>δ</mi><mn>2</mn></msup><mo>.</mo></mrow></math></span> When <i>i</i>(<i>f</i>) = <i>j</i>(<i>f</i>) the zero-energy state is (<i>f</i>, δ<i>i</i>(<i>f</i>), …, δ<i>i</i>(<i>f</i>), δ<i>f</i>) with squared norm <i>Z</i>‖<i>f</i>‖². The idle word carries probability 1/<i>Z</i> and each of the other <i>n</i> + 1 words carries δ²/<i>Z</i>.</p>
+<section class="widget" id="w-clock" aria-labelledby="w-clock-h">
+<p class="w-kicker">Step through it</p>
+<h4 id="w-clock-h">One label’s clock on a small ring</h4>
+<div class="w-row"><label class="w-lab" for="ck-n">Ordinary blocks</label><input type="range" id="ck-n" min="2" max="6" step="1" value="3"><output id="ck-nval" for="ck-n"></output></div>
+<div class="w-row"><label class="w-lab" for="ck-d">Weight δ</label><input type="range" id="ck-d" min="5" max="100" step="5" value="30"><output id="ck-dval" for="ck-d"></output></div>
+<div class="w-row"><button type="button" id="ck-prev" aria-controls="ck-svg">Previous tick</button><button type="button" id="ck-next" aria-controls="ck-svg">Next tick</button><label class="w-lab" for="ck-step">Tick</label><input type="range" id="ck-step" min="0" max="4" step="1" value="0"><output id="ck-sval" for="ck-step"></output></div>
+<div class="figscroll"><svg id="ck-svg" viewBox="0 0 680 300" role="img" aria-labelledby="ck-svg-t ck-svg-d" xmlns="http://www.w3.org/2000/svg"><title id="ck-svg-t">The clock on a small ring</title><desc id="ck-svg-d">The clock on a small ring, drawn by the script in this page.</desc></svg></div>
+<div class="w-readout" id="ck-read" aria-live="polite"></div>
+<p class="w-note">The inner arc traces the probe pair. One end stays at the mark and the other rides on the head. After the last tick the arc has gone once around the hole and crossed the seam.</p>
+</section>
+<h3>Read the Hamiltonian as a matrix</h3>
+<p>Take the correct label. Keep one direction in each head space, the one made by emitting the pair. For three ordinary blocks the five words in step 3 give five rows. Put <i>δ</i> = ½. The first square is |<i>u</i>₁ − <i>f</i>/2|². It contributes ¼ to the idle diagonal, −½ to the two neighbouring entries and 1 to the first head diagonal. The next square adds a second 1 there.</p>
+<div class="tablewrap"><table class="path-matrix">
+<caption>One channel of the selector, in word order</caption>
+<thead><tr><th scope="col">Word</th><th scope="col">Idle</th><th scope="col">Head 1</th><th scope="col">Head 2</th><th scope="col">Head 3</th><th scope="col">Closed</th></tr></thead>
+<tbody>
+<tr><th scope="row">Idle</th><td>¼</td><td>−½</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><th scope="row">Head 1</th><td>−½</td><td>2</td><td>−1</td><td>0</td><td>0</td></tr>
+<tr><th scope="row">Head 2</th><td>0</td><td>−1</td><td>2</td><td>−1</td><td>0</td></tr>
+<tr><th scope="row">Head 3</th><td>0</td><td>0</td><td>−1</td><td>2</td><td>−1</td></tr>
+<tr><th scope="row">Closed</th><td>0</td><td>0</td><td>0</td><td>−1</td><td>1</td></tr>
+</tbody></table></div>
+<p>Try multiplying each row by the column (1, ½, ½, ½, ½). Each row gives zero. The squared length is 2. Hence the idle probability is ½, and each of the other four words has probability ⅛. <a href="#w-clock" id="ck-example">Load those numbers in the clock</a>.</p>
+<h3>Why the first tick is weak</h3>
+<p>With a small δ the zero-energy state is almost entirely the idle word. The probability of finding anything else is (<i>n</i> + 1)δ²/<i>Z</i>. The construction later takes δ = <i>n</i><sup>−2</sup>, so this probability falls like <i>n</i><sup>−3</sup>, and the low-energy states look like an untouched ring with an idle mark. A uniform weight δ = 1 would give an ordinary history state, with equal weight on all <i>n</i> + 2 words. The price of a small δ is a smaller energy gap, as the next step shows.</p>
+
+<h2 id="step5"><span class="kicker">Step 5</span> The charge check, a probe sent around the hole</h2>
+<p>There are two ways to put a probe pair beside the mark. The map <i>i</i> creates the pair to the right of the mark. The map <i>j</i> creates it across the seam, with the probe just before the mark, and it is written with the label’s crossing <i>e<sup>q</sup></i>. To compare the two, the ring has to carry that probe strand across the seam. The ring does this with the true charge’s crossing <i>e<sup>z</sup></i>, because that is how the slots are wired around the hole (<a href="../research/annulus-lattice.md">A1</a>). So the Hamiltonian only knows the guess <i>q</i>, the ring knows the truth <i>z</i>, and the last tick compares them. The clock asks for δ<i>i</i>(<i>f</i>) = <i>j</i>(<i>g</i>). Divide by δ and call the rescaled closed amplitude <i>h</i> = <i>g</i>/δ. Cancelling the cup turns <i>i</i>(<i>f</i>) = <i>j</i>(<i>h</i>) into the equation <span class="mscroll"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msubsup><mi>e</mi><mover accent="true"><mi>c</mi><mo>¯</mo></mover><mi>q</mi></msubsup><mrow><mo stretchy="false">(</mo><mi>f</mi><mo>⊗</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><mo>=</mo><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>⊗</mo><mi>h</mi><mo stretchy="false">)</mo></mrow><msubsup><mi>e</mi><mover accent="true"><mi>c</mi><mo>¯</mo></mover><mi>z</mi></msubsup><mo>.</mo></mrow></math></span> On the vacancy 1 inside the probe both crossings are trivial, and the equation says <i>f</i> = <i>h</i>, so <i>g</i> = δ<i>f</i>. On the τ inside the probe it says that <i>f</i> carries the crossing of <i>z</i> into the crossing of <i>q</i>. Powers of the probe contain every object, so the same holds for every strand. Such an <i>f</i> is a map of charges.</p>
+<div class="box">
+<p class="boxhead"><strong>Exactly one label survives</strong> <span class="tag res">reviewed · <a href="../research/annular-selector.md">L7</a></span></p>
+<p>Let 𝒞 be a unitary fusion category, <i>c</i> = 1 ⊕ <i>u</i> with every simple object a summand of a power of <i>c̄</i>, and <i>z</i> the charge in the hole. For each label <i>q</i>, <span class="mscroll"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mtext>zero-energy states</mtext><mspace width=".6em"/><mo>=</mo><mspace width=".6em"/><mo>{</mo><mrow><mo stretchy="false">(</mo><mi>f</mi><mo>,</mo><mi>δ</mi><mi>i</mi><mrow><mo stretchy="false">(</mo><mi>f</mi><mo stretchy="false">)</mo></mrow><mo>,</mo><mo>…</mo><mo>,</mo><mi>δ</mi><mi>i</mi><mrow><mo stretchy="false">(</mo><mi>f</mi><mo stretchy="false">)</mo></mrow><mo>,</mo><mi>δ</mi><mi>f</mi><mo stretchy="false">)</mo></mrow><mspace width=".5em"/><mo>|</mo><mspace width=".5em"/><mi>f</mi><mo>∈</mo><msub><mi mathvariant="normal">Hom</mi><mrow><mi>Z</mi><mrow><mo stretchy="false">(</mo><mi>𝒞</mi><mo stretchy="false">)</mo></mrow></mrow></msub><mrow><mo stretchy="false">(</mo><mi>z</mi><mo>,</mo><mi>q</mi><mo stretchy="false">)</mo></mrow><mo>}</mo><mo>.</mo></mrow></math></span> For a simple charge <i>z</i> only <i>q</i> = <i>z</i> contributes, with the single state <i>f</i> = 1<sub><i>a</i></sub>/√<i>d<sub>z</sub></i>. There is <i>C</i> &gt; 0, depending only on the finite categorical data, such that <span class="mscroll"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mi>H</mi><mtext>sel</mtext></msup><mo>≥</mo><mi>C</mi><mfrac><msup><mi>δ</mi><mn>2</mn></msup><msup><mrow><mo stretchy="false">(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><mn>2</mn></msup></mfrac><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><msub><mi>P</mi><mtext>zero</mtext></msub><mo stretchy="false">)</mo></mrow><mo>.</mo></mrow></math></span> where <i>P</i><sub>zero</sub> projects onto the zero-energy states. The bound uses no dimension of the growing ring.</p>
+</div>
+<h3>The arithmetic for Fibonacci</h3>
+<p>Take a hole whose object is τ and a label whose object is also τ, so <i>V</i> = Hom(τ, τ) is one-dimensional and <i>f</i>, <i>g</i> are numbers. The head vector made by <i>i</i> splits into three orthogonal parts, by whether the probe is empty and, if not, by how the hole’s τ fuses with the probe partner left at the mark.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Part of the head vector</th><th>Share of the norm</th><th>Factor in <i>j</i> relative to <i>i</i></th></tr></thead>
+<tbody>
+<tr><td>probe empty</td><td>1/φ² ≈ 0.382</td><td>1</td></tr>
+<tr><td>τ pair, channel 1</td><td>1/φ³ ≈ 0.236</td><td>ω<sub>1</sub>, the channel-1 phase of <i>z</i> divided by that of <i>q</i></td></tr>
+<tr><td>τ pair, channel τ</td><td>1/φ² ≈ 0.382</td><td>ω<sub>τ</sub>, the same ratio in channel τ</td></tr>
+</tbody></table></div>
+<p>The shares come from quantum dimensions. A normalised cup of <i>c</i> = 1 ⊕ τ puts 1/<i>d<sub>c</sub></i> = 1/φ² of its weight on the empty part, and channel <i>k</i> of the τ pair gets the fraction <i>d<sub>k</sub></i>/φ² of the rest. The empty part forces <i>g</i> = δ<i>f</i>. A nonzero <i>f</i> then needs ω<sub>1</sub> = ω<sub>τ</sub> = 1. For <i>q</i> = <i>z</i> both ratios are 1. For the hole τ and the label <span class="ob">τ</span> they are <i>e</i><sup>2π<i>i</i>/5</sup> and <i>e</i><sup>−4π<i>i</i>/5</sup>, so <i>i</i>(<i>f</i>) and <i>j</i>(<i>f</i>) lie at squared distance 0.236 · 1.382 + 0.382 · 3.618 ≈ 1.708 for a unit <i>f</i>, and only <i>f</i> = 0 has zero energy. If the hole holds 1 and the label has object τ, then <i>V</i> = Hom(1, τ) = 0. That label has no idle word at all, and its head words are pinned to zero at both ends.</p>
+<section class="widget" id="w-check" aria-labelledby="w-check-h">
+<p class="w-kicker">Try it</p>
+<h4 id="w-check-h">Guess the charge, then look at the lowest energy</h4>
+<div class="w-row"><span class="w-lab" id="cc-z-l">Charge in the hole</span><span class="w-seg" role="group" aria-label="Charge in the hole" id="cc-z"><button type="button" data-c="tau" aria-pressed="true" aria-label="tau">τ</button><button type="button" data-c="taub" aria-pressed="false" aria-label="tau bar"><span class="ob">τ</span></button><button type="button" data-c="one" aria-pressed="false">1</button><button type="button" data-c="both" aria-pressed="false" aria-label="tau tau bar">τ<span class="ob">τ</span></button></span></div>
+<div class="w-row"><span class="w-lab" id="cc-q-l">Label at the mark</span><span class="w-seg" role="group" aria-label="Label at the mark" id="cc-q"><button type="button" data-c="taub" aria-pressed="true" aria-label="tau bar"><span class="ob">τ</span></button><button type="button" data-c="tau" aria-pressed="false" aria-label="tau">τ</button><button type="button" data-c="one" aria-pressed="false">1</button><button type="button" data-c="both" aria-pressed="false" aria-label="tau tau bar">τ<span class="ob">τ</span></button></span></div>
+<div class="w-row"><label class="w-lab" for="cc-n">Ordinary blocks</label><input type="range" id="cc-n" min="2" max="12" step="1" value="4"><output id="cc-nval" for="cc-n"></output></div>
+<div class="w-row"><label class="w-lab" for="cc-d">Weight δ</label><input type="range" id="cc-d" min="5" max="100" step="5" value="30"><output id="cc-dval" for="cc-d"></output></div>
+<div class="figscroll"><svg id="cc-svg" viewBox="0 0 680 232" role="img" aria-labelledby="cc-svg-t cc-svg-d" xmlns="http://www.w3.org/2000/svg"><title id="cc-svg-t">Charge check</title><desc id="cc-svg-d">Charge check, drawn by the script in this page.</desc></svg></div>
+<div class="w-readout" id="cc-read" aria-live="polite"></div>
+<p class="w-note">The horizontal arrow represents <i>i</i>(<i>f</i>) and the arrow with a dot represents <i>j</i>(<i>f</i>). For a single particle, each dial shows one part of the head vector. The page diagonalises the clock energy on the parts touched by the cups. The remaining parts have both ends pinned and cost at least 2 − 2cos(π/(<i>n</i> + 1)).</p>
+<p class="w-note"><strong>Try τ<span class="ob">τ</span> in both rows.</strong> The object 1 ⊕ τ has two parts. You can start with one amplitude on each part. The crossing mixes them. The dials now compare the two insertions for each independent combination, using the angle between the resulting unit vectors. An overlap of 1 means they agree exactly. Only the identity passes. <span class="tag diag">diagnostic</span></p>
+</section>
+<h3>The gap and its price</h3>
+<p>The lowest energy of a wrong label is positive. For τ and its opposite crossing, the widget suggests that this energy behaves roughly like δ²/(<i>n</i> + 1) for small δ, comfortably above the proved lower bound of order δ²/(<i>n</i> + 1)². With δ = <i>n</i><sup>−2</sup> the gap is at least a constant times <i>n</i><sup>−6</sup>, and everything else in the construction is scaled to beat this.</p>
+
+<h2 id="step6"><span class="kicker">Step 6</span> Running the supplied energy at the head</h2>
+<p>Now add spins. Every letter on an ordinary block is tensored with the same spin space, so the ring also carries an ordinary chain of <i>n</i> spins. One chosen spin basis vector on R is the all-empty word of the slots. For each label <i>q</i> a spin Hamiltonian <i>K</i><sub><i>q</i></sub> = Σ<sub><i>y</i></sub> <i>k</i><sub><i>q</i>,<i>y</i></sub> is supplied, a sum of local terms near each block <i>y</i>. The head does the work. <span class="mscroll"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>B</mi><mo>=</mo><mfrac><mi>Z</mi><msup><mi>δ</mi><mn>2</mn></msup></mfrac><munder><mo>∑</mo><mrow><mi>y</mi><mo>,</mo><mi>q</mi></mrow></munder><msub><mi>E</mi><mrow><mi>q</mi><mo>,</mo><mi>y</mi></mrow></msub><mspace width=".2em"/><msub><mi>k</mi><mrow><mi>q</mi><mo>,</mo><mi>y</mi></mrow></msub><mo>,</mo><mspace width="2em"/><mfrac><msup><mi>δ</mi><mn>2</mn></msup><mi>Z</mi></mfrac><mo>·</mo><mfrac><mi>Z</mi><msup><mi>δ</mi><mn>2</mn></msup></mfrac><mo>·</mo><munder><mo>∑</mo><mi>y</mi></munder><msub><mi>k</mi><mrow><mi>z</mi><mo>,</mo><mi>y</mi></mrow></msub><mo>=</mo><msub><mi>K</mi><mi>z</mi></msub><mo>.</mo></mrow></math></span> Here <i>E</i><sub><i>q</i>,<i>y</i></sub> projects onto the head letter H<sub><i>q</i></sub> at block <i>y</i>. On the zero-energy clock state the head is at block <i>y</i> with probability δ²/<i>Z</i>, and only with the true label. So the average of <i>B</i> over the clock is exactly <i>K</i><sub><i>z</i></sub>. The weight <i>Z</i>/δ² is large, about <i>n</i><sup>4</sup> when δ = <i>n</i><sup>−2</sup>.</p>
+<p>A strong coupling on the selector keeps the low-energy states close to the clock’s zero-energy line. The exponent <i>p</i> bounds the size of the program, Σ<sub><i>y</i></sub>‖<i>k</i><sub><i>q</i>,<i>y</i></sub>‖ ≤ <i>Cn<sup>p</sup></i>. <span class="mscroll"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>𝖪</mi><mi>n</mi></msub><mo>=</mo><msup><mi>n</mi><mrow><mn>2</mn><mi>p</mi><mo>+</mo><mn>20</mn></mrow></msup><mspace width=".2em"/><msup><mi>H</mi><mtext>sel</mtext></msup><mo>+</mo><mi>B</mi><mo>,</mo><mspace width="2em"/><mi>δ</mi><mo>=</mo><msup><mi>n</mi><mrow><mo>−</mo><mn>2</mn></mrow></msup><mo>.</mo></mrow></math></span> The program norm β is then bounded by a constant times <i>n</i><sup><i>p</i>+4</sup>, and leaving the zero-energy line costs at least Γ of order <i>n</i><sup>2<i>p</i>+14</sup>. Mixing between the two moves the low energies by at most a multiple of β²/Γ. <span class="mscroll"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>β</mi><mo>=</mo><mrow><mo stretchy="false">‖</mo><mi>B</mi><mo stretchy="false">‖</mo></mrow><mo>≲</mo><msup><mi>n</mi><mrow><mi>p</mi><mo>+</mo><mn>4</mn></mrow></msup><mo>,</mo><mspace width="1.5em"/><mi>Γ</mi><mo>≳</mo><msup><mi>n</mi><mrow><mn>2</mn><mi>p</mi><mo>+</mo><mn>14</mn></mrow></msup><mo>,</mo><mspace width="1.5em"/><mfrac><msup><mi>β</mi><mn>2</mn></msup><mi>Γ</mi></mfrac><mo>≲</mo><msup><mi>n</mi><mrow><mo>−</mo><mn>6</mn></mrow></msup><mo>.</mo></mrow></math></span></p>
+<div class="box">
+<p class="boxhead"><strong>One interaction realises every program on its own charge</strong> <span class="tag res">reviewed · <a href="../research/annular-programs.md">L8</a></span></p>
+<p>The Hamiltonian 𝖪<sub><i>n</i></sub> is the same sum of local terms for every charge. On its low band there is a map <i>V</i> that embeds the spin states, close to placing them beside the idle clock, with ‖<i>V</i>*𝖪<sub><i>n</i></sub><i>V</i> − <i>K</i><sub><i>z</i>,<i>n</i></sub>‖ = <i>O</i>(<i>n</i><sup>−6</sup>). For every <i>t</i> &gt; 0 its thermal weight <i>e</i><sup>−<i>t</i>𝖪<sub><i>n</i></sub></sup> in the sector of <i>z</i>, which weights each level of energy <i>E</i> by <i>e</i><sup>−<i>tE</i></sup>, converges in trace norm to the program’s thermal weight placed beside the idle clock. The study assumes a fixed spin dimension, self-adjoint terms of range <i>o</i>(<i>n</i>), total norm <i>O</i>(<i>n<sup>p</sup></i>), a common lower bound and bounded heat traces. The estimate carries no factor of the spin dimension.</p>
+</div>
+<section class="widget" id="w-prog" aria-labelledby="w-prog-h">
+<p class="w-kicker">Watch it converge</p>
+<h4 id="w-prog-h">A program recovered by the clock</h4>
+<div class="w-row"><span class="w-lab">Spins</span><span class="w-seg" role="group" aria-label="Number of spins" id="pr-n"><button type="button" data-n="3" aria-pressed="true">3</button><button type="button" data-n="4" aria-pressed="false">4</button></span></div>
+<div class="w-row"><label class="w-lab" for="pr-d">Weight δ</label><input type="range" id="pr-d" min="20" max="100" step="5" value="50"><output id="pr-dval" for="pr-d"></output></div>
+<div class="w-row"><label class="w-lab" for="pr-l">Selector coupling</label><input type="range" id="pr-l" min="1" max="6" step="0.25" value="2"><output id="pr-lval" for="pr-l"></output></div>
+<div class="figscroll"><svg id="pr-svg" viewBox="0 0 680 258" role="img" aria-labelledby="pr-svg-t pr-svg-d" xmlns="http://www.w3.org/2000/svg"><title id="pr-svg-t">Program recovery</title><desc id="pr-svg-d">Program recovery, drawn by the script in this page.</desc></svg></div>
+<div class="w-readout" id="pr-read" aria-live="polite"></div>
+<p class="w-note">The program is the critical transverse-field Ising ring, <i>k<sub>y</sub></i> = −(<i>Z<sub>y</sub>Z</i><sub><i>y</i>+1</sub> + <i>X<sub>y</sub></i>). The clock is the matched label only, with one-dimensional letter spaces, so it is a path of <i>n</i> + 2 words with weights δ, 1, …, 1. The full matrix λ<i>H</i><sup>sel</sup> ⊗ 1 + <i>B</i> is diagonalised in the page. Watch the two columns line up as λ grows. The error scale β²/Γ in L8 applies up to a constant once Γ &gt; 4β. This small, unshifted spin ring illustrates the matrix comparison. A scaling limit would also need suitable energy units, a common lower bound and control of the heat traces. <span class="tag diag">diagnostic</span></p>
+</section>
+<h3>What a local measurement sees</h3>
+<p>Away from the mark the idle letters are copies of the vacuum. A local operator there acts on the idle states by the same spin matrix whatever the charge (<a href="../research/annular-programs.md">L8 §3</a>). At the mark, however, the letter B⁰<sub><i>q</i></sub> can be read, and it names the label. So the marked version keeps a locally readable record of the charge, a point that matters when the physical observables are identified later (<a href="../research/mobile-observables.md">L12</a>, <a href="../research/mobile-endpoints.md">L13</a>).</p>
+
+<h2 id="step7"><span class="kicker">Step 7</span> Letting the mark move</h2>
+<p>A fixed mark breaks the rotation symmetry of the ring. <a href="../research/mobile-selector.md">L10</a> removes the fixed site. From this step on, <i>n</i> counts <em>all</em> blocks, including the mark. There are <i>n</i> − 1 ordinary blocks, so the clock now has <i>Z</i> = 1 + <i>n</i>δ². Take <i>n</i> ≥ 4. Every block now contains all the letters, marked and ordinary, each with the same spin space. A hopping term moves an idle mark B⁰<sub><i>q</i></sub> one block to the right, leaves the spins in place, and carries a phase fixed by the label itself. <span class="mscroll"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>p</mi><mi>q</mi></msub><mo>=</mo><msup><mi>e</mi><mrow><mo>−</mo><mn>2</mn><mi>π</mi><mi>i</mi><msub><mi>t</mi><mi>q</mi></msub><mo>/</mo><mi>n</mi></mrow></msup><mo>,</mo><mspace width="2em"/><msup><mi>e</mi><mrow><mn>2</mn><mi>π</mi><mi>i</mi><msub><mi>t</mi><mi>q</mi></msub></mrow></msup><mo>=</mo><msub><mi>θ</mi><mi>q</mi></msub><mo>,</mo><mspace width="2em"/><msup><mrow><mo stretchy="false">(</mo><msub><mi>p</mi><mi>z</mi></msub><mi>T</mi><mo stretchy="false">)</mo></mrow><mi>n</mi></msup><mo>=</mo><msup><mi>e</mi><mrow><mo>−</mo><mn>2</mn><mi>π</mi><mi>i</mi><msub><mi>t</mi><mi>z</mi></msub></mrow></msup><msub><mi>θ</mi><mi>z</mi></msub><mo>=</mo><mn>1</mn><mo>.</mo></mrow></math></span> A small reward favours adding a mark. Two marks would obstruct each other’s motion and cost more than the second reward. This leaves exactly one mark, spread coherently around the ring. On the one-mark clock states the hopping acts as 2 − <i>Z</i><sup>−1</sup>(<i>p<sub>z</sub>T</i> + <i>p̄<sub>z</sub>T</i>*), where <i>T</i> moves the idle mark by one block and picks up the twist θ<sub><i>z</i></sub> when it crosses the seam. A full trip multiplies by 1, so the lowest hopping energy is the same for every charge.</p>
+<p>The common minimum is 2(1 − 1/<i>Z</i>). Subtract it and multiply by <i>Z</i> to get the hopping energies shown below. In these units, omitting the phase raises the minimum for τ from 0 to 2 − 2cos(4π/(5<i>n</i>)). The strong coupling would magnify that difference. The integer part of <i>t<sub>q</sub></i> is a free choice in the microscopic hopping. Its fractional part is fixed by the twist. Bare rotation of the ring by one block multiplies the selected state by <i>e</i><sup>2π<i>i</i><i>t<sub>z</sub></i>/<i>n</i></sup>, so a full turn gives θ<sub><i>z</i></sub>, the correct twist of the charge.</p>
+<section class="widget" id="w-move" aria-labelledby="w-move-h">
+<p class="w-kicker">Try it</p>
+<h4 id="w-move-h">Where the moving mark settles</h4>
+<div class="w-row"><span class="w-lab">Charge</span><span class="w-seg" role="group" aria-label="Charge in the hole" id="mv-z"><button type="button" data-c="tau" aria-pressed="true" aria-label="tau">τ</button><button type="button" data-c="taub" aria-pressed="false" aria-label="tau bar"><span class="ob">τ</span></button><button type="button" data-c="one" aria-pressed="false">1</button><button type="button" data-c="both" aria-pressed="false" aria-label="tau tau bar">τ<span class="ob">τ</span></button></span></div>
+<div class="w-row"><span class="w-lab">Hopping phase</span><span class="w-seg" role="group" aria-label="Hopping phase rule" id="mv-r"><button type="button" data-r="own" aria-pressed="true">from the label</button><button type="button" data-r="none" aria-pressed="false">none</button></span></div>
+<div class="w-row"><label class="w-lab" for="mv-n">Blocks</label><input type="range" id="mv-n" min="4" max="16" step="1" value="6"><output id="mv-nval" for="mv-n"></output></div>
+<div class="figscroll"><svg id="mv-svg" viewBox="0 0 680 236" role="img" aria-labelledby="mv-svg-t mv-svg-d" xmlns="http://www.w3.org/2000/svg"><title id="mv-svg-t">Moving mark</title><desc id="mv-svg-d">Moving mark, drawn by the script in this page.</desc></svg></div>
+<div class="w-readout" id="mv-read" aria-live="polite"></div>
+<p class="w-note">The points are the <i>n</i> allowed momenta, with the selected phase included. A point at angle α has hopping energy 2 − 2cos α. The spins used are 0, 2/5, −2/5 and 0. <span class="tag diag">diagnostic</span></p>
+</section>
+<div class="box">
+<p class="boxhead"><strong>A single coherent mark</strong> <span class="tag res">reviewed · <a href="../research/mobile-selector.md">L10</a></span></p>
+<p>On a given block the head can arrive from any of the other <i>n</i> − 1 starting marks. Its probability is (<i>n</i> − 1)δ²/(<i>nZ</i>), so the coefficient multiplying the program terms is now <i>nZ</i>/((<i>n</i> − 1)δ²). With translation-invariant local programs, one cyclic sum of local terms, the same for every charge, reproduces the program of L8 in every sector. Its low states carry one mark spread around the ring, and bare block rotation acts on them exactly as <i>e</i><sup>2π<i>i</i><i>t<sub>z</sub>l</i>/<i>n</i></sup> times the spin rotation. Blocks have fixed size and the couplings grow polynomially. The mark survives as a degree of freedom, and a measurement on an arc can test whether it is there.</p>
+</div>
+
+<h2 id="step8"><span class="kicker">Step 8</span> A sweep for a global energy matrix</h2>
+<p>Sometimes the program is known only as one matrix <i>K</i><sub><i>q</i></sub> on all <i>n</i> spins, commuting with rotation of the spins but with no useful local structure. <a href="../research/mobile-sweep.md">L14</a> handles this with a second path out of the idle clock. A new head G collects the spins one at a time, starting with the spin at the mark. <span class="mscroll"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>P</mi><mi>q</mi></msub><mspace width=".25em"/><msub><mi>D</mi><mrow><mi>q</mi><mo>,</mo><mn>1</mn></mrow></msub><mo>⋯</mo><msub><mi>D</mi><mrow><mi>q</mi><mo>,</mo><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub><mspace width=".25em"/><msub><mi>G</mi><mrow><mi>q</mi><mo>,</mo><mi>k</mi></mrow></msub><mspace width=".25em"/><msup><mi>R</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn><mo>−</mo><mi>k</mi></mrow></msup><mo>,</mo><mspace width="2em"/><mn>1</mn><mo>≤</mo><mi>k</mi><mo>≤</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo>,</mo><mspace width="2em"/><mi>Z</mi><mo>=</mo><mn>1</mn><mo>+</mo><mrow><mo stretchy="false">(</mo><mn>2</mn><mi>n</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><msup><mi>δ</mi><mn>2</mn></msup><mo>.</mo></mrow></math></span> The first collecting tick has weight δ, as before, and each later tick only regroups spin indices. When the head reaches G<sub><i>q</i>,<i>n</i>−1</sub> it holds all <i>n</i> spins in cyclic order starting at the mark. There the whole matrix <i>K</i><sub><i>q</i></sub> acts, with weight <i>Z</i>/δ². Since <i>K</i><sub><i>q</i></sub> commutes with rotation, the starting point of the order does not matter, and the average over the clock is again exactly <i>K</i><sub><i>z</i></sub>.</p>
+<section class="widget" id="w-sweep" aria-labelledby="w-sweep-h">
+<p class="w-kicker">Step through it</p>
+<h4 id="w-sweep-h">The collecting head</h4>
+<div class="w-row"><label class="w-lab" for="sw-n">Spins</label><input type="range" id="sw-n" min="4" max="8" step="1" value="5"><output id="sw-nval" for="sw-n"></output></div>
+<div class="w-row"><label class="w-lab" for="sw-d">Spin dimension</label><select id="sw-d"><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></div>
+<div class="w-row"><button type="button" id="sw-prev" aria-controls="sw-svg">Previous tick</button><button type="button" id="sw-next" aria-controls="sw-svg">Next tick</button><label class="w-lab" for="sw-step">Tick</label><input type="range" id="sw-step" min="0" max="4" step="1" value="0"><output id="sw-sval" for="sw-step"></output></div>
+<div class="figscroll"><svg id="sw-svg" viewBox="0 0 680 200" role="img" aria-labelledby="sw-svg-t sw-svg-d" xmlns="http://www.w3.org/2000/svg"><title id="sw-svg-t">Collecting sweep</title><desc id="sw-svg-d">Collecting sweep, drawn by the script in this page.</desc></svg></div>
+<div class="w-readout" id="sw-read" aria-live="polite"></div>
+<p class="w-note">Slot counts use the Fibonacci multiplicity <i>F</i><sub>2<i>m</i>−1</sub> of the vacuum in <i>m</i> slots and count only the largest letter. <span class="tag diag">diagnostic</span></p>
+</section>
+<p>The price is the head. At its largest it stores the whole spin space, of dimension <i>d<sup>n</sup></i>, so a block must hold that many copies of the vacuum, which takes of order <i>n</i> log <i>d</i> slots. The couplings are powers of <i>s<sub>n</sub></i> = <i>n</i> + log(2 + <i>D<sub>n</sub></i>) + max<sub><i>q</i></sub>‖<i>K</i><sub><i>q</i></sub>‖, where <i>D<sub>n</sub></i> bounds the dimension of a sector, up to <i>s<sub>n</sub></i><sup>54</sup> on the selector. Even a matrix with no structure at all can be placed in one letter. The construction proves existence and makes no claim of efficiency.</p>
+<h3>The sparse sweep</h3>
+<p><a href="../research/sparse-sweep.md">L15</a> makes the interaction range logarithmic in the size of the lattice by making the lattice very large. The <i>n</i> active spins are spread over <i>N</i> = <i>nR</i> registers, one in every <i>R</i>, and the clock sums coherently over the <i>R</i> possible offsets. The head only stores prefixes that occur in this sparse code. There are at most <i>N</i>² of them, so a block needs of order log <i>N</i> slots. Choose <i>N</i> ≥ max(2<i>n</i>, <i>d<sup>n</sup></i>) and larger than the norm of every program. For <i>d</i> ≥ 2 the ring is at least exponentially long in <i>n</i>.</p>
+<figure id="fig-sparse">
+<div class="figscroll"><svg viewBox="0 0 680 236" role="img" aria-labelledby="sparse-t sparse-d" xmlns="http://www.w3.org/2000/svg"><title id="sparse-t">The sparse code for three spins on twelve registers</title><desc id="sparse-d">Twelve registers in a row. Four rows show the four offsets. In each row three filled squares, numbered 0, 1 and 2, mark the active registers, spaced four apart. All other registers are blank.</desc><text x="150" y="30" font-size="10.5" class="mu" text-anchor="middle">0</text><text x="190" y="30" font-size="10.5" class="mu" text-anchor="middle">1</text><text x="230" y="30" font-size="10.5" class="mu" text-anchor="middle">2</text><text x="270" y="30" font-size="10.5" class="mu" text-anchor="middle">3</text><text x="310" y="30" font-size="10.5" class="mu" text-anchor="middle">4</text><text x="350" y="30" font-size="10.5" class="mu" text-anchor="middle">5</text><text x="390" y="30" font-size="10.5" class="mu" text-anchor="middle">6</text><text x="430" y="30" font-size="10.5" class="mu" text-anchor="middle">7</text><text x="470" y="30" font-size="10.5" class="mu" text-anchor="middle">8</text><text x="510" y="30" font-size="10.5" class="mu" text-anchor="middle">9</text><text x="550" y="30" font-size="10.5" class="mu" text-anchor="middle">10</text><text x="590" y="30" font-size="10.5" class="mu" text-anchor="middle">11</text><text x="20" y="61" font-size="12.5">offset s = 0</text><rect x="141" y="47" width="18" height="18" class="f5"/><text x="150" y="60" font-size="10" class="fbt tb" text-anchor="middle">0</text><rect x="186" y="52" width="8" height="8" class="fn sm"/><rect x="226" y="52" width="8" height="8" class="fn sm"/><rect x="266" y="52" width="8" height="8" class="fn sm"/><rect x="301" y="47" width="18" height="18" class="f5"/><text x="310" y="60" font-size="10" class="fbt tb" text-anchor="middle">1</text><rect x="346" y="52" width="8" height="8" class="fn sm"/><rect x="386" y="52" width="8" height="8" class="fn sm"/><rect x="426" y="52" width="8" height="8" class="fn sm"/><rect x="461" y="47" width="18" height="18" class="f5"/><text x="470" y="60" font-size="10" class="fbt tb" text-anchor="middle">2</text><rect x="506" y="52" width="8" height="8" class="fn sm"/><rect x="546" y="52" width="8" height="8" class="fn sm"/><rect x="586" y="52" width="8" height="8" class="fn sm"/><text x="20" y="101" font-size="12.5">offset s = 1</text><rect x="146" y="92" width="8" height="8" class="fn sm"/><rect x="181" y="87" width="18" height="18" class="f5"/><text x="190" y="100" font-size="10" class="fbt tb" text-anchor="middle">0</text><rect x="226" y="92" width="8" height="8" class="fn sm"/><rect x="266" y="92" width="8" height="8" class="fn sm"/><rect x="306" y="92" width="8" height="8" class="fn sm"/><rect x="341" y="87" width="18" height="18" class="f5"/><text x="350" y="100" font-size="10" class="fbt tb" text-anchor="middle">1</text><rect x="386" y="92" width="8" height="8" class="fn sm"/><rect x="426" y="92" width="8" height="8" class="fn sm"/><rect x="466" y="92" width="8" height="8" class="fn sm"/><rect x="501" y="87" width="18" height="18" class="f5"/><text x="510" y="100" font-size="10" class="fbt tb" text-anchor="middle">2</text><rect x="546" y="92" width="8" height="8" class="fn sm"/><rect x="586" y="92" width="8" height="8" class="fn sm"/><text x="20" y="141" font-size="12.5">offset s = 2</text><rect x="146" y="132" width="8" height="8" class="fn sm"/><rect x="186" y="132" width="8" height="8" class="fn sm"/><rect x="221" y="127" width="18" height="18" class="f5"/><text x="230" y="140" font-size="10" class="fbt tb" text-anchor="middle">0</text><rect x="266" y="132" width="8" height="8" class="fn sm"/><rect x="306" y="132" width="8" height="8" class="fn sm"/><rect x="346" y="132" width="8" height="8" class="fn sm"/><rect x="381" y="127" width="18" height="18" class="f5"/><text x="390" y="140" font-size="10" class="fbt tb" text-anchor="middle">1</text><rect x="426" y="132" width="8" height="8" class="fn sm"/><rect x="466" y="132" width="8" height="8" class="fn sm"/><rect x="506" y="132" width="8" height="8" class="fn sm"/><rect x="541" y="127" width="18" height="18" class="f5"/><text x="550" y="140" font-size="10" class="fbt tb" text-anchor="middle">2</text><rect x="586" y="132" width="8" height="8" class="fn sm"/><text x="20" y="181" font-size="12.5">offset s = 3</text><rect x="146" y="172" width="8" height="8" class="fn sm"/><rect x="186" y="172" width="8" height="8" class="fn sm"/><rect x="226" y="172" width="8" height="8" class="fn sm"/><rect x="261" y="167" width="18" height="18" class="f5"/><text x="270" y="180" font-size="10" class="fbt tb" text-anchor="middle">0</text><rect x="306" y="172" width="8" height="8" class="fn sm"/><rect x="346" y="172" width="8" height="8" class="fn sm"/><rect x="386" y="172" width="8" height="8" class="fn sm"/><rect x="421" y="167" width="18" height="18" class="f5"/><text x="430" y="180" font-size="10" class="fbt tb" text-anchor="middle">1</text><rect x="466" y="172" width="8" height="8" class="fn sm"/><rect x="506" y="172" width="8" height="8" class="fn sm"/><rect x="546" y="172" width="8" height="8" class="fn sm"/><rect x="581" y="167" width="18" height="18" class="f5"/><text x="590" y="180" font-size="10" class="fbt tb" text-anchor="middle">2</text><text x="140" y="222" font-size="12" class="mu">Each row has probability ¼. Rotation fixes their relative phases.</text></svg></div>
+<figcaption><p><strong>How the offsets work. A miniature with three spins and <i>R</i> = 4.</strong> The active registers of the spins 0, 1 and 2 sit at <i>s</i>, <i>s</i> + 4 and <i>s</i> + 8. The four rows have equal weight. If shifting the original spin state by one site gives it a phase <i>e</i><sup><i>i</i>φ</sup>, the copy in row <i>s</i> gets the factor <i>e</i><sup>−<i>i</i>φ<i>s</i>/4</sup>. Shifting by four registers then has the right phase. At the final head the program acts on this combination and the orthogonal combinations cost <i>N</i> units of energy. The <a href="../research/sparse-sweep.md">full construction</a> uses at least four spins.</p></figcaption></figure>
+<div class="box">
+<p class="boxhead"><strong>Any cyclic matrix, with local terms</strong> <span class="tag res">reviewed · <a href="../research/mobile-sweep.md">L14</a></span> <span class="tag res">reviewed · <a href="../research/sparse-sweep.md">L15</a></span></p>
+<p>For any self-adjoint matrices <i>K</i><sub><i>q</i></sub> commuting with the spin rotation, with a common lower bound and bounded heat traces, identical nearest-neighbour terms on growing blocks reproduce the heat of <i>K</i><sub><i>z</i></sub> in the sector of <i>z</i>, in trace norm, together with the correct bare rotation phases. In L14 a block has of order <i>n</i> log <i>d</i> slots. In L15 it has of order log <i>N</i> slots on a ring of <i>N</i> ≥ <i>d<sup>n</sup></i> blocks, with couplings polynomial in <i>N</i>. Neither gives a rate for resolving the physical energy levels.</p>
+</div>
+
+<h2 id="cost">What the construction costs, and what survives</h2>
+<div class="tablewrap"><table>
+<thead><tr><th>Version</th><th>Supplied</th><th>Where the energy acts</th><th>Block and range</th><th>Couplings</th><th>Symmetry</th></tr></thead>
+<tbody>
+<tr><td>Selector, <a href="../research/annular-selector.md">L7</a></td><td>the list of charges</td><td>no program, only the check</td><td>fixed blocks, nearest neighbour</td><td>gap ≥ <i>C</i>δ²/(<i>n</i>+1)²</td><td>fixed mark</td></tr>
+<tr><td>Marked clock, <a href="../research/annular-programs.md">L8</a></td><td>local terms <i>k</i><sub><i>q</i>,<i>y</i></sub></td><td>at the head, one term at a time</td><td>fixed blocks, range of the terms</td><td><i>n</i><sup>2<i>p</i>+20</sup> on the selector</td><td>fixed mark, readable label</td></tr>
+<tr><td>Moving mark, <a href="../research/mobile-selector.md">L10</a></td><td>translation-invariant local terms</td><td>at the head</td><td>fixed blocks</td><td><i>n</i><sup>4<i>p</i>+46</sup> and <i>n</i><sup>2<i>p</i>+16</sup></td><td>exact block rotation</td></tr>
+<tr><td>Global sweep, <a href="../research/mobile-sweep.md">L14</a></td><td>any cyclic matrix</td><td>all at once, at the last head</td><td>order <i>n</i> log <i>d</i> slots</td><td>up to <i>s<sub>n</sub></i><sup>54</sup></td><td>exact block rotation</td></tr>
+<tr><td>Sparse sweep, <a href="../research/sparse-sweep.md">L15</a></td><td>any cyclic matrix</td><td>at the last head</td><td>order log <i>N</i> slots, <i>N</i> ≥ <i>d<sup>n</sup></i></td><td>polynomial in <i>N</i></td><td>exact rotation on <i>N</i> blocks</td></tr>
+</tbody></table></div>
+<ul>
+<li><strong>The clock stays in the low states.</strong> They are the program’s states tensored with an almost idle clock. The chance of seeing anything else falls like (<i>n</i> + 1)δ², but it never vanishes at finite size.</li>
+<li><strong>The mark is a real degree of freedom.</strong> In the marked version a measurement at the mark reads the label. In the moving version a measurement on an arc can test whether the mark is there. Which observables survive is the separate question taken up in <a href="../research/mobile-observables.md">L12</a> and <a href="../research/mobile-endpoints.md">L13</a>.</li>
+<li><strong>Instantaneous rates can fail.</strong> The last collecting position of the sweep is absent from every output of a fixed stress mode. Under the inputs of <a href="../research/stress-density.md">R27</a>, for a chiral half of positive central charge, the raw time derivative of the second stress harmonic then diverges on the ground state, while its average over one time step converges (<a href="../research/stress-clock.md">R28</a>).</li>
+<li><strong>The couplings, letters and program are all extra.</strong> Couplings grow like powers of the size, the auxiliary letters multiply the block, and each charge needs a supplied program.</li>
+<li><strong>A clock is not always needed.</strong> For a supplied neutral theory the static construction <a href="../research/static-limit.md">A22</a> realises the vacuum, products and time with link variables instead, and it makes no claim of selecting sectors.</li>
+</ul>
+
+<h2 id="status">What is proved, what is open, what is only numerics</h2>
+<div class="box">
+<p class="boxhead"><strong>Proved and reviewed.</strong></p>
+<p><a href="../research/annulus-lattice.md">A1</a> gives the cyclic motion of the ring with the full twist of the charge. <a href="../research/tube-paths.md">L3</a> checks the four Fibonacci charge blocks and their twists. <a href="../research/annular-selector.md">L7</a> proves the charge check and its gap. <a href="../research/annular-programs.md">L8</a> adds supplied local programs with the operator-norm comparison and heat convergence. <a href="../research/mobile-selector.md">L10</a> makes the mark move. <a href="../research/mobile-sweep.md">L14</a> and <a href="../research/sparse-sweep.md">L15</a> realise global cyclic matrices. Each holds under the hypotheses its study names, and each has an independent review linked from the <a href="../research/README.md">claim register</a>.</p>
+</div>
+<div class="box open">
+<p class="boxhead"><strong>Open.</strong></p>
+<ul>
+<li>Which programs the category should supply. The clock never chooses them.</li>
+<li>Can a construction without a clock reproduce an independently supplied program in every puncture? A22 handles a supplied neutral theory. A48 selects a particular interaction and retains every puncture under its hypotheses.</li>
+<li>How many original slots does the sparse sweep need to resolve a given set of continuum levels? The comparison in L15 gives no general efficiency bound.</li>
+<li>A spatial support bound for the time-averaged stress sample of R28.</li>
+</ul>
+</div>
+<div class="box diag">
+<p class="boxhead"><strong>Diagnostics computed for this note.</strong></p>
+<p>The slot multiplicities and the letter counts of step 2. The Fibonacci shares 1/φ², 1/φ³, 1/φ² and the phase ratios of step 5. The lowest energies in the charge check for all sixteen pairs of true and guessed charges. For τ<span class="ob">τ</span> the page uses the Fibonacci change of fusion basis and the two opposite crossings from the source below to evaluate the overlap of the two insertions in <a href="../research/annular-selector.md">L7 (2)</a>. The program recovery of step 6, on a one-channel clock with three or four spins. The hopping energies of step 7 and the head sizes of step 8. All are computed in the page and illustrate the statements above. None is a check of the proofs. The separate <a href="../tests/test_annular_selector.py">categorical selector tests</a> use Rep(<i>S</i><sub>3</sub>) and Vec<sub><i>C</i><sub>3</sub></sub>.</p>
+</div>
+
+<h2 id="notation">Notation at a glance</h2>
+<div class="tablewrap"><table>
+<thead><tr><th>Symbol</th><th>Meaning</th><th>First used</th></tr></thead>
+<tbody>
+<tr><td>1, τ, φ</td><td>Fibonacci vacuum, particle and its quantum dimension (1 + √5)/2</td><td>step 1</td></tr>
+<tr><td><i>Y</i> = 1 ⊕ τ</td><td>one slot, empty or holding a particle</td><td>step 1</td></tr>
+<tr><td><i>z</i>, <i>q</i></td><td>the charge in the hole and the label guessed at the mark</td><td>step 1</td></tr>
+<tr><td><i>Fz</i>, <i>a</i>, <i>b</i></td><td>underlying object of a charge, <i>a</i> = <i>Fz</i> and <i>b</i> = <i>Fq</i></td><td>step 1</td></tr>
+<tr><td>θ<sub><i>z</i></sub>, <i>t<sub>z</sub></i></td><td>twist of a charge and a chosen spin with <i>e</i><sup>2π<i>it</i></sup> = θ</td><td>step 1</td></tr>
+<tr><td><i>c</i> = 1 ⊕ τ</td><td>the probe object, with dual <i>c̄</i> = <i>c</i></td><td>step 2</td></tr>
+<tr><td>R, L, H</td><td>ordinary letters, idle, left behind, head</td><td>step 2</td></tr>
+<tr><td>B⁰, A, B¹</td><td>letters at the mark, before, during and after the probe’s trip</td><td>step 2</td></tr>
+<tr><td><i>n</i></td><td>ordinary blocks through step 6, all blocks from step 7</td><td>step 3</td></tr>
+<tr><td><i>f</i>, <i>u<sub>y</sub></i>, <i>g</i></td><td>vectors on the idle word, the head words and the closed word</td><td>step 4</td></tr>
+<tr><td><i>i</i>, <i>j</i></td><td>the two ways of inserting the probe pair, beside the mark and across the seam</td><td>step 4</td></tr>
+<tr><td>δ, <i>Z</i></td><td>weight of the first tick and the normalisation 1 + (<i>n</i>+1)δ²</td><td>step 4</td></tr>
+<tr><td><i>e<sup>z</sup></i>, <i>e<sup>q</sup></i></td><td>crossing rules of the true charge and of the label</td><td>step 5</td></tr>
+<tr><td>ω<sub><i>k</i></sub></td><td>ratio of the two crossing phases in fusion channel <i>k</i></td><td>step 5</td></tr>
+<tr><td><i>H</i><sup>sel</sup></td><td>the selector, letter penalties plus clock squares</td><td>step 5</td></tr>
+<tr><td><i>K</i><sub><i>q</i></sub>, <i>k</i><sub><i>q</i>,<i>y</i></sub></td><td>the supplied program and its local terms</td><td>step 6</td></tr>
+<tr><td><i>E</i><sub><i>q</i>,<i>y</i></sub>, <i>B</i></td><td>projection onto the head at <i>y</i> and the program term</td><td>step 6</td></tr>
+<tr><td><i>p</i>, β, Γ</td><td>growth exponent of the program, program norm, selector gap after coupling</td><td>step 6</td></tr>
+<tr><td><i>p<sub>q</sub></i>, <i>T</i></td><td>hopping phase of a label and the move of the idle mark</td><td>step 7</td></tr>
+<tr><td>P, D, G</td><td>letters of the collecting path, mark, passed site, head</td><td>step 8</td></tr>
+<tr><td><i>d</i>, <i>N</i>, <i>R</i></td><td>spin dimension, number of registers, spacing of the active ones</td><td>step 8</td></tr>
+</tbody></table></div>
+
+<h2 id="sources">Sources</h2>
+<p><strong>Studies, each with its review.</strong> <a href="../research/annulus-lattice.md">A1</a> · <a href="../research/tube-paths.md">L3</a> · <a href="../research/annular-selector.md">L7</a> (<a href="../research/reviews/annular-selector.md">review</a>) · <a href="../research/annular-programs.md">L8</a> (<a href="../research/reviews/annular-programs.md">review</a>) · <a href="../research/mobile-selector.md">L10</a> (<a href="../research/reviews/mobile-selector.md">review</a>) · <a href="../research/mobile-sweep.md">L14</a> (<a href="../research/reviews/mobile-sweep.md">review</a>) · <a href="../research/sparse-sweep.md">L15</a> (<a href="../research/reviews/sparse-sweep.md">review</a>). Context from <a href="../research/annular-exceptional.md">L9</a>, <a href="../research/mobile-exceptional.md">L11</a>, <a href="../research/mobile-observables.md">L12</a>, <a href="../research/mobile-endpoints.md">L13</a>, <a href="../research/net-matrices.md">L16</a>, <a href="../research/net-annulus.md">L17</a>, <a href="../research/stress-clock.md">R28</a>, <a href="../research/static-limit.md">A22</a>, <a href="../research/selection.md">A39</a> and <a href="../research/two-strip-gaps.md">A41</a>. See also <a href="../research/charged-heat.md">A48</a> for the direct selection question.</p>
+<p><strong>References.</strong> The centre of Fibonacci as Fibonacci times its reverse, <a href="https://arxiv.org/pdf/1009.2117#page=5">Davydov, Müger, Nikshych and Ostrik, (11), p. 5</a>. Fibonacci braiding data and twist, <a href="https://arxiv.org/pdf/0712.1377v4#page=37">Rowell, Stong and Wang, §5.3.2, p. 37</a>.</p>
+<p class="colophon">Drafted on 18 December 2026 by Opus 5.5 from the studies listed above. The widgets compute small examples in the page and need no network. As in the <a href="fibonacci.html">Fibonacci walkthrough</a>, each kind of object keeps one colour throughout.</p>
+</main>
+<script id="clock-engine">
+"use strict";
+/* ---------- numerical core (shared by the widgets) ---------- */
+const PHI=(1+Math.sqrt(5))/2;
+/* cyclic Jacobi for a real symmetric matrix stored row-major */
+function eigSym(A,n){
+  const a=Float64Array.from(A), V=new Float64Array(n*n);
+  for(let i=0;i<n;i++) V[i*n+i]=1;
+  let tot=0; for(let i=0;i<n*n;i++) tot+=a[i]*a[i];
+  for(let sweep=0;sweep<80;sweep++){
+    let off=0;
+    for(let p=0;p<n;p++) for(let q=p+1;q<n;q++) off+=a[p*n+q]*a[p*n+q];
+    if(off<=1e-26*tot||off===0) break;
+    for(let p=0;p<n;p++) for(let q=p+1;q<n;q++){
+      const apq=a[p*n+q]; if(Math.abs(apq)<1e-300) continue;
+      const th=(a[q*n+q]-a[p*n+p])/(2*apq);
+      const t=(th>=0?1:-1)/(Math.abs(th)+Math.sqrt(th*th+1));
+      const c=1/Math.sqrt(t*t+1), s=t*c;
+      for(let k=0;k<n;k++){const kp=a[k*n+p],kq=a[k*n+q];a[k*n+p]=c*kp-s*kq;a[k*n+q]=s*kp+c*kq;}
+      for(let k=0;k<n;k++){const pk=a[p*n+k],qk=a[q*n+k];a[p*n+k]=c*pk-s*qk;a[q*n+k]=s*pk+c*qk;}
+      for(let k=0;k<n;k++){const kp=V[k*n+p],kq=V[k*n+q];V[k*n+p]=c*kp-s*kq;V[k*n+q]=s*kp+c*kq;}
+    }
+  }
+  const idx=[...Array(n).keys()].sort((i,j)=>a[i*n+i]-a[j*n+j]);
+  return {w:idx.map(i=>a[i*n+i]), vec:k=>{const i=idx[k],v=new Float64Array(n);for(let r=0;r<n;r++)v[r]=V[r*n+i];return v;}};
+}
+/* the four Fibonacci charges: underlying object, braiding phases (as angles / pi) and spin t */
+const CHARGES={
+  one:{name:"1",plain:"1",svg:"1",und:"1",R1:0,Rt:0,t:0},
+  tau:{name:"τ",plain:"tau",svg:"τ",und:"τ",R1:-0.8,Rt:0.6,t:0.4},
+  taub:{name:'<span class="ob">τ</span>',plain:"tau bar",svg:'<tspan style="text-decoration:overline">τ</tspan>',und:"τ",R1:0.8,Rt:-0.6,t:-0.4},
+  both:{name:'τ<span class="ob">τ</span>',plain:"tau tau bar",svg:'τ<tspan style="text-decoration:overline">τ</tspan>',und:"1⊕τ",t:0}
+};
+/* L7 (2) when one charge is tau times tau bar. Indices 0,1 denote 1,tau.
+   Compute the overlap i* j in the trace-normalised basis of Hom(Fz,Fq).
+   For the tau probe the crossing block at total tau is F R F R* F.
+   The crossing at total 1 is scalar. The vacancy probe adds the identity. */
+function mixedOverlaps(z,q){
+  const F=[[1/PHI,1/Math.sqrt(PHI)],[1/Math.sqrt(PHI),-1/PHI]];
+  const dims=[1,PHI], phases=[CHARGES.tau.R1,CHARGES.tau.Rt];
+  const common=z===q?[0,1]:[z==="one"||q==="one"?0:1];
+  function crossing(label,k,y,x){
+    if(k===0&&(x===0||y===0)) return [0,0];
+    if(label==="one"||label==="both"&&k===0) return [1,0];
+    if(label!=="both"){
+      const a=Math.PI*(k===0?CHARGES[label].R1:CHARGES[label].Rt);
+      return [Math.cos(a),Math.sin(a)];
+    }
+    let re=0,im=0;
+    for(let i=0;i<2;i++) for(let j=0;j<2;j++){
+      const c=F[y][i]*F[i][j]*F[j][x], a=Math.PI*(phases[i]-phases[j]);
+      re+=c*Math.cos(a); im+=c*Math.sin(a);
+    }
+    return [re,im];
+  }
+  const matrix=common.flatMap(x=>common.map(y=>{
+    let re=x===y?1:0, im=0;
+    for(let k=0;k<2;k++){
+      const [a,b]=crossing(q,k,y,x),[c,d]=crossing(z,k,y,x);
+      const w=dims[k]/Math.sqrt(dims[x]*dims[y]);
+      re+=w*(a*c+b*d); im+=w*(a*d-b*c);
+    }
+    if(Math.abs(im)>1e-10) throw Error("Unexpected complex overlap");
+    return re/(1+PHI);
+  }));
+  return eigSym(matrix,common.length).w.reverse().map(x=>Math.abs(1-x)<1e-12?1:x);
+}
+/* The selector block of label q at true charge z, keeping the directions reached by the cups. */
+function chargeBlock(z,q,n,delta){
+  const Z=CHARGES[z],Q=CHARGES[q];
+  if(z==="both"||q==="both"){
+    const overlaps=mixedOverlaps(z,q);
+    // For overlap h, the two real unit vectors have squared components
+    // (1+h)/2 and (1-h)/2 in their sum and difference directions.
+    const blocks=overlaps.map(h=>clockParts(n,delta,[
+      {share:(1+h)/2,om:0},{share:(1-h)/2,om:1}
+    ]));
+    const result=blocks[0];
+    if(blocks.length===2) result.e1=Math.min(result.e1,blocks[1].e0);
+    result.overlaps=overlaps;
+    result.parts=overlaps.map((h,i)=>({
+      name:overlaps.length===1?"shared channel":i===0?"identity":"other combination",
+      om:Math.acos(h)/Math.PI,overlap:h
+    }));
+    return result;
+  }
+  if(Z.und!==Q.und) return {kind:"pinned",zeros:0,e0:2-2*Math.cos(Math.PI/(n+1))};
+  let parts;
+  if(Z.und==="1") parts=[{name:"probe empty",share:1/(PHI*PHI),om:0},{name:"τ pair",share:1/PHI,om:0}];
+  else parts=[{name:"probe empty",share:1/(PHI*PHI),om:0},
+              {name:"pair in channel 1",share:1/(PHI*PHI*PHI),om:Z.R1-Q.R1},
+              {name:"pair in channel τ",share:1/(PHI*PHI),om:Z.Rt-Q.Rt}];
+  return clockParts(n,delta,parts);
+}
+function clockParts(n,delta,parts){
+  const K=parts.length, N=2+K*n, M=2*N;
+  const re=new Float64Array(N*N), im=new Float64Array(N*N);
+  const U=(y,k)=>2+y*K+k;
+  function addRow(ent){ // ent: [[index, re, im],...]; adds r^dagger r
+    for(const [i,ar,ai] of ent) for(const [j,br,bi] of ent){
+      re[i*N+j]+=ar*br+ai*bi; im[i*N+j]+=ar*bi-ai*br;
+    }
+  }
+  parts.forEach((pt,k)=>{
+    const v=Math.sqrt(pt.share), ang=Math.PI*pt.om;
+    addRow([[U(0,k),1,0],[0,-delta*v,0]]);
+    for(let y=0;y<n-1;y++) addRow([[U(y+1,k),1,0],[U(y,k),-1,0]]);
+    addRow([[U(n-1,k),1,0],[1,-v*Math.cos(ang),-v*Math.sin(ang)]]);
+  });
+  const A=new Float64Array(M*M);
+  for(let i=0;i<N;i++) for(let j=0;j<N;j++){
+    A[i*M+j]=re[i*N+j]; A[(i+N)*M+(j+N)]=re[i*N+j];
+    A[i*M+(j+N)]=-im[i*N+j]; A[(i+N)*M+j]=im[i*N+j];
+  }
+  const E=eigSym(A,M), x=E.vec(0), p=k=>x[k]*x[k]+x[k+N]*x[k+N];
+  const probs=[p(0)];
+  for(let y=0;y<n;y++){let s=0;for(let k=0;k<K;k++) s+=p(U(y,k));probs.push(s);}
+  probs.push(p(1));
+  const w=[]; for(let i=0;i<M;i+=2) w.push(E.w[i]);
+  let dist2=0; parts.forEach(pt=>{dist2+=pt.share*(2-2*Math.cos(Math.PI*pt.om));});
+  return {kind:"clock",parts,e0:Math.max(0,w[0]),e1:w[1],zeros:w.filter(e=>Math.abs(e)<1e-9).length,probs,dist2};
+}
+/* program recovery on a one-channel clock with a transverse-field Ising program */
+function isingTerms(n){
+  const D=1<<n, terms=[];
+  for(let y=0;y<n;y++){
+    const k=new Float64Array(D*D), y2=(y+1)%n;
+    for(let s=0;s<D;s++){
+      const zz=(((s>>y)&1)===((s>>y2)&1))?1:-1;
+      k[s*D+s]-=zz;
+      k[(s^(1<<y))*D+s]-=1;
+    }
+    terms.push(k);
+  }
+  return terms;
+}
+function selectorPath(n,delta){
+  const N=n+2, S=new Float64Array(N*N);
+  const add=(i,ci,j,cj)=>{S[i*N+i]+=ci*ci;S[j*N+j]+=cj*cj;S[i*N+j]+=ci*cj;S[j*N+i]+=ci*cj;};
+  add(1,1,0,-delta);
+  for(let y=1;y<n;y++) add(y+1,1,y,-1);
+  add(n,1,n+1,-1);
+  return S;
+}
+function programDemo(n,delta,lam){
+  const D=1<<n, C=n+2, N=C*D, Zn=1+(n+1)*delta*delta, wt=Zn/(delta*delta);
+  const terms=isingTerms(n), S=selectorPath(n,delta);
+  const K=new Float64Array(D*D); terms.forEach(k=>{for(let i=0;i<D*D;i++)K[i]+=k[i];});
+  const H=new Float64Array(N*N);
+  for(let a=0;a<C;a++) for(let b=0;b<C;b++){const s=lam*S[a*C+b]; if(s) for(let i=0;i<D;i++) H[(a*D+i)*N+(b*D+i)]+=s;}
+  for(let y=0;y<n;y++){const a=y+1,k=terms[y]; for(let i=0;i<D;i++) for(let j=0;j<D;j++) H[(a*D+i)*N+(a*D+j)]+=wt*k[i*D+j];}
+  const eK=eigSym(K,D).w, eH=eigSym(H,N).w.slice(0,D), eS=eigSym(S,C).w;
+  let err=0; for(let i=0;i<D;i++) err=Math.max(err,Math.abs(eH[i]-eK[i]));
+  const beta=wt*Math.SQRT2, gap=eS[1];
+  return {eK,eH,beta,gap,Gamma:lam*gap,err,Z:Zn,wt};
+}
+function fibMult(m){let a=1,b=1;for(let i=1;i<m;i++){const na=a+b,nb=a+2*b;a=na;b=nb;}return [a,b];}
+function slotsFor(D){let m=1;while(fibMult(m)[0]<D) m++;return m;}
+
+
+</script>
+<script>
+(function(){
+"use strict";
+const $=id=>document.getElementById(id);
+const fmt=(x,d)=>(Math.abs(x)<0.5*Math.pow(10,-d)?0:x).toFixed(d).replace("-","−");
+const SUP={"-":"⁻","0":"⁰","1":"¹","2":"²","3":"³","4":"⁴","5":"⁵","6":"⁶","7":"⁷","8":"⁸","9":"⁹"};
+function sci(x,d){
+  if(x===0) return "0";
+  const e=Math.floor(Math.log10(Math.abs(x)));
+  if(e>=-2&&e<4) return fmt(x,Math.max(0,d-1-e));
+  return fmt(x/Math.pow(10,e),d-1)+" × 10"+String(e).split("").map(c=>SUP[c]).join("");
+}
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
+const pol=(cx,cy,r,deg)=>[cx+r*Math.cos(deg*Math.PI/180),cy+r*Math.sin(deg*Math.PI/180)];
+const narrow=matchMedia("(max-width:570px)");
+// Put the two panels one above the other on a phone.
+function panels(svg,left,right,wideHeight,layout){
+  const [height,x,dx,dy]=layout;
+  svg.setAttribute("viewBox",narrow.matches?"0 0 390 "+height:"0 0 680 "+wideHeight);
+  if(!narrow.matches) return left+right;
+  return '<g transform="translate('+x+' 0)">'+left+'</g><g transform="translate('+dx+' '+dy+')">'+right+'</g>';
+}
+function setSvg(svg,title,desc,body){
+  svg.querySelector("title").textContent=title;
+  svg.querySelector("desc").textContent=desc;
+  const d=svg.querySelector("desc");
+  while(svg.lastChild!==d) svg.removeChild(svg.lastChild);
+  svg.insertAdjacentHTML("beforeend",body);
+}
+function segment(group,attr,onPick){
+  const bs=[...group.querySelectorAll("button")];
+  bs.forEach(b=>b.addEventListener("click",()=>{
+    bs.forEach(x=>x.setAttribute("aria-pressed",x===b?"true":"false"));
+    onPick(b.dataset[attr]);
+  }));
+}
+const pressed=(group,attr)=>group.querySelector('button[aria-pressed="true"]').dataset[attr];
+function sched(fn){let busy=false;return()=>{if(busy)return;busy=true;requestAnimationFrame(()=>{busy=false;fn();});};}
+const LETTER_TEXT={B0:"B⁰",B1:"B¹",A:"A",R:"R",L:"L",H:"H"};
+
+/* ---------- slots ---------- */
+(function(){
+  const m=$("sl-m"), d=$("sl-d"); if(!m) return;
+  function draw(){
+    const M=+m.value, D=+d.value, [u,t]=fibMult(M);
+    $("sl-mval").textContent=`${M} slot${M>1?"s":""} · ${u} vacuum copies · ${t} copies of τ`;
+    const rows=[
+      ["Ordinary block, marked ring (L7, L8)",9*D,4*D],
+      ["The marked block (L7, L8)",9,14],
+      ["Every block, moving mark (L10)",18*D,18*D]];
+    let h=`<table><thead><tr><th>Block</th><th>Vacuum copies needed</th><th>τ copies needed</th><th>Fits in ${M} slot${M>1?"s":""}</th></tr></thead><tbody>`;
+    for(const [lab,a,b] of rows){
+      const ok=a<=u&&b<=t;
+      h+=`<tr><td>${lab}</td><td>${a}</td><td>${b}</td><td class="${ok?"w-ok":"w-bad"}">${ok?"yes":"no, needs "+Math.max(slotsFor(a),slotsForTau(b))+" slots"}</td></tr>`;
+    }
+    $("sl-out").innerHTML=h+"</tbody></table>";
+  }
+  function slotsForTau(B){let k=1;while(fibMult(k)[1]<B)k++;return k;}
+  m.addEventListener("input",draw); d.addEventListener("change",draw); draw();
+})();
+
+/* ---------- clock stepper ---------- */
+(function(){
+  const svg=$("ck-svg"); if(!svg) return;
+  narrow.addEventListener("change",draw);
+  const nI=$("ck-n"), dI=$("ck-d"), sI=$("ck-step");
+  function word(n,k){
+    if(k===0) return ["B0",...Array(n).fill("R")];
+    if(k===n+1) return ["B1",...Array(n).fill("L")];
+    return ["A",...Array(k-1).fill("L"),"H",...Array(n-k).fill("R")];
+  }
+  function chip(x,y,L,s,isMark){
+    const t=LETTER_TEXT[L]; const f1=v=>(+v).toFixed(1); x=+x; y=+y;
+    if(isMark) return `<rect x="${f1(x-s/2)}" y="${f1(y-s/2)}" width="${f1(s)}" height="${f1(s)}" rx="3" class="f3"/><text x="${f1(x)}" y="${f1(y+s*0.17)}" font-size="${f1(s*0.5)}" text-anchor="middle" class="tb fbt">${t}</text>`;
+    if(L==="H") return `<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(s/2)}" class="f4"/><text x="${f1(x)}" y="${f1(y+s*0.17)}" font-size="${f1(s*0.5)}" text-anchor="middle" class="tb fbt">${t}</text>`;
+    const cl=L==="R"?"mu":"";
+    return `<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(s/2)}" class="fb si" stroke-width="${L==="R"?1:1.6}"${L==="R"?' stroke-opacity=".55"':""}/><text x="${f1(x)}" y="${f1(y+s*0.17)}" font-size="${f1(s*0.48)}" text-anchor="middle" class="${cl}">${t}</text>`;
+  }
+  function arc(cx,cy,r,a0,a1){
+    const [x0,y0]=pol(cx,cy,r,a0),[x1,y1]=pol(cx,cy,r,a1);
+    return `M${x0.toFixed(1)} ${y0.toFixed(1)} A${r} ${r} 0 ${a1-a0>180?1:0} 1 ${x1.toFixed(1)} ${y1.toFixed(1)}`;
+  }
+  function draw(){
+    const n=+nI.value, del=+dI.value/100;
+    sI.max=n+1; if(+sI.value>n+1) sI.value=n+1;
+    const k=+sI.value, w=word(n,k), Z=1+(n+1)*del*del;
+    $("ck-nval").textContent=`n = ${n} ordinary blocks`;
+    $("ck-dval").textContent=`δ = ${fmt(del,2)}`;
+    $("ck-sval").textContent=k===0?"idle":k===n+1?"closed":`head at block ${k}`;
+    const cx=150,cy=158,R=104, step=360/(n+1), ang=y=>-90+step*y, seam=-90-step/2;
+    let s=`<circle cx="${cx}" cy="${cy}" r="${R}" class="fn sm"/>`;
+    const [sx,sy]=pol(cx,cy,R+22,seam);
+    s+=`<line x1="${cx}" y1="${cy}" x2="${sx.toFixed(1)}" y2="${sy.toFixed(1)}" class="si" stroke-dasharray="4 3" stroke-width="1.4"/>`;
+    const [lx,ly]=pol(cx,cy,R+32,seam);
+    s+=`<text x="${lx.toFixed(1)}" y="${(ly+4).toFixed(1)}" font-size="12" class="mu" text-anchor="middle">seam</text>`;
+    s+=`<circle cx="${cx}" cy="${cy}" r="22" class="fb s3" stroke-width="2.2"/><text x="${cx}" y="${cy+6}" font-size="17" class="mi" text-anchor="middle">z</text>`;
+    // probe trail
+    const rt=R-36;
+    if(k>=1&&k<=n){
+      s+=`<path d="${arc(cx,cy,rt,ang(0)+6,ang(k))}" class="fn s2" stroke-width="3" stroke-linecap="round"/>`;
+      const [hx,hy]=pol(cx,cy,rt,ang(k)); s+=`<circle cx="${hx.toFixed(1)}" cy="${hy.toFixed(1)}" r="4.5" class="f1"/>`;
+      const [px,py]=pol(cx,cy,rt,ang(0)); s+=`<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="4.5" class="f1"/>`;
+    } else if(k===n+1){
+      s+=`<circle cx="${cx}" cy="${cy}" r="${rt}" class="fn s2" stroke-width="3"/>`;
+      const [qx,qy]=pol(cx,cy,rt-14,seam); s+=`<text x="${qx.toFixed(1)}" y="${(qy+4).toFixed(1)}" font-size="11" class="mu" text-anchor="middle">closed</text>`;
+    }
+    w.forEach((L,y)=>{const [x,yy]=pol(cx,cy,R,ang(y)); s+=chip(x.toFixed(1),yy.toFixed(1),L,y===0?30:26,y===0);});
+    const ring=s; s="";
+    // history list
+    const x0=318, rowH=Math.min(40,262/(n+2)), top=28, cs=Math.min(24,rowH-8);
+    s+=`<text x="${x0}" y="18" font-size="12" class="mu">legal words of one label</text><text x="566" y="18" font-size="12" class="mu">probability</text>`;
+    for(let r=0;r<=n+1;r++){
+      const yy=top+r*rowH+rowH/2, wr=word(n,r), cur=r===k;
+      if(cur) s+=`<rect x="${x0-8}" y="${(yy-rowH/2).toFixed(1)}" width="360" height="${rowH.toFixed(1)}" rx="3" class="hl"/>`;
+      wr.forEach((L,i)=>{s+=chip((x0+10+i*(cs+3)).toFixed(1),yy.toFixed(1),L,cs,i===0);});
+      const amp=r===0?"1":"δ", p=r===0?1/Z:del*del/Z;
+      s+=`<text x="${x0+10+(n+1)*(cs+3)+6}" y="${(yy+4).toFixed(1)}" font-size="12" class="mi">${amp}</text>`;
+      s+=`<rect x="566" y="${(yy-5).toFixed(1)}" width="${(74*p).toFixed(1)}" height="10" class="f4"/><text x="${(570+74*p).toFixed(1)}" y="${(yy+4).toFixed(1)}" font-size="11" class="mu">${fmt(p,3)}</text>`;
+    }
+    s=panels(svg,ring,s,300,[590,45,-294,294]);
+    setSvg(svg,`The clock on a ring of ${n+1} blocks, ${$("ck-sval").textContent}`,
+      `Left, the ring with the marked block at the top, the hole with charge z in the middle and the dashed seam just before the mark. The current word is ${w.map(L=>LETTER_TEXT[L]).join(" ")}. Right, all ${n+2} legal words with their amplitudes in the zero-energy state and their probabilities for delta ${fmt(del,2)}.`,s);
+    let t;
+    if(k===0) t=`<b>Idle word</b> Nothing has happened yet. The state on this word is the vector <i>f</i>.`;
+    else if(k===1) t=`<b>Emit</b> The pair B⁰R at the mark and block 1 becomes AH by the map δ·<i>i</i>, which places a normalised cup of the probe <i>c</i> just right of the mark’s object <i>b</i>. Its square is ‖<i>u</i><sub>1</sub> − δ<i>i</i>(<i>f</i>)‖².`;
+    else if(k<=n) t=`<b>Move</b> The pair HR at blocks ${k-1} and ${k} becomes LH by the identity of <i>c</i>. Its square is ‖<i>u</i><sub>${k}</sub> − <i>u</i><sub>${k-1}</sub>‖².`;
+    else t=`<b>Close</b> This tick acts on block ${n} and the mark, across the seam. The finished word B¹L… is joined to the word with the head at block ${n} by the map <i>j</i>, which uses the crossing rule of the label <i>q</i>. Its square is ‖<i>u</i><sub>${n}</sub> − <i>j</i>(<i>g</i>)‖².`;
+    t+=`<br><b>Weights</b> <i>Z</i> = 1 + (<i>n</i>+1)δ² = ${fmt(Z,4)}. The idle word has probability 1/<i>Z</i> = ${fmt(1/Z,4)} and each of the other ${n+1} words has δ²/<i>Z</i> = ${fmt(del*del/Z,4)}.`;
+    $("ck-read").innerHTML=t;
+  }
+  $("ck-prev").addEventListener("click",()=>{sI.value=Math.max(0,+sI.value-1);draw();});
+  $("ck-next").addEventListener("click",()=>{sI.value=Math.min(+sI.max,+sI.value+1);draw();});
+  $("ck-example").addEventListener("click",()=>{nI.value=3;dI.value=50;sI.value=1;draw();});
+  [nI,dI,sI].forEach(e=>e.addEventListener("input",draw)); draw();
+})();
+
+/* ---------- charge check ---------- */
+(function(){
+  const svg=$("cc-svg"); if(!svg) return;
+  narrow.addEventListener("change",draw);
+  const zG=$("cc-z"), qG=$("cc-q"), nI=$("cc-n"), dI=$("cc-d");
+  const run=sched(draw);
+  segment(zG,"c",run); segment(qG,"c",run); nI.addEventListener("input",run); dI.addEventListener("input",run);
+  function draw(){
+    const z=pressed(zG,"c"), q=pressed(qG,"c"), n=+nI.value, del=+dI.value/100;
+    $("cc-nval").textContent=`n = ${n}`; $("cc-dval").textContent=`δ = ${fmt(del,2)}`;
+    const r=chargeBlock(z,q,n,del), Zc=CHARGES[z], Qc=CHARGES[q];
+    let s="";
+    if(r.kind==="pinned"){
+      s+=`<text x="190" y="96" font-size="15" text-anchor="middle">Hom(${Zc.und}, ${Qc.und}) = 0</text>`;
+      s+=`<text x="190" y="122" font-size="13" class="mu" text-anchor="middle">no idle word for this label</text>`;
+      s+=`<text x="190" y="142" font-size="13" class="mu" text-anchor="middle">the head letters are pinned at both ends</text>`;
+    } else {
+      const xs=r.parts.length===3?[70,190,310]:r.parts.length===2?[110,270]:[190], RR=46, cy=100;
+      r.parts.forEach((pt,i)=>{
+        const x=xs[i], L=r.overlaps?RR:RR*Math.sqrt(pt.share*PHI), a=Math.PI*pt.om;
+        const jx=x+L*Math.cos(a), jy=cy-L*Math.sin(a);
+        s+=`<circle cx="${x}" cy="${cy}" r="${RR}" class="fn sm"/><line x1="${x-RR}" y1="${cy}" x2="${x+RR}" y2="${cy}" class="sm"/>`;
+        if(Math.abs(pt.om)>1e-9) s+=`<line x1="${(x+L).toFixed(1)}" y1="${cy}" x2="${jx.toFixed(1)}" y2="${jy.toFixed(1)}" class="s2" stroke-width="2.2" stroke-dasharray="3 2"/>`;
+        s+=`<line x1="${x}" y1="${cy}" x2="${(x+L).toFixed(1)}" y2="${cy}" class="s1" stroke-width="3.2" stroke-linecap="round"/>`;
+        s+=`<line x1="${x}" y1="${cy}" x2="${jx.toFixed(1)}" y2="${jy.toFixed(1)}" class="s3" stroke-width="1.8" stroke-linecap="round"/><circle cx="${jx.toFixed(1)}" cy="${jy.toFixed(1)}" r="3.2" class="f3"/>`;
+        s+=`<text x="${x}" y="${cy+RR+20}" font-size="12" text-anchor="middle">${pt.name}</text>`;
+        s+=`<text x="${x}" y="${cy+RR+36}" font-size="11.5" class="mu" text-anchor="middle">${r.overlaps?"overlap "+fmt(pt.overlap,3):"share "+fmt(pt.share,3)}</text><text x="${x}" y="${cy+RR+51}" font-size="11.5" class="mu" text-anchor="middle">${r.overlaps?"angle":"ω at"} ${fmt(((pt.om+1)%2+2)%2*180-180,0)}°</text>`;
+      });
+      s+=`<line x1="24" y1="18" x2="44" y2="18" class="s1" stroke-width="3.2"/><text x="50" y="22" font-size="12" class="mi">i(f)</text><line x1="96" y1="18" x2="116" y2="18" class="s3" stroke-width="1.8"/><text x="122" y="22" font-size="12" class="mi">j(f)</text><line x1="168" y1="18" x2="188" y2="18" class="s2" stroke-width="2.2" stroke-dasharray="3 2"/><text x="194" y="22" font-size="12">mismatch</text>`;
+    }
+    const dials=s; s="";
+    // bars
+    const bx=430,bw=230,by=200,bh=150;
+    s+=`<line x1="${bx}" y1="${by}" x2="${bx+bw}" y2="${by}" class="si" stroke-width="1"/>`;
+    s+=`<text x="${bx}" y="24" font-size="12" class="mu">lowest state of this label, probabilities</text>`;
+    if(r.kind==="clock"){
+      const m=r.probs.length, gap=bw/m;
+      r.probs.forEach((p,i)=>{
+        const h=bh*p, x=bx+i*gap+2;
+        s+=`<rect x="${x.toFixed(1)}" y="${(by-h).toFixed(1)}" width="${(gap-4).toFixed(1)}" height="${h.toFixed(1)}" class="${i===0||i===m-1?"f3":"f4"}"/>`;
+      });
+      s+=`<text x="${bx}" y="${by+16}" font-size="11" class="mu">idle</text><text x="${bx+bw}" y="${by+16}" font-size="11" class="mu" text-anchor="end">closed</text><text x="${bx+bw/2}" y="${by+16}" font-size="11" class="mu" text-anchor="middle">head positions</text>`;
+    } else {
+      s+=`<text x="${bx+bw/2}" y="${by-60}" font-size="12" class="mu" text-anchor="middle">only head words, all costly</text>`;
+    }
+    s=panels(svg,dials,s,232,[451,0,-350,221]);
+    setSvg(svg,`Charge check with true charge ${Zc.plain} and label ${Qc.plain}`,
+      r.kind==="clock"?`Dials compare the two insertions part by part. The bars show the probability of each legal word in the lowest state of this label.`:`The underlying objects differ, so this label has no idle word.`,s);
+    const ref=del*del/((n+1)*(n+1));
+    let t=`<b>True charge</b> ${Zc.name}, underlying ${Zc.und}. <b>Label</b> ${Qc.name}, underlying ${Qc.und}.<br>`;
+    if(r.kind==="pinned"){
+      t+=`<b>Lowest energy</b> ${fmt(r.e0,4)}, the value 2 − 2cos(π/(<i>n</i>+1)) of a path pinned at both ends.`;
+    } else {
+      if(r.overlaps) t+=r.overlaps.length===2?
+        "There are two starting amplitudes. The identity passes. The other combination fails, so just one state has zero energy.<br>":
+        "The two objects share one channel. The arrows have overlap below 1, so that channel fails the crossing test.<br>";
+      t+=`<b>Squared distance</b> ‖<i>i</i>(<i>f</i>) − <i>j</i>(<i>f</i>)‖² = ${fmt(r.dist2,4)} for ${r.overlaps?.length===2?"the identity of unit norm":"a unit vector <i>f</i>"}.<br>`;
+      t+= r.zeros?`<b>Lowest energy</b> 0, with ${r.zeros} state. This label passes. The next level is ${fmt(r.e1,4)}.`
+                 :`<b>Lowest energy</b> ${fmt(r.e0,5)}. This label fails. For comparison δ²/(<i>n</i>+1)² = ${fmt(ref,5)}.`;
+    }
+    $("cc-read").innerHTML=t;
+  }
+  draw();
+})();
+
+/* ---------- program recovery ---------- */
+(function(){
+  const svg=$("pr-svg"); if(!svg) return;
+  narrow.addEventListener("change",draw);
+  const nG=$("pr-n"), dI=$("pr-d"), lI=$("pr-l");
+  const run=sched(draw);
+  segment(nG,"n",run); dI.addEventListener("input",run); lI.addEventListener("input",run);
+  function groups(e){const g=[];e.forEach(x=>{const l=g[g.length-1];if(l&&Math.abs(l.e-x)<1e-6)l.m++;else g.push({e:x,m:1});});return g;}
+  function draw(){
+    const n=+pressed(nG,"n"), del=+dI.value/100, lam=Math.pow(10,+lI.value);
+    $("pr-dval").textContent=`δ = ${fmt(del,2)}`; $("pr-lval").textContent=`λ = ${sci(lam,2)}`;
+    const r=programDemo(n,del,lam), D=1<<n;
+    const lo=r.eK[0]-1.2, hi=r.eK[D-1]+0.6, Y=e=>30+200*(hi-e)/(hi-lo);
+    const small=narrow.matches;
+    const [xa,xb,w]=small?[139,283,77]:[150,430,130];
+    svg.setAttribute("viewBox",small?"10 0 390 260":"0 0 680 258");
+    let s=`<text x="${xa+w/2}" y="18" font-size="12.5" text-anchor="middle" class="tb">program K</text><text x="${xb+w/2}" y="18" font-size="12.5" text-anchor="middle" class="tb">${small?"clock":"full Hamiltonian"}, lowest ${D}</text>`;
+    s+=`<line x1="60" y1="30" x2="60" y2="230" class="sm"/>`;
+    for(let e=Math.ceil(lo);e<=Math.floor(hi);e++) s+=`<text x="54" y="${(Y(e)+4).toFixed(1)}" font-size="11" class="mu" text-anchor="end">${fmt(e,0)}</text><line x1="56" y1="${Y(e).toFixed(1)}" x2="60" y2="${Y(e).toFixed(1)}" class="sm"/>`;
+    for(let i=0;i<D;i++){
+      const ya=Y(r.eK[i]), eb=r.eH[i], clip=eb<lo, yb=clip?232:Y(eb);
+      s+=`<line x1="${xa+w}" y1="${ya.toFixed(1)}" x2="${xb}" y2="${yb.toFixed(1)}" class="sm" stroke-width=".8"/>`;
+      s+=`<line x1="${xb}" y1="${yb.toFixed(1)}" x2="${xb+w}" y2="${yb.toFixed(1)}" class="s4" stroke-width="2"/>`;
+    }
+    groups(r.eK).forEach(g=>{s+=`<line x1="${xa}" y1="${Y(g.e).toFixed(1)}" x2="${xa+w}" y2="${Y(g.e).toFixed(1)}" class="s5" stroke-width="2.4"/><text x="${xa-6}" y="${(Y(g.e)+4).toFixed(1)}" font-size="11" class="mu" text-anchor="end">${fmt(g.e,3)}${g.m>1?" ×"+g.m:""}</text>`;});
+    const below=r.eH.filter(e=>e<lo).length;
+    if(below) s+=`<text x="${small?223:xb+w/2}" y="250" font-size="11" class="w-badt" text-anchor="middle">${below} level${below>1?"s":""} below the frame, lowest ${fmt(r.eH[0],2)}</text>`;
+    setSvg(svg,`Program levels and the lowest ${D} levels of the full Hamiltonian`,
+      `Left, the ${D} eigenvalues of the transverse-field Ising ring on ${n} spins. Right, the lowest ${D} eigenvalues of the clock Hamiltonian with selector coupling ${sci(lam,2)} and delta ${fmt(del,2)}. Lines join corresponding levels. The largest difference is ${sci(r.err,2)}.`,s);
+    $("pr-read").innerHTML=`<b>Largest error</b> ${sci(r.err,2)}. <b>Comparison scale</b> β²/Γ = ${sci(r.beta*r.beta/r.Gamma,2)}. ${r.Gamma>4*r.beta?"The gap passes Γ &gt; 4β.":"Raise λ to reach Γ &gt; 4β."}<br><b>Program weight</b> <i>Z</i>/δ² = ${fmt(r.wt,2)}, so the program term has norm β = ${fmt(r.beta,2)}. <b>Selector gap</b> ${fmt(r.gap,4)}, times λ gives Γ = ${sci(r.Gamma,2)}.<br><b>Idle probability</b> 1/<i>Z</i> = ${fmt(1/r.Z,3)}. The matrix diagonalised here has size ${(n+2)*D}.`;
+  }
+  draw();
+})();
+
+/* ---------- moving mark ---------- */
+(function(){
+  const svg=$("mv-svg"); if(!svg) return;
+  narrow.addEventListener("change",draw);
+  const zG=$("mv-z"), rG=$("mv-r"), nI=$("mv-n");
+  const run=sched(draw);
+  segment(zG,"c",run); segment(rG,"r",run); nI.addEventListener("input",run);
+  const lowest=(t,s,n)=>{let b=Infinity;for(let k=-n;k<=n;k++){b=Math.min(b,2-2*Math.cos(2*Math.PI*(k+t-s)/n));}return b;};
+  function draw(){
+    const z=pressed(zG,"c"), rule=pressed(rG,"r"), n=+nI.value, C=CHARGES[z], t=C.t, s0=rule==="own"?t:0;
+    $("mv-nval").textContent=`n = ${n} blocks`;
+    const cx=150,cy=130,R=86;
+    let s=`<circle cx="${cx}" cy="${cy}" r="${R}" class="fn sm"/><line x1="${cx-R-14}" y1="${cy}" x2="${cx+R+14}" y2="${cy}" class="sm"/><line x1="${cx}" y1="${cy-R-14}" x2="${cx}" y2="${cy+R+14}" class="sm"/>`;
+    s+=`<text x="${cx+R+18}" y="${cy-6}" font-size="11" class="mu">zero</text><text x="${cx+R+18}" y="${cy+8}" font-size="11" class="mu">energy</text><text x="${cx-R-18}" y="${cy-6}" font-size="11" class="mu" text-anchor="end">energy</text><text x="${cx-R-18}" y="${cy+8}" font-size="11" class="mu" text-anchor="end">4</text>`;
+    let best=Infinity,bk=0;
+    for(let k=0;k<n;k++){const a=2*Math.PI*(k+t-s0)/n, e=2-2*Math.cos(a); if(e<best-1e-12){best=e;bk=k;}}
+    for(let k=0;k<n;k++){
+      const a=2*Math.PI*(k+t-s0)/n, x=cx+R*Math.cos(a), y=cy-R*Math.sin(a), lo=k===bk;
+      s+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${lo?6.5:4}" class="${lo?"f3":"fb si"}" stroke-width="1.3"/>`;
+    }
+    const circle=s; s="";
+    // four charges
+    const bx=360,bw=280;
+    s+=`<text x="${bx}" y="22" font-size="12" class="mu">lowest hopping energy in shifted units</text>`;
+    const keys=["one","tau","taub","both"], scale=bw/Math.max(0.05,...keys.map(k=>lowest(CHARGES[k].t,rule==="own"?CHARGES[k].t:0,n)))*0.8;
+    keys.forEach((k,i)=>{
+      const Ck=CHARGES[k], e=lowest(Ck.t,rule==="own"?Ck.t:0,n), y=50+i*44;
+      s+=`<text x="${bx}" y="${y+5}" font-size="15" class="mi">${Ck.svg}</text>`;
+      s+=`<rect x="${bx+44}" y="${y-7}" width="${Math.max(1.5,e*scale).toFixed(1)}" height="14" class="${k===z?"f3":"f5"}" fill-opacity="${k===z?1:0.55}"/>`;
+      s+=`<text x="${(bx+52+Math.max(1.5,e*scale)).toFixed(1)}" y="${y+5}" font-size="11.5" class="mu">${fmt(e,5)}</text>`;
+    });
+    s=panels(svg,circle,s,236,[446,45,-320,239]);
+    setSvg(svg,`Hopping energies of one mark on ${n} blocks with charge ${C.plain}`,
+      `Left, the ${n} allowed momenta of the mark as points on a circle, with energy two minus twice the horizontal coordinate. The lowest is highlighted. Right, the lowest hopping energy for each of the four charges under the chosen phase rule.`,s);
+    const deg=360*t/n;
+    $("mv-read").innerHTML=`<b>Lowest hopping energy</b> ${fmt(best,5)} for charge ${C.name}. `+
+      (rule==="own"?`With its own phase every charge reaches 0, so the offset is common to all four.`:`Without the phase the offset depends on the charge, and the strong coupling n<sup>2p+16</sup> would multiply that difference.`)+
+      (rule==="own"?`<br><b>Rotation</b> One block of bare rotation multiplies the selected state by e<sup>2πi<i>t</i>/<i>n</i></sup>, a turn of ${fmt(deg,2)}°. After ${n} blocks this is the twist θ = e<sup>2πi<i>t</i></sup> with <i>t</i> = ${fmt(t,1)}.`:"");
+  }
+  draw();
+})();
+
+/* ---------- sweep stepper ---------- */
+(function(){
+  const svg=$("sw-svg"); if(!svg) return;
+  const nI=$("sw-n"), dI=$("sw-d"), sI=$("sw-step");
+  function draw(){
+    const n=+nI.value, d=+dI.value; sI.max=n-1; if(+sI.value>n-1) sI.value=n-1;
+    const k=+sI.value;
+    $("sw-nval").textContent=`n = ${n} spins`; $("sw-sval").textContent=k===0?"idle":k===n-1?"head holds every spin":`head G at site ${k}`;
+    const x0=50, gap=Math.min(76,580/n), X=i=>x0+i*gap+gap/2, yl=60, ys=120;
+    let s=`<text x="${x0}" y="22" font-size="12" class="mu">sites read from the mark</text>`;
+    for(let i=0;i<n;i++){
+      let L, mark=i===0;
+      if(k===0) L=mark?"B⁰":"R";
+      else if(i===0) L="P";
+      else if(i<k) L="D"+String.fromCharCode(8320+i);
+      else if(i===k) L="G"+String.fromCharCode(8320+k);
+      else L="R";
+      const isHead=k>0&&i===k;
+      if(mark) s+=`<rect x="${X(i)-15}" y="${yl-15}" width="30" height="30" rx="3" class="f3"/><text x="${X(i)}" y="${yl+5}" font-size="14" class="tb fbt" text-anchor="middle">${L}</text>`;
+      else if(isHead) s+=`<circle cx="${X(i)}" cy="${yl}" r="15" class="f4"/><text x="${X(i)}" y="${yl+5}" font-size="13" class="tb fbt" text-anchor="middle">${L}</text>`;
+      else s+=`<circle cx="${X(i)}" cy="${yl}" r="14" class="fb si" stroke-width="${L==="R"?1:1.5}"/><text x="${X(i)}" y="${yl+5}" font-size="12.5" class="${L==="R"?"mu":""}" text-anchor="middle">${L}</text>`;
+      s+=`<text x="${X(i)}" y="${yl-24}" font-size="10.5" class="mu" text-anchor="middle">${i}</text>`;
+      const collected=k>0&&i<=k;
+      if(!collected) s+=`<rect x="${X(i)-8}" y="${ys-8}" width="16" height="16" class="f5"/><text x="${X(i)}" y="${ys+26}" font-size="13" class="mu mi" text-anchor="middle">s<tspan dy="3" font-size="10">${i}</tspan></text>`;
+    }
+    if(k>0){
+      const cnt=k+1, bw=Math.min(gap*1.6,cnt*14+10), hx=X(k)-bw/2;
+      s+=`<rect x="${hx.toFixed(1)}" y="${ys-12}" width="${bw.toFixed(1)}" height="24" rx="4" class="fn s4" stroke-width="2"/>`;
+      const step=(bw-10)/cnt;
+      for(let j=0;j<cnt;j++) s+=`<rect x="${(hx+5+j*step+step/2-Math.min(5,step/2-1)).toFixed(1)}" y="${ys-5}" width="${(2*Math.min(5,step/2-1)).toFixed(1)}" height="10" class="f5"/>`;
+      s+=`<text x="${X(k)}" y="${ys+30}" font-size="11" class="mu" text-anchor="middle">${cnt} spins in the head</text>`;
+      s+=`<path d="M${X(0)} ${ys+40} H${X(k)}" class="s2 fn" stroke-width="2" marker-end="url(#sw-ah)"/>`;
+      if(k===n-1) s+=`<text x="${X(k)}" y="${ys+66}" font-size="12.5" class="tb" text-anchor="middle">K acts here</text>`;
+    }
+    s=`<defs><marker id="sw-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L9 5L0 9z" class="f2"/></marker></defs>`+s;
+    setSvg(svg,`Collecting sweep on ${n} spins, ${$("sw-sval").textContent}`,
+      `A row of ${n} sites starting at the mark. Letters on top, spins below. The collecting head has gathered ${k===0?"no":k+1} spins.`,s);
+    const D=Math.pow(d,k+1), N=n*Math.ceil(Math.max(2*n,Math.pow(d,n))/n);
+    let t;
+    if(k===0) t=`<b>Idle word</b> The mark sits at site 0 with its own spin. The second path starts with a tick of weight δ that turns B⁰R into P G<sub>1</sub>.`;
+    else t=`<b>Head</b> G<sub>${k}</sub> stores ${k+1} spins, a space of dimension ${d}<sup>${k+1}</sup> = ${D.toLocaleString("en")}. A block needs that many copies of the vacuum for this letter alone, which takes at least ${slotsFor(D)} Fibonacci slots.`+(k===n-1?` Here the whole matrix <i>K<sub>q</sub></i> acts, with weight <i>Z</i>/δ² and <i>Z</i> = 1 + (2<i>n</i>−1)δ².`:` The next tick regroups the head and the spin of site ${k+1} into G<sub>${k+1}</sub>.`);
+    t+=`<br><b>Sparse version</b> With <i>N</i> = ${N.toLocaleString("en")} registers, a multiple of <i>n</i> at least max(2<i>n</i>, <i>d</i><sup><i>n</i></sup>), every head stores at most <i>N</i>² = ${(N*N).toLocaleString("en")} prefixes, about ${slotsFor(N*N)} slots. The gain is in the range relative to a ring of ${N.toLocaleString("en")} blocks.`;
+    $("sw-read").innerHTML=t;
+  }
+  $("sw-prev").addEventListener("click",()=>{sI.value=Math.max(0,+sI.value-1);draw();});
+  $("sw-next").addEventListener("click",()=>{sI.value=Math.min(+sI.max,+sI.value+1);draw();});
+  [nI,sI].forEach(e=>e.addEventListener("input",draw)); dI.addEventListener("change",draw); draw();
+})();
+
+})();
+</script>
+</body>
+</html>
