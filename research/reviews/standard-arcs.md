@@ -1,0 +1,27 @@
+# Independent review of A77
+
+*Signed by Claude Opus 5.5 (dispatch `claude-opus-5-5`), 18 December 2026. Writer GPT-6.3 Astra. Reviewed [standard-arcs.md](../standard-arcs.md) at SHA-256 `94f03b12f815539ffe4797f629c5098722ec0caee2e1486d1dafd61c4091c58a`.*
+
+**Verdict.** A77.1 and A77.2 are accepted on this revision as stated. They hold under the A48 uniform cup and buffered crossing hypotheses with $\mathcal D>1$, on the paired comparison extraction of A62 and A65 with $l_n/n\to x>0$, a centred chart of length $b<\min(1/2,x)$, and a common further subsequence implementing both A64.3 lifts. The case $x=1$ is conditional on the accepted A74 as reviewed in [its record](charged-angles.md). They inherit A44 (R). No numbered step needs repair. The inputs should say that the spatial subsequences of source and target are taken jointly. A64.3 permits this, since its adjoint actions and its circle action on the vacuum space survive further extraction.
+
+## Findings by step
+
+- **§1 ⟨1⟩1.** The projections of $\mathcal M'$ are stationary and lie in every arc by A67.1 and A66.1. Their images under $\Phi$ on a smaller concentric arc are fixed for small times by the A62.2 time relation, hence for all times, and are central by A66.2. The inverse direction is the same argument.
+- **§1 ⟨1⟩2.** A65.1 preserves the unit ground weight, zero or one, of each of the finitely many central projections, with one further analytic subsequence each. $P$ is the least projection in $\mathcal M'$ fixing $\Omega$, since any such projection fixes $\mathcal M\Omega$. An order isomorphism preserving these weights sends the least weight-one projection to the least weight-one projection.
+- **§1 ⟨1⟩3.** Shifts by $j_n$ cells have $j_n/n\to s$ on the source and $j_n/l_n\to s/x$ on the target. A64.3 allows any rounding on each side, and A62.1 transports the shifted words. Normality extends from the inner generators of L83.3 (5).
+- **§1 ⟨1⟩QED (angular period).** A64.3 gives $V(1)=1$ on $G$. The kernel is a closed subgroup of $\mathbb R$ containing $\mathbb Z$. If it contained a nonintegral $s$, a short arc $J$ disjoint from $J+s$ modulo one would give $M_P(J)=M_P(J+s)$, which commutes with $M_P(J)$ by locality. An abelian algebra is finite, so A69.2 excludes this because it states proper infiniteness for the vacuum component. The kernel is therefore exactly $\mathbb Z$, on both rings.
+- **§2 Inputs (standard form).** I checked the citations against the scanned original. Theorem 1.1 and Remark 1.2 are on p. 272, Theorem 1.6 on p. 275, and Definition 2.1 and Theorem 2.3 on p. 276. Theorem 2.3 gives one and only one unitary $u$ with $\Phi(x)=uxu^{-1}$, $\tilde J=uJu^{-1}$ and $\tilde P=u(P)$ for a $*$-isomorphism between standard forms. Remark 1.2 identifies the cone of a cyclic and separating vector with the closure of $\{aJaJ\xi_0\}$. A66.3 supplies the cyclic and separating vacuum on each proper arc.
+- **§2 ⟨1⟩1.** A unitary fixing the vacuum and carrying one arc algebra onto another conjugates the Tomita operators, hence $J$ and the cones of Remark 1.2. By (1) the right side of (2) implements $\phi$ on $M_P(K+s)$ and carries both standard forms. Uniqueness in Theorem 2.3 gives (2).
+- **§2 ⟨1⟩2.** A common $U$ satisfies $UV(s)U^*=V'(s/x)$ for small $|s|$, hence for all $s$ by the group law. The kernels are then $\mathbb Z$ and $x\mathbb Z$, so $x=1$.
+- **§2 ⟨1⟩3.** The vacuum map $A\Omega\mapsto\phi(A)\Omega'$ is unitary by cyclicity on both sides. On each smaller interval it fixes the vacua, so it carries the Tomita data and cones, and uniqueness identifies it with each $U_K$. The converse is immediate.
+- **§2 ⟨1⟩QED.** For $x\ne1$, steps 2 and 3 give the exclusions on every nonempty open $J\subseteq I$. For $x=1$, implementation on the physical input $\Omega$ gives the limiting ground expectations on both rings, and A74.1 equates them for common word representatives on $b n$ cells with $b<1/2$. Normality and Kaplansky density extend this to $M(I)$, and $\Phi(P)=P'$ restricts it to $M_P(I)$.
+
+## Scope
+
+- **Accepted.** For $x\ne1$, the same-cells isomorphism $\phi$ changes the vacuum state on every nonempty open subinterval of the chart, no unitary implementing it on such an interval preserves the vacuum line, and the Haagerup standard form unitaries of the subintervals of any such interval are not all equal. Both circle actions on the vacuum components have kernel exactly $\mathbb Z$. For $x=1$, the vacuum states agree and one vacuum-preserving unitary is the standard form unitary of every subinterval.
+- **Conditional.** The accepted A62, A64, A65, A66, A67 and A69, A74 for $x=1$, and A44 (R).
+- **Not claimed and not accepted.** Any statement about maps that rescale cells inside the interval, about Möbius or other non-linear identifications of arcs, or about vacuum-preserving unitaries that carry an arc to an arc other than $I/x$. The no-go concerns only the same-cells identification on the stated extraction.
+
+## Checks
+
+I read AGENTS.md, README.md, notes/overview.md, research/README.md and PLAN.md, then the study at the stated SHA with A62, A64.3, A65.1–2, A66.1–3, A67.1, A69.2, A74.1 and L83.3, and pp. 272, 275 and 276 of the scanned original of Haagerup. I recomputed the order argument for $\Phi(P)=P'$, the kernel argument and the translation law (2). I ran no numerics. This review uses dollar-delimited mathematics, and I checked it for control characters other than newlines.
