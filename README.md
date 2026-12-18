@@ -42,6 +42,12 @@ The first task is an estimate on boundary states across successive annuli, unifo
 
 Use [half-$E_8$](research/generator.md) as the running example. The [Haagerup double](research/haagerup-annulus.md) is an intermediate test beyond the ordinary cup range. The [proof guide](research/reconstruction/README.md) connects these examples to the current conjecture.
 
+## Subfactor testbed
+
+The [next cases](PLAN.md#subfactor-testbed) are $3^{\mathbb Z_4}$, Asaeda–Haagerup, extended Haagerup and the Izumi–Xu near-group examples. The classical $2221$ example has a [known chiral realisation in one orientation](https://arxiv.org/pdf/1506.02606#page=11), so it serves as a control.
+
+Start with $3^{\mathbb Z_4}$. On its original subfactor site just two independent directions beyond the cups first appear at two cells. The [new bond family](research/reconstruction/cut-bonds.md) retains the finite reflection estimate. The next task is to bound both cylinder ratios at a single coupling. The [equal-loop comparison](research/reconstruction/matched-loops.md) shows why vacuum cup measurements alone can miss the difference between centres with 26 and 304 simple objects.
+
 ## Reading and history
 
 - [Overview](notes/overview.html) and [programme](notes/programme.html) are offline editions. The [formalisation guide](notes/formalisation.md) gives the pinned proof dependencies for the sibling project.

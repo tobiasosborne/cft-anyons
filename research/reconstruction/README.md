@@ -36,10 +36,17 @@ Use the PR numbers in the [claim register](../README.md#direct-reconstruction). 
 | [PR16](minimal.md) | K1–K3 | Diagonal tricritical Ising and exceptional $(A_{28},E_8)$ as local height nets, with time, along the full size sequence |
 | [PR17](comparison.md) | J1–J3 | A comparison of the whole labelled family from compact sets of three-insertion measurements |
 | [PR18](energy.md) | E-A to E-C | An alternative stress criterion under stronger hypotheses on full energy outputs |
+| [PR19](testbed.md) | §3 | First new interaction ranges and channel projections on six subfactor inputs |
+| [PR20](cut-bonds.md) | §§1–2 | A family passing the finite quarter-turn condition, with a lower bound against all bounded-range cup sums |
+| [PR21](matched-loops.md) | §§1–2 | Same vacuum cup measurements at two different sites, yet different sector ranks and density counts |
+
+## How to use the subfactor examples
+
+Start with the [source and resolution table](testbed.md). Choose $1+\rho$ on $3^{\mathbb Z_4}$ for the [first bond trial](cut-bonds.md#3-what-to-test-next). The two strict cylinder estimates are open. For a control change that site to $\rho\bar\rho$ and compare with the order-16 near-group system in [PR21](matched-loops.md). The equal loop value is deliberate. Do not transfer a thermal or sector conclusion between the two systems on the strength of the vacuum agreement.
 
 ## How to read the reviews
 
-The [edition record](../reviews/reconstruction/edition.md) matches the study files to their independent reviews against revision 352baea. The individual reports refer to the drafts they checked. This edition uses repository links, stable PR numbers and the clarifications in the reports. The [synthesis review](../reviews/reconstruction/principle-review.md) and [cross-check](../reviews/reconstruction/cross-check.md) concern the joins in the argument. PR12–PR13 and PR15–PR16 have separate reports. A lemma introduced by a reviewer has its own status until independently checked.
+The [edition record](../reviews/reconstruction/edition.md) matches PR0–PR18 to their independent reviews against revision 352baea. The individual reports refer to the drafts they checked. This edition uses repository links, stable PR numbers and the clarifications in the reports. The [synthesis review](../reviews/reconstruction/principle-review.md) and [cross-check](../reviews/reconstruction/cross-check.md) concern the joins in the argument. PR12–PR13 and PR15–PR16 have separate reports. For PR19–PR21 use the later signed reports in the [register](../README.md#subfactor-testbed). A lemma introduced by a reviewer has its own status until independently checked.
 
 - **Dependence on stresses.** PR5 §3 gives the product on separated arcs. Its §4 uses spatial diffeomorphism covariance for exact two-interval equality. PR7 §3 provides that covariance once the stresses are available. PR8 §1 step 4 supplies factoriality before assigning the index. The vacuum is assumed simple and isolated on the entire joint space.
 - **No assumption of the local test in the transfer argument.** PR11 §2 uses the unit restriction argument of PR8 §1 step 1, substep 2 and its converse. This uses the finite block algebras and [L83.3](../local-time-limit.md). PR12 step 1 takes the stationary lift from PR11 §2 step 4. It does not import the conclusion that this projection is trivial.

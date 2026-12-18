@@ -198,6 +198,51 @@ class General(unittest.TestCase):
                     self.assertEqual(returns(g, root, m), catalan(m))
                 self.assertGreater(returns(g, root, fork), catalan(fork))
 
+    def test_subfactor_testbed(self):
+        """PR19. Count on the rooted principal graphs, independently of the fusion tables."""
+        # Jones–Morrison–Snyder, Thm 4.1, p. 21. The AH tree forks at depth
+        # five, and the shorter of the two remaining arms forks once more.
+        ah = Graph([(i, i + 1) for i in range(10)]
+                   + [(5, 11), (11, 12), (12, 13), (12, 14)])
+        cases = [
+            # graph, root, support length, first fine fork, cell algebra, excess
+            (tree(7, 3, 3), 7, 5, 8, 1431, 1),
+            (ah, 0, 5, 6, 133, 1),
+            (tree(3, 3, 3, 3), 3, 3, 4, 16, 2),
+            (tree(2, 2, 2, 1), 2, 2, 3, 31, 17),
+            (tree(2, 2, 2, 2, 1), 2, 2, 3, 43, 29),
+            (tree(*([2] * 16), 1), 2, 2, 3, 343, 329),
+        ]
+        for g, root, b, s, dim, excess in cases:
+            with self.subTest(dimension=dim):
+                reached = {root}
+                even = {v for v, parity in g.par.items() if parity == g.par[root]}
+                for _ in range(b):
+                    self.assertNotEqual(reached, even)
+                    for _ in range(2):
+                        reached = {w for v in reached for _, w in g.adj[v]}
+                self.assertEqual(reached, even)
+                self.assertEqual(first_fork(g, root), s)
+                k = (s + 1) // 2
+                self.assertEqual(returns(g, root, 2 * k), dim)
+                # All these loop values exceed two, so no TL truncation occurs.
+                self.assertEqual(dim - catalan(2 * k), excess)
+
+    def test_equal_loop_different_unit_dimensions(self):
+        """PR21. Use rho, not the basic subfactor strand, on the 3^Z4 side."""
+        n = 4
+        # Order the even vertices as alpha_g, r_g and the odd copies likewise.
+        # Multiplication by rho sends alpha_g to r_g and r_g to alpha_g + sum r_h.
+        gh = Graph([(g, 3 * n + g) for g in range(n)]
+                   + [(n + g, 2 * n + g) for g in range(n)]
+                   + [(n + g, 3 * n + h) for g in range(n) for h in range(n)])
+        ix = tree(*([2] * (n * n)), 1)
+        self.assertEqual((returns(gh, 0, 2), returns(ix, 2, 2)), (5, 2))
+        for length in range(13):
+            with self.subTest(cells=length):
+                self.assertEqual(returns(gh, 0, length) - 1,
+                                 n * (returns(ix, 2, length) - 1))
+
 
 if __name__ == "__main__":
     unittest.main()

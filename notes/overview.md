@@ -79,6 +79,14 @@ For the closed height net alone, [PR16](../research/reconstruction/minimal.md) g
 
 The [finite-group prescription](../research/selection.md) gives another direct class. The [paired chain](paired-chain.html) isolates a solvable mechanism, and [Haagerup](../research/sum-vertex.md) tests ideas beyond the ordinary cup range. None of these examples supplies the universal bond choice.
 
+## What a vacuum measurement can miss
+
+The [subfactor testbed](../research/reconstruction/testbed.md) compares $3^{ℤ_4}$, Asaeda–Haagerup, extended Haagerup and members of the Izumi–Xu family. The classical $2221$ member provides a control. [Bischoff, Remark 4.8](https://arxiv.org/pdf/1506.02606#page=11) identifies a conformal net for its double in one orientation. We withhold that net when choosing a lattice interaction.
+
+Consider two rings whose elementary loops both have value $2+\sqrt5$. On the generalised Haagerup side use the site $\rho\bar\rho$. On the near-group side use $1+x$ for the group $ℤ_4\timesℤ_4$. In the uniform negative cup models, [every vacuum experiment built from cups and the Hamiltonian agrees](../research/reconstruction/matched-loops.md). The two centres have 26 and 304 simple objects. On one cell of the first ring there are three independent Hermitian directions invisible to the cup algebra. On the second there are none.
+
+This makes the comparison useful even before proving a critical limit. It identifies exactly where a proposed selection rule needs to look beyond the vacuum energy response. The [first interaction trial](../research/reconstruction/cut-bonds.md) uses the smaller site $1+\rho$ on $3^{ℤ_4}$.
+
 ## Where to start
 
 Read the [analytic programme](programme.html) for the next bounds, the [live handoff](../PLAN.md#current-handoff) for decisions and the [research register](../research/README.md) for proof status. The [earlier survey](../archive/2026-12-18/overview.md) preserves the longer account of wavelets, paired chains, cosets and individual models.

@@ -68,6 +68,18 @@ There are two equivalent targets under the same hypotheses. Show that on windows
 
 **The phases can be accessible at different speeds.** In [PR14](../research/reconstruction/families.md) a fixed number of independent Fibonacci layers passes the spectral and preparation tests. With unequal speeds the second harmonic already fails for every proposed common velocity. An argument for the local test still needs an independent estimate on propagation.
 
+## The first trial beyond the ordinary cups
+
+Use the [subfactor resolutions in PR19](../research/reconstruction/testbed.md#2-finite-inputs). Take the first interval on which Hermitian observables include directions orthogonal to the internal cups in categorical trace. For the original sites this takes two cells on $3^{ℤ_4}$ and $2221$, three on Asaeda–Haagerup and four on extended Haagerup. The last two examples each have only one new direction there.
+
+Begin with $3^{ℤ_4}$ on $Y=1+\rho$. Label the noninvertibles $r_j=\alpha_j\rho$ and let $p_j$ project to $r_j$ in $Y^2$. The new channels are $r_1,r_2,r_3$. The choice in PR19 separates the order-two group index from the pair exchanged by inversion,
+$$Z=p_2-\tfrac13(p_1+p_2+p_3).$$
+Add $-\lambda Z$ on disjoint pairs of cells to the uniform negative cup sum. [PR20](../research/reconstruction/cut-bonds.md) keeps a single fine cup across each cut where positivity is needed. The terms between these cuts only need a Hermitian quarter turn. The same prescription works across the table with fixed blocking and no added states.
+
+For each fixed nonzero $\lambda$ this changes the Hamiltonian by an amount of order the volume even after comparison with bounded-range cup sums of bounded local strength. The proof tests the whole unit space. Whether the change reaches bounded scaled energies remains open. Seek both cylinder estimates at the same coupling on the blocked rings, then apply the local preparation and propagation tests. Using two original cells per period is a separate choice from requiring symmetry under every original cell shift.
+
+Use $2221$ as a [known chiral control in one orientation](https://arxiv.org/pdf/1506.02606#page=11). For the larger Izumi–Xu examples, the [comparison in PR21](../research/reconstruction/matched-loops.md) changes the generalised Haagerup site to match the loop value of an order-16 near-group system. It separates what the vacuum energy measurements determine from what requires the full word operations and punctures.
+
 ## How to assess a candidate
 
 Calibrate first on the [resolved cups below two](../research/uniform-conformal.md). [PR16](../research/reconstruction/minimal.md) gives the unmarked closed height net with its time on the entire sequence for Fibonacci and half-$E_8$. Compare [finite-group selection](../research/selection.md), which has a different mechanism. Use Haagerup as a test of a rule that extends past the ordinary cup range. An obstruction for a chosen site, sign or range leaves the general conjecture open.
