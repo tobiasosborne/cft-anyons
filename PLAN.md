@@ -113,6 +113,10 @@ The first condition requires separation of the vacuum and a heat bound. With it,
 
 No matching chiral net was verified in the other cases in the [dated source check](research/reconstruction/testbed.md#1-which-cft-question-is-open). PR1 would recover the centre on the cut line and the Minkowski patch. Constructing a single chiral net realising it requires a further argument.
 
+### The separate chiral candidate at eight
+
+**18 December 2026.** [PR35](research/reconstruction/order-four-characters.md) gives all possible unflavoured character vectors at $c=8$ with the order-four data and a unique weight-zero vacuum. [PR36](research/reconstruction/order-four-positivity.md) proves all three pass nonnegative integrality. Under the unitary VOA and labelled Zhu hypotheses of [PR37](research/reconstruction/order-four-currents.md) only $x=0$ survives. The vacuum begins $q^{-1/3}(1+4q+65q^2+460q^3+\cdots)$. The currents form $\mathfrak{sl}_2$ at level four and one abelian direction normalised to squared length ten. Use the [quartic restrictions](research/reconstruction/order-four-quartic.md) to constrain the ambient lattice and the weight-two products. Realisation remains open. Do not feed these chiral characters into the PR20 Hamiltonian.
+
 ## Review queue
 
 The [register](research/README.md) governs mathematical status. The following earlier proposals still await independent review. Resume one when it bears on the current question or a claim needs checking.

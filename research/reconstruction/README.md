@@ -54,6 +54,10 @@ Use the PR numbers in the [claim register](../README.md#direct-reconstruction). 
 | [PR32](four-arms.md) | §§1–3 | The path matrices, a phase obstruction and the antiunitary symmetry |
 | [PR33](repeated-labels.md) | §§1–3 | Dimension shares at repeated modular entries and a conditional lower bound on $c$ |
 | [PR34](ground-response.md) | §§1–3 | A static form of the vacuum comparison and the second-harmonic threshold |
+| [PR35](order-four-characters.md) | §§1–3 | Chiral charge-eight modular characters for the rank-26 data and the two free polar coefficients |
+| [PR36](order-four-positivity.md) | §§1–2 | A finite arithmetic certificate and an all-orders proof of nonnegative integrality |
+| [PR37](order-four-currents.md) | §§1–2 | Quadratic current insertions leave a single candidate under the stated VOA hypotheses |
+| [PR38](order-four-quartic.md) | Steps 1–5 | Fourth current traces determine the first representations and abelian charges |
 
 ## How to use the subfactor examples
 
