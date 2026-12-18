@@ -1,0 +1,19 @@
+# Independent review of A97
+
+*Signed by Claude Opus 5.5 (dispatch `claude-opus-5-5`), 18 December 2026. Writer GPT-6.3 Astra. Reviewed [square-detector.md](../square-detector.md) at SHA-256 `9a24817b6007b29eb1dcdf35fbf6f10915369c1a934dd90d36103834effde0be`.*
+
+**Verdict.** A97.1 and A97.2 are accepted as stated, conditional on A52.1, A60.1, A78.1, A94.1, A95.3, L26 §3 and L90.1 as accepted in their own reviews. No numbered step fails. Two steps need an added citation, listed below. I tried to break the turned identification on the diagonal lattice, the quarter-turn reading of the coupon, the seam bond in the unit sector and the averaging over probes. I ran no numerics.
+
+## Findings by step
+
+- **§1 ⟨1⟩1.** Accepted. By A60.1 (1), $\mathcal D F_1(m,n)=\sum_w d_wF_w(n,m)$. A nonzero nonnegative vector paired with positive $d_w$ gives a strictly positive sum. The same holds with $n,m$ exchanged.
+- **§1 ⟨1⟩2.** Accepted. With $C_{zp}=d_z\chi_z(p)/\mathcal D$ of A78.1 the numerator is $\mathcal D\sum_zC_{zp}F_z(n,m)/d_p$. Symmetry of $C$ (L90.1 ⟨2⟩2) turns this into $\mathcal D F_p(m,n)/d_p$. The value is real and nonnegative by the input signs and at most one in modulus because $\pi$ is a probability and $|\chi_z(p)|\le d_p$ by L90.1 (2). Leftward and rightward turns agree here because $F(n,m)$ is real.
+- **§1 ⟨1⟩3.** Accepted. $J_p$ is an isometry and $V_pI_p$ is isometric, so the recombination probability is the squared modulus of the scalar in L90.1 (2). Averaging with $d_p^2/\mathcal D^2$ gives $\sum_p|C_{zp}|^2/d_z^2=1/d_z^2$ by the unit row norm of L90.1. The sum over $p$ is over the simples of $Z(\mathcal C)$ with $\sum_pd_p^2=\mathcal D^2$.
+- **§1 ⟨1⟩QED.** Accepted. $\pi_1(n,m)=F_1(n,m)/(\mathcal DF_1(m,n))$ and the product with the exchanged ratio is $\mathcal D^{-2}$.
+- **§2 ⟨1⟩1.** Accepted with an added citation. The proof asserts the cup eigenvalue $(1+d-\lambda)^n$ without the computation. It follows from A94.1 (1). The cup $R$ lies in the unit channel, so $PR=P_0R=0$, $UR=dR$ and $JR=S(P_0)R=P_*R=R$. The bond across the seam acts on the unit sector by A2 and the matching $(2n,1)$ is admissible there. For positive $X$ and a unit vector $v$, $\operatorname{Tr}X^m\ge\langle v,Xv\rangle^m$. With $B\ge\beta ww^*$ this gives the explicit lower bound $(1+d-\lambda)^{2nm}d^{(2-2n)m}$, which A98 uses.
+- **§2 ⟨1⟩2.** Accepted. I checked the trivalent square geometry. Vertices at $(i,j)$ with $i+j$ even modulo $(2n,2m)$ number $2nm$, and each row carries $n$ coupons on alternate bonds. The map $(i,j)\mapsto(j,-i)$ has determinant one, preserves parity and the edge set $(\pm1,\pm1)$, and sends the periods $(2n,2m)$ to $(2m,2n)$. The turned diagram has $2m$ strands and $2n$ rows, hence $\operatorname{Tr}(A_mB_m)^n$ or $\operatorname{Tr}(B_mA_m)^n$, equal by cyclicity. A94.1 gives $S(I)=U$, $S(P)=J$ and $S^2=1$, so $S(V)=V$ whichever quarter turn the A52.1 convention uses. Real self-duality of $\rho$ handles downward strands. A52.1 step 1 places both cuts off the coupons, so no gauge choice at the seam enters.
+- **§2 ⟨1⟩QED.** Accepted with an added citation. The nonunit dimensions of $Z(\mathcal H_3)$ are $d^2=3d+1$ once, $3d+2$ four times and $3d$ six times. I checked $1+(3d+1)^2+4(3d+2)^2+6(3d)^2=9(3d+2)^2=\mathcal D^2$ using $d^2=3d+1$. The interval is $\sum_{z\ne1}\pi_z(1-d_z^{-2})$ bounded with $3d\le d_z\le3d+2$. The step should cite L26 §3 for the dimension $3d+1$ of $b$, which lies inside the interval.
+
+## Scope of acceptance
+
+Accepted for any family meeting the §1 inputs and for the quarter-turn invariant face $I+U-\lambda(P+J)$ with $0\le\lambda\le1/z_*$ on pure $\rho$ of $\mathcal H_3$, with $n,m\ge3$. The ensemble $\pi$ is imposed and is not the closed-height trace. The probe winding is prescribed. Nothing is said about spontaneous winding, continuum limits or spectral Yang–Baxter structure. Nothing is rejected.
