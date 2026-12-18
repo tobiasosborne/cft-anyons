@@ -375,6 +375,14 @@ The [two remaining tests](../research/cup-wave.md) use the finite ground vector 
 
 The energy commutator is one current already on the lattice. Combining it with the wave law fixes the nonzero modes of the brackets. The second test fixes the vacuum normalisation. If both tests pass, [the interval algebras themselves form a conformal net](../research/cup-conformal.md) on the space generated from the vacuum. Its time is the rescaled lattice time, and all charges present on that component carry covariant representations. Both estimates remain open.
 
+There is an equivalent test [using only ground-state data](../research/one-wave.md). Set the time unit to one. Perturb the energy by a cosine of frequency $m$ and call the negative second derivative of the ground energy $K_m$. Write $V$ for the squared norm of the second energy harmonic on the ground state, averaged over the two signs. Write $a$ for the coefficient of $m^2$ in the limiting first energy moment. [The current identity](../research/current-moments.md) recovers it from two finite double commutators even if the coefficient of $m^4$ loses weight at high energy. Take limits on the same extraction throughout.
+
+$$
+K_1=0,\qquad 3K_3\le 8K_2,\qquad V^2\ge -12aK_2.
+$$
+
+These three conditions would fix $\lambda=\sqrt{K_2/(-3a)}$ and the central charge on each ray, $c=2\lambda^2 V$. The last inequality tests whether all of the second harmonic has one energy. [Reflection in space and concavity](../research/three-harmonics.md) then allow information at three frequencies to control the rest. The test only uses the loop value $d$ and the ring length, so different categorical inputs with the same $d$ share this part of the problem.
+
 ## Lines, endpoints and boundaries
 
 The [Fibonacci symmetry line](../research/golden-lines.md) acts on the full ring of closed paths. Its matrix elements are products of local recoupling coefficients. The winding operator satisfies $D^2=1+D$. It has eigenvalues $\varphi$ and $-1/\varphi$, where $\varphi=(1+\sqrt5)/2$. In the neutral disk copy only the first is visible. A bond word applied to the vacuum stays in that copy.
