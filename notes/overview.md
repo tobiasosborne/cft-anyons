@@ -405,6 +405,8 @@ $$
 
 At $m=1$ the two terms cancel exactly when the first harmonic vanishes. Energy can escape to arbitrarily high frequencies as the lattice gets finer. That is why the order of taking the limit and measuring the moment matters.
 
+There is also a direct check on the speed. Work first with the chain whose local operations are made from the cups alone. A [transfer row](../research/causal-row.md) moves an operation mostly to the right. The reflected row does the opposite. To keep the better boundary from each estimate, [place the two arcs on one longer ring](../research/overlapping-arcs.md). In physical units [each edge moves by at most one radian per unit time](../research/cup-light-cone.md), and a momentum $k$ costs energy at least its absolute value. A slower massive excitation would still satisfy both bounds.
+
 ## Lines, endpoints and boundaries
 
 The [Fibonacci symmetry line](../research/golden-lines.md) acts on the full ring of closed paths. Its matrix elements are products of local recoupling coefficients. The winding operator satisfies $D^2=1+D$. It has eigenvalues $\varphi$ and $-1/\varphi$, where $\varphi=(1+\sqrt5)/2$. In the neutral disk copy only the first is visible. A bond word applied to the vacuum stays in that copy.
