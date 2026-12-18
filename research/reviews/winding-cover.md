@@ -1,0 +1,26 @@
+# Independent review of A105
+
+*Signed by Claude Opus 5.5 (dispatch `claude-opus-5-5`), 18 December 2026. Writer GPT-6.3 Astra. Reviewed [winding-cover.md](../winding-cover.md) at SHA-256 `b703b5c27ae612cdc13dd8d24c14cded331f28df5fada596e3fb138a67137005`.*
+
+**Verdict.** A105.1 is accepted as stated for $N\ge6$, $T\ge1$, conditional on A95.1, A95.2 in the strict interior and A100.1 step 1. No numbered step needs repair. I tried to break the exponential moment bound, the conditional independence across time intervals and across spatial blocks, the lower bound on a change in an available interval, the fibre measure of the collapsing map and the final Cauchy–Schwarz estimate. No step fails, and I found no range of $N\ge6$ or $T\ge1$ where the argument does not apply. Two clarifications are recorded.
+
+## Findings by step
+
+- **Inputs.** Accepted. A95 §1 gives the neighbour rule, and A100 §1 records strict positivity of every allowed rate. A change at a site is possible only with both neighbours noninvertible.
+- **⟨1⟩1.** Accepted. Multiplying the weight of every change at $S$ by $e^s$ replaces $L$ by $L+(e^s-1)\sum_{j\in S}B_j$, real symmetric. Weyl's inequality raises each eigenvalue by at most $(e^s-1)J_0\#S$.
+- **⟨1⟩2 / ⟨2⟩1.** Accepted. Each unavailable interval contains a change at a site of $S$. Failure needs $M_S\ge\lfloor T/\epsilon\rfloor-T/(2\epsilon)\ge T/(2\epsilon)-1\ge2DT-1$, and Markov at $s=1$ with $5J_0(e-1)<D-1$ gives probability at most $e^{1-DT-T}\le e^{-T}$ since $DT\ge1$. *Clarification.* This arithmetic is left implicit and should be written out. The event is measurable for the conditioning, since it depends only on the histories of $i\pm2$ and the endpoint values of the inner sites.
+- **⟨1⟩2 / ⟨2⟩2.** Accepted. Given the exterior and the inner values at the partition times, the density is a product of time-local factors of the centres $i-2,\dots,i+2$, so the inner bridges on different intervals are independent. On an available interval the inner problem is a three-site chain with fixed constant exterior and equal end values, whose total mass is bounded above uniformly. The witness path is valid. If $i-1=g_j$ then $i-2=i=r_j$, the move $g_j\to r_0$ is allowed with positive rate, and the reverse move later sees $r_j$ on both sides again. If both neighbours are invertible they equal $g_j$ with $i=r_j$, and the two replacements act on nonadjacent sites. If $i$ is itself invertible no replacement is needed.
+- **⟨1⟩2 / ⟨2⟩QED.** Accepted.
+- **⟨1⟩3 / ⟨2⟩1.** Accepted. I checked every retained change. A change at an outer site from or to $g_j$ needed both neighbours $r_j$, and the image change between noninvertibles needs only noninvertible neighbours. A change at an exterior neighbour to or from $g_j$ needed the outer site at $r_j$, which is kept. For $N=6$ the two exterior neighbours are adjacent to each other, which changes nothing.
+- **⟨1⟩3 / ⟨2⟩2.** Accepted. The six centres $0,\dots,5$ are exactly those whose triple meets the block. Deleted rates are at most $b_+$, retained ratios at most $b_+/b_-$, and the diagonal ratio is $e^{O(T)}$.
+- **⟨1⟩3 / ⟨2⟩3.** Accepted. This is the fibre measure. A preimage is determined by its inner initial values, the original targets at retained times and the deleted times with their sites and targets. The map inserts no changes, so every output change on the block is retained and no marking is needed. The ordered retained times are output coordinates and the deleted times integrate to at most $(24T)^k/k!$. With $M\ge l+k$ and $D_0-D_1\ge\log6$ the sum is at most $6^4e^{(D_1+24)T}H(y)$.
+- **⟨1⟩3 / ⟨2⟩QED.** Accepted.
+- **⟨1⟩4 / ⟨2⟩1.** Accepted. Variable blocks are separated by at least two fixed sites, including across the wrap when $6\nmid N$, so no triple meets two blocks. The conditional law of block $j$ given the complement of all blocks is its law given its own exterior, which is what step 3 needs. $M_j$ includes the two exterior neighbours, which are measurable. Then $\mathbb E[\mathbf1_{F_j^c}e^{u\mathbf1_{G_j}}]\le1-\Pr F_j+p\Pr G_j\le1$.
+- **⟨1⟩4 / ⟨2⟩2.** Accepted. By A100.1 step 1, $F_j$ leaves an edge uncovered, so $W\subset\bigcap_jF_j^c$. The six-site intervals are disjoint, so $\sum_jM_j\le M_{\rm all}$.
+- **⟨1⟩4 / ⟨2⟩QED.** Accepted. With $s=u/(LT)\le1$ the moment bound gives $\log\mathbb Ee^{sM_{\rm all}}\le2J_0Nu/L<uN/24$, and $k\ge N/12$. Hence $\log\Pr(W)^2\le-uN/24$, which is the claimed bound with $c_2$ halved. *Clarification.* The QED speaks of "the logarithm in step 2", which is the logarithm of $\Pr(W)^2$. The constant is affected and not the form.
+- **⟨1⟩QED.** Accepted. $W^{\rm c}$ needs two adjacent constant sites, hence one constant site. For $T=\alpha N$ the lower bound is $1-\exp(-x)\ge x/2$ with $x=cNe^{-C\alpha N}\le1$ for large $N$.
+- **Scope.** Accepted. The comparison with A99.3 at $T=A\log N$ holds by Stirling.
+
+## Scope of acceptance
+
+A105.1 is accepted for the strict positive height model with ordinary trace, uniformly in $N\ge6$, $T\ge1$, with constants depending only on the bond. The event is the maximal support covering event of A100. It allows time reversal and is not a tagged path, a charge transport or a sector statement. Nothing is rejected.
