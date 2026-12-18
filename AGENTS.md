@@ -2,23 +2,26 @@
 
 ## Goal
 
-Find an analytic prescription that takes admissible categorical input (a modular tensor category, perhaps with module categories and further data to be determined) to families of local lattice models, and prove that their operator-algebraic scaling limit is a rigorous CFT in 1+1 dimensions. The prescription must be uniform across the class, with admissibility stated on the input. Begin with `README.md`, then `notes/overview.md`, then the register `research/README.md`.
+Prove the [direct reconstruction conjecture PR0](research/reconstruction/principle.md#6-the-direct-reconstruction-conjecture). From the finite data of every nontrivial unitary fusion category $\mathcal C$, choose a generating site $Y$ containing the unit and one fixed finite-range Hermitian translation-invariant interaction. Prove the [four analytic conditions of PR1](research/reconstruction/principle.md#2-a-criterion-for-any-unitary-input) on all sufficiently large multiples of a fixed integer. Keep the same interaction, ground subtraction and time scale in all punctures. Choose the dynamics without importing a continuum Hamiltonian, target spectrum or clock programme.
 
-This is the first setting for a wider programme that extends beyond one spatial dimension. Use the paired chain as a reusable lemma and the full Haagerup CFT as an intermediate test of a more general construction. Keep separate what the category fixes, what analytic input is supplied and what survives the limit.
+The [uniform inverse theorem L94](research/uniform-inverse.md) is already established for a supplied completely rational chiral or full CFT with trace-class heat under its stated covariance and time-zero hypotheses. Its common prescription recovers the vacuum net on neutral fusion rings. [L49](research/chiral-realisation.md) and [L68](research/chiral-vector.md) address the stronger simultaneous chiral sector results. Keep this achievement separate from the open selection problem.
+
+Work first in $1+1$ dimensions. Keep separate what the category fixes, what analytic input is supplied and what survives the limit. The regular height operations specify a representative of the Morita class. The theorem must recover their physical inclusion with the word net, including products and time. Use the paired chain as a reusable lemma and Haagerup as an intermediate test of a rule for all unitary fusion categories.
 
 Consolidate proofs and simplify hypotheses. Treat work with less than a month of development as incremental. Do not prepare incremental papers. A coordinated presentation across media is a separate, later project.
 
 ## Active programme
 
-After the three starting documents, read [PLAN.md](PLAN.md) before assigning work. It contains the live handoff, the decisions across projects and the full research plan. Start from the next unanswered question in its table. Check the linked studies, current worktree and active assignments to avoid duplicating work after a restart.
+Begin with [README.md](README.md), [the overview](notes/overview.md), the [claim register](research/README.md) and the [current handoff](PLAN.md#current-handoff). Read the [proof map](research/reconstruction/README.md) and the relevant studies before assigning work. Check the current worktree and active assignments to avoid duplication. The [December archive](archive/2026-12-18/README.md) preserves the earlier projects and decisions for reference.
 
-Run the eleven projects in parallel as capacity permits. They cover lines, module boundaries, charged sectors, paired and clustered chains, the tricritical extension, branching cosets, stress regulators, wavelets, half-$E_8$ probes, the Haagerup double and [physical reconstruction](PLAN.md#physical-reconstruction). Advance each through finite algebra, survival at finite energy, transport of operators and products, and identification of the physical theory. Prioritise existence over ultraviolet simplification. In reconstruction distinguish the states that survive, the operations a region can implement on them and the errors introduced when composing those operations across scales.
+Follow the [next analytic steps](PLAN.md#next-analytic-steps). First try to prove the [half-turn bound](PLAN.md#the-half-turn-test) through an estimate on conditional boundary states across annuli. In parallel seek a categorical bond rule and both strict cylinder estimates. The reduction to a single projection requires the reflection and size hypotheses of PR10–PR13. The general PR1 criterion remains available beyond that class. Check the [hidden phase](research/reconstruction/coexistence.md) and [unequal speeds](research/reconstruction/families.md) separately. In [physical reconstruction](PLAN.md#physical-reconstruction) distinguish surviving states, the actions a region can implement, and errors when composing across scales.
 
 The coordinator owns the handoff. As results land, update the affected rows in [PLAN.md](PLAN.md) with a link, the actual scope, any failed approach and the next decisive test. Date decisions that change other projects. Leave unfinished work and outstanding reviews explicit at session end. Keep the claim register authoritative for mathematical status. Session-specific deadlines and quota allowances expire with that session.
 
 ## Taste
 
 - Seek the simplest elegant ultraviolet family for each category. Unique recovery of a theory is not the aim.
+- Test a multiplicity-free generating site first. This strengthens PR0 and its failure would leave the general conjecture open.
 - Remove any auxiliary degree of freedom that the construction can do without.
 - Prefer proofs that make the mechanism evident, in the spirit of Erdős’s Book.
 - Use half-$E_8$ as the running example. Take crossings from its quantum double. Distinguish lifting a site to the centre from using the whole double as the input category.
@@ -26,8 +29,8 @@ The coordinator owns the handoff. As results land, update the affected rows in [
 
 ## Ground rules
 
-- The candidate methods in the overview are open questions.
-- Numerics are secondary. They may test or falsify a proposed rule and never stand in for an estimate or a proof.
+- Use the claim register to distinguish reviewed implications, proposed proofs and open questions. Record the actual hypotheses of each application.
+- Work analytically. Avoid large numerical searches. Small diagnostics may test or falsify a proposed rule and never stand in for an estimate or a proof.
 - `archive/` is optional background. Consult it only for a specific question. Check any result afresh.
 - Do not claim more than was checked. Say plainly what failed, what was skipped and what is open.
 

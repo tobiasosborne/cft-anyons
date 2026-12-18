@@ -1,0 +1,47 @@
+# Direct reconstruction on fusion rings
+
+*18 December 2026. A guide to the proofs and their hypotheses.*
+
+The [direct conjecture PR0](principle.md#6-the-direct-reconstruction-conjecture) asks for a choice of one finite-range interaction from each nontrivial unitary fusion category. The [conditional theorem PR1](principle.md#2-a-criterion-for-any-unitary-input) tells us what it would suffice to prove about that choice. Start with the [half-turn experiment](antipode.md) for the next analytic question. The [uniform inverse theorem L94](../uniform-inverse.md) answers the separate question in which the conformal net is supplied.
+
+## Which hypotheses go where?
+
+1. Fix the site and interaction, the full word algebras and the regular path heights of [PR1 §1](principle.md#1-the-underlying-data). On a general schedule use the four tests of §2. They concern the joint puncture spectrum, local access from the vacuum, energy matrix elements between bounded energy bands and propagation of the vacuum energy response at one speed.
+2. With the [quarter-turn condition](pressure.md#1-bonds-measurements-and-the-spatial-transfer) on alternating bonds and all sufficiently large even rings, two [strict trace inequalities](pressure.md#3-two-strict-purity-tests) give the spectral and energy estimates. In that setting one local test and [one positive-time response](principle.md#3-one-positive-time-comparison) remain. The general criterion does not require the quarter-turn condition.
+3. For the local test use a single scaled inverse temperature in the unit puncture. Test all projections of one short arc against their exact half-turns in [PR13](antipode.md). Equivalently compare the joint state on two distant shrinking windows with the product of its marginals in [PR12](shared.md), or compare the unit thermal state and the ground state on one shrinking window in [PR11](windows.md#3-the-vanishing-window-test). These equivalences use the hypotheses in step 2. The two cylinder inequalities alone can miss [an entire phase](coexistence.md).
+4. With all four tests in hand one obtains both nets on common subsequences. For simultaneous comparisons of the marked operations along the **entire sequence**, there is an extra [compact table criterion](comparison.md). For the two ordinary cup examples [PR16](minimal.md) identifies the unmarked height net and its time along the entire sequence without that extra assumption.
+
+## Proof map
+
+Use the PR numbers in the [claim register](../README.md#direct-reconstruction). The shorter labels in the proofs and their reports are local to this collection. For example, C2 in a height calculation means PR7 §2. The older register entry C2 concerns a Haagerup current.
+
+| Register | Internal labels | What the proof supplies |
+|---|---|---|
+| [PR0](principle.md#6-the-direct-reconstruction-conjecture) | §6 | Open existence conjecture. The multiplicity-free choice is a stronger trial. |
+| [PR1](principle.md) | §§1–5 | The conditional theorem, one Poisson profile comparison, the reflection route and the extra all-size hypothesis |
+| [PR2](vacuum.md) | V1–V5 | Local preparations, joint representations and closure of surviving labels under fusion |
+| [PR3](overlap.md) | M1–M3 | A fractional trace of reduced densities and a sufficient condition for sector survival |
+| [PR4](wave.md) | Q1–Q4 | Virasoro fields from compressed energy bounds and damped vacuum measurements |
+| [PR5](separation.md) | P1–P4 | Uniform bounds for joint measurements on separated intervals and complementary commutants |
+| [PR6](puncture.md) | G1–G3 | Intertwiners away from a point and strong additivity |
+| [PR7](height.md) | C1–C3 | The closed height fields, their local multiplication and conformal covariance |
+| [PR8](inclusion.md) | D1–D5 | Factors, indices, all localised sectors and the tensor order recovered from the inclusion |
+| [PR9](seams.md) | S-A to S-D | One-sided physical endomorphisms and fusion, with a stated restriction on the representation class |
+| [PR10](pressure.md) | T-A to T-C | Alternating bonds, two cylinder ratios and the nonuniform local energy bound |
+| [PR11](windows.md) | W1–W3 | How a missing component becomes visible on arbitrarily small arcs of the unit ring |
+| [PR12](shared.md) | B1 | Three equivalent tests using only the unit thermal state on two arcs |
+| [PR13](antipode.md) | B2 | One projection and the exact half-turn, including staggered actions |
+| [PR14](families.md) | F-A to F-C | The two-speed control and transport to other heights through a supplied Morita context |
+| [PR15](coexistence.md) | X1 | A bounded-energy state invisible to all local preparations from an otherwise critical vacuum |
+| [PR16](minimal.md) | K1–K3 | Diagonal tricritical Ising and exceptional $(A_{28},E_8)$ as local height nets, with time, along the full size sequence |
+| [PR17](comparison.md) | J1–J3 | A comparison of the whole labelled family from compact sets of three-insertion measurements |
+| [PR18](energy.md) | E-A to E-C | An alternative stress criterion under stronger hypotheses on full energy outputs |
+
+## How to read the reviews
+
+The [edition record](../reviews/reconstruction/edition.md) matches the study files to their independent reviews against revision 352baea. The individual reports refer to the drafts they checked. This edition uses repository links, stable PR numbers and the clarifications in the reports. The [synthesis review](../reviews/reconstruction/principle-review.md) and [cross-check](../reviews/reconstruction/cross-check.md) concern the joins in the argument. PR12–PR13 and PR15–PR16 have separate reports. A lemma introduced by a reviewer has its own status until independently checked.
+
+- **Dependence on stresses.** PR5 §3 gives the product on separated arcs. Its §4 uses spatial diffeomorphism covariance for exact two-interval equality. PR7 §3 provides that covariance once the stresses are available. PR8 §1 step 4 supplies factoriality before assigning the index. The vacuum is assumed simple and isolated on the entire joint space.
+- **No assumption of the local test in the transfer argument.** PR11 §2 uses the unit restriction argument of PR8 §1 step 1, substep 2 and its converse. This uses the finite block algebras and [L83.3](../local-time-limit.md). PR12 step 1 takes the stationary lift from PR11 §2 step 4. It does not import the conclusion that this projection is trivial.
+- **Orientation.** The [first review of D](../reviews/reconstruction/sectors-review.md) flagged the ambiguity between a category and its reversed tensor product. The [review of the replacement](../reviews/reconstruction/inclusion-review.md) checks D5 with the specified exchange and right-module conventions. The neutral net yields the centre. The choice of height operations fixes the representative in the Morita class.
+- **Examples.** PR16 uses the reviewed ordinary cups and the stated external classification. It does not assign individual stress branches to all punctures or settle the independent proposals A89–A92 and R66–R71. See the [review queue](../../PLAN.md#review-queue).

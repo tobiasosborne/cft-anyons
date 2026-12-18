@@ -90,17 +90,20 @@ class RegisterTest(unittest.TestCase):
                                              for link in links if "PLAN.md" in link])
 
     def test_local_links_resolve(self):
-        docs = [REGISTER, ROOT / "README.md", ROOT / "PLAN.md", ROOT / "AGENTS.md"]
-        docs.extend((REGISTER.parent / "reviews").glob("*.md"))
+        docs = [REGISTER, ROOT / "README.md", ROOT / "PLAN.md", ROOT / "AGENTS.md",
+                REGISTER.parent / "uniform-inverse.md"]
+        docs.extend((ROOT / "notes").glob("*.md"))
+        docs.extend((REGISTER.parent / "reconstruction").glob("*.md"))
+        docs.extend((REGISTER.parent / "reviews").rglob("*.md"))
         for doc in docs:
             for target in LINK.findall(doc.read_text()):
                 if re.match(r"[a-z]+:", target):
                     continue
                 name, _, frag = target.partition("#")
-                path = (doc.parent / name).resolve()
-                self.assertTrue(path.exists(), f"{doc.name}: missing {target}")
+                path = (doc.parent / name).resolve() if name else doc
+                self.assertTrue(path.exists(), f"{doc.relative_to(ROOT)}: missing {target}")
                 if frag and path.suffix == ".md":
-                    self.assertIn(frag, anchors(path), f"{doc.name}: no anchor {target}")
+                    self.assertIn(frag, anchors(path), f"{doc.relative_to(ROOT)}: no anchor {target}")
 
 
 if __name__ == "__main__":
