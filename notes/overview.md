@@ -85,7 +85,9 @@ The [subfactor testbed](../research/reconstruction/testbed.md) compares $3^{ℤ_
 
 Consider two rings whose elementary loops both have value $2+\sqrt5$. On the generalised Haagerup side use the site $\rho\bar\rho$. On the near-group side use $1+x$ for the group $ℤ_4\timesℤ_4$. In the uniform negative cup models, [every vacuum experiment built from cups and the Hamiltonian agrees](../research/reconstruction/matched-loops.md). The two centres have 26 and 304 simple objects. On one cell of the first ring there are three independent Hermitian directions invisible to the cup algebra. On the second there are none.
 
-This makes the comparison useful even before proving a critical limit. It identifies exactly where a proposed selection rule needs to look beyond the vacuum energy response. The [first interaction trial](../research/reconstruction/cut-bonds.md) uses the smaller site $1+\rho$ on $3^{ℤ_4}$.
+The [first interaction trial](../research/reconstruction/cut-bonds.md) uses the smaller site $1+\rho$ on $3^{ℤ_4}$. It distinguishes one of three channels on disjoint pairs of cells. With this splitting turned off, [only seven of the 26 punctures](../research/reconstruction/seven-punctures.md) have states at bounded scaled energy. Two nearly degenerate states occur even in the unit puncture.
+
+An [equivalent set of tests](../research/reconstruction/closed-test.md) for this input uses ordinary closed heights. One particular symmetry reverses sign on two copies of a charge that generates the entire centre. Ask whether a state of that sign remains at bounded scaled energy while the closed heat isolates a single vacuum. The local interval and wave tests then determine whether the full reconstruction criterion holds. Finding a fixed nonzero splitting with these properties remains open.
 
 ## Where to start
 

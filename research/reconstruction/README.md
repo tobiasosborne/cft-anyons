@@ -11,6 +11,8 @@ The [direct conjecture PR0](principle.md#6-the-direct-reconstruction-conjecture)
 3. For the local test use a single scaled inverse temperature in the unit puncture. Test all projections of one short arc against their exact half-turns in [PR13](antipode.md). Equivalently compare the joint state on two distant shrinking windows with the product of its marginals in [PR12](shared.md), or compare the unit thermal state and the ground state on one shrinking window in [PR11](windows.md#3-the-vanishing-window-test). These equivalences use the hypotheses in step 2. The two cylinder inequalities alone can miss [an entire phase](coexistence.md).
 4. With all four tests in hand one obtains both nets on common subsequences. For simultaneous comparisons of the marked operations along the **entire sequence**, there is an extra [compact table criterion](comparison.md). For the two ordinary cup examples [PR16](minimal.md) identifies the unmarked height net and its time along the entire sequence without that extra assumption.
 
+There is a shorter route when the category passes the [finite tests in PR31 §2](closed-test.md#2-a-finite-condition-for-using-only-ordinary-heights). With the same finite reflection and size hypotheses one can test all of PR1 on ordinary closed heights. This applies to the order-four trial below.
+
 ## Proof map
 
 Use the PR numbers in the [claim register](../README.md#direct-reconstruction). The shorter labels in the proofs and their reports are local to this collection. For example, C2 in a height calculation means PR7 §2. The older register entry C2 concerns a Haagerup current.
@@ -46,10 +48,15 @@ Use the PR numbers in the [claim register](../README.md#direct-reconstruction). 
 | [PR26](weak-channel.md) | §§1–3 | The unit pair, uniform quadratic upper bound and the obstruction in shrinking fields |
 | [PR27](channel-response.md) | §§1–2 | Strict bulk response and a signed density estimate at every fixed nonzero field |
 | [PR28](seven-punctures.md) | §§1–2 | Cellular rank from the multiplication and the order-four table of low levels |
+| [PR29](fewer-seams.md) | §§1–2 | How an integer test on the modular matrix reduces the two cylinder measurements |
+| [PR30](twisted-vacuum.md) | §§1–3 | Lifting local height operators and excluding a second vacuum in an invertible seam |
+| [PR31](closed-test.md) | §§1–3 | Equivalent reconstruction tests on the ordinary closed ring, including the odd field on the four-arm graph |
 
 ## How to use the subfactor examples
 
 Start with the [source and resolution table](testbed.md). On $3^{\mathbb Z_4}$ use $1+\rho$ for the [first bond trial](cut-bonds.md#3-what-to-test-next). At zero field both cylinder tests fail. The [puncture counts](seven-punctures.md#2-a-table-for-the-order-four-system) distinguish the twelve states on the joint sum from the thirteen on closed heights. [PR26](weak-channel.md#3-two-windows-of-failure) rules out a spatial test in a shrinking window. [PR27](channel-response.md) proves a bulk change at fixed nonzero field. The splitting at the scale of the putative conformal limit remains open.
+
+For the original two cylinder inequalities, [PR29](fewer-seams.md#2-the-order-two-seam-suffices) reduces the measurements to ordinary heights and the $\alpha_2$ seam. For PR1 itself, [PR31](closed-test.md#3-the-four-arm-graph) removes the seam measurement. Use a single ordinary closed trace with time doubled, the fraction odd under the order-two tube, all height matrices on shrinking intervals, and the vacuum comparison. The proof of [PR30](twisted-vacuum.md) excludes a hidden twisted vacuum only after obtaining local preparation and stress actions. Keep the two reductions distinct.
 
 For a control change the site to $\rho\bar\rho$ and compare with the order-16 near-group system in [PR21](matched-loops.md). The equal loop value is deliberate. Do not transfer a thermal or sector conclusion between the two systems on the strength of the vacuum agreement.
 

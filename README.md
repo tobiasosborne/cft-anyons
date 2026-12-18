@@ -46,7 +46,9 @@ Use [half-$E_8$](research/generator.md) as the running example. The [Haagerup do
 
 The [next cases](PLAN.md#subfactor-testbed) are $3^{\mathbb Z_4}$, Asaeda–Haagerup, extended Haagerup and the Izumi–Xu near-group examples. The classical $2221$ example has a [known chiral realisation in one orientation](https://arxiv.org/pdf/1506.02606#page=11), so it serves as a control.
 
-Start with $3^{\mathbb Z_4}$. On its original subfactor site just two independent directions beyond the cups first appear at two cells. The [new bond family](research/reconstruction/cut-bonds.md) retains the finite reflection estimate. The next task is to bound both cylinder ratios at a single coupling. The [equal-loop comparison](research/reconstruction/matched-loops.md) shows why vacuum cup measurements alone can miss the difference between centres with 26 and 304 simple objects.
+**The $3^{\mathbb Z_4}$ trial can be tested entirely on ordinary closed heights.** On $Y=1\oplus\rho$ the [interaction](research/reconstruction/cut-bonds.md) splits one channel on disjoint pairs. At zero splitting the [two unit states](research/reconstruction/cup-cylinders.md) have exponentially small energy difference and only [seven of the 26 punctures](research/reconstruction/seven-punctures.md) remain at bounded scaled energy. The uniform cups fail.
+
+For one fixed nonzero splitting, [PR31](research/reconstruction/closed-test.md) reduces all four PR1 conditions to the closed heat purity, the heat fraction odd under the order-two symmetry, local states on shrinking intervals and the vacuum wave test. The first target is a lowest odd energy of order $1/N$ together with a single dominant vacuum at fixed aspect. [The bulk response](research/reconstruction/channel-response.md) is proved. A coupling that passes the tests remains open. See the [experiment and controls](PLAN.md#subfactor-testbed).
 
 ## Reading and history
 
