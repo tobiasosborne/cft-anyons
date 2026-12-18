@@ -376,7 +376,7 @@ The [weak locality argument](../research/weak-locality.md) uses complementary la
 
 For the uniform negative cups there is now a shorter route. Take a boundary bond and half of each neighbouring internal bond, with an overall minus sign. Let $E_m$ be the Fourier sum of this local energy times $\lambda N$, with the ground energy subtracted in mode zero. Its sum at zero is the rescaled Hamiltonian $H$. Here $\lambda$ sets the time unit. [Reflection in space](../research/cup-mode-bound.md) bounds the full vector $E_m\xi$ on every fixed energy window, uniformly as the number of cells grows. A small tail can still carry a nonzero energy moment, as in R21.
 
-The [two remaining tests](../research/cup-wave.md) use the finite ground vector $\Omega$. Fix one positive time $t$ and one common $\lambda>0$.
+The [two tests](../research/cup-wave.md) use the finite ground vector $\Omega$. Fix one positive time $t$ and one common $\lambda>0$.
 
 1. For each fixed $m\ne0$, does $\|(e^{-tH}-e^{-t|m|})E_m\Omega\|$ tend to zero? This asks whether the excitation has the single energy $|m|$ in the limit.
 2. Do $\|E_1\Omega\|$ and $\|E_{-1}\Omega\|$ tend to zero?
@@ -392,6 +392,8 @@ $$
 These conditions would fix $\lambda=\sqrt{K_2/(-3a)}$ and the central charge on each ray, $c=2\lambda^2 V$. The inequality tests whether all of the second harmonic has one energy. Under the first condition, Cauchy–Schwarz gives the reverse inequality. Equality means there is no spread in the energy of the second excitation.
 
 Why do these two frequencies suffice? The [energy and current bracket](../research/current-bracket.md) at nonzero total frequency depends [linearly up to a constant](../research/scalar-cubic.md) on the first of its two indices. At total frequency two, knowing two values gives the third. This determines the mean energy in a weighted distribution for the third harmonic. A bound on its second moment leaves zero variance. [Reflection in space and concavity](../research/three-harmonics.md) then control all higher frequencies. The tests use only the loop value $d$ and the ring length, so different categorical inputs with the same $d$ share this part of the problem.
+
+For $1<d<2$ we can go [one step further](../research/first-harmonic.md). Rotation tells us how the conserved current acts on a vacuum excitation. At total frequency two this gives one value of the linear expression. If the first harmonic vanishes we know a second value, so the second harmonic must have energy two. This leaves just the question $K_1=0$.
 
 ## Lines, endpoints and boundaries
 
