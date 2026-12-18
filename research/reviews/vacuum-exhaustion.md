@@ -1,0 +1,45 @@
+# Independent review of A85
+
+*Signed by Claude Opus 5.5 (dispatch `claude-opus-5-5`), 18 December 2026. Proposal by GPT-6.3 Astra. Reviewed [vacuum-exhaustion.md](../vacuum-exhaustion.md) at SHA-256 `293810387928c835c79b99ff89655f81e2a2ba1fb403b2eefdeca402e103a868`.*
+
+**Verdict.** A85.1 is accepted as stated. It is a finite statement for the A80.1 diagram input inside an ambient G5 input with $1<d<2$. A85.2 is accepted as stated, conditional on A84.2 (accepted in the companion review, hence on A83 and (R) through A49.2) and on the reviewed results A45, A48, A66, A68, A69, A70–A75, A80 and L83 under their hypotheses. I looked hardest at the conditional expectation constant, at the non-full evaluation on tube algebras, including the reversal of multiplication in the time actions and the periodic bond, and at whether full exhaustion really reaches every label. No step fails. Step ⟨1⟩2 ⟨2⟩1 of §1 leaves the multiplicativity of the induced map partly implicit. Lemma R1 below supplies it through the L6 transform without changing the statement. Output (2) is stated for diagram words but is used for conditional expectations, which are linear combinations. The proof covers every element of $\operatorname{End}(Y_0^k)$, so this is only a matter of wording.
+
+## Findings by step, §1
+
+- **⟨1⟩1 ⟨2⟩1 (conditional expectation).** With $Y_0^k\cong\bigoplus_iV_i\otimes i$ and $J(i)\cong\bigoplus_an_{ia}a$, the subalgebra is $\bigoplus_i\operatorname{End}(V_i)$ embedded diagonally in the ambient blocks. Since $J$ preserves dimensions, $\sum_an_{ia}d_a=d_i$, and testing against $\theta_k(X)$ gives the displayed formula for $E_k(B)_i$. Correct.
+- **⟨1⟩1 ⟨2⟩QED (constant).** For $B\ge0$ each diagonal block satisfies $B_{a;i\mu,i\mu}\le(d_i/d_a)E_k(B)_i$, since $E_k(B)_i$ is a positive combination of such blocks. A positive block matrix with $n$ diagonal blocks is at most $n$ times its block diagonal by Cauchy–Schwarz. The number of blocks in the ambient $a$-block is at most $\sum_in_{ia}$, over the finitely many simples of the diagram input. So $c_0$ depends only on the two finite simple lists and not on $k$. Correct.
+- **⟨1⟩2 (tube homomorphism).** The L6 product and adjoint are purely diagrammatic, the product being the bracket of the stacked tube on the side $bc$, and the adjoint the bend with standard solutions. Evaluation is a dimension-preserving unitary tensor functor, so $J(R_c)$ solves the conjugate equations for $Jc$ with $\|J(R_c)\|^2=d_{Jc}$ and is therefore standard. On a direct sum the standard solution is the sum of the standard solutions of the summands through conjugate isometries, so the bend of $Jt$ resolves into the bends of its simple components. Multiplicativity follows from naturality of the half-braidings and the sliding rule of L6 Lemma 0, as in Lemma R1. The unit is preserved because $J$ sends the simple unit to the simple unit. Correct.
+- **⟨1⟩3 (variance).** L6 item 5 identifies $\operatorname{Tube}_{\{X\}}$ with $\bigoplus_w\operatorname{End}(M^X_w)$, with $\dim M^X_w=\dim K_w(X)$, so no block is lost. A52.1 step 2 makes the time action the transpose under the trace pairing. With the antiunitary $k\mapsto\sqrt{d_w}k^*$ this is a linear anti-isomorphism that respects adjoints. Applied on both sides, the induced map between the two direct sums of time actions is a homomorphism, since the multiplication is reversed twice. Correct.
+- **⟨1⟩4 (words and all bonds).** A word at the cut is the disk $A\otimes1$ with unit side and is sent to $\theta(A)\otimes1$. The one-cell bend has side $Y_0$ and identity disk, and its image is the ambient bend with side $Y=J(Y_0)$. Conjugating by powers of the bend reaches every position including the periodic bond, so the cup sum goes to the ambient cup sum. Correct.
+- **⟨1⟩QED.** A unital star homomorphism between finite-dimensional C$^*$-algebras commutes with every function of a self-adjoint element, because the spectrum can only shrink and the function agrees with an interpolating polynomial there. With the common subtraction $\Lambda_N$ from A80.1, the spectral projections correspond. Star homomorphisms are contractive, and the norm of block $z$ is at most the norm of the image. This gives (2). Correct.
+
+## Findings by step, §2
+
+- **⟨1⟩1 (ambient compressions).** The ambient vacuum is $\iota_N\Omega^{\mathcal T}_N$ by A80.1, and by A80.1 QED the matrix element of an ambient arc operator between matching vectors equals that of its trace-orthogonal projection, which is the same $E_k$. So the two vacuum expectations coincide. $A_N=E_{k_N}(B_N)$ is a positive contraction in the coupon algebra, and A84.2 (5) applies along any size sequence. Then (2) and $0\le\pi(B_N)\le c_0\,\pi(\theta(A_N))$, which follows from (1) because word actions are star representations, give the claim with the same spectral projections. Correct.
+- **⟨1⟩2 ($1-P=0$).** $1-P$ is in the global commutant and in every proper arc algebra by A66.1 and A66.3. A68.2 step 3 gives positive contractive coupon representatives on a compact subarc that implement its lift, so their compressions converge entrywise in ordered coordinates to those of $1-P$. Their vacuum expectation tends to zero. Step 1 with a cutoff above the energy of a given eigenvector kills each diagonal entry, and positivity gives $1-P=0$. Correct.
+- **⟨1⟩3.** With $P=1$, A66.3 makes the unit global algebra all of $B(H_1)$, so its commutant is scalar and the nonzero central projection of A69.4 is the identity. A68.1 gives $\pi_z(P)=1_{H_z}$ and A68.3 then gives density of the local endpoint orbit in all of $H_z$. Each $H_z$ is nonzero because every puncture survives the common subtraction in A48.2. Correct.
+- **⟨1⟩QED (all labels).** Every simple of $Z(\mathcal C)$ is then present with $G_z=H_z$. A71, A72.2 and A75.1–2 apply with these spaces, and the subcategory generated by all simples with finite sums and subobjects is the whole of $Z(\mathcal C)$. Accepted as a consequence of those reviewed results, on the common further extraction and cut that they require. Correct.
+
+## Supplementary verification
+
+**Lemma R1 (multiplicativity through the transform).** *Inputs.* The diagram input $\mathcal T$ and ambient $\mathcal C$ with evaluation $J$ as in A85 §1, $X=Y_0^N$, the L6 bracket $[\,\cdot\,]$ and transform $\rho_z$ in $\mathcal C$, and tubes $u\in\operatorname{Hom}(Xb,bX)$, $t\in\operatorname{Hom}(Xc,cX)$ with $b,c$ simple in $\mathcal T$. Define $\Phi(t)=[Jt]$ in $\operatorname{Tube}^{\mathcal C}_{\{JX\}}$. *Output.* $\Phi(u\star t)=\Phi(u)\star\Phi(t)$.
+
+⟨1⟩1. For any ambient side object $w$ and $s\in\operatorname{Hom}(JX\,w,w\,JX)$, $\rho_z([s])=\rho_z(s)$ for every simple $z$ of $Z(\mathcal C)$.
+**Proof.** L6 item 2.
+
+⟨1⟩2. Let $S=(1\otimes t)(u\otimes1)$ be the stacked tube on the side $bc$. Then $\rho_z(J(u\star t))=\rho_z(JS)$ for every $z$, where $J(u\star t)$ is read as a sum of tubes with sides $Jv$.
+**Proof.** By L6 item 3, $u\star t=\sum_v\sum_\alpha(\alpha^*\otimes1)S(1\otimes\alpha)$ over isometries $\alpha:v\to bc$ with $\sum\alpha\alpha^*=1$. Apply $J$. By L6 Lemma 0 and naturality of the half-braiding of $z$ with respect to the ambient morphisms $J\alpha$, each term has $\rho_z$ equal to $\rho_z$ of $JS\,(1\otimes J\alpha J\alpha^*)$ on the side $J(bc)$. Sum over $v,\alpha$ and use $\sum J\alpha\,J\alpha^*=1$.
+
+⟨1⟩3. $\rho_z(JS)=\rho_z(Ju)\rho_z(Jt)$.
+**Proof.** The half-braiding of $z$ on $J(b)J(c)$ is the composite of those on $J(b)$ and $J(c)$. The partial trace over $J(b)J(c)$ is the iterated partial trace. This is the computation in the proof of L6 item 3, which uses only these two facts and holds for arbitrary side objects.
+
+⟨1⟩4. QED.
+**Proof.** By ⟨1⟩1 to ⟨1⟩3 and L6 item 3 in $\mathcal C$, $\rho_z(\Phi(u\star t))=\rho_z(Ju)\rho_z(Jt)=\rho_z(\Phi(u))\rho_z(\Phi(t))=\rho_z(\Phi(u)\star\Phi(t))$ for every $z$. The map $\rho=\bigoplus_z\rho_z$ is injective on $\operatorname{Tube}^{\mathcal C}_{\{JX\}}$ by L6 item 2. Extend bilinearly over simple sides.
+
+## Diagnostic
+
+No numerical checks were run. As a consistency check against known lattice models, for the pointed even category of the Ising resolution the four punctures of the toric-code double should correspond to the even and odd periodic and antiperiodic sectors, all present and with the even periodic sector generated by even local fields. This matches the conclusion but was not used in the verdict.
+
+## Scope of acceptance
+
+A85.1 is accepted for every G5 resolution with $1<d<2$, every $k$, every $k<N$, every element of $\operatorname{End}(Y_0^k)$ on any arc, every real $K$ and every simple ambient puncture. A85.2 is accepted on any joint heat and local extraction of the ambient uniform cups with one copy per simple puncture, under A44 (R) for the ambient and the diagram input, which for $1<d<2$ is A49.2 under its external hypothesis. The braided conclusion holds on the common further extraction and cut of A70–A75. Nothing is rejected. As the study says, this does not classify representations outside the generated category, prove the stress tests or compare unrelated extractions, and it says nothing at $d=2$.
