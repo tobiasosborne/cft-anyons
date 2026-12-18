@@ -381,13 +381,15 @@ The [two remaining tests](../research/cup-wave.md) use the finite ground vector 
 
 The energy commutator is one current already on the lattice. Combining it with the wave law fixes the nonzero modes of the brackets. The second test fixes the vacuum normalisation. If both tests pass, [the interval algebras themselves form a conformal net](../research/cup-conformal.md) on the space generated from the vacuum. Its time is the rescaled lattice time, and all charges present on that component carry covariant representations. Both estimates remain open.
 
-There is an equivalent test [using only ground-state data](../research/one-wave.md). Set the time unit to one. Perturb the energy by a cosine of frequency $m$ and call the negative second derivative of the ground energy $K_m$. Write $V$ for the squared norm of the second energy harmonic on the ground state, averaged over the two signs. Write $a$ for the coefficient of $m^2$ in the limiting first energy moment. [The current identity](../research/current-moments.md) recovers it from two finite double commutators even if the coefficient of $m^4$ loses weight at high energy. Take limits on the same extraction throughout.
+There is an equivalent test [using only the first two harmonics](../research/two-harmonics.md). Set the time unit to one. Perturb the energy by a cosine of frequency $m$ and call the negative second derivative of the ground energy $K_m$. Write $V$ for the squared norm of the second energy harmonic on the ground state, averaged over the two signs. Write $a$ for the coefficient of $m^2$ in the limiting first energy moment. [The current identity](../research/current-moments.md) recovers it from two finite double commutators even if the coefficient of $m^4$ loses weight at high energy. Take limits on the same extraction throughout.
 
 $$
-K_1=0,\qquad 3K_3\le 8K_2,\qquad V^2\ge -12aK_2.
+K_1=0,\qquad V^2\ge -12aK_2.
 $$
 
-These three conditions would fix $\lambda=\sqrt{K_2/(-3a)}$ and the central charge on each ray, $c=2\lambda^2 V$. The last inequality tests whether all of the second harmonic has one energy. [Reflection in space and concavity](../research/three-harmonics.md) then allow information at three frequencies to control the rest. The test only uses the loop value $d$ and the ring length, so different categorical inputs with the same $d$ share this part of the problem.
+These conditions would fix $\lambda=\sqrt{K_2/(-3a)}$ and the central charge on each ray, $c=2\lambda^2 V$. The inequality tests whether all of the second harmonic has one energy. Under the first condition, Cauchy–Schwarz gives the reverse inequality. Equality means there is no spread in the energy of the second excitation.
+
+Why do these two frequencies suffice? The [energy and current bracket](../research/current-bracket.md) at nonzero total frequency depends [linearly up to a constant](../research/scalar-cubic.md) on the first of its two indices. At total frequency two, knowing two values gives the third. This determines the mean energy in a weighted distribution for the third harmonic. A bound on its second moment leaves zero variance. [Reflection in space and concavity](../research/three-harmonics.md) then control all higher frequencies. The tests use only the loop value $d$ and the ring length, so different categorical inputs with the same $d$ share this part of the problem.
 
 ## Lines, endpoints and boundaries
 
