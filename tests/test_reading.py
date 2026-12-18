@@ -18,7 +18,7 @@ from pathlib import Path
 NOTES = Path(__file__).resolve().parents[1] / "notes"
 GENERATED = (
     "overview", "cubic", "folding", "disk", "construction", "annulus",
-    "banks", "fine-graining", "paired-chain", "tricritical", "programme",
+    "banks", "fine-graining", "paired-chain", "tricritical", "programme", "inverse",
 )
 EDITIONS = GENERATED + ("wavelets", "fibonacci", "clock", "haagerup")
 

@@ -1,133 +1,77 @@
-# What survives the continuum limit?
+# Selecting a critical interaction from fusion data
 
-*Programme assessment · 17 December 2026*
+*Analytic programme · 18 December 2026*
 
-Which parts of a lattice construction can we reuse when we change the category, the target theory or eventually the spatial dimension? Our first tests are in $1+1$ dimensions. We can specify local Hamiltonians and observable embeddings, then identify a conformal net on the part of the limit Hilbert space that survives at finite energy. The hard question is how the lattice determines the fields, their products and their dynamics.
+The objective is a theory of **direct physical reconstruction**. We want an interaction that can be chosen before we know which conformal field theory it produces. The [overview](overview.html) introduces the two local algebras. The [handoff](../PLAN.md#current-handoff) records the first open estimate and the parallel work on choosing bonds.
 
-## What changed in the first round
+## The uniform inverse construction
 
-**The group model reaches charged representations.** The [parity-dependent puncture](../research/equivariant-charges.md) and [local packets](../research/charge-packets.md) recover group fusion and graded exchange. The singlet in the square of the two-dimensional odd charge has opposite exchange signs for the dihedral and quaternion examples. The [general flux calculation](../research/equivariant-flux.md) gives heat characters. A claim about all fluxes as localised sectors would require more.
+> Every completely rational CFT (chiral or full, with trace-class heat) whose sectors realise $Z(\mathcal C)$ is an operator-algebraic scaling limit of local lattice models on fusion rings of $\mathcal C$, by one uniform prescription.
 
-**Fibonacci now has a precise multiplicity problem.** The [six charge orbits](../research/tricritical-orbits.md) contain all six desired weights, but each orbit is infinite. An orbit quotient is one [proposed route](../research/charged-locality.md). Its local action is open. The [half-$E_8$ test](../research/branching-limit.md) reaches a heat limit with three states of energy two in each chirality. Identifying its full local net also awaits review.
+This is a reviewed existence result for a supplied target. A single vacuum prescription combines the L48 site with the L76 finite-index time-zero construction. Its analytic input includes single-interval duality, split, strong additivity, local spatial diffeomorphisms, the positive light-ray wedge inclusions and trace-class heat on the vacuum Hilbert space. In a diffeomorphism-covariant chiral theory the second light ray is trivial. The neutral limit recovers the actual interval algebras of the target, including any full-theory extension fields, together with real time and products. [Carrier](../research/universal-site.md) · [Vacuum construction and review](../research/reviews/rational-time-zero.md) · [Real time](../research/physical-time.md)
 
-**The natural-chain tests have a control.** The [Ising cup wavelet](../research/ising-limit.md) transports the entire even antiperiodic space. On the Fibonacci and half-$E_8$ chains the [local time filter](../research/time-filter.md) removes one high-energy obstruction and isolates a different test at intermediate energies. Neither the filter nor the control establishes the golden-chain limit.
+The sector result is stronger on the chiral side. One local interaction realises every puncture when every sector has trace-class heat, and the basic chiral construction already works with Möbius covariance. For full theories the centre match describes the supplied theory, while the vacuum construction uses copies of the unit on the neutral ring. Selecting a critical interaction from categorical input and transporting full-theory charges at punctures are open parts of the programme. [Chiral realisation](../research/chiral-realisation.md) · [Exact scope](inverse.md)
 
-**The full Haagerup example now tests the whole construction.** Given the chiral theory and its twelve sectors, the [diagonal extension](../research/net-diagonal.md) puts all twelve matched pairs in one Hilbert space. Local fields pass between the pairs. The [state refinements](../research/haagerup-vector.md) let the actual ring Hamiltonians evolve these fields on the physical space. The result is conditional on the [external chiral inputs](../research/haagerup-annulus.md). It uses sparse sizes, growing couplings and a choice of continuum theory.
+[Theorem L94](../research/uniform-inverse.md) and its [review](../research/reviews/uniform-inverse.md) state the exact hypotheses. The inverse theorem allows a sparse sequence of sizes, growing coupling strengths and interaction range logarithmic in sites. Its proof supplies a benchmark for what a successful direct limit must recover.
 
-The [live plan](../PLAN.md) tracks later results, next tests and pending reviews.
+## The open conjecture
 
-## What to consolidate
+For every nontrivial unitary fusion category $\mathcal C$, choose a fixed generating object $Y$ containing the tensor unit, positive integers $k,q$ and a Hermitian word $h\in\operatorname{End}_{\mathcal C}(Y^{\otimes k})$ from the finite categorical data. **PR0** conjectures that one can make these choices by a uniform prescription so that all four conditions below hold on every sufficiently large multiple of $q$.
 
-**Use the paired chain as a lemma.** Trace the fixed microscopic interaction all the way to a local field measured on two sites. Identify where the proof needs a pair, where a larger neutral cluster works and where the physical projection affects products. The [Fibonacci construction](tricritical.html) tests a different interaction whose range depends on the system size.
+The interaction is independent of the ring length and is the same at every charge. One may block a fixed number of strands into a cell. Try a multiplicity-free site first. Choosing a continuum net, its energies or a different energy offset for every sector would change the problem. A full-sequence comparison of the labelled operators is a separate strengthening.
 
-**Test what the category controls.** In a solvable finite-group model we can follow a localised charge and measure its exchange. In the tricritical model we still want the lowest nonvacuum scalar. The first test asks how lattice charges become representations. The second asks how local fields connect representations.
+## The general criterion
 
-**Keep the nearest-neighbour chains as an independent test.** On the golden chain, wavelet width and the definition of the stress tensor are separate problems. The new [vacuum moment obstruction](../research/flux-obstruction.md) changes the priority here. I would stop extending the spatial stencil of the same linear bond sum. Test an energy cutoff between consecutive operators and a local approximation to time smearing.
+Use one copy of each simple central label $p$. With $F$ the forgetful functor, take the joint Hilbert space and the scaled energy
+$$K_N=\bigoplus_p\operatorname{Hom}(Fp,Y^{\otimes N}),\qquad D_N=N\left(\sum_j h_j-e_N1\right).$$
+Here $h_j$ is the $j$th translate with the [annular seam convention](../research/annulus-lattice.md) and $e_N$ is the minimum of the unscaled sum in the unit puncture. Write $\Omega_N$ for its unit ground vector. Let $E_{m,N}$ be the Fourier mode of the same scaled local energy using phases $e^{2\pi i m j/N}$, including the subtraction at $m=0$. Thus $E_{0,N}=D_N$.
 
-**Find the general statement behind Haagerup.** Which choices of chiral data and local extension suffice for the same argument? Where are the fusion rules needed? A useful test is to run the same proof on an ordinary spin ring, then identify the extra conclusions available on a fusion ring.
+**1. Spectral control.** The scaled ground must be simple with a uniform positive gap on the whole sum. For $0<s\le1$ require $\log\operatorname{Tr}e^{-sD_N}\le C s^{-p_0}$ for fixed positive $C,p_0$. Upper-bound the lowest scaled energies of simple tensor generators of $Z(\mathcal C)$. In the trivial-centre case require a bounded second energy on the unit. Under the local preparation estimate [PR2](../research/reconstruction/vacuum.md) propagates the survival of generators to all simples.
 
-**How to read this assessment.** The [register](../research/README.md) records claims with their hypotheses. Reviewed means checked by a different model. The first round drew on seven Sonnet readings, selected independent checks and external benchmarks. The certificate and its analytic implication have separate readings. The underlying work still needs external mathematical scrutiny.
+**2. Local preparation.** On the full word algebra of a fixed proper arc $J$, let $R_{N,J}$ represent the restricted, normalised joint heat state at one fixed $b>0$. Let $S_{N,J}$ represent the restricted unit ground. Use ordinary traces on the matrix blocks. Require for every such $J$
+$$\lim_{\epsilon\downarrow0}\liminf_{N\to\infty} \operatorname{Tr}\left(R_{N,J}^{1-\epsilon} S_{N,J}^{\epsilon}\right)=1.$$
+Restrict first and take the size limit before decreasing the exponent. The [overlap criterion](../research/reconstruction/overlap.md) tests whether an event invisible in the vacuum can retain weight at bounded energy. The two states may still give different probabilities for ordinary local observations.
 
-## What the paired-chain lemma gives us
+**3. Energy regularity.** Let $P_N(K)$ project onto scaled energies between zero and $K$. With one constant uniform over $K\ge1$, integer $m$ and all sufficiently large sizes, require
+$$\|P_N(K) E_{m,N} P_N(K)\|\le C'(1+K+|m|)^2.$$
+The [positive-time argument](../research/reconstruction/wave.md) permits large unfiltered outputs above the band. It uses no prior classification of primary fields.
 
-Place a vacancy and one noninvertible simple self-dual particle $B$ at each site of a unitary fusion category. On a neutral ring the occupied positions and the ordered fusion word are separate variables. A hop through the cut rotates that word. With only hopping, many fusion states have the same energy. In half-$E_8$ the [neutral ground multiplicity](../research/hopping-spin.md) is already 25 on sixteen sites.
+**4. One time scale.** Find fixed $a,t,v>0$ with
+$$\|(e^{-tD_N}-e^{-tv|m|})e^{-aD_N}E_{m,N}\Omega_N\|\longrightarrow0$$
+for each fixed $m\ne0$, and require both $e^{-aD_N}E_{\pm1,N}\Omega_N$ to vanish in norm in the limit. The physical energy is $D_N/v$ in the convention of unit frequency per harmonic. In units of $D_N$, spatial speed in turns is $v/(2\pi)$. With the compressed bound, all these tests can be made with [one comparison of two Poisson profiles](../research/reconstruction/principle.md#3-one-positive-time-comparison).
 
-The early [integrality obstruction](../research/kinematics.md) concerned exact preservation of every aligned interval charge with full-support sites and a finite list of types. Local wavelets allow charges to cross old boundaries. A [central lift with central vacancy](../research/periodic-bank.md) supplies a unital map of observables on all punctures. Its neutral representation intertwines the state isometries. These are different jobs. In the empty [Fock representation](../research/local-net.md) the four-tap wavelet still has type I local algebras. Choosing a scaling state is essential.
+**Conditional conclusion.** [PR1](../research/reconstruction/principle.md) gives joint subsequences with both conformal nets, physical products and time. The word net has the centre as its category of localised sectors. The chosen regular height operations supply the multiplication that identifies the original tensor category. [PR8](../research/reconstruction/inclusion.md) checks the indices and tensor order. The proof does not assume a braiding of $\mathcal C$.
 
-A [local projection](../research/dimer-range.md) tests whether three consecutive occupied particles contain one of the two allowed adjacent pairs. At dimension $\sqrt2$ it takes four particles. The hard step is that the Hamiltonian sees consecutive **sites**, while the gap on the fusion word concerns consecutive **particles**. Vacancies could hide a defect. The [transfer estimate](../research/hopping-gap.md) uses filled low-momentum orbitals to rule this out at small hopping cost. It gives a constant unscaled gap outside the selected words. This is the lemma I would most like to reuse.
+## How to reduce the tests
 
-The two surviving alignments have antiperiodic and periodic orbital boundary conditions. A [single wavelet](../research/dimer-tower.md) transports both with a common phase. [Stress modes from local bonds](../research/dimer-stress.md) have $c=1$ in each chirality. A [local unitary](../research/dimer-twist.md) exchanges the two bands. Without it, matching their energies would leave the interval algebra undetermined. With it, [the interval calculation](../research/dimer-net.md) and [geometric extension](../research/dimer-conformal.md) give the full physical conformal net on the cylinder.
+In the reflection setting choose a symmetrically self-dual strand $u$ with $Y=u u$ generating the category. Take Hermitian heat-generating bonds $A_0,B_0$ on $u u$. Require the quarter turn of $A_0$ to be positive and annihilate the cup, and that of $B_0$ to be Hermitian. Put $A_0$ within each cell and $B_0$ across cells, using the density
+$$h_j=-B_{0,j}-\tfrac12(A_{0,j}+A_{0,j+1}).$$
+[PR10](../research/reconstruction/pressure.md) gives the finite turn, the weighted energy inequality and the following two cylinder tests. Let $F_z(N,T)$ be the trace of $\exp(-T\sum_j h_j)$ on puncture $z$, with microscopic time $T$. Write $W(N,T)=\sum_z d_z F_z(N,T)$ and $\mathcal D=\sum_i d_i^2$ over the ordinary simples. Find constants $b_+,b_->0$ for which
+$$\liminf_N\frac{W(N,2b_+N)}{W(N,b_+N)^2}>\frac12,$$
+$$\liminf_N\frac{F_1(2N,b_-N)}{\mathcal D F_1(N,b_-N)^2}>\frac12 .$$
+The first ratio doubles time at fixed length. The second doubles length at fixed microscopic time. Use all sufficiently large even $N$ and $\mathcal D>1$. These bounds and the finite hypotheses supply tests 1 and 3. They leave the following local question and test 4. Outside this setting use the general conditions directly.
 
-Two checks make this a particularly useful reference model.
+## First analytic target
 
-- [The heat trace](../research/dimer-character.md) includes the entropy of discarded fusion states. At each fixed positive time the finite-ring heat differs from the comparison on labels by $O_t(n^{-2})$ in trace norm.
-- A [fixed two-site probe](../research/dimer-probe.md) has nonzero transitions to two states of weights $(1/8,1/8)$. Its [annulus amplitude](../research/dimer-annulus.md), [matrix elements](../research/dimer-matrix.md) and [Ward identity](../research/dimer-ward.md) agree. Positive heat on both sides gives control of products with positive time gaps. An unsmeared operator at a point would need more.
+Use the unit puncture alone, with normalised thermal state $\omega_{N,b}$ for $D_{1,N}$ at one fixed $b>0$. Choose a fixed arc shorter than half a turn. Let $P$ range over projections of the entire categorical word algebra on the arc and $\alpha_N$ be translation by $N/2$ cells. For each fixed $0<\delta<1/2$ seek a strictly positive lower bound independent of large $N$ and $P$,
+$$\omega_{N,b}\big(P(1-\alpha_N(P))\big)\ge c_\delta \quad\text{when}\quad \delta\le\omega_{N,b}(P)\le1-\delta .$$
 
-Use the fixed-range model with the doubling tower as the reference case. The [one-site schedule](../research/every-site-bank.md) has its own onsite correction. Comparing them tests which steps depend on the refinement route.
+Under the preceding reflection and cylinder hypotheses this is equivalent to test 2. A missed physical component gives a stationary projection that can be read on arbitrarily small intervals of a longer unit ring. The exact half-turn may interchange two such projections. Taking their join removes this ambiguity. See the [transfer proof](../research/reconstruction/windows.md), [two-interval equivalence](../research/reconstruction/shared.md) and [half-turn refinement](../research/reconstruction/antipode.md).
 
-The main risk in writing this up is the length of the dependency chain. I would check the seam and the relative phase once in a common convention, prove the trace bound on the full ring, and exhibit the sector-changing operator in the same representation as the stress tensor. These are the places where an argument about spectra alone could conceal a gap.
+**Route to try.** Control how much two different outer boundary states can affect an inner interval after crossing successive annuli in imaginary time. Identify where [A83](../research/height-shielding.md) uses the special ordering of heights. Retain the passage from probabilities to quantum amplitudes in [A84](../research/height-vacuum.md). The new estimate must work on coherent superpositions of paths. A uniform estimate on diagonal path events alone would leave this step open.
 
-## Which part of the result remembers the category?
+There are two equivalent targets under the same hypotheses. Show that on windows containing $o(N)$ cells the unit heat and the unit ground approach each other in functional norm. Or show that on two such windows centred at distinct fixed points the joint unit heat state approaches the product of its marginals in trace norm. A modulus tending to zero suffices. Existence of a general contraction estimate is open.
 
-**Changing a local fusion tensor can change the theory at fixed central charge.** On four copies of $x$ in half-$E_8$, two cup pairings leave a [one-dimensional orthogonal complement](../research/cluster-gap.md). The Fibonacci pairings exhaust their corresponding space. This supplies a rule choosing quartet or pair interactions. An alternative pairing choice is always available on the half-$E_8$ example.
+## How an argument can fail
 
-For cluster length $q$ the [physical net](../research/cluster-net.md) has first positive scaling dimension $1/q^2$. The results are $1/4$ for pairs and $1/16$ for quartets on the same half-$E_8$ site. A [seven-site penalty](../research/cluster-range.md) suffices for the quartet. The [four-site test](../research/cluster-probe.md) has doubling factor $2^{-1/16}$ in fixed-label matrix elements. This dependence goes through the integer $q$. It cannot distinguish all categories with the same $q$.
+**The vacuum response can miss a phase.** [PR15](../research/reconstruction/coexistence.md) has both strict ratios and the desired response at every harmonic. An additional bounded-energy state is orthogonal to any state prepared locally from the vacuum on a proper arc. A one-cell projection distinguishes it. A proposed general mixing hypothesis must explain why it excludes this case.
 
-**Fusion coefficients alone miss observable differences.** For a finite group with a faithful irreducible $V$ and a central involution acting as minus one, the [exterior-site construction](../research/symmetry-hopping.md) gives the invariant net of $\dim V$ complex Dirac fields. The dihedral and quaternion groups of order eight have the same fusion coefficients. With their two-dimensional representations they give respectively one and three chiral weight-one primaries, because the alternating square contains a singlet only for the quaternion example. Both have $c=2$ per chirality. The representation and the symmetric tensor structure are part of the input.
+**The phases can be accessible at different speeds.** In [PR14](../research/reconstruction/families.md) a fixed number of independent Fibonacci layers passes the spectral and preparation tests. With unequal speeds the second harmonic already fails for every proposed common velocity. An argument for the local test still needs an independent estimate on propagation.
 
-This distinction matters for wavelet design. [Matching the mean pair count](../research/ascending.md) can coexist with vanishing fidelity. A measured factor $b^{-\Delta}$ becomes informative once the Hamiltonian, the field and the low-energy states at the two sizes have been identified. No stationary ascending channel is assumed.
+## How to assess a candidate
 
-**What would count as recovery?** I would ask for a sequence of nonvacuum lattice representations with controlled energies, local equivalence to the vacuum outside a chosen region, transport between regions, and intertwiners implementing fusion and exchange. Distinguishing two spectra achieves an earlier step. To claim equality of sector categories one must additionally exclude missing or extra sectors. A topological symmetry of a full two-dimensional theory, the sectors of one chiral net and the category used to construct the sites should each be named explicitly.
+Calibrate first on the [resolved cups below two](../research/uniform-conformal.md). [PR16](../research/reconstruction/minimal.md) gives the unmarked closed height net with its time on the entire sequence for Fibonacci and half-$E_8$. Compare [finite-group selection](../research/selection.md), which has a different mechanism. Use Haagerup as a test of a rule that extends past the ordinary cup range. An obstruction for a chosen site, sign or range leaves the general conjecture open.
 
-**Original charged experiment.** Take the two-dimensional charge in each order-eight example. Resolve the full equivariant Fock tower into multiplicity spaces $\operatorname{Hom}_G(\rho,\mathcal{F}_n)$ before taking invariants. Test the central lift and the seam sign for odd parity, using the [two-puncture example](../research/fermi-net.md#4-the-finite-rings-are-anyon-rings) as a check. Use one vacuum energy subtraction for all charges. Then show that fusing two such transported charges gives the four character channels and compute the exchange on the singlet, tracking the fermionic sign. If the proposed seam gives the wrong spin, change the lift before attempting a general reconstruction. Flux sectors remain an additional problem.
+For each family record which data determined the bond, what was proved uniformly in size and which states and operations were retained. If the goal is a single comparison with all charge labels and products, also test [PR17](../research/reconstruction/comparison.md) on the joint three-insertion tables. Equality of spectra alone cannot do this.
 
-## The Fibonacci existence result and the missing scalar
-
-The first repeated vacuum in the Fibonacci powers is
-$$\tau^4=2\cdot1\oplus3\tau.$$
-The three paths to $\tau$ split as $2+1$ at the penultimate step. The two-by-three [charge-transfer space](../research/tricritical-fib.md) gives six ordered modes. Penalising currents for row and column rotations and the two number directions leaves a stress tensor of charge
-$$6-\frac95-\frac32-1-1=\frac7{10}.$$
-Each cell consists of twelve original Fibonacci strands. The [short fusion cost](../research/tricritical-short.md) uses three occupied slots. The current cost has logarithmic range in cells and some couplings grow. The angular range vanishes, and the total later wavelet enlargement is $O((\log n)^2/n)$. A [spacelike commutator estimate](../research/tricritical-locality.md) holds on bounded-energy inputs for convergent bounded representatives and their adjoints.
-
-The [operator-algebraic limit](../research/tricritical-oar.md) has a physical space selected by the support $P$ of the limiting positive-time heat. The ground vectors converge after a phase choice. On that space the arc net is exactly
-$$\operatorname{Vir}_{7/10}(-I)\,\overline{\otimes}\,\operatorname{Vir}_{7/10}(I).$$
-The Hamiltonian design is a choice enabled by the fusion multiplicities. [T7](../research/tricritical-input.md) gives a sufficient input criterion and the same output across its class. The known chiral sector of weight $3/5$ has Fibonacci fusion with twist $e^{-4\pi i/5}$. No lattice puncture has yet been identified with that sector. The [separate audit](../research/reviews/tricritical-oar.md) records which parts of the construction and which earlier lemmas it checked.
-
-**Why the diagonal theory is harder.** The [current constraints](../research/tricritical-currents.md#3-the-joint-current-highest-space) force integral energies on each branch. The first excitation in the product has energy two. The diagonal tricritical Ising spectrum would also contain a scalar of energy $3/40$. A better estimate on the same kernel cannot put that state back.
-
-**Proposed test.** Look at a lowest-mode fermion in the four-flavour block, with spin and colour both doublets and one unit of the first number charge. The candidate coset weight from the [Sugawara coefficients](../research/tricritical-currents.md#2-sugawara-subtraction) is
-$$\frac12-\frac3{20}-\frac3{16}-\frac18=\frac3{80}.$$
-This is a guide to which current multiplet to keep. Pair opposite chiralities, test for a single physical scalar and construct a local operator coupling it to the vacuum. Simply dropping the zero-mode constraint leaves the wrong free energy and possible multiplicities. The hard part is implementing the subtraction and the pairing locally with spectral control. A full diagonal result would require all six correctly paired modules and the local extension.
-
-## What fails in the natural chains
-
-The antiferromagnetic golden chain has the [tricritical height-model prediction](https://arxiv.org/pdf/cond-mat/0612341#page=3). Its nearest-neighbour Hamiltonian is different from the one above. I would separate two obstacles.
-
-**Preparing states.** On $L$ strands a [ternary refinement](../research/fibonacci-tree.md) can have exactly the desired stress factor $1/9$ while its entire image loses the vacuum exponentially. A [half-filled hopping wavelet](../research/golden-refinement.md#1-the-count-obstruction) adds the wrong particle count at any width. Even at the right count, an inserted vacancy supplies a local projection killing the refined image. [Conditioning on many such tests](../research/seam-conditioning.md) forces spread at least of order
-$$\sqrt{\log L/\log(\log L)}$$
-for a positive density of inserted vacancies and fixed positive vacuum weight. This does not exclude weak convergence of states pulled back along observable embeddings. Along doublings even $L^\beta$ sites with $0<\beta<1$ have summable angular cost. There is no reason to make a logarithmic upper bound a condition of success.
-
-In the [finite experiment](../research/golden-refinement.md#5-a-finite-transport-diagnostic), a fit on 8 to 16 strands tested on 14 to 28 gave vacuum weight $0.999425$. The best coarse input gave $0.999548$. The rescaled energy residual grew with size. The circuit could cover these small rings and the depth was selected after seeing the results. The next useful positive estimate would transport **a band of states**, with summable errors along a specified sequence, including at least one excitation omitted from the design.
-
-**Measuring stress.** A separate problem persists even with exact vacua. The [five-tap filter](folding.html) suppresses the staggered contribution to the first moment. The new [R21 argument](../research/flux-obstruction.md) finds a nonzero contribution from the smooth branch itself. Write $H$ for the rescaled Hamiltonian and $E_1$ for the first Fourier mode of the energy density. On the Fibonacci and half-$E_8$ negative cup chains, every fixed normalised linear filter of these bonds gives
-$$\liminf_N\langle[E_1^*,[H,E_1]]\rangle>0.$$
-The conformal vacuum needs zero. The finite input is a [checkable inequality](../scripts/flux_certificate.py) on eleven or ten strands. When the moment stays bounded, a positive part comes from energies bounded away from zero in microscopic units. This is precisely where a product of lattice operators can differ from a product of their limits. Related high-energy contributions were studied in [the critical XXZ chain](https://arxiv.org/pdf/2010.12819#page=27).
-
-**Proposed test.** Compare the vacuum brackets at Fourier modes one and two after inserting a fixed rescaled-energy window between the operators. First take the size limit, then enlarge the window. Demand zero and $2c$ with velocity fixed independently. Also test a smooth average of microscopic time translates over times growing more slowly than the circumference. It should suppress transitions of fixed lattice energy while leaving conformal energy differences visible. Control of intermediate energies and recovery of spatial locality are the deciding estimates. A projected bracket by itself proves neither.
-
-## A category-sensitive test on half-E8
-
-Half-$E_8$ has no braiding. The unique minimal [lift with central vacancy](../research/generator.md) of $Y=1\oplus x$ supplies crossings from the double. The site generates all four charges in three cells. This is a choice of site and crossings inside the construction. Taking the entire double as categorical input is a different problem.
-
-The negative cup chain shares every ground expectation of every bond word with $A_{29}$ at the same size, by the [disk calculation](../research/disk.md). Measurements built solely from those bonds cannot distinguish the two ground states. Yet the three-cell algebra has dimension 143 and the internal bonds span only 132. The [first extra directions](../research/construction.md) produce vectors perpendicular to the whole bond orbit with a uniform lower bound on their norm. That bound allows all of the weight to escape to infinite rescaled energy.
-
-**Proposed test.** Begin with the three-cell operator $Z=p_t-d^{-2}f_6$ of [H18–H20](../research/field.md), where $d=2\cos(\pi/30)$. Here $p_t$ selects total charge $t$ and $f_6$ projects onto the common kernel of the five internal bonds. The [norm bound](../research/insertion.md) selects a concrete probe before any fit. Fix a spin projection, a power of the size and a velocity before measuring. For the resulting vector $v_N$ and the rescaled ground-subtracted energy $D_N$ put
-$$M_N(b)=\langle v_N,e^{-bD_N}v_N\rangle.$$
-The [two-width estimate](../research/annulus-fields.md#3-results) gives a precise milestone. For some fixed $b,t,E>0$, show that $M_N(b)$ is bounded and
-$$\liminf_N\left[M_N(b+t)-e^{-t E}M_N(b)\right]>0.$$
-Then there is nonzero weight below $E$. A failure to prove the inequality is inconclusive. A pass still requires the angular dependence, descendants and Ward tests. Calibrate on [the paired-chain probe](../research/dimer-annulus.md), where the answer is known. A point insertion generally excites an entire tower.
-
-**Why I would do this before fitting couplings.** A positive natural channel weight that is exactly independent of rebracketing [telescopes to endpoint factors](../research/annulus-cocycle.md). The [inverse annulus inequalities](../research/annulus-form.md) can select couplings once the trial states, energy scale and rates are specified independently. Supplying the vacuum through those states can quietly assume the hardest step. The extra three-cell observable gives an independently defined input for the survival test.
-
-There are two distinct comparison theories. The [Pasquier torus calculation](https://arxiv.org/pdf/2602.15742v1#page=45) points to the $(A_{28},E_8)$ minimal model at $c=144/145$. [Bischoff’s realisation](https://arxiv.org/pdf/1506.02606#page=12) of the quantum double has $c=8$. Neither has been obtained from this Hamiltonian here. A puncture in the centre gives an [exact twist](../research/annulus-lattice.md#2-results) and fixes spin modulo one. A spin congruence alone cannot select either theory.
-
-The obstruction for linear filters concerns the raw stress moments. This test instead uses a field outside the bond algebra and a positive heat time. It can therefore proceed independently.
-
-## A direct route to the Haagerup example
-
-Can a simpler microscopic interaction give the chiral net with central charge eight and the Haagerup double as its sector category? [Evans and Gannon](https://arxiv.org/pdf/1006.1326#page=22) gave character benchmarks. [Arhancet’s follow-up, Theorem 6.1](https://hexagonmath.org/pdf/2611.00164v1#page=25), reports a continuum realisation for the explicit algebra with affine levels $(3,13)$, supplying the hypothesis in the [earlier net paper](https://arxiv.org/pdf/2611.03560v2#page=7). I checked the statements and their dependency, without auditing the computer-assisted proof. A lattice vertex operator algebra here refers to a lattice of charges. It does not supply a spatial chain, a local refinement or a convergence proof.
-
-**The first design constraint is already known.** Both proposed affine patterns in [Arhancet’s Table 2](https://arxiv.org/pdf/2611.01618v2#page=24) require a weight-two multiplet with highest weights $(1,7)$. Our [current-kernel test](../research/haagerup-current-test.md) bounds their sum by four at that grade and forces both weights even. The assumptions are a number-preserving bilinear construction on complex fermions, a gauged total number, two surviving simple current triplets, the inherited grading and no extension. Adding more flavours within those assumptions cannot work.
-
-**Proposed test.** Work backwards from one candidate algebra. Identify a parent with explicit local representatives for the six currents and the missing weight-two field. Check the levels, zero-mode action and the first operator products before building a wavelet. A mismatch rules out that parent. A match earns an attempt at the extension, sector construction and heat estimates. The [independent question about defects](../research/haagerup-time.md) asks what the nontrivial punctures carry in a full theory.
-
-## What would change the priorities?
-
-- **If a transported finite-group charge has the correct energy but the wrong exchange**, make the puncture lift and locality of the intertwiners the first problem. Matching more characters would leave that problem untouched.
-- **If one tricritical charged pair survives with the correct local matrix elements**, give the remaining diagonal sectors priority over shortening the interaction range.
-- **If energy-filtered stress passes on the golden chain**, seek the uniform bounds for products and the wave equation on common lifts. The [two-bound criterion](../research/two-bounds.md) and [strip approach](../research/strips.md) specify the additional domain and locality work. Their hypotheses remain substantial.
-- **If the half-$E_8$ probe survives**, determine its angular character and identify which charged or extended sector it sees. A lattice vector outside the bond orbit would then have a demonstrable continuum effect.
-
-The reusable lesson is to verify the state, dynamics and observables separately. The [first free wavelet](../research/fermi-dynamics.md) matched the sea and lost excitations. [Rerouting both Fermi branches](../research/fermi-routing.md) fixed that problem and led to the [even Dirac net](../research/dirac-net.md). In the paired and tricritical models the physical space can instead have infinite codimension. Compressing all operators need not preserve multiplication. The [two vacuum tests](../research/tricritical-oar.md#5-selecting-the-observables-by-a-vacuum-test) select a local algebra that really does act on that space.
-
-For the foundations and the complete dependency list see the [overview](overview.html), [wavelet guide](fine-graining.html) and [claim register](../research/README.md).
+See the [next steps](../PLAN.md#next-analytic-steps), [status and reviews](../research/README.md) and [archived assessment](../archive/2026-12-18/programme.md).

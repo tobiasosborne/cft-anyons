@@ -116,6 +116,14 @@ h2::before {
 p { margin: 0 0 1.05em; text-wrap: pretty; }
 article > p:first-of-type { font-size: 1.16em; line-height: 1.5; }
 .question { font-size: 1.14em; line-height: 1.5; }
+blockquote {
+  margin: 1.35rem 0;
+  padding: 0.1em 0 0.1em 1em;
+  border-left: 3px solid var(--obs);
+  font-size: 1.13em;
+  line-height: 1.5;
+}
+blockquote p:last-child { margin-bottom: 0; }
 
 a {
   color: inherit;
@@ -131,8 +139,10 @@ em { font-style: italic; }
 strong { font-weight: 700; }
 
 ul { margin: 0 0 1.2em; padding: 0; list-style: none; }
-li { position: relative; margin: 0 0 0.75em; padding-left: 1.5em; text-wrap: pretty; }
-li::before { content: "\2013"; position: absolute; left: 0; color: var(--muted); }
+ol { margin: 0 0 1.2em; padding-left: 1.5em; }
+li { margin: 0 0 0.75em; text-wrap: pretty; }
+ul > li { position: relative; padding-left: 1.5em; }
+ul > li::before { content: "\2013"; position: absolute; left: 0; color: var(--muted); }
 
 /* mathematics, native MathML */
 math { font-family: "Latin Modern Math", "STIX Two Math", "Cambria Math", "Noto Sans Math", math, serif; font-size: 1.05em; }
@@ -258,9 +268,11 @@ def script_letter(c: str) -> str:
     return c
 
 def tidy_mathml(html: str) -> str:
-    # \mathcal letters: mathvariant on mstyle is not honoured, so use the Unicode letter.
-    html = re.sub(r'<mstyle mathvariant="script"><mrow><mi>([A-Za-z])</mi></mrow></mstyle>',
-                  lambda m: f"<mi>{script_letter(m.group(1))}</mi>", html)
+    # fmd wraps the letter in mrow for \mathcal{C} and omits it for \mathcal C.
+    # Browsers can ignore mathvariant on mstyle, so use the Unicode letter.
+    for token in (r"<mi>([A-Za-z])</mi>", r"<mrow><mi>([A-Za-z])</mi></mrow>"):
+        html = re.sub(r'<mstyle mathvariant="script">' + token + r'</mstyle>',
+                      lambda m: f"<mi>{script_letter(m.group(1))}</mi>", html)
     # Keep adjacent number tokens separate. They can be the base and exponent of a power.
     # punctuation and bars are operators
     html = re.sub(r"<mi>([.,|])</mi>", r"<mo>\1</mo>", html)
