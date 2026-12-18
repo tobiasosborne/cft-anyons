@@ -18,6 +18,8 @@ For these inputs the **[uniform cup Hamiltonian has a conformal scaling limit](r
 
 For a worked example, start with the **[illustrated Fibonacci walkthrough](notes/fibonacci.html)**. Build a fusion path, compare spectra at 8 and 12 sites, try the actual refinement filters and follow a local operator into a conformal net. The page works offline.
 
+For a ring already carrying a physical state, the [winding probe](research/coherent-loops.md) reads the charge through the hole while leaving that state intact. A [one-pass selector](research/occupied-selector.md) can test which labels to allow. The [offset construction](research/charge-offsets.md) uses two scalar path resolvents to assign finite energies without storing the charge at every site.
+
 The **[Fibonacci clock walkthrough](notes/clock.html)** builds a Hamiltonian from local penalties and a travelling probe. Step through its five clock words, compare all four charges and watch the low energies approach a supplied spin program. The clock realises the programs you give it. Choosing a critical one is a separate problem.
 
 The [physical reconstruction project](PLAN.md#physical-reconstruction) asks which operations a region can implement once the physical states are known. The [guide to physical projection](notes/overview.html#which-operations-survive-the-physical-projection) explains how to recover their ordered products. A [two-dimensional toric-code example](research/toric-projection.md) shows why the algebras of small boxes can miss observables in a winding strip.
