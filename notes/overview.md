@@ -360,7 +360,18 @@ Both vacuum targets reduce to [three local expectations](../research/local-tests
 
 A [local time average](../research/time-filter.md) keeps the Hamiltonian sum exact and suppresses the high-energy term that caused the obstruction. The remaining test concerns states at intermediate energies. A [growing-range criterion](../research/growing-range.md) recovers the Virasoro brackets if the mode limits, Möbius relations, energy and local domain assumptions can be proved independently.
 
-The [weak locality argument](../research/weak-locality.md) uses complementary lattice observables with a total vacuum orbit in place of assumed local affiliation. On the energy eigenvector span, [formal locality](../research/local-mode-bounds.md) supplies the necessary product bounds. One still needs the single-mode estimates and the Möbius brackets.
+The [weak locality argument](../research/weak-locality.md) uses complementary lattice observables with a total vacuum orbit in place of assumed local affiliation. On the energy eigenvector span, [formal locality](../research/local-mode-bounds.md) supplies the necessary product bounds. That criterion asks for single-mode estimates and the Möbius brackets.
+
+## Two tests on the ground state
+
+For the uniform negative cups there is now a shorter route. Take a boundary bond and half of each neighbouring internal bond, with an overall minus sign. Let $E_m$ be the Fourier sum of this local energy times $\lambda N$, with the ground energy subtracted in mode zero. Its sum at zero is the rescaled Hamiltonian $H$. Here $\lambda$ sets the time unit. [Reflection in space](../research/cup-mode-bound.md) bounds the full vector $E_m\xi$ on every fixed energy window, uniformly as the number of cells grows. A small tail can still carry a nonzero energy moment, as in R21.
+
+The [two remaining tests](../research/cup-wave.md) use the finite ground vector $\Omega$. Fix one positive time $t$ and one common $\lambda>0$.
+
+1. For each fixed $m\ne0$, does $\|(e^{-tH}-e^{-t|m|})E_m\Omega\|$ tend to zero? This asks whether the excitation has the single energy $|m|$ in the limit.
+2. Do $\|E_1\Omega\|$ and $\|E_{-1}\Omega\|$ tend to zero?
+
+The energy commutator is one current already on the lattice. Combining it with the wave law fixes the nonzero modes of the brackets. The second test fixes the vacuum normalisation. If both tests pass, [the interval algebras themselves form a conformal net](../research/cup-conformal.md) on the space generated from the vacuum. Its time is the rescaled lattice time, and all charges present on that component carry covariant representations. Both estimates remain open.
 
 ## Lines, endpoints and boundaries
 
