@@ -296,6 +296,16 @@ There is a direct selection test even when the square of the loop value is not a
 
 For the resolved half-$E_8$ chain both colour classes have four vertices. [Loss of the boundary bias](../research/height-balance.md) at the midpoint in both orientations, together with [positivity across the cuts](../research/turned-strip.md), selects the uniform negative cup interaction. Its [conformal limit](../research/uniform-conformal.md) has central charge $144/145$ on each ray under the analytic inputs in the register. For the pure Haagerup particle the [two-direction face test](../research/turned-heat.md) leaves only negative cups, and the loop value exceeds two. Every such pair fails the two boundary tests. This excludes that combination of assumptions on the pure resolution.
 
+The trivalent vertex gives a way to change the local rule. For the pure Haagerup particle $\rho$, join two $\rho$ strands into one $\rho$ and split it again. Let $P$ be the resulting projection on two strands and $J$ its quarter turn. Together with the identity and the cup $U$, these span the [whole self-adjoint bond space](../research/trivalent-faces.md). One closed diagram, the trace of $PJ$, is negative.
+
+There is more freedom if we sum over the intermediate heights. For the energy $-\sum P$ a product of four amplitudes around a closed sequence of changes is negative. Changing the phase assigned to each height path cannot repair that product, even with an added cup term. With **both** orientations, the face
+
+$$
+I+U-\lambda(P+J),\qquad 0\le \lambda\le\frac{12}{5-\sqrt{13}+\sqrt{6(1+\sqrt{13})}},
+$$
+
+is unchanged by a quarter turn and has [nonnegative height weights](../research/positive-heights.md) in a single choice of signs. This gives a statistical model. We still need a mechanism forcing long-range correlations.
+
 A [second selection test](../research/charged-heat.md) asks whether the energy gap closes on both pinned strips. For a simple strand with the stated bond and connectivity hypotheses, this forces equal negative cups and loop value $1<d\le2$. The [gap on either strip and on the unit ring](../research/path-excitation.md) then lies between $c/N$ and $C/N$. We use [crossings in both directions](../research/critical-rectangles.md). An [external result](../research/crossing-source.md) supplies them below two, including for half-$E_8$. [A second argument](../research/endpoint-crossings.md) covers two, using the surrounding circuits in the cited isoradial estimates. This is a threshold for this interaction. The loop interfaces enclose clusters with weight $Q=d^2$. Above four the probability of reaching a large distance with free boundary at the balanced point decays exponentially. On the [pinned strips](../research/path-gap.md) that gives a gap bounded away from zero.
 
 What survives on the ring? [Closing imaginary time](../research/heat-gluing.md) turns the picture into a torus. Draw each cluster with the [whole cell](../research/torus-words.md) as its label. A cluster inside a disk gives the same factor in every puncture. Clusters winding around space single out the vacuum at low temperature. Those winding around time tell us how much heat each charge carries at high temperature.
