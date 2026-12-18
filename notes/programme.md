@@ -88,6 +88,8 @@ At zero field the two limits are $1/13$ and $6/13$. A substantial odd weight alo
 
 Complete the test by comparing all height measurements on shrinking intervals in the thermal state and the ground state, and by testing the vacuum wave profile. [PR30](../research/reconstruction/twisted-vacuum.md) explains why this suffices to rule out a second vacuum in the order-two twist. Such a vacuum would agree with the ordinary vacuum on each local region. Shifting one odd field through a period would then change the sign of a correlation that must stay the same. No fixed nonzero field has yet passed the four tests.
 
+The [explicit matrix](../research/reconstruction/four-arms.md) has complex phases that survive every diagonal rephasing in the path basis. For the proposed splitting a successful limit has equal ray charges of at least one by [PR33](../research/reconstruction/repeated-labels.md). The [static response test](../research/reconstruction/ground-response.md) gives a lower threshold independent of velocity. The separate [chiral calculation at eight](order-four.html) imposes a different specification of the sectors. Its character vector is a target for a vertex algebra construction only.
+
 Use $2221$ as a [known chiral control in one orientation](https://arxiv.org/pdf/1506.02606#page=11). For the larger Izumi–Xu examples, the [comparison in PR21](../research/reconstruction/matched-loops.md) changes the generalised Haagerup site to match the loop value of an order-16 near-group system. It separates what the vacuum energy measurements determine from what requires the full word operations and punctures.
 
 ## How to assess a candidate

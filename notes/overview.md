@@ -89,6 +89,10 @@ The [first interaction trial](../research/reconstruction/cut-bonds.md) uses the 
 
 An [equivalent set of tests](../research/reconstruction/closed-test.md) for this input uses ordinary closed heights. One particular symmetry reverses sign on two copies of a charge that generates the entire centre. Ask whether a state of that sign remains at bounded scaled energy while the closed heat isolates a single vacuum. The local interval and wave tests then determine whether the full reconstruction criterion holds. Finding a fixed nonzero splitting with these properties remains open.
 
+## What the centre predicts at chiral charge eight
+
+The [order-four candidate](order-four.html) addresses a separate problem. Given the 26 labels of the centre, what would the chiral theory look like? Ordinary torus characters leave three possibilities at $c=8$. Under the stated unitary vertex operator algebra hypotheses, inserting currents into the traces leaves one. Its vacuum has four currents and 65 weight-two states. With the full category identification we can locate the currents and some of the weight-two fields in an explicit sublattice theory of $E_8$. The remaining operator products and existence of the chiral theory are open.
+
 ## Where to start
 
 Read the [analytic programme](programme.html) for the next bounds, the [live handoff](../PLAN.md#current-handoff) for decisions and the [research register](../research/README.md) for proof status. The [earlier survey](../archive/2026-12-18/overview.md) preserves the longer account of wavelets, paired chains, cosets and individual models.

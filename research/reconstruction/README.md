@@ -58,6 +58,10 @@ Use the PR numbers in the [claim register](../README.md#direct-reconstruction). 
 | [PR36](order-four-positivity.md) | §§1–2 | A finite arithmetic certificate and an all-orders proof of nonnegative integrality |
 | [PR37](order-four-currents.md) | §§1–2 | Quadratic current insertions leave a single candidate under the stated VOA hypotheses |
 | [PR38](order-four-quartic.md) | Steps 1–5 | Fourth current traces determine the first representations and abelian charges |
+| [PR39](order-four-lattice.md) | §§1–2 | The order-four fixed lattice in $E_8$, two extensions and the positions of the currents |
+| [PR40](order-four-fields.md) | §§1–2 | All weight-two current multiplicities and the two forced vertex operators |
+| [PR41](order-four-coset.md) | Steps 1–5 | The split into four commuting stresses and the charge-five weights |
+| [PR42](order-four-rank-four.md) | Steps 1–4 | A rank-four lattice commutant in the order-two extension and its fixed part |
 
 ## How to use the subfactor examples
 
@@ -68,6 +72,10 @@ For the original two cylinder inequalities, [PR29](fewer-seams.md#2-the-order-tw
 The [explicit update](../../scripts/four_arms.py) works in the path basis rescaled by square roots of Perron weights. It returns the separate columns of the normalised cup sum and the field in exact arithmetic. [PR32](four-arms.md) identifies the symmetry as addition by two on arm indices. For the proposed splitting any success would have [equal charges at least one](repeated-labels.md) and a [nonvanishing second-cosine response](ground-response.md#3-a-threshold-and-a-control-at-order-four).
 
 For a control change the site to $\rho\bar\rho$ and compare with the order-16 near-group system in [PR21](matched-loops.md). The equal loop value is deliberate. Do not transfer a thermal or sector conclusion between the two systems on the strength of the vacuum agreement.
+
+## The separate chiral analysis
+
+The [order-four guide](../../notes/order-four.md) summarises PR35 onward. At chiral charge eight there is one remaining candidate for a unitary VOA with the stated labelled trace and category hypotheses. To construct it, start from the fields in [PR40 §2](order-four-fields.md#2-two-charged-fields-and-their-products). The direct problem above still uses an interaction chosen from the finite category.
 
 ## How to read the reviews
 

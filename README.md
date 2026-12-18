@@ -52,6 +52,12 @@ For one fixed nonzero splitting, [PR31](research/reconstruction/closed-test.md) 
 
 The [exact matrix rule](scripts/four_arms.py) implements the [four-arm calculation](research/reconstruction/four-arms.md). If this interaction succeeds, its [two ray charges are equal and at least one](research/reconstruction/repeated-labels.md). This gives a [velocity-independent threshold](research/reconstruction/ground-response.md) on the response to a spatial modulation of the bonds.
 
+## A chiral candidate for the order-four centre
+
+At $c=8$ [one character vector survives](notes/order-four.md) the unitary VOA and labelled torus tests of PR35–38. Its vacuum begins $q^{-1/3}(1+4q+65q^2+460q^3+\cdots)$. Under the full ribbon equivalence the [ambient lattice](research/reconstruction/order-four-lattice.md), [two weight-two fields](research/reconstruction/order-four-fields.md) and [four commuting stress tensors](research/reconstruction/order-four-coset.md) are forced. Constructing the full VOA and identifying the sector category remain open. This chiral calculation supplies no target energy spectrum to the direct reconstruction programme.
+
+[Offline guide](notes/order-four.html) · [Proofs and reviews](research/README.md#the-chiral-order-four-candidate) · [The 26 series](research/reconstruction/order-four-characters.md#3-the-three-series-at-a-glance)
+
 ## Reading and history
 
 - [Overview](notes/overview.html) and [programme](notes/programme.html) are offline editions. The [formalisation guide](notes/formalisation.md) gives the pinned proof dependencies for the sibling project.
@@ -81,6 +87,17 @@ With standard Python tooling use `python3.12 -m venv .venv` and `python3 -m pip 
 python3 notes/render.py
 python3 notes/render.py notes/programme.md notes/programme.html
 python3 notes/render.py notes/inverse.md notes/inverse.html
+python3 notes/render.py notes/order-four.md notes/order-four.html
+~~~
+
+For the order-four chiral tests, the first command below prints the unique surviving column under PR37. The second runs the finite part of the all-orders coefficient proof. The remaining commands verify the current constraints.
+
+~~~sh
+python3 -B -m scripts.order_four_characters --polar 0 --count 6
+python3 -B -m scripts.order_four_characters --verify
+python3 -B -m scripts.order_four_moments
+python3 -B -m scripts.order_four_quartic
+python3 -B -m scripts.order_four_weight_two
 ~~~
 
 Earlier [worked commands and diagnostics](archive/2026-12-18/project-readme.md#try-the-paired-fibonacci-ring) remain available. The numerical examples do not establish the analytic tests.
