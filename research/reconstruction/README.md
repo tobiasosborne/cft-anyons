@@ -51,12 +51,17 @@ Use the PR numbers in the [claim register](../README.md#direct-reconstruction). 
 | [PR29](fewer-seams.md) | §§1–2 | How an integer test on the modular matrix reduces the two cylinder measurements |
 | [PR30](twisted-vacuum.md) | §§1–3 | Lifting local height operators and excluding a second vacuum in an invertible seam |
 | [PR31](closed-test.md) | §§1–3 | Equivalent reconstruction tests on the ordinary closed ring, including the odd field on the four-arm graph |
+| [PR32](four-arms.md) | §§1–3 | The path matrices, a phase obstruction and the antiunitary symmetry |
+| [PR33](repeated-labels.md) | §§1–3 | Dimension shares at repeated modular entries and a conditional lower bound on $c$ |
+| [PR34](ground-response.md) | §§1–3 | A static form of the vacuum comparison and the second-harmonic threshold |
 
 ## How to use the subfactor examples
 
 Start with the [source and resolution table](testbed.md). On $3^{\mathbb Z_4}$ use $1+\rho$ for the [first bond trial](cut-bonds.md#3-what-to-test-next). At zero field both cylinder tests fail. The [puncture counts](seven-punctures.md#2-a-table-for-the-order-four-system) distinguish the twelve states on the joint sum from the thirteen on closed heights. [PR26](weak-channel.md#3-two-windows-of-failure) rules out a spatial test in a shrinking window. [PR27](channel-response.md) proves a bulk change at fixed nonzero field. The splitting at the scale of the putative conformal limit remains open.
 
 For the original two cylinder inequalities, [PR29](fewer-seams.md#2-the-order-two-seam-suffices) reduces the measurements to ordinary heights and the $\alpha_2$ seam. For PR1 itself, [PR31](closed-test.md#3-the-four-arm-graph) removes the seam measurement. Use a single ordinary closed trace with time doubled, the fraction odd under the order-two tube, all height matrices on shrinking intervals, and the vacuum comparison. The proof of [PR30](twisted-vacuum.md) excludes a hidden twisted vacuum only after obtaining local preparation and stress actions. Keep the two reductions distinct.
+
+The [explicit update](../../scripts/four_arms.py) works in the path basis rescaled by square roots of Perron weights. It returns the separate columns of the normalised cup sum and the field in exact arithmetic. [PR32](four-arms.md) identifies the symmetry as addition by two on arm indices. For the proposed splitting any success would have [equal charges at least one](repeated-labels.md) and a [nonvanishing second-cosine response](ground-response.md#3-a-threshold-and-a-control-at-order-four).
 
 For a control change the site to $\rho\bar\rho$ and compare with the order-16 near-group system in [PR21](matched-loops.md). The equal loop value is deliberate. Do not transfer a thermal or sector conclusion between the two systems on the strength of the vacuum agreement.
 

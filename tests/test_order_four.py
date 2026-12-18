@@ -1,14 +1,21 @@
-"""Finite checks for the original-site 3^Z4 trial, PR22–PR31.
+"""Finite checks for the original-site 3^Z4 trial, PR22–PR32.
 
 Only exact identities are tested. The energy and limiting estimates are
 analytic arguments in research/reconstruction/.
 """
 
 import unittest
-from collections import Counter
+from collections import Counter, defaultdict
 from fractions import Fraction
 from itertools import product
 from math import comb
+
+if __name__ == "__main__" and not __package__:
+    import sys
+    from pathlib import Path
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from scripts import four_arms as graph
 
 
 def times(x, y):
@@ -166,3 +173,89 @@ class OrderFourTest(unittest.TestCase):
         # Centralising sigma_0 means S[z,8] S[0,0] = S[z,0] S[0,8].
         self.assertEqual([i for i, row in enumerate(s)
                           if times(row[8], s[0][0]) == times(row[0], s[0][8])], [0])
+
+
+class FourArmTest(unittest.TestCase):
+    """PR32. Check the exact local action without fitting any spectra."""
+
+    def test_scalars(self):
+        g = graph
+        self.assertEqual(g.K*(g.D-1), g.ONE)
+        self.assertEqual(g.INV_D*g.D, g.ONE)
+        self.assertEqual(g.INV_Q*(1+g.D), g.ONE)
+        self.assertEqual(g.ZETA*g.ZETA.conjugate(), g.D)
+        for i in range(13):
+            self.assertEqual(sum(g.WEIGHT[j] for j in g.neighbours(i))*g.NORMALISE[i], g.ONE)
+
+    def test_block_projectors(self):
+        g = graph
+        for start in (0, 4):
+            basis = list(g.paths(start, 4))
+            for rule in (g.kernel, g.channel):
+                matrices = {p: rule(p) for p in basis}
+                ranks = defaultdict(g.Scalar)
+                for p, column in matrices.items():
+                    ranks[p[-1]] += column.get(p, g.Scalar())
+                    self.assertEqual(g.act(matrices.get, column), column)
+                    for j in (1, 2, 3):
+                        self.assertEqual(g.act(lambda q: g.cup(q, j), column), {})
+                    for q, x in column.items():
+                        self.assertEqual(g.mass(q)*x, g.mass(p)*matrices[q][p].conjugate())
+                for end in g.EVEN:
+                    if start == 0:
+                        expected = int(end == 6) if rule == g.channel else int(end > 4)
+                    elif end < 4:
+                        expected = int(end == 2) if rule == g.channel else int(end != 0)
+                    else:
+                        expected = 1 if rule == g.channel else 3
+                    self.assertEqual(ranks[end], g.Scalar(expected))
+
+    def test_symmetries_and_a_complex_entry(self):
+        g = graph
+        for start in (0, 4):
+            for p in g.paths(start, 4):
+                col = g.contrast(p)
+                self.assertEqual(g.contrast(g.arm_shift(p)),
+                                 {g.arm_shift(q): x for q, x in col.items()})
+                self.assertEqual(g.contrast(g.arm_shift(p, 0, -1)),
+                                 {g.arm_shift(q, 0, -1): x.conjugate()
+                                  for q, x in col.items()})
+        # A change in the middle of the first block, with either pair
+        # of endpoints. Each transition involves a single field term.
+        for middle, stop in ((5, 6), (6, 5)):
+            path = (4, 12, 4, 12, stop, 12, 4, 12)
+            target = path[:2] + (middle,) + path[3:]
+            base, field = g.ring_terms(path)
+            self.assertEqual(base[target], g.ONE*Fraction(1, 4))
+            self.assertTrue(field[target].c or field[target].d)
+            # A change of an endpoint crosses the block cut.
+            moved = (7,) + path[1:]
+            self.assertEqual(base[moved], g.ONE*Fraction(1, 4))
+            self.assertNotIn(moved, field)
+
+    def test_closure(self):
+        g = graph
+        path = (4, 8, 0, 8, 4, 12, 6, 12)
+        rotated = path[4:] + path[:4]
+        for column, shifted in zip(g.ring_terms(path), g.ring_terms(rotated), strict=True):
+            self.assertEqual({q[4:] + q[:4]: x for q, x in column.items()}, shifted)
+        with self.assertRaises(ValueError):
+            g.ring_terms(path[:-1] + (8,))
+
+    def test_ring_cycle(self):
+        """A gauge-invariant complex product of four transitions, PR32.2."""
+        g = graph
+        # Column states differ alternately in a middle height and a cut
+        # height. Only the two middle transitions see the extra term.
+        walk = lambda m, r: (4, 12, m, 12, r, 12, 4, 12)
+        vertices = [walk(4, 5), walk(6, 5), walk(6, 4), walk(4, 4)]
+        for field in (-1, 1):
+            loop = g.ONE
+            for source, target in zip(vertices, vertices[1:] + vertices[:1]):
+                u, z = g.ring_terms(source)
+                loop *= u[target] + field*z.get(target, g.Scalar())
+            self.assertNotEqual(loop, loop.conjugate())
+
+
+if __name__ == "__main__":
+    unittest.main()

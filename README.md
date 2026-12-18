@@ -50,6 +50,8 @@ The [next cases](PLAN.md#subfactor-testbed) are $3^{\mathbb Z_4}$, Asaeda–Haag
 
 For one fixed nonzero splitting, [PR31](research/reconstruction/closed-test.md) reduces all four PR1 conditions to the closed heat purity, the heat fraction odd under the order-two symmetry, local states on shrinking intervals and the vacuum wave test. The first target is a lowest odd energy of order $1/N$ together with a single dominant vacuum at fixed aspect. [The bulk response](research/reconstruction/channel-response.md) is proved. A coupling that passes the tests remains open. See the [experiment and controls](PLAN.md#subfactor-testbed).
 
+The [exact matrix rule](scripts/four_arms.py) implements the [four-arm calculation](research/reconstruction/four-arms.md). If this interaction succeeds, its [two ray charges are equal and at least one](research/reconstruction/repeated-labels.md). This gives a [velocity-independent threshold](research/reconstruction/ground-response.md) on the response to a spatial modulation of the bonds.
+
 ## Reading and history
 
 - [Overview](notes/overview.html) and [programme](notes/programme.html) are offline editions. The [formalisation guide](notes/formalisation.md) gives the pinned proof dependencies for the sibling project.
