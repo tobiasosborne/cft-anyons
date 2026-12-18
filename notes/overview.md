@@ -395,6 +395,16 @@ Why do these two frequencies suffice? The [energy and current bracket](../resear
 
 For $1<d<2$ we can go [one step further](../research/first-harmonic.md). Rotation tells us how the conserved current acts on a vacuum excitation. At total frequency two this gives one value of the linear expression. If the first harmonic vanishes we know a second value, so the second harmonic must have energy two. This leaves just the question $K_1=0$.
 
+There is an exact value behind this test. Write $d=2\cos(\pi/(h+1))$ and $c_h=1-6/(h(h+1))$. The [ground equations](../research/ground-equations.md) determine the [finite-size correction](../research/cup-casimir.md) to the largest eigenvalue of the sum of cups. After subtracting the bulk term and scaling by $\lambda_0N$, it approaches $c_h/12$.
+
+Now change the transfer parameters on [two distant blocks](../research/separated-shifts.md). The mixed derivative removes all local contact terms. It fixes the first energy moment of the limiting excitation at frequency $m$ to be
+
+$$
+B m^4-\frac{c_h}{12}m^2,\qquad B\ge\frac{c_h}{12}.
+$$
+
+At $m=1$ the two terms cancel exactly when the first harmonic vanishes. Energy can escape to arbitrarily high frequencies as the lattice gets finer. That is why the order of taking the limit and measuring the moment matters.
+
 ## Lines, endpoints and boundaries
 
 The [Fibonacci symmetry line](../research/golden-lines.md) acts on the full ring of closed paths. Its matrix elements are products of local recoupling coefficients. The winding operator satisfies $D^2=1+D$. It has eigenvalues $\varphi$ and $-1/\varphi$, where $\varphi=(1+\sqrt5)/2$. In the neutral disk copy only the first is visible. A bond word applied to the vacuum stays in that copy.
