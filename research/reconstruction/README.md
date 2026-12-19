@@ -124,6 +124,7 @@ Use the [foundations register](../README.md#direct-reconstruction) and the [late
 | [PR102](branching-bond.md) | §§1–4 | Fourier trial bound in the actual Haagerup $b$ puncture and activity of the coefficient-one branch |
 | [PR103](branching-turn.md) | §§1–4 | Strict finite-size joint unit gap and short-word probability bounds for a distinct reflected branching bond |
 | [PR104](branching-algebra.md) | §§1–4 | Individual Haagerup branching links generate word and puncture algebras |
+| [PR105](branching-order.md) | §§1–2 | Two-momentum reduction and half-ring invertible-charge test for the reflected bond |
 
 ## What the ascending maps measure
 
