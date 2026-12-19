@@ -30,6 +30,10 @@ Choose $Y,k,q,h$ independently of size. Use one ground subtraction from the unit
 
 PR0 asks for existence by a uniform analytic prescription. A particular CFT or uniqueness of the continuum limit is not prescribed. The [marked comparison](research/reconstruction/comparison.md) across all sizes is a further goal.
 
+**19 December 2026.** [PR52](research/reconstruction/group-transport.md) verifies all four tests for $\operatorname{Rep}G$ and untwisted $\mathrm{Vec}_G$ for every finite nontrivial $G$. Choose a faithful signed action on $m$ bits, for example the permutation of coordinates indexed by $G$ by left multiplication. For $\operatorname{Rep}G$ use the cube permutation representation $V$ and a two-site density. For $\mathrm{Vec}_G$ use $\bigoplus_{g\in G}g\otimes R$, with the smallest positive multiplicity admitting $V\hookrightarrow\ell^2(G)\otimes R$. The three-site density reads two internal heights and their outgoing copy indices. A penalty of $4m+1$ per site in the complement lifts those states out of every fixed scaled energy band. A free cube action makes the embedding onto, including a choice for each finite $2$-group.
+
+The two constructions use one unit ground subtraction and the common $v=4\pi$ on all sufficiently large even rings. The buffered binary crossing input gives preparation on the entire local matrix algebra, and the Fourier estimate uses the actual word density. This supplies direct all-even-size estimates for both word algebras alongside the earlier selection and refinement-tower results. The regular height inclusion and physical time follow on joint subsequences. A nontrivial associator remains a separate case. [A39](research/selection.md) · [F25](research/faithful-double.md)
+
 ## Next analytic steps
 
 The first two rows can proceed together. The reflection method in rows 1–3 is sufficient. An interaction outside its hypotheses can still be tested by the four general conditions.
