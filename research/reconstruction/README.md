@@ -123,6 +123,7 @@ Use the [foundations register](../README.md#direct-reconstruction) and the [late
 | [PR101](unbranched-mobile.md) | Steps 1–4 | Positive occupancy-only retuning preserves the nonbranching tilt obstruction at $d>3$ and the actual joint-gap failure in Haagerup |
 | [PR102](branching-bond.md) | §§1–4 | Fourier trial bound in the actual Haagerup $b$ puncture and activity of the coefficient-one branch |
 | [PR103](branching-turn.md) | §§1–4 | Strict finite-size joint unit gap and short-word probability bounds for a distinct reflected branching bond |
+| [PR104](branching-algebra.md) | §§1–4 | Individual Haagerup branching links generate word and puncture algebras |
 
 ## What the ascending maps measure
 
