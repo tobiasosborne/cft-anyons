@@ -112,6 +112,7 @@ Use the [foundations register](../README.md#direct-reconstruction) and the [late
 | [PR90](vacancy-obstruction.md) | §§1–3 | Failure of the uniform gap for every tied minimum in the specified pointed example |
 | [PR91](large-loop-bound.md) | §§1–3 | Exponential tilt bound and gap obstruction in the specified large-dimension examples |
 | [PR92](turn-transport.md) | §§1–2 | Full turn positivity bounds label hopping and distinguishes it from pair conversion |
+| [PR93](mobile-vacancy.md) | §§1–4 | Three necessary and sufficient scaled joint-gap tests for the specified mobile Haagerup bond |
 
 ## How to use the subfactor examples
 
