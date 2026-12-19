@@ -94,6 +94,8 @@ Here the sector assertion concerns localised representations on the cut line and
 
 **19 December 2026.** [PR76](research/reconstruction/interaction-rigidity.md) excludes the exact path for the two specified Haagerup seed bonds using the trivalent exchange. Its extension to a limiting density requires the stated density test. The balanced family reduces to a plain path on the full orientation, and unequal weights reduce to a path on the noninvertible label. The source gap and cylinder tests remain open.
 
+**19 December 2026.** [PR79](research/reconstruction/twist-determinant.md) rules out the specified plain Haagerup lift path on the single-strand data needed by the balanced bond. Its determinant class can cancel for multiple copies. The obstruction does not rule out a conformal limit or another preparation mechanism.
+
 ## Subfactor testbed
 
 **18 December 2026.** Use [PR19](research/reconstruction/testbed.md) for the resolutions and source checks. The first interval length below counts original $Y=1\oplus x$ cells. The number of extra directions is the real dimension of the Hermitian complement of the internal Temperley–Lieb algebra there. Changing the site can change this number. Keep half-$E_8$ as the running positive control and PR0 as the goal across categories.
