@@ -73,6 +73,8 @@ Use the PR numbers in the [claim register](../README.md#direct-reconstruction). 
 | [PR51](charged-order.md) | §§1–5 | Finite charged order, quarter-shift calibration and vanishing on shrinking separated windows |
 | [PR52](group-transport.md) | §§1–4 | Both untwisted finite-group inputs on all large even rings, with the fixed interactions, preparation and physical time |
 | [PR53](compressed-dynamics.md) | §§1–4 | Conditional persistence at large fixed penalty and the explicit positive compressed order-four bond |
+| [PR54](dominant-descent.md) | §§1–3 | Descent of the four PR1 tests under a supplied dominant unitary tensor functor |
+| [PR55](twisted-descent.md) | §§1–3 | Twisted finite pointed inputs via a finite cover, and transfer through supplied compatible Morita data |
 | [PR56](permutation-layers.md) | §§1–5 | Equivariant sites and transport of the four tests through a faithful permutation of reflected layers |
 | [PR57](permutation-cups.md) | §§1–4 | Multiplicity-free Fibonacci equivariantizations, the site dimension bound and an optional critical spin addition |
 | [PR58](order-gap.md) | §§1–4 | A fixed pair certifies the gap and bounds the dimension-weighted zero count |
