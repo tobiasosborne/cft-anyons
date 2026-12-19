@@ -114,6 +114,7 @@ Use the [foundations register](../README.md#direct-reconstruction) and the [late
 | [PR92](turn-transport.md) | §§1–2 | Full turn positivity bounds label hopping and distinguishes it from pair conversion |
 | [PR93](mobile-vacancy.md) | §§1–4 | Three necessary and sufficient scaled joint-gap tests for the specified mobile Haagerup bond |
 | [PR94](mobile-spectrum.md) | Finite spectrum | The Hermitian physical matching sector and the two-tag quotient, with eigenvalue multiplicities |
+| [PR97](filter-tradeoff.md) | §§1–3 | Sharp fixed-stencil generator error and a separate quadratic compression example |
 
 ## How to use the subfactor examples
 
