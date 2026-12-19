@@ -70,10 +70,13 @@ Use the PR numbers in the [claim register](../README.md#direct-reconstruction). 
 | [PR48](neutral-tests.md) | §§1–3 | Four tests on the unit ring in the reflection setting, with either shrinking windows or a half-turn |
 | [PR49](variational-selection.md) | §§1–2 | A compactness counterexample for joint testing and an even-mesh criterion for cylinder traces of one fixed interaction |
 | [PR50](pressure-stability.md) | §§1–4 | Pressure-controlled transfer from moving tests to a fixed interaction, and attainment with uniform slack in an affine region |
+| [PR51](charged-order.md) | §§1–5 | Finite charged order, quarter-shift calibration and vanishing on shrinking separated windows |
 | [PR52](group-transport.md) | §§1–4 | Both untwisted finite-group inputs on all large even rings, with the fixed interactions, preparation and physical time |
 | [PR53](compressed-dynamics.md) | §§1–4 | Conditional persistence at large fixed penalty and the explicit positive compressed order-four bond |
 | [PR56](permutation-layers.md) | §§1–5 | Equivariant sites and transport of the four tests through a faithful permutation of reflected layers |
 | [PR57](permutation-cups.md) | §§1–4 | Multiplicity-free Fibonacci equivariantizations, the site dimension bound and an optional critical spin addition |
+| [PR58](order-gap.md) | §§1–4 | A fixed pair certifies the gap and bounds the dimension-weighted zero count |
+| [PR59](order-quantization.md) | §§1–3 | Subcategory expectations and survival of every puncture from the joint gap, heat growth and preparation |
 
 ## How to use the subfactor examples
 
