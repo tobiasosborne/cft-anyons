@@ -90,6 +90,8 @@ Here the sector assertion concerns localised representations on the cut line and
 
 **19 December 2026.** [PR73](research/reconstruction/noninvertible-twist.md) gives a charged upper bound when a Lipschitz path of crossings on one strand satisfies both unitarities and the two-site bond identity, and its terminal lift contains the central unit. In the even-cell $S_3$ control the scaled deficit tends to $2\pi/9$, using the usual continuous $U(1)$ twist for a noninvertible puncture. A modified control has an exact charged zero. Exact-path rigidity concerns the specified single-strand endpoints; the limiting-density restriction needs the whole-trial hypotheses of §5.
 
+**19 December 2026.** [PR74](research/reconstruction/winding-bound.md) identifies the flux punctures and the unit ground of the three-colour Potts chain. The two-sided order-$1/N$ estimate for both nonidentity classes, and the lower bound for every centraliser representation over those classes, use the two-direction critical crossing input at cluster weight three. The estimates cover all sufficiently large sizes. The equal-parameter path obstruction concerns only the two specified lifts and this bond.
+
 ## Subfactor testbed
 
 **18 December 2026.** Use [PR19](research/reconstruction/testbed.md) for the resolutions and source checks. The first interval length below counts original $Y=1\oplus x$ cells. The number of extra directions is the real dimension of the Hermitian complement of the internal Temperley–Lieb algebra there. Changing the site can change this number. Keep half-$E_8$ as the running positive control and PR0 as the goal across categories.

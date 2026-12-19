@@ -93,6 +93,7 @@ Use the [foundations register](../README.md#direct-reconstruction) and the [late
 | [PR71](zero-algebra.md) | §§1–3 | Zero-energy algebra and conditional gap tests, including one Haagerup puncture |
 | [PR72](channel-transport.md) | §§1–4 | Phase comparisons and a conditional lower bound for non-scalar current response |
 | [PR73](noninvertible-twist.md) | §§1–5 | A conditional noninvertible winding upper bound and single-strand obstructions |
+| [PR74](winding-bound.md) | §§1–2 | Conditional winding bounds for Potts flux and a specific equal-parameter path obstruction |
 
 ## How to use the subfactor examples
 
