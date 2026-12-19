@@ -92,6 +92,7 @@ Use the [foundations register](../README.md#direct-reconstruction) and the [late
 | [PR70](closure-limits.md) | §§1–3 | Dimension-field limits for the six moves from the named seeds and the separately scoped ADE cases |
 | [PR71](zero-algebra.md) | §§1–3 | Zero-energy algebra and conditional gap tests, including one Haagerup puncture |
 | [PR72](channel-transport.md) | §§1–4 | Phase comparisons and a conditional lower bound for non-scalar current response |
+| [PR73](noninvertible-twist.md) | §§1–5 | A conditional noninvertible winding upper bound and single-strand obstructions |
 
 ## How to use the subfactor examples
 

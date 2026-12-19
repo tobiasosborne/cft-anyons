@@ -88,6 +88,8 @@ Here the sector assertion concerns localised representations on the cut line and
 
 **19 December 2026.** [PR72](research/reconstruction/channel-transport.md) conditionally rules out the bare scalar response as the whole current in the stated Haagerup variant. The argument needs a positive lower limit of the simple unit scaled gap; it takes the size lower limit at fixed energy cutoff before removing that cutoff. It leaves the gap and purity of the bonds open, including the possibility of dressed effective spin degrees of freedom.
 
+**19 December 2026.** [PR73](research/reconstruction/noninvertible-twist.md) gives a charged upper bound when a Lipschitz path of crossings on one strand satisfies both unitarities and the two-site bond identity, and its terminal lift contains the central unit. In the even-cell $S_3$ control the scaled deficit tends to $2\pi/9$, using the usual continuous $U(1)$ twist for a noninvertible puncture. A modified control has an exact charged zero. Exact-path rigidity concerns the specified single-strand endpoints; the limiting-density restriction needs the whole-trial hypotheses of §5.
+
 ## Subfactor testbed
 
 **18 December 2026.** Use [PR19](research/reconstruction/testbed.md) for the resolutions and source checks. The first interval length below counts original $Y=1\oplus x$ cells. The number of extra directions is the real dimension of the Hermitian complement of the internal Temperley–Lieb algebra there. Changing the site can change this number. Keep half-$E_8$ as the running positive control and PR0 as the goal across categories.
