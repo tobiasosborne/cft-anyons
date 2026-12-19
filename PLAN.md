@@ -34,6 +34,8 @@ The [L94 theorem](research/uniform-inverse.md) and [review](research/reviews/uni
 
 The reconstruction conclusion preserves local products, physical time and the oriented word and regular-height inclusion on joint subsequences. The marked all-size comparison is a separate strengthening. [PR1](research/reconstruction/principle.md) · [PR17](research/reconstruction/comparison.md)
 
+**19 December 2026.** [PR77](research/reconstruction/fluctuating-length.md) gives a fixed range-three interaction for the full Ising fusion category for either Frobenius–Schur sign. The multiplicity-free site is $1\oplus g\oplus\sigma$. Hopping conserves occupation, the number of two-strand cells. The counterterm $2/\pi$ cancels the solved strand bulk term and the coefficient $3/4$ matches the finite dispersion slopes in cell coordinates. The calculation uses no continuum spectrum and establishes the tests at those coefficients. [PR78](research/reconstruction/length-controls.md) compares arbitrary interval effects at the nearby discrete lengths. All nine punctures use the same unit subtraction and speed $4\pi$ on sufficiently large multiples of eight, with ray charges $3/2$ and reconstruction along joint subsequences. For the negative sign and this density, the [separate residue check](research/reviews/reconstruction/length-residue.md) gives a parity-lift state below the unit ground at sufficiently large $n\equiv4\pmod8$.
+
 ## Next analytic steps
 
 | Priority | What is open | Decisive check |

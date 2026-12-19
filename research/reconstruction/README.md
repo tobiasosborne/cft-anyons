@@ -95,6 +95,8 @@ Use the [foundations register](../README.md#direct-reconstruction) and the [late
 | [PR73](noninvertible-twist.md) | §§1–5 | A conditional noninvertible winding upper bound and single-strand obstructions |
 | [PR74](winding-bound.md) | §§1–2 | Conditional winding bounds for Potts flux and a specific equal-parameter path obstruction |
 | [PR76](interaction-rigidity.md) | §§1–5 | Exact-path restrictions for specified Haagerup exchanges and a conditional density obstruction |
+| [PR77](fluctuating-length.md) | §§1–6 | The full Ising fusion category with a multiplicity-free site and a fixed range-three density |
+| [PR78](length-controls.md) | §§1–2 | Full-interval Gaussian comparison at nearby discrete lengths and fillings |
 | [PR79](twist-determinant.md) | §§1–3 | Determinant obstruction for the specified Haagerup paths and the effect of multiplicities |
 
 ## How to use the subfactor examples
