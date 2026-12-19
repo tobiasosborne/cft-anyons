@@ -62,6 +62,8 @@ Use the PR numbers in the [claim register](../README.md#direct-reconstruction). 
 | [PR40](order-four-fields.md) | §§1–2 | All weight-two current multiplicities and the two forced vertex operators |
 | [PR41](order-four-coset.md) | Steps 1–5 | The split into four commuting stresses and the charge-five weights |
 | [PR42](order-four-rank-four.md) | Steps 1–4 | A rank-four lattice commutant in the order-two extension and its fixed part |
+| [PR43](annular-preparation.md) | §§1–5 | Shell overlaps and full local matrices, the Ising power bound and signed-seam preparation, and two controls |
+| [PR44](annular-controls.md) | §§1–3 | Recutting, the fixed join penalty and transfer of all four tests in a supplied compatible Morita context |
 
 ## How to use the subfactor examples
 
