@@ -102,6 +102,8 @@ Use the [foundations register](../README.md#direct-reconstruction) and the [late
 | [PR80](graded-transfer.md) | §§1–5 | Fluctuating-length transfer from a passing paired chain to the full graded category |
 | [PR81](graded-controls.md) | §§1–6 | Paired controls, the second vacuum lift and the odd-length estimates for either pure sign |
 | [PR82](auxiliary-stiffness.md) | §§1–2 and reviewed supplements | A finite strict Haagerup flux gap from the auxiliary twist response, with the size bound open |
+| [PR83](auxiliary-twist.md) | §§1–2 | A noncentral terminal comparison for an upper bound in the actual charged sector |
+| [PR84](terminal-path.md) | §§1–3 | A certified doubled path yielding the Haagerup $b$ upper bound |
 | [PR85](annular-flux.md) | §§1–2 | Exact two-weight annular pressure in the charge-zero spaces and the full Haagerup $b$ gap bound |
 
 ## How to use the subfactor examples

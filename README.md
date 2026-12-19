@@ -26,6 +26,8 @@ The remaining work is to produce a passing bond rule for new families, then prov
 
 ## Subfactor testbed
 
+**Haagerup winding bound.** A Lieb–Schultz–Mattis winding now gives a lowest-energy upper bound of order $1/N$ in the actual noninvertible $b$ puncture for the specified oriented bonds. The path starts with two copies of $b$ and ends at an auxiliary seam preserving an ordinary unit. It bounds the energy of a tensor generator on the common unit subtraction. A uniform positive scaled lower bound and a passing direct Haagerup interaction remain open. [PR83–84](research/reconstruction/terminal-path.md)
+
 The order-four trial remains open outside its fixed small-field exclusion. Haagerup has a single-puncture gap test under the pre-gap sequence hypotheses, with no passing interaction supplied by that test. The dimension-field obstruction explains why the named seed transfers do not reach four subfactor examples. Direct bond choices for those targets remain open. [Order-four experiment](PLAN.md#the-order-four-experiment) · [Haagerup threshold](research/reconstruction/zero-algebra.md#3-haagerup-and-an-improvement-for-a-pointed-input) · [Transfer limits](research/reconstruction/closure-limits.md)
 
 ## A chiral candidate for the order-four centre
