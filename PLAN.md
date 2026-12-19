@@ -98,6 +98,8 @@ Here the sector assertion concerns localised representations on the cut line and
 
 **19 December 2026.** [PR79](research/reconstruction/twist-determinant.md) rules out the specified plain Haagerup lift path on the single-strand data needed by the balanced bond. Its determinant class can cancel for multiple copies. The obstruction does not rule out a conformal limit or another preparation mechanism.
 
+**19 December 2026.** [PR75](research/reconstruction/biunitary-path.md) identifies the six phase orbits as connected components for crossings of one Haagerup $\rho$ with the specified fixed $X$. Both unitarities are imposed on the actual finite crossing maps. Compactness separates these components from the stated endpoint by a positive path defect, without a numerical margin. The exact certificate checks all 48 specified reductions, including 24 distinct ones. This local component calculation is separate from the determinant invariant of [PR79](research/reconstruction/twist-determinant.md). The [PR73 second check and supplement review](research/reviews/reconstruction/twist-supplements.md) accept C1 and C2. C3 remains proposed pending its citation repair.
+
 ## Subfactor testbed
 
 **18 December 2026.** Use [PR19](research/reconstruction/testbed.md) for the resolutions and source checks. The first interval length below counts original $Y=1\oplus x$ cells. The number of extra directions is the real dimension of the Hermitian complement of the internal Temperley–Lieb algebra there. Changing the site can change this number. Keep half-$E_8$ as the running positive control and PR0 as the goal across categories.
