@@ -114,6 +114,8 @@ With the pre-gap estimates of PR47.4, or the reflected unit tests of PR48 throug
 
 **19 December 2026.** [PR63](research/reconstruction/velocity-selection.md) tests the wave law through five ground responses at harmonics 1, 2 and 3, with the symmetric density under (R) and a uniform gap above the simple unit ground. Require the third-harmonic response $J_n$ to have strictly positive lower limit. In the mixed-size comparison take the supremum over all independently large even $n,n'$ before the upper limit, including $n=n'$. The inequality is asymptotic. The derived speed is unique, and in the full reflected criterion the other tests supply the nonvanishing requirement. [PR64](research/reconstruction/response-estimates.md) gives a passing dimer extension with an extra inverse-energy response removed by the subtraction in PR63. Proposed V1 in the [cross-check](research/reviews/reconstruction/velocity-cross-check.md#proposed-remark-v1) has no separate verdict.
 
+**19 December 2026.** [PR68](research/reconstruction/neutral-reconstruction.md) consolidates the reflecting route with unit purity, shrinking windows or a half-turn, the absolute order threshold below $\log 2$ for some fixed separated pair, and the five static responses for the common speed. Keep the symmetric density and all sufficiently large even rings. The half-turn alone may use multiples of 40. The two-temperature specialization uses the same first window of the tested pair at both temperatures, and can replace purity and preparation together. The separate order threshold on that pair still certifies the joint gap. The tests determine one physical speed using the independent size comparisons.
+
 ## Physical reconstruction
 
 Keep three objects distinct in every report.
