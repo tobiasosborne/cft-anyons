@@ -106,6 +106,10 @@ Use the [foundations register](../README.md#direct-reconstruction) and the [late
 | [PR84](terminal-path.md) | §§1–3 | A certified doubled path yielding the Haagerup $b$ upper bound |
 | [PR85](annular-flux.md) | §§1–2 | Exact two-weight annular pressure in the charge-zero spaces and the full Haagerup $b$ gap bound |
 | [PR86](ty-transfer.md) | §§1–5 | Fixed Tambara–Yamagami examples and an isotropic quotient transfer |
+| [PR87](vacancy-chain.md) | §§1–4 | Vacancy and pair conversion, finite estimates and the conditional charged upper bound |
+| [PR88](vacancy-flux.md) | §§1–4 | Two scaled matrix tests for the joint gap, with the converse under a positive proper fusion eigenvalue |
+| [PR90](vacancy-obstruction.md) | §§1–3 | Failure of the uniform gap for every tied minimum in the specified pointed example |
+| [PR91](large-loop-bound.md) | §§1–3 | Exponential tilt bound and gap obstruction in the specified large-dimension examples |
 
 ## How to use the subfactor examples
 
