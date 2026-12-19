@@ -79,6 +79,7 @@ Use the PR numbers in the [claim register](../README.md#direct-reconstruction). 
 | [PR57](permutation-cups.md) | §§1–4 | Multiplicity-free Fibonacci equivariantizations, the site dimension bound and an optional critical spin addition |
 | [PR58](order-gap.md) | §§1–4 | A fixed pair certifies the gap and bounds the dimension-weighted zero count |
 | [PR59](order-quantization.md) | §§1–3 | Subcategory expectations and survival of every puncture from the joint gap, heat growth and preparation |
+| [PR60](subcategory-transfer.md) | §§1–4 | Transfer of all four tests from a passing ambient chain to a full nontrivial fusion subcategory |
 | [PR65](free-preparation.md) | §§1–3 | Finite covariance bounds, even periodic shrinking windows and the signed-seam preparation consequence |
 
 ## How to use the subfactor examples
