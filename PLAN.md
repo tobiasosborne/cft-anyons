@@ -47,7 +47,7 @@ The reconstruction conclusion preserves local products, physical time and the or
 
 **19 December 2026.** [PR66](research/reconstruction/massive-certificate.md) can certify an exponentially narrow band with a uniform unscaled gap above it from a successful two-size seed. The explicit two-element group control shows why failure of the certificate is compatible with first-order coexistence.
 
-**19 December 2026.** [PR61](research/reconstruction/interaction-seed.md) constructs one family of fixed, two-orientation bonds from categorical data on large even cell counts. It proves energy regularity and a bounded second scaled unit energy. [PR62](research/reconstruction/seed-estimates.md) gives a tower of unit excitations if the simple unit ground has a uniform scaled gap. The minimum-dimension selection is challenged. A bounded second unit energy and a tower under this hypothesis do not certify preparation, charged survival or the wave law.
+**19 December 2026.** [PR61](research/reconstruction/interaction-seed.md) constructs one family of fixed, two-orientation bonds from categorical data on large even cell counts. It proves energy regularity and a bounded second scaled unit energy. [PR62](research/reconstruction/seed-estimates.md) gives a tower of unit excitations if the simple unit ground has a uniform scaled gap. The [corrected Theorem X](research/reviews/reconstruction/interaction-obstruction-check.md) excludes every minimum-dimension choice in PR61 §5 on the stated Tambara–Yamagami product family, with or without the optional preference. Larger sites, balanced exchanges, other coefficients and the Haagerup choices remain outside this obstruction. A bounded second unit energy and a tower under this hypothesis do not certify preparation, charged survival or the wave law.
 
 ## The half-turn test
 
@@ -91,6 +91,8 @@ Here the sector assertion concerns localised representations on the cut line and
 **19 December 2026.** [PR73](research/reconstruction/noninvertible-twist.md) gives a charged upper bound when a Lipschitz path of crossings on one strand satisfies both unitarities and the two-site bond identity, and its terminal lift contains the central unit. In the even-cell $S_3$ control the scaled deficit tends to $2\pi/9$, using the usual continuous $U(1)$ twist for a noninvertible puncture. A modified control has an exact charged zero. Exact-path rigidity concerns the specified single-strand endpoints; the limiting-density restriction needs the whole-trial hypotheses of §5.
 
 **19 December 2026.** [PR74](research/reconstruction/winding-bound.md) identifies the flux punctures and the unit ground of the three-colour Potts chain. The two-sided order-$1/N$ estimate for both nonidentity classes, and the lower bound for every centraliser representation over those classes, use the two-direction critical crossing input at cluster weight three. The estimates cover all sufficiently large sizes. The equal-parameter path obstruction concerns only the two specified lifts and this bond.
+
+**19 December 2026.** [PR76](research/reconstruction/interaction-rigidity.md) excludes the exact path for the two specified Haagerup seed bonds using the trivalent exchange. Its extension to a limiting density requires the stated density test. The balanced family reduces to a plain path on the full orientation, and unequal weights reduce to a path on the noninvertible label. The source gap and cylinder tests remain open.
 
 ## Subfactor testbed
 
