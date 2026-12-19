@@ -43,6 +43,24 @@ class RegisterTest(unittest.TestCase):
             self.assertEqual(len(cells), 6, cells[0])
             self.assertIn(cells[4], STATUSES, cells[0])
 
+    def test_pr_rows_are_in_markdown_tables(self):
+        docs = (
+            (REGISTER, "| Label | Claim | Scope and assumptions | Depends on | Status | Study and review |", 6),
+            (REGISTER.parent / "reconstruction" / "README.md",
+             "| Register | Internal labels | What the proof supplies |", 3),
+        )
+        pr_row = re.compile(r"(?m)^\|[ \t]*(PR\d+|\[PR\d+\]\([^)]+\))[ \t]*\|")
+        for doc, header, width in docs:
+            delimiter = re.compile(r"^\|(?:[ \t]*:?-{3,}:?[ \t]*\|){" + str(width) + "}$")
+            for block in re.finditer(r"(?m)^(?:\|[^\n]*(?:\n|$))+", doc.read_text()):
+                lines = block.group().splitlines()
+                labels = [match.group(1) for match in pr_row.finditer(block.group())]
+                if labels:
+                    with self.subTest(doc=doc.relative_to(ROOT), first_row=labels[0]):
+                        self.assertEqual(lines[0], header)
+                        self.assertGreaterEqual(len(lines), 3)
+                        self.assertRegex(lines[1], delimiter)
+
     def test_labels_are_unique(self):
         labels = [c[0] for c in rows()]
         self.assertEqual(len(labels), len(set(labels)))
