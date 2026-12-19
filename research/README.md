@@ -16,7 +16,7 @@ A **reviewed** result has an independent verdict from a model other than its aut
 
 ## Direct reconstruction
 
-**PR0 is the active conjecture.** PR1 is a sufficient criterion. The task is to produce the Hamiltonian and establish its estimates. In the reflection setting see [one projection and its exact half-turn](reconstruction/antipode.md). For the [order-four trial](reconstruction/cut-bonds.md) start with [PR31 on ordinary closed heights](reconstruction/closed-test.md). The [edition review](reviews/reconstruction/edition.md) covers the original PR0–PR18 collection. Short proof labels such as C2 and K1 in this collection are local to the [PR proof map](reconstruction/README.md#proof-map). The original register labels retain their meanings.
+**PR0 is the active conjecture.** PR1 is a sufficient criterion. The task is to produce the Hamiltonian and establish its estimates. The top priority is the proposed [joint compatibility theory](../PLAN.md#small-implies-near), which has no registered claim yet. In the reflection setting see [one projection and its exact half-turn](reconstruction/antipode.md). For the [order-four trial](reconstruction/cut-bonds.md) start with [PR31 on ordinary closed heights](reconstruction/closed-test.md). The [edition review](reviews/reconstruction/edition.md) covers the original PR0–PR18 collection. Short proof labels such as C2 and K1 in this collection are local to the [PR proof map](reconstruction/README.md#proof-map). The original register labels retain their meanings.
 
 | Label | Claim | Scope and assumptions | Depends on | Status | Study and review |
 |---|---|---|---|---|---|

@@ -6,11 +6,42 @@
 
 **Goal.** [PR0](#direct-reconstruction-conjecture) asks for one fixed passing interaction from the finite data of every nontrivial unitary fusion category. [PR69](research/reconstruction/group-theoretical.md) gives the group-theoretical case. [L94](#the-uniform-inverse-construction) remains the separate supplied-theory theorem.
 
-**First test.** For the reflected Haagerup bond $T^\prime$, estimate the excess probability of invertible charge on half the ring. A uniform positive scaled $b$ gap requires this excess to be $O(1/\log M)$. The simple unit ground and strict joint separation at each tested size are established. The scaled lower bound remains open. [Half-ring test](#next-analytic-steps) · [Reflected branch](research/reconstruction/branching-turn.md)
+**Top research priority, decided 19 December 2026.** Develop a general quantitative theory of when one local Hamiltonian and a tower of refinement maps can be made compatible at every scale. Writing down the compatibility equations still leaves us testing categories one at a time. The proposed mechanism is a uniform *small implies near* statement. It would repair a small compatibility defect at a cost independent of depth, or identify what prevents the repair. This is a research programme with open conjectures. [Target](#small-implies-near) · [Ordered work](#next-analytic-steps)
 
-**Second direction.** Find passing paired sources beyond the existing binary and ternary inputs or a new seed on a larger anisotropic Tambara–Yamagami component. A suitable homogeneous paired source would extend the graded transfer. [Graded transfer](research/reconstruction/graded-transfer.md) · [TY scope](research/reconstruction/ty-transfer.md#5-scope-and-the-failed-minimum-dimension-rule)
+**Start here.** Work on the [first deliverable](#first-deliverable), a depth-uniform repair or a concrete obstruction near the solved Ising bank of [PR95](research/reconstruction/refinement-energy.md). Develop the [convex test](#the-convex-foothold) with fixed maps in parallel.
 
-[Next analytic steps](#next-analytic-steps) · [Claim register](research/README.md) · [Proof map](research/reconstruction/README.md) · [Formalisation handoff](notes/formalisation.md) · [18 December record](archive/2026-12-18/PLAN.md)
+**Calibrations and secondary tasks.** The half-ring and individual-bond tests now serve as concrete checks on the general theory. Their reviewed scopes are unchanged.
+
+- For the reflected Haagerup bond $T^\prime$, estimate the excess probability of invertible charge on half the ring. A uniform positive scaled $b$ gap requires this excess to be $O(1/\log M)$. The simple unit ground and strict joint separation at each tested size are established. The scaled lower bound remains open. [Half-ring test](#calibrations-and-secondary-tasks) · [Reflected branch](research/reconstruction/branching-turn.md)
+- Find passing paired sources beyond the existing binary and ternary inputs or a new seed on a larger anisotropic Tambara–Yamagami component. A suitable homogeneous paired source would extend the graded transfer. [Graded transfer](research/reconstruction/graded-transfer.md) · [TY scope](research/reconstruction/ty-transfer.md#5-scope-and-the-failed-minimum-dimension-rule)
+
+[Small implies near](#small-implies-near) · [Next analytic steps](#next-analytic-steps) · [Claim register](research/README.md) · [Proof map](research/reconstruction/README.md) · [Formalisation handoff](notes/formalisation.md) · [18 December record](archive/2026-12-18/PLAN.md)
+
+## Small implies near
+
+*Proposed on 19 December 2026. Nothing in this section is a theorem or a registered claim.*
+
+Fix a nontrivial unitary fusion category $\mathcal C$, a generating site $Y$ containing the unit and an interaction range $k$. In the notation of [PR1 §1](research/reconstruction/principle.md#1-the-underlying-data), a tower consists of one density $h\in\operatorname{End}(Y^{\otimes k})$, its scaled energies $D_n$ on all punctures with the unit subtraction, and local synthesis isometries $V_n$ from the predecessor size $m$. Its generator defect is
+$$
+ E_n=D_nV_n-V_nD_m .
+$$
+There are two separate questions.
+
+1. **A first approximation.** Does the finite data of every $\mathcal C$ supply a tower with small defects at every depth, strict spectral margins and a nonzero vacuum stress? No general rule is known.
+2. **Repair.** Does every sufficiently good approximation have an admissible tower near it?
+
+**Proposed repair statement.** Take a tower of any depth $L$ whose defect is at most $\delta$ at each step in a fixed physical norm. Suppose it has strict margins. For $\delta\le\delta_0$ there should be a tower on the same sizes with the following properties.
+
+- One corrected density lies within $C\delta$ of the first. It is used at every scale and in every puncture, with the same unit subtraction and time convention.
+- The new step errors are bounded by one summable sequence, chosen independently of $L$.
+- The gates are local. Their widths may grow if the physical collars have a vanishing sum over the tail, as in [PR95 §5](research/reconstruction/refinement-energy.md#5-ascending-channels-time-and-ultraviolet-errors).
+- The joint gap condition [PR95 (3)](research/reconstruction/refinement-energy.md#1-one-refinement-step-and-a-finite-spectral-margin) and a positive lower bound on the vacuum stress survive with a fixed fraction of their margins.
+
+The constants $\delta_0,C$ may depend on $\mathcal C,Y,k$, the size ratios and the margins. They must be independent of $L$, the ring size and the growing Hilbert space dimension.
+
+**Choosing the norm.** The norm must weight outputs by energy, retain the full output and charge for discarded states. [PR96](research/reconstruction/wavelet-stress.md) has small stress errors on fixed energy bands and a growing defect on the whole space. [PR97](research/reconstruction/filter-tradeoff.md) shows that compression can look better while the full generator error persists. In its even NS setting it also gives a nonzero lower bound on the generator error for a fixed stencil and every isometry. The target is therefore summable error. Exact finite-dimensional Virasoro relations and exactly bounded gate widths are outside the hypotheses.
+
+**What PR1 still requires.** The $p=1$ inequality of PR95 controls the joint gap and heat. Preparation on arcs (I), the energy modes (II) and one common speed (III) need their own estimates. With preparation in hand, [PR59](research/reconstruction/order-quantization.md) gives survival of every puncture. A completed repair theorem must also deliver these inputs or say how they follow. [The four conditions](research/reconstruction/principle.md#2-a-criterion-for-any-unitary-input)
 
 ## The uniform inverse construction
 
@@ -44,7 +75,69 @@ The reconstruction conclusion preserves local products, physical time and the or
 
 ## Next analytic steps
 
-| Priority | Decisive check |
+**19 December 2026.** The work below implements the [top priority](#small-implies-near). Take the deformation complex first, specialised at once to the deliverable. The convex test can proceed in parallel.
+
+### The deformation complex
+
+Fix $\mathcal C$ and deform the dynamics and refinements relative to it. The proposed terms are as follows.
+
+| Degree | Content |
+|---|---|
+| 0 | Redundancy. Unitary changes of cell and detail coordinates, scalars, the time scale, and lattice divergences $a\otimes1-1\otimes a$ in the density. [K14](research/finite-density.md) counts the remaining couplings. |
+| 1 | Allowed changes. Hermitian finite-range changes of $h$ and local changes of the refinement maps and details. |
+| 2 | Defects. The generator defect, failure of isometry or puncture preservation, and the energy cost of discarded states. |
+| 3 | Identities among defects. |
+
+For isometries the definitions already give two identities,
+$$
+ V_n^*E_n=E_n^*V_n,\qquad E_{n\leftarrow l}=E_nV_m+V_nE_m ,
+$$
+where $l$ precedes $m$ and $E_{n\leftarrow l}$ uses the composed map.
+
+1. Write the linear maps between these terms, including the response of the unit ground energy. Prove that consecutive maps compose to zero at an exact tower. At an approximate tower bound the composition error by the defect in the chosen norm.
+2. Separate defects removed by tuning finitely many coefficients of $h$ from defects that no allowed local change removes.
+3. Test for a contracting homotopy on the remaining defects, bounded uniformly in size and preserving locality. Categorical averaging is the first candidate. [A13](research/annulus-cocycle.md) gives an explicit averaging proof for natural channel weights.
+
+Davydov–Yetter vanishing and Ocneanu rigidity concern tensor data already supplied. They provide no first critical interaction and no estimate uniform in scale.
+
+### The convex foothold
+
+Fix the schedule, the analysis maps $U_n$, the detail numbers and cost, the unit vectors $\Omega_n$, the summable losses $\epsilon_n$ and the base margins of [PR95 §1](research/reconstruction/refinement-energy.md#1-one-refinement-step-and-a-finite-spectral-margin). Require each $\Omega_n$ to be an eigenvector of the unit energy sum, with eigenvalue $e_n(h)$. Then $e_n(h)$ is linear in $h$. At $p=1$ the comparison PR95 (1) and the base gap become affine matrix inequalities $F_n(h)\le0$. On a norm-bounded set of fixed-range densities they cut out compact convex sets. The question is whether one density satisfies them all.
+
+1. **Finite alternative.** State and prove the separation argument on a finite list of sizes. When the vacuum equations have admissible solutions, the expected alternative to a common density is a list of positive matrices $W_n$ with total trace one and $\sum_n\operatorname{Tr}W_nF_n(h)>0$ for every admissible $h$. Treat an empty admissible set as a separate failure.
+2. **Large scales.** Compactness should reduce failure on a whole schedule to a finite witness. If every tail of the schedule fails with the same margins, the witnesses can move to arbitrarily large sizes. Identify these escaping witnesses or exclude them by a uniform estimate.
+3. **A Helly target.** If the admissible densities span $r$ real dimensions, a common point for every $r+1$ sizes should give one for the whole schedule. The $(r+1)$-tuples range over all sizes, so this supplies no bound on the sizes one must inspect.
+
+No convexity is claimed when the maps or vacua vary, or for higher powers $p$. The wave test in PR95 uses $p=11$.
+
+### First deliverable
+
+Use the blocked Ising site and bank of [PR95 §4](research/reconstruction/refinement-energy.md#4-local-circuit-calibration-and-the-cost-of-width). Allow small quadratic Majorana densities of fixed range, invariant under translation by one cell, and quadratic changes of the circuit. Include every puncture and the direction that dimerises the Majorana bonds. Compute the complex, then seek the repair statement in this sector.
+
+| Outcome | Criterion |
+|---|---|
+| Success | An analytic theorem with explicit $\delta_0,C$ independent of depth. It names the coefficients to tune, keeps one density in all punctures and preserves the margins, collars and summable losses listed above. |
+| Useful failure | A specified small defect for which every allowed correction grows with depth, needs unbounded range or closes a margin. A positive dual witness in every tail of the schedule also counts. Say whether a larger range, site or detail space removes it. |
+| Incomplete | A formal linear calculation without a uniform norm bound, or checks at finitely many sizes. |
+
+Check the resulting statement against known cases.
+
+| Control | What the theory must explain |
+|---|---|
+| [PR95](research/reconstruction/refinement-energy.md), [PR96](research/reconstruction/wavelet-stress.md), [PR97](research/reconstruction/filter-tradeoff.md), [PR98](research/reconstruction/ascending-fields.md) | The solved Ising bank passes. The norm must accept its controlled errors and detect its whole-space stress defect. The energy primary of PR98 suggests a coefficient to tune. |
+| [F1](research/fibonacci-tree.md), [PR99](research/reconstruction/detail-charge.md) | Homogeneous product splits and fixed unit-charge blocks miss the Fibonacci vacuum. A correct bond scaling factor must not hide this. |
+| [PR100](research/reconstruction/mobile-winding.md), [PR101](research/reconstruction/unbranched-mobile.md) | The stated nonbranching mobile Haagerup bonds lose the scaled gap. Retuning inside that family must remain obstructed. |
+| [PR14](research/reconstruction/families.md), [PR15](research/reconstruction/coexistence.md), [PR49](research/reconstruction/variational-selection.md) | Unequal speeds and a hidden component violate different PR1 tests. In the PR49 family the testing cost has infimum zero with no passing member. Name the violated repair hypothesis or the extra direction that restores it. |
+
+**Passing to infinite depth.** A recursive, compactness or stable manifold argument must prove three things. Repairs of successive prefixes are compatible or differ by a summable amount. The accumulated changes leave the spectral and stress margins strict. Energy leaving the retained space is controlled on the whole space at every step.
+
+**What a universal proof would still need.** The Ising calculation would leave open a first approximation for every $\mathcal C$, bounds for interacting corrections, and the remaining PR1 estimates. Record each gap in the report.
+
+### Calibrations and secondary tasks
+
+Take these up when they test the general theory or supply an approximate tower. They retain their earlier decisive checks.
+
+| Task | Decisive check |
 |---|---|
 | Branching Haagerup gap | On the [reflected bond](research/reconstruction/branching-turn.md#4-a-rank-one-branching-turn-and-an-excluded-control) at $M=2N$, prove $\sum_{b=L,R}\tau(D_b(F)^*D_b(F))\ge (c/M)\tau(F^*F)$ with one $c>0$ for physical charged eigenmatrices and unit eigenmatrices off the ground. Both boundary actions enter, and the control shows that qualitative strictness alone is insufficient. Estimate the maximum Fourier mass $\chi$ in the [actual $b$ trial](research/reconstruction/branching-bond.md) for either bond as a separate upper-bound test. [PR104](research/reconstruction/branching-algebra.md) identifies the word and puncture algebras generated by individual links for both choices. The two-cut estimate still concerns the summed Hamiltonian. |
 | Beyond the joint gap | Prove joint heat growth and preparation on physical arcs, including matrices mixing length or occupancy. The reflected branch satisfies PR1 (II); its short-word probability estimates leave angular-arc preparation open. Establish the vacuum wave at one common speed. If the joint gap, heat growth and (I) hold, PR59 gives bounded bottoms in every puncture. [Preparation](research/reconstruction/overlap.md) · [Wave](research/reconstruction/wave.md) · [Survival](research/reconstruction/order-quantization.md) |
@@ -55,7 +148,7 @@ The reconstruction conclusion preserves local products, physical time and the or
 
 **Local charged trials on the same reflected bond.** With $M=2N$, $N\ge5$, a single nonzero interval coupon $s:Y^k Fb\to Y^k$ applied to the unit ground has normalized microscopic mean deficit at least $\exp(-C\,{28}^k)$ for $0\le k\le N-2$, even when the coupon depends on $M$. A mean of order $1/M$ therefore requires $k\ge(\log\log M)/\log 28-O(1)$. A bound on the true $b$ gap still needs a spectral argument for general vectors. [PR106](research/reconstruction/local-branch-cost.md)
 
-**Nearby reflected bonds.** [PR107](research/reconstruction/branching-stability.md) preserves finite-size unit leadership, the short-word and single-coupon estimates, and the half-ring comparison on a neighborhood of a cup perturbation of $T^\prime$. The radius is existential. Estimating the half-ring excess and the actual scaled charged gap is still the next test.
+**Nearby reflected bonds.** [PR107](research/reconstruction/branching-stability.md) preserves finite-size unit leadership, the short-word and single-coupon estimates, and the half-ring comparison on a neighborhood of a cup perturbation of $T^\prime$. The radius is existential. Estimating the half-ring excess and the actual scaled charged gap is still the next test for this bond.
 
 **What survives the earlier failures.** The PR87 pair-only bond has finite estimates, and PR90 and PR91 exclude its coefficients as a universal choice through specific examples. PR89 excludes a different strong-diagonal regime. Mobile hopping removes the requirement for a new pair event on every step of a winding, while the positive-turn hopping bound explains why this stronger hop is outside the reflected method. PR93 proves both terms have positive means over links on bounded scaled bands. PR100 rules out the scaled gap for the original density. PR101 shows that retuning its two positive moves and adding bounded occupancy-only potentials within its hypotheses cannot rescue it. PR84 and PR85 already bound the lowest $b$ energy from above in their respective older Haagerup models; balanced finite strictness does not control its scaled lower limit. [Pair-only obstructions](research/reconstruction/large-loop-bound.md) · [Strong diagonal regime](research/reconstruction/vacancy-order.md) · [Positive-turn hopping bound](research/reconstruction/turn-transport.md) · [Mobile bond](research/reconstruction/mobile-vacancy.md#1-the-bond-and-its-two-processes) · [Original winding obstruction](research/reconstruction/mobile-winding.md) · [Retuning scope](research/reconstruction/unbranched-mobile.md)
 
@@ -63,7 +156,7 @@ The reconstruction conclusion preserves local products, physical time and the or
 
 **Heat comparison for the PR93 bond.** The independently reviewed [PR93 heat supplement](research/reviews/reconstruction/mobile-supplements.md#s1-trace-comparison-and-the-uniform-heat-test) gives a sufficient criterion: control the normalized tilted zero-block heat and the sum of normalized zero-tilt heats over all nonnegative tag blocks, weighted by $d^k$, uniformly at scaled inverse times down to zero. This sufficient comparison is specific to the PR93 bond.
 
-**Alternative next test: wavelets and primaries.** For a local refinement, test observable product intertwining and actual rescaled-generator intertwining separately, including the heat cost of discarded states. Then use products of scale-dependent compressions to look for a probe with nonzero physical form factors and a positive-mode Virasoro or Ward test. Reverse discovery of a primary in an interacting chain is open. F5 gives the original even NS benchmark with time. F1 shows that a bond factor of $3^{-2}$ can coexist with vanishing actual vacuum-image overlap, and PR15 controls hidden finite-energy states. [What the ascending maps measure](research/reconstruction/README.md#what-the-ascending-maps-measure) · [OAR](research/oar.md) · [F5](research/ising-limit.md) · [PR4](research/reconstruction/wave.md) · [PR15](research/reconstruction/coexistence.md)
+**Wavelets and primaries.** For a local refinement, test observable product intertwining and actual rescaled-generator intertwining separately, including the heat cost of discarded states. Then use products of scale-dependent compressions to look for a probe with nonzero physical form factors and a positive-mode Virasoro or Ward test. Reverse discovery of a primary in an interacting chain is open. F5 gives the original even NS benchmark with time. F1 shows that a bond factor of $3^{-2}$ can coexist with vanishing actual vacuum-image overlap, and PR15 controls hidden finite-energy states. [What the ascending maps measure](research/reconstruction/README.md#what-the-ascending-maps-measure) · [OAR](research/oar.md) · [F5](research/ising-limit.md) · [PR4](research/reconstruction/wave.md) · [PR15](research/reconstruction/coexistence.md)
 
 The energy criteria and calibrations give different evidence. PR95 bounds the cost and heat of discarded states in the solved blocked-chain test. PR96 transports specified stress-mode products in full output norm on fixed neutral even NS bands, with a whole-operator obstruction along doubling. PR97 separates changing the fixed physical interaction from enlarging the gates: the fixed stencil's first gaps constrain the full generator error, even when compression looks better. [PR95](research/reconstruction/refinement-energy.md) · [PR96](research/reconstruction/wavelet-stress.md) · [PR97](research/reconstruction/filter-tradeoff.md)
 
@@ -188,6 +281,8 @@ The [register](research/README.md) governs mathematical status. The following ea
 [L2](research/golden-lines.md#4-physical-endpoints-and-actual-boundaries) on actual boundaries and [T8](research/branching-coset.md) on coset selection remain open. Retain the distinction between an open conjecture and a proof awaiting review.
 
 ## Decisions across projects
+
+**19 December 2026.** The user made the [joint compatibility theory](#small-implies-near) the top research priority within PR0. The branching, half-ring, half-turn and individual-bond tests became calibrations. Past results, their review status and the separate L94 theorem are unchanged.
 
 **18 December 2026.** The common inverse construction is a reviewed achievement. PR0 is the active goal. Focus on analytic inequalities, with no large numerical searches. Previous studies are available as tools and controls. The [archive](archive/2026-12-18/README.md) records the superseded work plan, including failed approaches and earlier decisions.
 

@@ -2,7 +2,7 @@
 
 *19 December 2026. A guide to the proofs and their hypotheses.*
 
-The [direct conjecture PR0](principle.md#6-the-direct-reconstruction-conjecture) asks for a choice of one finite-range interaction from each nontrivial unitary fusion category. The [conditional theorem PR1](principle.md#2-a-criterion-for-any-unitary-input) tells us what it would suffice to prove about that choice. Start with the [half-turn experiment](antipode.md) for the next analytic question. The [uniform inverse theorem L94](../uniform-inverse.md) answers the separate question in which the conformal net is supplied.
+The [direct conjecture PR0](principle.md#6-the-direct-reconstruction-conjecture) asks for a choice of one finite-range interaction from each nontrivial unitary fusion category. The [conditional theorem PR1](principle.md#2-a-criterion-for-any-unitary-input) tells us what it would suffice to prove about that choice. The next analytic question is the proposed [small implies near](../../PLAN.md#small-implies-near) theory of compatible Hamiltonians and refinements. Read [PR95](refinement-energy.md) for the comparison it starts from and follow the [ordered work](../../PLAN.md#next-analytic-steps). The [half-turn experiment](antipode.md) remains a test for preparation. The [uniform inverse theorem L94](../uniform-inverse.md) answers the separate question in which the conformal net is supplied.
 
 ## Which hypotheses go where?
 

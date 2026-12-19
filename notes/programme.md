@@ -2,7 +2,7 @@
 
 *Analytic programme · 19 December 2026*
 
-The objective is a theory of **direct physical reconstruction**. We want an interaction that can be chosen before we know which conformal field theory it produces. The [overview](overview.html) introduces the two local algebras. The [handoff](../PLAN.md#current-handoff) records the first open estimate and the parallel work on choosing bonds.
+The objective is a theory of **direct physical reconstruction**. We want an interaction that can be chosen before we know which conformal field theory it produces. The [overview](overview.html) introduces the two local algebras. The [handoff](../PLAN.md#current-handoff) gives the top priority, a proposed general theory for [repairing small defects](../PLAN.md#small-implies-near) between one Hamiltonian and its refinements at every scale. The tests below say what a repaired interaction must satisfy.
 
 ## The uniform inverse construction
 
@@ -46,7 +46,7 @@ for each fixed $m\ne0$, and require both $e^{-aD_N}E_{\pm1,N}\Omega_N$ to vanish
 
 In the reflection setting choose a symmetrically self-dual strand $u$ with $Y=uu$ generating the category. The internal heat bond must turn to a positive operator annihilating the cup, and the cut bond must have a Hermitian turn. The older two-cylinder route supplies spectral and energy control. The unit-ring route instead uses strict unit purity, preparation, wave and a fixed pair with absolute order below $\log 2$. With the same ground subtraction and time units in all punctures, the latter route supplies the joint gap and survival without measuring charged heats. [PR10](../research/reconstruction/pressure.md) · [Consolidated unit-ring tests](../research/reconstruction/neutral-reconstruction.md). If preparation and purity have the full even schedule, the order and static response tests may be checked on an unbounded even schedule for a conclusion on that schedule. [Schedule supplement](../research/reviews/reconstruction/velocity-schedules.md) · [Order and survival](../research/reviews/reconstruction/order-cross-check.md)
 
-## First analytic target
+## The preparation test
 
 The unit preparation test can be made with shrinking windows or a projection on a fixed short arc and its exact half-turn. The preliminary reflection and unit heat estimates are on all large even rings; the half-turn alone may use multiples of 40. [PR67](../research/reconstruction/thermal-preparation.md) instead tests a full interval trace-norm difference of the unit heats at two fixed temperatures, together with the unit purity. Squaring occurs on the global density before restriction. [PR43](../research/reconstruction/annular-preparation.md) gives a conditional annular estimate for the preparation problem. Under more general non-reflecting interactions, retain the joint preparation and energy assumptions of [PR47](../research/reconstruction/neutral-pair.md#4-a-criterion-beyond-reflected-bonds).
 
