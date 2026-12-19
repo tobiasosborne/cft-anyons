@@ -72,6 +72,8 @@ Use the PR numbers in the [claim register](../README.md#direct-reconstruction). 
 | [PR50](pressure-stability.md) | §§1–4 | Pressure-controlled transfer from moving tests to a fixed interaction, and attainment with uniform slack in an affine region |
 | [PR52](group-transport.md) | §§1–4 | Both untwisted finite-group inputs on all large even rings, with the fixed interactions, preparation and physical time |
 | [PR53](compressed-dynamics.md) | §§1–4 | Conditional persistence at large fixed penalty and the explicit positive compressed order-four bond |
+| [PR56](permutation-layers.md) | §§1–5 | Equivariant sites and transport of the four tests through a faithful permutation of reflected layers |
+| [PR57](permutation-cups.md) | §§1–4 | Multiplicity-free Fibonacci equivariantizations, the site dimension bound and an optional critical spin addition |
 
 ## How to use the subfactor examples
 
