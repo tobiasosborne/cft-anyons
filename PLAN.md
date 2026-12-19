@@ -55,7 +55,7 @@ For one fixed PR10 interaction, with reflection on all large even rings, bounded
 
 ## The half-turn test
 
-Use the [alternating bonds and reflection hypotheses](research/reconstruction/principle.md#4-a-shorter-criterion-when-a-bond-can-be-turned) with $\dim\mathcal C>1$. Both strict cylinder tests must hold on **all sufficiently large even rings**. The transfer proof compares $N$ and $20N$ cells. Restricting the preliminary estimates to a sparse subsequence would lose that comparison.
+The original PR13 reduction uses the [alternating bonds and reflection hypotheses](research/reconstruction/principle.md#4-a-shorter-criterion-when-a-bond-can-be-turned) with $\dim\mathcal C>1$ and both strict cylinder tests on **all sufficiently large even rings**. The transfer proof compares $N$ and $20N$ cells. Restricting the preliminary estimates to a sparse subsequence would lose that comparison.
 
 Fix one arc of length strictly between zero and half a turn, for example one tenth. Use the normalised unit-puncture heat state $\omega_{N,b}$ for the scaled Hamiltonian at one fixed $b>0$. Let $\alpha_N$ translate by exactly $N/2$ cells. For each $0<\delta<1/2$, find $c_\delta>0$ such that
 $$
@@ -68,6 +68,15 @@ The bound must hold for every projection in the full interval word algebra, incl
 **19 December 2026.** [PR43](research/reconstruction/annular-preparation.md) bounds the heat–ground difference on all contractive local matrices by the errors from two lists of shells. The overlap on each shell must survive conditioning on the pins. After averaging, the remaining tail is measured in the unpinned heat state. Critical Ising layers satisfy the bound under the buffered crossing input. At equal rates, an explicit spin transfer gives fixed-arc preparation for fixed finite sets of signed permutation seams containing the identity. To extend the annular argument, verify the pinned overlap and success count for a new positive height model, or find a replacement for the conditional square roots where positive half-heat amplitudes are unavailable.
 
 **If the reflection route fails**, test directly whether an event whose vacuum probability vanishes can retain appreciable weight on a fixed energy band. Use [PR2 §2](research/reconstruction/vacuum.md#2-the-test-on-a-sequence) or the [reduced-density overlap](research/reconstruction/overlap.md#2-a-test-on-finite-chains). Failure of a sufficient finite sign test alone excludes only that route.
+
+**19 December 2026.** [PR47](research/reconstruction/neutral-pair.md) and [PR48](research/reconstruction/neutral-tests.md) give another route with the fixed reflection hypothesis (R) on all sufficiently large even rings. Use one interaction, the unit ground subtraction and the same time units throughout. The four measured tests are:
+
+1. At a fixed $b_+>0$ the lower limit in size of $Z_{1,n}(2b_+)/Z_{1,n}(b_+)^2$ exceeds $1/2$.
+2. At a fixed $b>0$ compare the thermal and vacuum states on the full word matrices of shrinking windows. The half-turn inequality above can replace this test and may by itself be checked on large multiples of 40.
+3. At fixed positive times test the vacuum Poisson response at one common speed.
+4. Choose a sufficiently short fixed $\tau>0$ inside the propagation collar. In the unit ground measure the local filtered pair effect for each charge $p$ and maximise over its coupon unit ball. The lower limit in size of the average of these responses, with weights $d_p^2/\mathcal D^2$, must exceed $1/2$. The alternative generator tests use the double-crossing thresholds. For necessity the lower limit in size is taken first at fixed $\tau$, and the responses tend to one as $\tau\downarrow0$.
+
+For an arbitrary unbounded schedule without (R), PR47.4 supplies the missing joint gap and charged bottom-energy bounds from the pair test, given a simple gapped unit ground, the unit wave test, and joint nonnegativity, heat growth, preparation and compressed energy bounds. The choice of an interaction passing the tests remains a separate task.
 
 ## Physical reconstruction
 

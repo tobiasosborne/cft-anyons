@@ -64,6 +64,8 @@ Use the PR numbers in the [claim register](../README.md#direct-reconstruction). 
 | [PR42](order-four-rank-four.md) | Steps 1–4 | A rank-four lattice commutant in the order-two extension and its fixed part |
 | [PR43](annular-preparation.md) | §§1–5 | Shell overlaps and full local matrices, the Ising power bound and signed-seam preparation, and two controls |
 | [PR44](annular-controls.md) | §§1–3 | Recutting, the fixed join penalty and transfer of all four tests in a supplied compatible Morita context |
+| [PR47](neutral-pair.md) | §§1–4 | Double-crossing bounds on the pair response and its test for the joint gap and charged bottom energies |
+| [PR48](neutral-tests.md) | §§1–3 | Four tests on the unit ring in the reflection setting, with either shrinking windows or a half-turn |
 | [PR49](variational-selection.md) | §§1–2 | A compactness counterexample for joint testing and an even-mesh criterion for cylinder traces of one fixed interaction |
 | [PR52](group-transport.md) | §§1–4 | Both untwisted finite-group inputs on all large even rings, with the fixed interactions, preparation and physical time |
 
