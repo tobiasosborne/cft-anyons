@@ -114,6 +114,8 @@ Here the sector assertion concerns localised representations on the cut line and
 
 For this family [PR88](research/reconstruction/vacancy-flux.md) proves finite strict positivity in its stated setting. A positive lower limit for both scaled auxiliary gaps would supply the uniform joint gap, and the two bounds are necessary if a fusion eigenvalue is strictly between zero and $d$. At the Haagerup trial point those scaled estimates remain open. The [joined review](research/reviews/reconstruction/vacancy-cross-check.md) accepts the core theorems; its proposed S1 and S2 remain separate.
 
+**19 December 2026.** [PR89](research/reconstruction/vacancy-order.md) excludes a separate strong-diagonal regime. Its exponentially small tilt gain requires $k\ge10^{14}$ and the specified coefficient and finite-history hypotheses. A positive proper fusion witness turns that estimate into gap failure. This gives no conclusion at the prescribed $k=1/4$.
+
 ## Subfactor testbed
 
 **18 December 2026.** Use [PR19](research/reconstruction/testbed.md) for the resolutions and source checks. The first interval length below counts original $Y=1\oplus x$ cells. The number of extra directions is the real dimension of the Hermitian complement of the internal Temperley–Lieb algebra there. Changing the site can change this number. Keep half-$E_8$ as the running positive control and PR0 as the goal across categories.
