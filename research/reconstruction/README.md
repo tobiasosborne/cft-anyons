@@ -80,6 +80,8 @@ Use the PR numbers in the [claim register](../README.md#direct-reconstruction). 
 | [PR58](order-gap.md) | §§1–4 | A fixed pair certifies the gap and bounds the dimension-weighted zero count |
 | [PR59](order-quantization.md) | §§1–3 | Subcategory expectations and survival of every puncture from the joint gap, heat growth and preparation |
 | [PR60](subcategory-transfer.md) | §§1–4 | Transfer of all four tests from a passing ambient chain to a full nontrivial fusion subcategory |
+| [PR63](velocity-selection.md) | §§1–5 | Five static measurements and a mixed-size test for a common speed |
+| [PR64](response-estimates.md) | §§1–2 | A dimer response from escaping energies and tests on the unequal-speed and hidden-phase controls |
 | [PR65](free-preparation.md) | §§1–3 | Finite covariance bounds, even periodic shrinking windows and the signed-seam preparation consequence |
 | [PR66](massive-certificate.md) | §§1–5 | Conditional two-size certificate for a uniform unscaled gap, with a first-order coexistence control |
 | [PR67](thermal-preparation.md) | §§1–4 | A two-temperature unit test for purity and preparation, and a distinct vacuum correlation bound |
