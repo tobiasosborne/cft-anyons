@@ -125,6 +125,7 @@ Use the [foundations register](../README.md#direct-reconstruction) and the [late
 | [PR103](branching-turn.md) | §§1–4 | Strict finite-size joint unit gap and short-word probability bounds for a distinct reflected branching bond |
 | [PR104](branching-algebra.md) | §§1–4 | Individual Haagerup branching links generate word and puncture algebras |
 | [PR105](branching-order.md) | §§1–2 | Two-momentum reduction and half-ring invertible-charge test for the reflected bond |
+| [PR106](local-branch-cost.md) | Single interval coupon | Microscopic mean-energy cost of local $b$ trials on the reflected branch |
 
 ## What the ascending maps measure
 
