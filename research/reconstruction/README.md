@@ -84,6 +84,7 @@ Use the PR numbers in the [claim register](../README.md#direct-reconstruction). 
 | [PR66](massive-certificate.md) | §§1–5 | Conditional two-size certificate for a uniform unscaled gap, with a first-order coexistence control |
 | [PR67](thermal-preparation.md) | §§1–4 | A two-temperature unit test for purity and preparation, and a distinct vacuum correlation bound |
 | [PR69](group-theoretical.md) | §§1–4 | A finite prescription for every nontrivial unitary group-theoretical input and the reach of the two transports |
+| [PR70](closure-limits.md) | §§1–3 | Dimension-field limits for the six moves from the named seeds and the separately scoped ADE cases |
 | [PR71](zero-algebra.md) | §§1–3 | Zero-energy algebra and conditional gap tests, including one Haagerup puncture |
 
 ## How to use the subfactor examples
