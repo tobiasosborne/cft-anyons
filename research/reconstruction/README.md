@@ -118,6 +118,7 @@ Use the [foundations register](../README.md#direct-reconstruction) and the [late
 | [PR96](wavelet-stress.md) | §§1–5 | Fixed-band full-output Virasoro transport in the actual F5 circuit, with a whole-space obstruction |
 | [PR97](filter-tradeoff.md) | §§1–3 | Sharp fixed-stencil generator error and a separate quadratic compression example |
 | [PR98](ascending-fields.md) | §§1–5 | Exact ascending eigenvalues for a five-dimensional physical bilinear image and its Ward selection |
+| [PR99](detail-charge.md) | §§1–3 | Fixed unit-block charge obstructs Fibonacci vacuum transport and the whole-space energy test |
 
 ## What the ascending maps measure
 
