@@ -116,6 +116,8 @@ For this family [PR88](research/reconstruction/vacancy-flux.md) proves finite st
 
 **19 December 2026.** [PR89](research/reconstruction/vacancy-order.md) excludes a separate strong-diagonal regime. Its exponentially small tilt gain requires $k\ge10^{14}$ and the specified coefficient and finite-history hypotheses. A positive proper fusion witness turns that estimate into gap failure. This gives no conclusion at the prescribed $k=1/4$.
 
+**19 December 2026.** [PR92](research/reconstruction/turn-transport.md) bounds the end-to-end hop across a vacancy by the normalized pair-conversion matrix element divided by $\sqrt d$ for an occupied simple of dimension $d$. This needs positivity of the full turn. It is an estimate on a single bond and gives no winding or uniform gap bound.
+
 ## Subfactor testbed
 
 **18 December 2026.** Use [PR19](research/reconstruction/testbed.md) for the resolutions and source checks. The first interval length below counts original $Y=1\oplus x$ cells. The number of extra directions is the real dimension of the Hermitian complement of the internal Temperley–Lieb algebra there. Changing the site can change this number. Keep half-$E_8$ as the running positive control and PR0 as the goal across categories.
