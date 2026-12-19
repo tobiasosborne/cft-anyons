@@ -126,6 +126,7 @@ Use the [foundations register](../README.md#direct-reconstruction) and the [late
 | [PR104](branching-algebra.md) | §§1–4 | Individual Haagerup branching links generate word and puncture algebras |
 | [PR105](branching-order.md) | §§1–2 | Two-momentum reduction and half-ring invertible-charge test for the reflected bond |
 | [PR106](local-branch-cost.md) | Single interval coupon | Microscopic mean-energy cost of local $b$ trials on the reflected branch |
+| [PR107](branching-stability.md) | Reflected neighborhood | Open family of strictly positive turns retaining the finite-size and local tests |
 
 ## What the ascending maps measure
 
