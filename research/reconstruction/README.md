@@ -70,6 +70,7 @@ Use the PR numbers in the [claim register](../README.md#direct-reconstruction). 
 | [PR48](neutral-tests.md) | §§1–3 | Four tests on the unit ring in the reflection setting, with either shrinking windows or a half-turn |
 | [PR49](variational-selection.md) | §§1–2 | A compactness counterexample for joint testing and an even-mesh criterion for cylinder traces of one fixed interaction |
 | [PR52](group-transport.md) | §§1–4 | Both untwisted finite-group inputs on all large even rings, with the fixed interactions, preparation and physical time |
+| [PR53](compressed-dynamics.md) | §§1–4 | Conditional persistence at large fixed penalty and the explicit positive compressed order-four bond |
 
 ## How to use the subfactor examples
 
