@@ -91,6 +91,7 @@ Use the [foundations register](../README.md#direct-reconstruction) and the [late
 | [PR69](group-theoretical.md) | §§1–4 | A finite prescription for every nontrivial unitary group-theoretical input and the reach of the two transports |
 | [PR70](closure-limits.md) | §§1–3 | Dimension-field limits for the six moves from the named seeds and the separately scoped ADE cases |
 | [PR71](zero-algebra.md) | §§1–3 | Zero-energy algebra and conditional gap tests, including one Haagerup puncture |
+| [PR72](channel-transport.md) | §§1–4 | Phase comparisons and a conditional lower bound for non-scalar current response |
 
 ## How to use the subfactor examples
 
