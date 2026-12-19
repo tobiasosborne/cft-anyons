@@ -8,7 +8,7 @@
 
 **Decisive tests.** For the order-four trial, find a change of band outside the excluded fixed small-field neighborhood, or settle the compressed heat tests at large field. For Haagerup, seek a fixed interaction with the pre-gap sequence estimates and a uniform positive lower bound on the lowest scaled energy in puncture $b$. The known transfer moves from named seeds cannot reach these Haagerup-type targets through the stated routes. [Order-four experiment](#the-order-four-experiment) · [Haagerup test](research/reconstruction/zero-algebra.md#3-haagerup-and-an-improvement-for-a-pointed-input) · [Closure limits](research/reconstruction/closure-limits.md)
 
-**Active studies.** PR61–62 explore a source interaction and its estimates. PR72–73 are under investigation. The [claim register](research/README.md) governs mathematical status. [Programme](notes/programme.md) · [Proof map](research/reconstruction/README.md) · [18 December handoff](archive/2026-12-18/PLAN.md)
+**Active studies.** PR61–62 supply finite estimates for a tested family of source interactions; selecting a passing member remains open. PR72–73 are under investigation. The [claim register](research/README.md) governs mathematical status. [Programme](notes/programme.md) · [Proof map](research/reconstruction/README.md) · [18 December handoff](archive/2026-12-18/PLAN.md)
 
 ## The uniform inverse construction
 
@@ -46,6 +46,8 @@ The reconstruction conclusion preserves local products, physical time and the or
 **19 December 2026.** [PR49 §2](research/reconstruction/variational-selection.md#2-testing-the-cylinders-on-a-mesh-of-circumferences) gives a fixed-interaction even mesh, for example $m_j=2j^2$, with spatial samples at $2m_j$ and $\mathcal D>1$ for PR10 T-C. The separate compact-family example shows why small moving test defects alone are insufficient. [PR50](research/reconstruction/pressure-stability.md) can transfer moving estimates when the two-sided pressure remainder and relative drift are controlled. For the spatial comparison include $n$ and $2n$, so $c\le1$ and $C\ge2$ in its comparison window. The affine case also needs interior compactness and uniform strict cylinder slack.
 
 **19 December 2026.** [PR66](research/reconstruction/massive-certificate.md) can certify an exponentially narrow band with a uniform unscaled gap above it from a successful two-size seed. The explicit two-element group control shows why failure of the certificate is compatible with first-order coexistence.
+
+**19 December 2026.** [PR61](research/reconstruction/interaction-seed.md) constructs one family of fixed, two-orientation bonds from categorical data on large even cell counts. It proves energy regularity and a bounded second scaled unit energy. [PR62](research/reconstruction/seed-estimates.md) gives a tower of unit excitations if the simple unit ground has a uniform scaled gap. The minimum-dimension selection is challenged. A bounded second unit energy and a tower under this hypothesis do not certify preparation, charged survival or the wave law.
 
 ## The half-turn test
 
