@@ -99,6 +99,8 @@ Use the [foundations register](../README.md#direct-reconstruction) and the [late
 | [PR77](fluctuating-length.md) | §§1–6 | The full Ising fusion category with a multiplicity-free site and a fixed range-three density |
 | [PR78](length-controls.md) | §§1–2 | Full-interval Gaussian comparison at nearby discrete lengths and fillings |
 | [PR79](twist-determinant.md) | §§1–3 | Determinant obstruction for the specified Haagerup paths and the effect of multiplicities |
+| [PR80](graded-transfer.md) | §§1–5 | Fluctuating-length transfer from a passing paired chain to the full graded category |
+| [PR81](graded-controls.md) | §§1–6 | Paired controls, the second vacuum lift and the odd-length estimates for either pure sign |
 | [PR82](auxiliary-stiffness.md) | §§1–2 and reviewed supplements | A finite strict Haagerup flux gap from the auxiliary twist response, with the size bound open |
 
 ## How to use the subfactor examples
