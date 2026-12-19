@@ -105,6 +105,7 @@ Use the [foundations register](../README.md#direct-reconstruction) and the [late
 | [PR83](auxiliary-twist.md) | §§1–2 | A noncentral terminal comparison for an upper bound in the actual charged sector |
 | [PR84](terminal-path.md) | §§1–3 | A certified doubled path yielding the Haagerup $b$ upper bound |
 | [PR85](annular-flux.md) | §§1–2 | Exact two-weight annular pressure in the charge-zero spaces and the full Haagerup $b$ gap bound |
+| [PR86](ty-transfer.md) | §§1–5 | Fixed Tambara–Yamagami examples and an isotropic quotient transfer |
 
 ## How to use the subfactor examples
 
