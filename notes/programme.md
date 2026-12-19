@@ -1,6 +1,6 @@
 # Selecting a critical interaction from fusion data
 
-*Analytic programme · 18 December 2026*
+*Analytic programme · 19 December 2026*
 
 The objective is a theory of **direct physical reconstruction**. We want an interaction that can be chosen before we know which conformal field theory it produces. The [overview](overview.html) introduces the two local algebras. The [handoff](../PLAN.md#current-handoff) records the first open estimate and the parallel work on choosing bonds.
 
@@ -26,7 +26,7 @@ Use one copy of each simple central label $p$. With $F$ the forgetful functor, t
 $$K_N=\bigoplus_p\operatorname{Hom}(Fp,Y^{\otimes N}),\qquad D_N=N\left(\sum_j h_j-e_N1\right).$$
 Here $h_j$ is the $j$th translate with the [annular seam convention](../research/annulus-lattice.md) and $e_N$ is the minimum of the unscaled sum in the unit puncture. Write $\Omega_N$ for its unit ground vector. Let $E_{m,N}$ be the Fourier mode of the same scaled local energy using phases $e^{2\pi i m j/N}$, including the subtraction at $m=0$. Thus $E_{0,N}=D_N$.
 
-**1. Spectral control.** The scaled ground must be simple with a uniform positive gap on the whole sum. For $0<s\le1$ require $\log\operatorname{Tr}e^{-sD_N}\le C s^{-p_0}$ for fixed positive $C,p_0$. Upper-bound the lowest scaled energies of simple tensor generators of $Z(\mathcal C)$. In the trivial-centre case require a bounded second energy on the unit. Under the local preparation estimate [PR2](../research/reconstruction/vacuum.md) propagates the survival of generators to all simples.
+**1. Spectral control.** The scaled ground must be simple with a uniform positive gap on the whole sum. For $0<s\le1$ require $\log\operatorname{Tr}e^{-sD_N}\le C s^{-p_0}$ for fixed positive $C,p_0$. For nontrivial inputs, [PR59](../research/reconstruction/order-quantization.md) derives bounded lowest energies in all punctures from the joint gap, heat growth and preparation. The trivial case retains its separate vacuum excitation condition.
 
 **2. Local preparation.** On the full word algebra of a fixed proper arc $J$, let $R_{N,J}$ represent the restricted, normalised joint heat state at one fixed $b>0$. Let $S_{N,J}$ represent the restricted unit ground. Use ordinary traces on the matrix blocks. Require for every such $J$
 $$\lim_{\epsilon\downarrow0}\liminf_{N\to\infty} \operatorname{Tr}\left(R_{N,J}^{1-\epsilon} S_{N,J}^{\epsilon}\right)=1.$$
@@ -44,23 +44,11 @@ for each fixed $m\ne0$, and require both $e^{-aD_N}E_{\pm1,N}\Omega_N$ to vanish
 
 ## How to reduce the tests
 
-In the reflection setting choose a symmetrically self-dual strand $u$ with $Y=u u$ generating the category. Take Hermitian heat-generating bonds $A_0,B_0$ on $u u$. Require the quarter turn of $A_0$ to be positive and annihilate the cup, and that of $B_0$ to be Hermitian. Put $A_0$ within each cell and $B_0$ across cells, using the density
-$$h_j=-B_{0,j}-\tfrac12(A_{0,j}+A_{0,j+1}).$$
-[PR10](../research/reconstruction/pressure.md) gives the finite turn, the weighted energy inequality and the following two cylinder tests. Let $F_z(N,T)$ be the trace of $\exp(-T\sum_j h_j)$ on puncture $z$, with microscopic time $T$. Write $W(N,T)=\sum_z d_z F_z(N,T)$ and $\mathcal D=\sum_i d_i^2$ over the ordinary simples. Find constants $b_+,b_->0$ for which
-$$\liminf_N\frac{W(N,2b_+N)}{W(N,b_+N)^2}>\frac12,$$
-$$\liminf_N\frac{F_1(2N,b_-N)}{\mathcal D F_1(N,b_-N)^2}>\frac12 .$$
-The first ratio doubles time at fixed length. The second doubles length at fixed microscopic time. Use all sufficiently large even $N$ and $\mathcal D>1$. These bounds and the finite hypotheses supply tests 1 and 3. They leave the following local question and test 4. Outside this setting use the general conditions directly.
+In the reflection setting choose a symmetrically self-dual strand $u$ with $Y=uu$ generating the category. The internal heat bond must turn to a positive operator annihilating the cup, and the cut bond must have a Hermitian turn. The older two-cylinder route supplies spectral and energy control. The unit-ring route instead uses strict unit purity, preparation, wave and a fixed pair with absolute order below $\log 2$. With the same ground subtraction and time units in all punctures, the latter route supplies the joint gap and survival without measuring charged heats. [PR10](../research/reconstruction/pressure.md) · [Consolidated unit-ring tests](../research/reconstruction/neutral-reconstruction.md). If preparation and purity have the full even schedule, the order and static response tests may be checked on an unbounded even schedule for a conclusion on that schedule. [Schedule supplement](../research/reviews/reconstruction/velocity-schedules.md) · [Order and survival](../research/reviews/reconstruction/order-cross-check.md)
 
 ## First analytic target
 
-Use the unit puncture alone, with normalised thermal state $\omega_{N,b}$ for $D_{1,N}$ at one fixed $b>0$. Choose a fixed arc shorter than half a turn. Let $P$ range over projections of the entire categorical word algebra on the arc and $\alpha_N$ be translation by $N/2$ cells. For each fixed $0<\delta<1/2$ seek a strictly positive lower bound independent of large $N$ and $P$,
-$$\omega_{N,b}\big(P(1-\alpha_N(P))\big)\ge c_\delta \quad\text{when}\quad \delta\le\omega_{N,b}(P)\le1-\delta .$$
-
-Under the preceding reflection and cylinder hypotheses this is equivalent to test 2. A missed physical component gives a stationary projection that can be read on arbitrarily small intervals of a longer unit ring. The exact half-turn may interchange two such projections. Taking their join removes this ambiguity. See the [transfer proof](../research/reconstruction/windows.md), [two-interval equivalence](../research/reconstruction/shared.md) and [half-turn refinement](../research/reconstruction/antipode.md).
-
-**Route to try.** Control how much two different outer boundary states can affect an inner interval after crossing successive annuli in imaginary time. Identify where [A83](../research/height-shielding.md) uses the special ordering of heights. Retain the passage from probabilities to quantum amplitudes in [A84](../research/height-vacuum.md). The new estimate must work on coherent superpositions of paths. A uniform estimate on diagonal path events alone would leave this step open.
-
-There are two equivalent targets under the same hypotheses. Show that on windows containing $o(N)$ cells the unit heat and the unit ground approach each other in functional norm. Or show that on two such windows centred at distinct fixed points the joint unit heat state approaches the product of its marginals in trace norm. A modulus tending to zero suffices. Existence of a general contraction estimate is open.
+The unit preparation test can be made with shrinking windows or a projection on a fixed short arc and its exact half-turn. The preliminary reflection and unit heat estimates are on all large even rings; the half-turn alone may use multiples of 40. [PR67](../research/reconstruction/thermal-preparation.md) instead tests a full interval trace-norm difference of the unit heats at two fixed temperatures, together with the unit purity. Squaring occurs on the global density before restriction. [PR43](../research/reconstruction/annular-preparation.md) gives a conditional annular estimate for the preparation problem. Under more general non-reflecting interactions, retain the joint preparation and energy assumptions of [PR47](../research/reconstruction/neutral-pair.md#4-a-criterion-beyond-reflected-bonds).
 
 ## How an argument can fail
 
@@ -78,7 +66,7 @@ Add $-\lambda Z$ on disjoint pairs of cells to the uniform negative cup sum. [PR
 
 At zero field the [periodic calculation](../research/reconstruction/cup-cylinders.md) gives two unit states whose energy difference vanishes exponentially. On the sum of punctures, twelve states in [seven labels](../research/reconstruction/seven-punctures.md) form the low band. Closed heights contain thirteen because the multiplicities differ. Both original cylinder ratios tend to $1/(80+32\sqrt5)$. Even a field up to a sufficiently small constant times $N^{-1/2}$ leaves the [spatial comparison obstructed](../research/reconstruction/weak-channel.md).
 
-At a fixed small nonzero field, the [change of the bulk energy per block](../research/reconstruction/channel-response.md) is bounded above and below in magnitude by positive multiples of $\lambda^2$. Both signs change the density measured on every low state. At large fields the [two effective bonds](../research/reconstruction/strong-channel.md) act on different sites. These estimates leave the individual splittings at scale $1/N$ undetermined.
+At a fixed small nonzero field, the [change of the bulk energy per block](../research/reconstruction/channel-response.md) is bounded above and below in magnitude by positive multiples of $\lambda^2$. Both signs change the density measured on every low state. At large fields the [two effective bonds](../research/reconstruction/strong-channel.md) act on different sites. The bulk estimates leave the individual splittings at scale $1/N$ undetermined. [PR46](../research/reconstruction/field-controls.md) excludes a fixed but unquantified neighborhood of the cup point when the cut stays fixed. At large fields the compressed heat estimates in [PR53](../research/reconstruction/compressed-dynamics.md) remain the decisive test.
 
 ### Measurements on the ordinary ring
 
@@ -94,7 +82,7 @@ Use $2221$ as a [known chiral control in one orientation](https://arxiv.org/pdf/
 
 ## How to assess a candidate
 
-Calibrate first on the [resolved cups below two](../research/uniform-conformal.md). [PR16](../research/reconstruction/minimal.md) gives the unmarked closed height net with its time on the entire sequence for Fibonacci and half-$E_8$. Compare [finite-group selection](../research/selection.md), which has a different mechanism. Use Haagerup as a test of a rule that extends past the ordinary cup range. An obstruction for a chosen site, sign or range leaves the general conjecture open.
+Calibrate first on the [resolved cups below two](../research/uniform-conformal.md). [PR16](../research/reconstruction/minimal.md) gives the unmarked closed height net with its time on the entire sequence for Fibonacci and half-$E_8$. Compare the [group-theoretical prescription](../research/reconstruction/group-theoretical.md) and the [untwisted group chains](../research/reconstruction/group-transport.md), which use a different mechanism. Use Haagerup as a test of a rule that extends past the ordinary cup range. An obstruction for a chosen site, sign or range leaves the general conjecture open.
 
 For each family record which data determined the bond, what was proved uniformly in size and which states and operations were retained. If the goal is a single comparison with all charge labels and products, also test [PR17](../research/reconstruction/comparison.md) on the joint three-insertion tables. Equality of spectra alone cannot do this.
 

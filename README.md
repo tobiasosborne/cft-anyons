@@ -1,56 +1,30 @@
 # cft-anyons
 
-We study how fusion data determine local quantum systems and their conformal limits in $1+1$ dimensions. We have a uniform lattice construction for a supplied theory. **Our current goal is to select the dynamics from the fusion category itself.**
+**PR0 asks how to choose conformal dynamics from a fusion category.** The missing step is a rule that supplies one fixed finite-range interaction and proves its analytic estimates for an arbitrary nontrivial unitary fusion category. [PR69](research/reconstruction/group-theoretical.md) does this for every nontrivial unitary group-theoretical category. [L94](research/uniform-inverse.md) solves the separate inverse problem when a conformal theory and its dynamics are supplied.
 
 [Current handoff](PLAN.md#current-handoff) · [Overview](notes/overview.md) · [Analytic programme](notes/programme.md) · [Claim register](research/README.md)
 
 ## The uniform inverse construction
 
-> Every completely rational CFT (chiral or full, with trace-class heat) whose sectors realise $Z(\mathcal C)$ is an operator-algebraic scaling limit of local lattice models on fusion rings of $\mathcal C$, by one uniform prescription.
-
-Supply a nontrivial conformal net on a separable vacuum space, with its dynamics. For the common vacuum prescription the chiral net is diffeomorphism covariant, and the full net satisfies the finite-index time-zero and light-ray covariance hypotheses of L76. The same construction uses a trivial second ray in the chiral case. It recovers the vacuum interval algebras, their products and physical time on the support of the limiting heat. [Universal site (L48)](research/universal-site.md) · [Vacuum construction (L76)](research/rational-time-zero.md) · [Physical time (L57)](research/physical-time.md)
-
-The interactions occupy consecutive sites, with logarithmic range in sites and vanishing range in angle. The sizes are sparse and the couplings can grow. With trace-class heat in every chiral sector, one interaction works simultaneously at all punctures. For a full theory the result concerns the neutral ring and its entire vacuum representation. [Chiral sectors (L49)](research/chiral-realisation.md) · [Scope and proof references](notes/inverse.md)
-
-[Theorem L94 and proof](research/uniform-inverse.md) · [Independent review](research/reviews/uniform-inverse.md) · [Offline guide](notes/inverse.html)
+L94 uses one neutral-ring prescription for a supplied completely rational chiral or full CFT with trace-class heat and the stated time-zero and covariance hypotheses. It recovers the vacuum interval algebras and, in the full case, the double-cone algebras, with physical products and time. The prescription permits sparse sizes, logarithmic interaction range in sites and growing couplings. The separate chiral results L49 and L68 give simultaneous puncture realizations with sectorwise heat and their respective covariance assumptions. [L94 and proof](research/uniform-inverse.md) · [Independent review](research/reviews/uniform-inverse.md) · [Precise scope and chiral variants](notes/inverse.md)
 
 ## The direct reconstruction conjecture
 
-**[PR0, open](research/reconstruction/principle.md#6-the-direct-reconstruction-conjecture).** For every nontrivial unitary fusion category $\mathcal C$, choose from its finite data a generating site $Y$ containing the tensor unit, a fixed range $k$ and a Hermitian interaction $h\in\operatorname{End}_{\mathcal C}(Y^{\otimes k})$. The conjecture is that one can make this choice so that the same translation-invariant sum in every puncture passes the [four analytic tests](research/reconstruction/principle.md#2-a-criterion-for-any-unitary-input) on all sufficiently large multiples of a fixed integer. No target CFT, continuum Hamiltonian or list of target energies is supplied.
-
-The [conditional reconstruction theorem](research/reconstruction/principle.md) gives the payoff on common subsequences. The local word operations give a net $A$ whose localised sectors form $Z(\mathcal C)$. Also allowing a local operation to read the incoming path height gives a larger net $B$. The multiplication of the extra fields in the oriented inclusion $A\subset B$ recovers $\mathcal C$ up to tensor equivalence. The choice of height operations fixes the representative in the Morita class. The estimates ensure these operations survive with their products and the physical time evolution.
+Choose a generating site containing the tensor unit and one finite-range Hermitian density from the finite data of the category. Its translates must pass the analytic tests on every sufficiently large multiple of a fixed integer, with one ground subtraction and one time scale for all punctures. A successful interaction gives word and regular-height nets on joint subsequences. The word net has the centre as its localized sector category, and the oriented inclusion recovers the original fusion category with physical products and time. [PR0 and PR1](research/reconstruction/principle.md)
 
 ### The next analytic test
 
-Can two opposite arcs read the same random bit with error tending to zero? Fix an interval shorter than half the ring. In the thermal state $\omega_{N,b}$ at one fixed scaled inverse temperature in the unit puncture, let $P$ be any word projection on that interval and $\alpha_N(P)$ its translate by exactly half the ring. Seek a size-independent bound for each $0<\delta<1/2$,
-
-$$
-  \delta\le\omega_{N,b}(P)\le 1-\delta
-  \quad\Longrightarrow\quad
-  \omega_{N,b}\big(P(1-\alpha_N(P))\big)\ge c_\delta>0.
-$$
-
-The two outcomes must then disagree with probability at least $2c_\delta$. Under the [reflection and two cylinder hypotheses](research/reconstruction/principle.md#4-a-shorter-criterion-when-a-bond-can-be-turned) on all sufficiently large even rings, this [half-turn test](research/reconstruction/antipode.md) is equivalent to local preparation across all punctures.
-
-The first task is an estimate on boundary states across successive annuli, uniform over the full local matrix algebra. A [hidden phase](research/reconstruction/coexistence.md) can evade both cylinder ratios and every vacuum energy measurement. [Two velocities](research/reconstruction/families.md) can preserve preparation while defeating a single conformal time. This is why the [positive-time energy response](research/reconstruction/principle.md#3-one-positive-time-comparison) is a separate test. See the [ordered next steps](PLAN.md#next-analytic-steps).
+The remaining work is to produce a passing bond rule for new families, then prove it works uniformly from the finite input. The joint gap, heat growth and preparation already force each puncture to survive. For reflected bonds, purity and preparation, order between two windows, and five static ground responses give a criterion entirely on the unit ring. The hidden-phase and unequal-speed examples put independent constraints on any proposed rule. [Survival](research/reconstruction/order-quantization.md) · [Consolidated unit-ring tests](research/reconstruction/neutral-reconstruction.md) · [Current analytic tasks](PLAN.md#next-analytic-steps)
 
 ## Where the direct approach works
 
-- [Resolved uniform cups](research/uniform-conformal.md) with $1<d<2$ give physical conformal nets on joint subsequences under the stated analytic inputs. The [punctures exhaust the localised sectors](research/all-cup-sectors.md).
-- For the ordinary Fibonacci and half-$E_8$ cups, the [closed height theories](research/reconstruction/minimal.md) are diagonal tricritical Ising at $c=7/10$ and the exceptional $(A_{28},E_8)$ theory at $c=144/145$ on each ray. The comparison covers the entire size sequence for the height net and time. Simultaneous alignment of the chosen word subnet and all labelled charge operations is a [separate question](research/reconstruction/comparison.md).
-- For an admitted class of [untwisted finite-group doubles](research/selection.md), finite tests select a nearest-neighbour interaction. The [limiting sector category](research/faithful-double.md) is the double under the stated inputs.
-
-Use [half-$E_8$](research/generator.md) as the running example. The [Haagerup double](research/haagerup-annulus.md) is an intermediate test beyond the ordinary cup range. The [proof guide](research/reconstruction/README.md) connects these examples to the current conjecture.
+- **Group-theoretical inputs.** PR69 selects one range-three interaction from exact finite data for every nontrivial unitary group-theoretical category, on all sufficiently large even rings. The procedure is algorithmic for exactly encoded algebraic data. The prescribed site can be large and have repeated labels. [Consolidated theorem](research/reconstruction/group-theoretical.md) · [Finite-group spin inputs](research/reconstruction/group-transport.md)
+- **Nonintegral inputs.** A faithful permutation action on Fibonacci layers gives a multiplicity-free generating site and a fixed range-two density on large even rings, with ray charges $7r/10$ for $r$ layers under the recorded Fibonacci analytic inputs. The transitive examples with $r\ge3$ require dimension at least $1+\varphi^3>4$ for every generating site containing the unit in that equivariantization. [PR57](research/reconstruction/permutation-cups.md)
+- **Resolved cups.** Ordinary Fibonacci and half-$E_8$ identify the unmarked closed height net with time along the full sequence under the stated inputs. The simultaneous comparison of all marked word and charged operations is a separate problem. [PR16](research/reconstruction/minimal.md) · [Marked comparison](research/reconstruction/comparison.md)
 
 ## Subfactor testbed
 
-The [next cases](PLAN.md#subfactor-testbed) are $3^{\mathbb Z_4}$, Asaeda–Haagerup, extended Haagerup and the Izumi–Xu near-group examples. The classical $2221$ example has a [known chiral realisation in one orientation](https://arxiv.org/pdf/1506.02606#page=11), so it serves as a control.
-
-**The $3^{\mathbb Z_4}$ trial can be tested entirely on ordinary closed heights.** On $Y=1\oplus\rho$ the [interaction](research/reconstruction/cut-bonds.md) splits one channel on disjoint pairs. At zero splitting the [two unit states](research/reconstruction/cup-cylinders.md) have exponentially small energy difference and only [seven of the 26 punctures](research/reconstruction/seven-punctures.md) remain at bounded scaled energy. The uniform cups fail.
-
-For one fixed nonzero splitting, [PR31](research/reconstruction/closed-test.md) reduces all four PR1 conditions to the closed heat purity, the heat fraction odd under the order-two symmetry, local states on shrinking intervals and the vacuum wave test. The first target is a lowest odd energy of order $1/N$ together with a single dominant vacuum at fixed aspect. [The bulk response](research/reconstruction/channel-response.md) is proved. A coupling that passes the tests remains open. See the [experiment and controls](PLAN.md#subfactor-testbed).
-
-The [exact matrix rule](scripts/four_arms.py) implements the [four-arm calculation](research/reconstruction/four-arms.md). If this interaction succeeds, its [two ray charges are equal and at least one](research/reconstruction/repeated-labels.md). This gives a [velocity-independent threshold](research/reconstruction/ground-response.md) on the response to a spatial modulation of the bonds.
+The order-four trial remains open outside its fixed small-field exclusion. Haagerup has a single-puncture gap test under the pre-gap sequence hypotheses, with no passing interaction supplied by that test. The dimension-field obstruction explains why the named seed transfers do not reach four subfactor examples. Direct bond choices for those targets remain open. [Order-four experiment](PLAN.md#the-order-four-experiment) · [Haagerup threshold](research/reconstruction/zero-algebra.md#3-haagerup-and-an-improvement-for-a-pointed-input) · [Transfer limits](research/reconstruction/closure-limits.md)
 
 ## A chiral candidate for the order-four centre
 

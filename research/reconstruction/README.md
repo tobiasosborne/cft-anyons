@@ -1,6 +1,6 @@
 # Direct reconstruction on fusion rings
 
-*18 December 2026. A guide to the proofs and their hypotheses.*
+*19 December 2026. A guide to the proofs and their hypotheses.*
 
 The [direct conjecture PR0](principle.md#6-the-direct-reconstruction-conjecture) asks for a choice of one finite-range interaction from each nontrivial unitary fusion category. The [conditional theorem PR1](principle.md#2-a-criterion-for-any-unitary-input) tells us what it would suffice to prove about that choice. Start with the [half-turn experiment](antipode.md) for the next analytic question. The [uniform inverse theorem L94](../uniform-inverse.md) answers the separate question in which the conformal net is supplied.
 
@@ -15,7 +15,7 @@ There is a shorter route when the category passes the [finite tests in PR31 §2]
 
 ## Proof map
 
-Use the PR numbers in the [claim register](../README.md#direct-reconstruction). The shorter labels in the proofs and their reports are local to this collection. For example, C2 in a height calculation means PR7 §2. The older register entry C2 concerns a Haagerup current.
+Use the [foundations register](../README.md#direct-reconstruction) and the [later direct results](../README.md#preparation-interaction-estimates-and-transport) for status. A frozen study may retain its submitted “Proposed” header. Its current status and exact reviewed scope are recorded in the register and signed reports. The shorter labels in the proofs and their reports are local to this collection. For example, C2 in a height calculation means PR7 §2. The older register entry C2 concerns a Haagerup current.
 
 | Register | Internal labels | What the proof supplies |
 |---|---|---|
