@@ -81,6 +81,7 @@ Use the PR numbers in the [claim register](../README.md#direct-reconstruction). 
 | [PR59](order-quantization.md) | §§1–3 | Subcategory expectations and survival of every puncture from the joint gap, heat growth and preparation |
 | [PR60](subcategory-transfer.md) | §§1–4 | Transfer of all four tests from a passing ambient chain to a full nontrivial fusion subcategory |
 | [PR65](free-preparation.md) | §§1–3 | Finite covariance bounds, even periodic shrinking windows and the signed-seam preparation consequence |
+| [PR66](massive-certificate.md) | §§1–5 | Conditional two-size certificate for a uniform unscaled gap, with a first-order coexistence control |
 | [PR67](thermal-preparation.md) | §§1–4 | A two-temperature unit test for purity and preparation, and a distinct vacuum correlation bound |
 
 ## How to use the subfactor examples
