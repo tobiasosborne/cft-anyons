@@ -1,6 +1,6 @@
 # Physical reconstruction from fusion data
 
-*Research plan and handoff · 19 December 2026*
+*Research plan and handoff · 20 December 2026*
 
 ## Current handoff
 
@@ -9,6 +9,8 @@
 **Top research priority, decided 19 December 2026.** Develop a general quantitative theory of when one local Hamiltonian and a tower of refinement maps can be made compatible at every scale. Writing down the compatibility equations still leaves us testing categories one at a time. The proposed mechanism is a uniform *small implies near* statement. It would repair a small compatibility defect at a cost independent of depth, or identify what prevents the repair. This is a research programme with open conjectures. [Target](#small-implies-near) · [Ordered work](#next-analytic-steps)
 
 **Start here.** Work on the [first deliverable](#first-deliverable), a depth-uniform repair or a concrete obstruction near the solved Ising bank of [PR95](research/reconstruction/refinement-energy.md). Develop the [convex test](#the-convex-foothold) with fixed maps in parallel.
+
+**20 December 2026, first step.** [PR108](research/reconstruction/refinement-complex.md) settles the mass direction in the quadratic Ising sector. Given a joint gap at the first size, a step of small generator defect $\delta$ forces $|\mu(h)|\,n\le28\,\delta$ at its fine size, for arbitrary puncture-preserving isometries and uniformly in depth. The defect cannot see the ratio of the two chiral speeds. The result bounds the density. It constructs no repaired tower. Next are the uniform local repair on the zero-mass surface (PR109, in progress) and the further coefficients needed by PR1 (III). [Status of the deliverable](#status-of-the-deliverable)
 
 **Calibrations and secondary tasks.** The half-ring and individual-bond tests now serve as concrete checks on the general theory. Their reviewed scopes are unchanged.
 
@@ -119,6 +121,17 @@ Use the blocked Ising site and bank of [PR95 §4](research/reconstruction/refine
 | Success | An analytic theorem with explicit $\delta_0,C$ independent of depth. It names the coefficients to tune, keeps one density in all punctures and preserves the margins, collars and summable losses listed above. |
 | Useful failure | A specified small defect for which every allowed correction grows with depth, needs unbounded range or closes a margin. A positive dual witness in every tail of the schedule also counts. Say whether a larger range, site or detail space removes it. |
 | Incomplete | A formal linear calculation without a uniform norm bound, or checks at finitely many sizes. |
+
+#### Status of the deliverable
+
+*20 December 2026.*
+
+| Part | State | Next decisive test |
+|---|---|---|
+| Complex, obstruction and mass bound | Reviewed as [PR108](research/reconstruction/refinement-complex.md). One coefficient, the mass, is tuned by the two Ramond bottoms. The one-sided comparison alone fails: every massive density in the ball has nonlocal maps passing it with summable losses. A margin repairs this. | Whether local maps permit a weaker margin. |
+| One corrected density and a local tower | PR109, in progress. Subtract a mass word with a coefficient independent of size and depth, then transport the known bank by one local rotation of the one-body symbol. | The order inequality at $p=1$ and preparation for unequal speeds. |
+| Closeness of the supplied maps | Open. PR108 does not address it. | A comparison on fixed energy bands modulo maps nearly commuting with the energy. |
+| PR1 (III) | Fails at unequal speeds by PR108.9. A floating-point check suggests that a lattice divergence of the mass word also matters, although it leaves every $D_n$ unchanged. | Find all coefficients it needs and a finite test that bounds them. |
 
 Check the resulting statement against known cases.
 
