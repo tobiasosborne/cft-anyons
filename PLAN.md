@@ -10,7 +10,7 @@
 
 **Start here.** Work on the [first deliverable](#first-deliverable), a depth-uniform repair or a concrete obstruction near the solved Ising bank of [PR95](research/reconstruction/refinement-energy.md). Develop the [convex test](#the-convex-foothold) with fixed maps in parallel.
 
-**20 December 2026, first step.** [PR108](research/reconstruction/refinement-complex.md) settles the mass direction in the quadratic Ising sector. Given a joint gap at the first size, a step of small generator defect $\delta$ forces $|\mu(h)|\,n\le28\,\delta$ at its fine size, for arbitrary puncture-preserving isometries and uniformly in depth. The defect cannot see the ratio of the two chiral speeds. The result bounds the density. It constructs no repaired tower. Next are the uniform local repair on the zero-mass surface (PR109, in progress) and the further coefficients needed by PR1 (III). [Status of the deliverable](#status-of-the-deliverable)
+**20 December 2026, quadratic Ising sector.** [PR108](research/reconstruction/refinement-complex.md) settles the mass direction in the quadratic Ising sector. Given a joint gap at the first size, a step of small generator defect $\delta$ forces $|\mu(h)|\,n\le28\,\delta$ at its fine size, for arbitrary puncture-preserving isometries and uniformly in depth. The defect cannot see the ratio of the two chiral speeds. [PR109](research/reconstruction/ising-repair.md) then repairs the tower. One mass correction of size at most $C\delta/n_L$, the same at every size, and local circuits give losses $O(n^{-2})$, a joint gap of at least $3/8$, heat growth, joint preparation (I) and survival of every puncture, with unequal speeds allowed. The remaining step in this sector is PR1 (II)–(III) and a stress bound (PR110, in progress). [Status of the deliverable](#status-of-the-deliverable)
 
 **Calibrations and secondary tasks.** The half-ring and individual-bond tests now serve as concrete checks on the general theory. Their reviewed scopes are unchanged.
 
@@ -129,8 +129,8 @@ Use the blocked Ising site and bank of [PR95 §4](research/reconstruction/refine
 | Part | State | Next decisive test |
 |---|---|---|
 | Complex, obstruction and mass bound | Reviewed as [PR108](research/reconstruction/refinement-complex.md). One coefficient, the mass, is tuned by the two Ramond bottoms. The one-sided comparison alone fails: every massive density in the ball has nonlocal maps passing it with summable losses. A margin repairs this. | Whether local maps permit a weaker margin. |
-| One corrected density and a local tower | PR109, in progress. Subtract a mass word with a coefficient independent of size and depth, then transport the known bank by one local rotation of the one-body symbol. | The order inequality at $p=1$ and preparation for unequal speeds. |
-| Closeness of the supplied maps | Open. PR108 does not address it. | A comparison on fixed energy bands modulo maps nearly commuting with the energy. |
+| One corrected density and a local tower | Reviewed as [PR109](research/reconstruction/ising-repair.md). The correction is independent of size and depth. One local rotation of the one-body symbol transports the known bank, and it cancels between steps. The ball is very small and its radius is not computed. | An explicit radius, or a repair for perturbations that are not quadratic. |
+| Closeness of the supplied maps | Reviewed in PR109.4. On fixed energy bands they agree with the new maps composed with $X$, where $X$ nearly commutes with the energy after an output cutoff. Without the cutoff no bound is uniform over finite towers. | Whether locality of the supplied maps makes $X$ local. |
 | PR1 (III) | Fails at unequal speeds by PR108.9. A floating-point check suggests that a lattice divergence of the mass word also matters, although it leaves every $D_n$ unchanged. | Find all coefficients it needs and a finite test that bounds them. |
 
 Check the resulting statement against known cases.
