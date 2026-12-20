@@ -130,6 +130,8 @@ Use the [foundations register](../README.md#direct-reconstruction) and the [late
 | [PR108](refinement-complex.md) | PR108.1–PR108.9 | A small two-sided defect forces zero Majorana mass uniformly in depth, the deformation complex and the invisible speed ratio |
 | [PR109](ising-repair.md) | PR109.1–PR109.4 | One corrected density, a local tower with losses summable uniformly in depth, preparation at unequal speeds, and what supplied maps must look like |
 | [PR110](ising-wave.md) | PR110.1–PR110.5 | The three coefficients to tune, a finite wave measurement that bounds them, and one nearby density passing PR1, from a tower or from one gapped ring |
+| [PR111](ising-quartic.md) | PR111.1–PR111.4 | An interaction that keeps the Ising mass at zero by symmetry, and a gap criterion from four traces at two temperatures |
+| [PR111](ising-trace.md) | PR111.5–PR111.6 | One bulk term for the three traces uniformly in the ring size, and the resulting uniform gap for the interacting chain |
 
 ## What the ascending maps measure
 
