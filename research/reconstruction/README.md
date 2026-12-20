@@ -134,6 +134,7 @@ Use the [foundations register](../README.md#direct-reconstruction) and the [late
 | [PR111](ising-trace.md) | PR111.5–PR111.6 | One bulk term for the three traces uniformly in the ring size, and the resulting uniform gap for the interacting chain |
 | [PR112](mass-flow.md) | PR112.1–PR112.10 | One analytic mass tuning for every small even density of fixed range, and one bulk term comparing the three selected traces with a cutoff Gaussian in the window, on the massive side and at short times |
 | [PR113](density-repair.md) | PR113.1–PR113.8 | A quadratic chain for every jet, levels from many power sums, the tuned gap and heat bound, and a small refinement defect bounding the tuned mass |
+| [PR114](homotopy.md) | PR114.1–PR114.9 | The time filter as an exact homotopy on a restricted complex, repairs at one density and their limits, the one coefficient an interacting word forces at first order, the per-cell cost, and rigidity of local Gaussian maps |
 
 ## What the ascending maps measure
 
