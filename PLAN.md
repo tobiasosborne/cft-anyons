@@ -142,6 +142,23 @@ Use the blocked Ising site and bank of [PR95 §4](research/reconstruction/refine
 - **What would make it a repair theorem.** The same control is needed for $h_0+\lambda q-(c(\lambda)+x/n)w_1$ at bounded $x$, with an error in the two R bottoms that is proportional to $x$. Only then can a small refinement defect $\delta$ bound the remaining mass by $C\delta/n$, as in PR108. An additive error $O(|\lambda|)$ is not enough.
 - **After that.** The speed difference and the improvement coefficient need bounds on energy insertions, as in PR110. Local preparation and refinement maps for an interacting chain are at least as hard. The rotation of PR109 uses the one-body symbol and has no interacting version yet.
 
+**Scoping of 20 December 2026, work stopped here.** *Proposed and unreviewed. No prover was assigned and nothing below is registered.*
+
+- **Test word.** Take $q_0=\gamma_0\gamma_1\gamma_2\gamma_3$ once per cell. It breaks the shift by one Majorana. It keeps the reflection $\gamma_j\mapsto(-1)^j\gamma_{3-j}$, which fixes $w_1$ and forbids a tilt.
+- **First order.** In a free R bottom of parity $s$ let $p=-s$ be the sign of the zero mode pair. The $p$-odd parts of the ring sums of $w_1$ and $q_0$ are $p$ and $\tfrac12(3d_1-d_3)p$ with $d_r=\tfrac2L\cot(r\pi/L)$, $L=4n$. The two bottoms therefore agree to first order when $c=\tfrac12(3d_1-d_3)\lambda$, which tends to $8\lambda/(3\pi)$. With the limiting value at every size, $\Delta_n=b_+-b_-$ is $-\lambda\pi^3/(240n^3)$ to first order in $\lambda$ and leading order in $n$. So one counterterm cannot make the R bottoms equal at every large size, and a defect bound read from them needs a remainder that vanishes with $n$.
+- **The exact open estimate.** Write $S_0,W$ for the ring sums of $h_0,w_1$, put $F^0_{\varepsilon,\eta}(\beta;c)=\operatorname{Tr}_\varepsilon(U_\eta e^{-\beta(S_0-cW)})$, and let $F_{\varepsilon,\eta}(\beta;\lambda,c)$ be the same trace with $\lambda q_0$ added to the density. Find real analytic $c_*,v,\mu$ near zero with $c_*(0)=0$ and $v(0)=\mu(0)=1$, a fixed coupling interval and $\theta>0$ such that for each $X$ there are $C,N$ and numbers $B_n(\lambda,x)$, the same for all three traces and all $u$, with
+$$
+ \left|\log F_{\varepsilon,\eta}\!\left(un;\lambda,c_*+\tfrac xn\right)-4un^2B_n(\lambda,x)
+ -\log F^0_{\varepsilon,\eta}\!\left(vun;\tfrac{\mu x}{vn}\right)\right|\le Cn^{-\theta}e^{Cu}
+$$
+for the three nonzero traces of PR111.5, $|x|\le X$, even $n\ge N$ and $4\le u\le\log n$. The expected proof extends PR111.5. It chooses $c_*$ by a contraction on the flow of the mass in the plane and keeps the kinetic and mass terms in the Gaussian reference. The contraction, the matrix form of the localisation step and the growth in $u$ have not been written out.
+- **What it should give.** In R the positive traces are each at most their sum, so the three traces suffice for the gap at $x=0$. For the ordinary R trace $F$, $2F(2un)/F(un)^2-1$ equals $\tanh^2(u\Delta_n/2)$ up to excited levels, and the bulk term cancels. Taking $u$ a small multiple of $\log n$ should give $|\Delta_n(x)-2\mu x|\le Cn^{-\eta}$, with the sign fixed by continuity from $\lambda=0$. This avoids the R trace with parity inserted. Each R bottom before subtraction is concave in $c$, which should turn this into a Lipschitz bound in $x$ with error $Cn^{-\eta/2}$. The argument also needs a uniform separation of the second level inside each R parity.
+- **Consequence sought.** For a step of defect $\delta$ from $m$ to $n$ inside the window, $n|c-c_*(\lambda)|\le C(\delta+m^{-\eta})$. Entry into the window from a base gap alone is not covered.
+- **Limits found.** One fixed temperature does not determine the splitting of the R bottoms, because excited levels can compensate. Wrapping a long word literally around a small ring can destroy Hermiticity, so a version for all words must fix a convention at small sizes.
+- **Diagnostic only.** Exact diagonalisation at $n=2,4,6,8$ and $\lambda=0.1,\pm0.3$ finds size-tuned values $c_n$ that settle quickly, with $n|c_n-c_{n-2}|\le2\cdot10^{-4}$ at $n=8$, and slopes $d\Delta_n/dx$ between $1.88$ and $2.14$ for $n\ge4$ that also settle. This tests no uniform bound.
+
+**Next decisive test.** Prove or refute the displayed estimate at $x=0$ for $q_0$, starting with the contraction that defines $c_*$.
+
 #### Controls
 
 Check every repair statement against known cases.
