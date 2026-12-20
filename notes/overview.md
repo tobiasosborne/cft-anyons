@@ -78,6 +78,12 @@ A hidden component can pass the cylinder and vacuum wave checks while failing pr
 
 For the oriented Haagerup trial a winding beginning with two copies of $b$ reaches an auxiliary crossing that preserves an ordinary unit. This produces a state in the actual noninvertible $b$ puncture with energy at most a constant times $1/N$ above the unit ground. The balanced bond has a strictly positive gap at each scheduled size, while a positive scaled lower limit and the full physical limit remain open. [Terminal winding](../research/reconstruction/terminal-path.md) · [Balanced pressure comparison](../research/reconstruction/annular-flux.md)
 
+## Which Hamiltonians near Ising pass?
+
+Close enough to one solved Ising bond, the Hamiltonians of a fixed range that are quadratic in the Majorana operators can be sorted exactly. One of them passes all four tests exactly when three numbers vanish. The first is a mass. The second is the difference between the two chiral speeds. The third comes from a term that cancels from the total energy of every ring and still disturbs the vacuum wave.
+
+Suppose the first ring has a gap and each refinement map nearly respects the energy. Then the mass is small, however many scales the tower has. The other two numbers are invisible to that comparison. A wave measurement on one ring sees them. Together these locate a nearby Hamiltonian that passes, and local refinement maps for it can be built at every scale. Interactions beyond quadratic order are open. [Mass](../research/reconstruction/refinement-complex.md) · [Repair](../research/reconstruction/ising-repair.md) · [Wave](../research/reconstruction/ising-wave.md) · [Next question](../PLAN.md#the-next-decisive-question)
+
 ## What the centre predicts at chiral charge eight
 
 The [order-four candidate](order-four.html) addresses a separate problem. Given the 26 labels of the centre, what would the chiral theory look like? Ordinary torus characters leave three possibilities at $c=8$. Under the stated unitary vertex operator algebra hypotheses, inserting currents into the traces leaves one. Its vacuum has four currents and 65 weight-two states. With the full category identification we can locate the currents and some of the weight-two fields in an explicit sublattice theory of $E_8$. The remaining operator products and existence of the chiral theory are open.

@@ -8,9 +8,9 @@
 
 **Top research priority, decided 19 December 2026.** Develop a general quantitative theory of when one local Hamiltonian and a tower of refinement maps can be made compatible at every scale. Writing down the compatibility equations still leaves us testing categories one at a time. The proposed mechanism is a uniform *small implies near* statement. It would repair a small compatibility defect at a cost independent of depth, or identify what prevents the repair. This is a research programme with open conjectures. [Target](#small-implies-near) · [Ordered work](#next-analytic-steps)
 
-**Start here.** Work on the [first deliverable](#first-deliverable), a depth-uniform repair or a concrete obstruction near the solved Ising bank of [PR95](research/reconstruction/refinement-energy.md). Develop the [convex test](#the-convex-foothold) with fixed maps in parallel.
+**Start here.** The [first deliverable](#status-of-the-deliverable), a depth-uniform repair near the solved Ising bank of [PR95](research/reconstruction/refinement-energy.md), is reviewed for quadratic densities. Take up the [interacting question](#the-next-decisive-question) on the same bank. Develop the [convex test](#the-convex-foothold) with fixed maps in parallel.
 
-**20 December 2026, quadratic Ising sector.** [PR108](research/reconstruction/refinement-complex.md) settles the mass direction in the quadratic Ising sector. Given a joint gap at the first size, a step of small generator defect $\delta$ forces $|\mu(h)|\,n\le28\,\delta$ at its fine size, for arbitrary puncture-preserving isometries and uniformly in depth. The defect cannot see the ratio of the two chiral speeds. [PR109](research/reconstruction/ising-repair.md) then repairs the tower. One mass correction of size at most $C\delta/n_L$, the same at every size, and local circuits give losses $O(n^{-2})$, a joint gap of at least $3/8$, heat growth, joint preparation (I) and survival of every puncture, with unequal speeds allowed. The remaining step in this sector is PR1 (II)–(III) and a stress bound (PR110, in progress). [Status of the deliverable](#status-of-the-deliverable)
+**20 December 2026, quadratic Ising sector.** [PR108](research/reconstruction/refinement-complex.md) settles the mass direction in the quadratic Ising sector. Given a joint gap at the first size, a step of small generator defect $\delta$ forces $|\mu(h)|\,n\le28\,\delta$ at its fine size, for arbitrary puncture-preserving isometries and uniformly in depth. The defect cannot see the ratio of the two chiral speeds. [PR109](research/reconstruction/ising-repair.md) then repairs the tower. One mass correction of size at most $C\delta/n_L$, the same at every size, and local circuits give losses $O(n^{-2})$, a joint gap of at least $3/8$, heat growth, joint preparation (I) and survival of every puncture, with unequal speeds allowed. [PR110](research/reconstruction/ising-wave.md) treats the rest of PR1. All four conditions hold exactly when the mass, the speed difference and one improvement coefficient vanish, and a wave residual $\tau$ from two harmonics at one size bounds all three. One fixed density within $C(\delta/n_L+\tau+n_L^{-1})$ of the supplied one then passes PR1. A joint gap and $\tau$ on one ring already locate such a density without a tower. The refinement defect alone detects only the mass. Perturbations that are not quadratic remain open. [Status of the deliverable](#status-of-the-deliverable)
 
 **Calibrations and secondary tasks.** The half-ring and individual-bond tests now serve as concrete checks on the general theory. Their reviewed scopes are unchanged.
 
@@ -85,7 +85,7 @@ Fix $\mathcal C$ and deform the dynamics and refinements relative to it. The pro
 
 | Degree | Content |
 |---|---|
-| 0 | Redundancy. Unitary changes of cell and detail coordinates, scalars, the time scale, and lattice divergences $a\otimes1-1\otimes a$ in the density. [K14](research/finite-density.md) counts the remaining couplings. |
+| 0 | Redundancy. Unitary changes of cell and detail coordinates, scalars, the time scale, and lattice divergences $a\otimes1-1\otimes a$ in the density. [K14](research/finite-density.md) counts the remaining couplings. A divergence leaves every ring energy unchanged but can fail the wave test, so it is redundant for the energies only. [PR110](research/reconstruction/ising-wave.md) |
 | 1 | Allowed changes. Hermitian finite-range changes of $h$ and local changes of the refinement maps and details. |
 | 2 | Defects. The generator defect, failure of isometry or puncture preservation, and the energy cost of discarded states. |
 | 3 | Identities among defects. |
@@ -124,16 +124,27 @@ Use the blocked Ising site and bank of [PR95 §4](research/reconstruction/refine
 
 #### Status of the deliverable
 
-*20 December 2026.*
+*20 December 2026.* The success criterion is met for quadratic densities, with two reservations. The constants exist and are independent of depth and ring size, but they are not computed. The repair gives one nearby density and a newly built tower. The supplied maps need not be close to the new ones.
 
 | Part | State | Next decisive test |
 |---|---|---|
 | Complex, obstruction and mass bound | Reviewed as [PR108](research/reconstruction/refinement-complex.md). One coefficient, the mass, is tuned by the two Ramond bottoms. The one-sided comparison alone fails: every massive density in the ball has nonlocal maps passing it with summable losses. A margin repairs this. | Whether local maps permit a weaker margin. |
 | One corrected density and a local tower | Reviewed as [PR109](research/reconstruction/ising-repair.md). The correction is independent of size and depth. One local rotation of the one-body symbol transports the known bank, and it cancels between steps. The ball is very small and its radius is not computed. | An explicit radius, or a repair for perturbations that are not quadratic. |
 | Closeness of the supplied maps | Reviewed in PR109.4. On fixed energy bands they agree with the new maps composed with $X$, where $X$ nearly commutes with the energy after an output cutoff. Without the cutoff no bound is uniform over finite towers. | Whether locality of the supplied maps makes $X$ local. |
-| PR1 (III) | Fails at unequal speeds by PR108.9. A floating-point check suggests that a lattice divergence of the mass word also matters, although it leaves every $D_n$ unchanged. | Find all coefficients it needs and a finite test that bounds them. |
+| PR1 (II)–(III) and stress | Reviewed as [PR110](research/reconstruction/ising-wave.md). Three coefficients are needed. A lattice divergence of the mass word is the third, and no refinement defect can see it. | The same count and finite test for a local interacting perturbation. |
 
-Check the resulting statement against known cases.
+#### The next decisive question
+
+*Open. No part of this is proved.* Let $q$ be a local word of even parity and fixed range that is not quadratic, for example a product of four neighbouring Majoranas. Is there a $\lambda_0>0$, independent of the ring size, such that for every $|\lambda|\le\lambda_0$ one real $c(\lambda)$, the same at every size, gives $h_0+\lambda q-c(\lambda)w_1$ a joint gap of at least $1/4$ on all large even rings?
+
+- A yes would start the interacting version of PR108–PR110. The hope is that the same three coefficients suffice, and that a gap and a wave residual at one size still bound them.
+- A no would show a defect that the mass cannot absorb, and would name what else must be tuned.
+- The quadratic proofs use the one-body symbol throughout, so none of their estimates carries over. The needed input is a perturbation bound on the four puncture bottoms and the first increments, uniform in $n$.
+- A first case is a $q$ whose sum over the ring is invariant under a shift by one Majorana. In the quadratic sector this shift reverses the mass, so no mass correction should be needed.
+
+#### Controls
+
+Check every repair statement against known cases.
 
 | Control | What the theory must explain |
 |---|---|
@@ -144,7 +155,7 @@ Check the resulting statement against known cases.
 
 **Passing to infinite depth.** A recursive, compactness or stable manifold argument must prove three things. Repairs of successive prefixes are compatible or differ by a summable amount. The accumulated changes leave the spectral and stress margins strict. Energy leaving the retained space is controlled on the whole space at every step.
 
-**What a universal proof would still need.** The Ising calculation would leave open a first approximation for every $\mathcal C$, bounds for interacting corrections, and the remaining PR1 estimates. Record each gap in the report.
+**What a universal proof would still need.** The quadratic Ising theorem leaves open a first approximation for every $\mathcal C$, bounds for interacting corrections, and the remaining PR1 estimates. Record each gap in the report.
 
 ### Calibrations and secondary tasks
 

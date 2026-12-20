@@ -14,7 +14,9 @@ Choose a generating site containing the tensor unit and one finite-range Hermiti
 
 ### The next analytic test
 
-The top priority is a general theory of when one local Hamiltonian and its refinement maps can be made compatible at every scale. The proposed *small implies near* statement would repair a small defect at a cost independent of depth. A first approximation for every category is a separate open question. The first task is a uniform repair or a concrete obstruction near a solved Ising bank. [Target](PLAN.md#small-implies-near) · [Ordered work](PLAN.md#next-analytic-steps)
+The top priority is a general theory of when one local Hamiltonian and its refinement maps can be made compatible at every scale. The proposed *small implies near* statement would repair a small defect at a cost independent of depth. A first approximation for every category is a separate open question. [Target](PLAN.md#small-implies-near) · [Ordered work](PLAN.md#next-analytic-steps)
+
+For quadratic densities near a solved Ising bank the repair is proved, uniformly in depth. A small defect bounds the mass. A wave measurement at one size bounds the two other coefficients that must vanish. One nearby density then passes every test, with a newly built tower. Interacting perturbations are open and come next. [PR108](research/reconstruction/refinement-complex.md) · [PR109](research/reconstruction/ising-repair.md) · [PR110](research/reconstruction/ising-wave.md) · [Next question](PLAN.md#the-next-decisive-question)
 
 Any candidate must still pass the physical tests. The joint gap, heat growth and preparation already force each puncture to survive. For reflected bonds, purity and preparation, order between two windows, and five static ground responses give a criterion entirely on the unit ring. The hidden-phase and unequal-speed examples put independent constraints on any proposed rule. [Survival](research/reconstruction/order-quantization.md) · [Consolidated unit-ring tests](research/reconstruction/neutral-reconstruction.md)
 
