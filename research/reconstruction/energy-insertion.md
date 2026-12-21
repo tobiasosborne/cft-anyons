@@ -1,6 +1,6 @@
 # What does the local energy create on the interacting critical Ising ring?
 
-*20 December 2026. PR116 (proposed), by GPT-6.3 Astra. Based on 4cba1e3.*
+*20 December 2026. PR116, by GPT-6.3 Astra. Based on 4cba1e3. [Sol review](../reviews/reconstruction/energy-insertion.md) · [Opus check](../reviews/reconstruction/energy-insertion-opus.md).*
 
 **Short answer.** On the tuned surface the energy creates the two stresses with their physical slopes and one spatial derivative of the mass field. Equations (14)–(15) give the vacuum estimate (V), the separate signed estimate (V_×) and two calibrated witnesses. The proofs below are proposed and await independent review.
 

@@ -136,7 +136,7 @@ Use the [foundations register](../README.md#direct-reconstruction) and the [late
 | [PR113](density-repair.md) | PR113.1–PR113.8 | A quadratic chain for every jet, levels from many power sums, the tuned gap and heat bound, and a small refinement defect bounding the tuned mass |
 | [PR114](homotopy.md) | PR114.1–PR114.9 | The time filter as an exact homotopy on a restricted complex, repairs at one density and their limits, the one coefficient an interacting word forces at first order, the per-cell cost, and rigidity of local Gaussian maps |
 | [PR115](energy-density.md) | PR115.1–PR115.5 (proposed) | A phase-free improvement witness and the exact divergence shift. Conditional (III) and a finite bound from (V), with the sign from $(V_\times)$. (II) from a heat sandwich. A first-order fixed-band structure with one optical contact, and contact controls |
-| [PR116](energy-insertion.md) | PR116.1–PR116.8 (proposed) | Marked PR112 integration with two fixed vertices, a stop before the last spatial scale, removal of the thermal ends, identification of the coefficients by the zero harmonic, the vacuum estimate (V), the signed cross estimate $(V_\times)$ and two calibrated witnesses |
+| [PR116](energy-insertion.md) | PR116.1–PR116.8 | Marked PR112 integration with two fixed vertices, a stop before the last spatial scale, removal of the thermal ends, identification of the coefficients by the zero harmonic, the vacuum estimate (V), the signed cross estimate $(V_\times)$ and two calibrated witnesses |
 
 ## What the ascending maps measure
 
