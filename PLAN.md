@@ -221,6 +221,8 @@ Keep three objects distinct in every report.
 2. **Operations.** Use all local word endomorphisms for the net $A$ and the regular closed path heights for $B$. Track the output and adjoint on each physical input, including leakage in ordered products and time translates. A list of limiting energies cannot identify either net.
 3. **Comparison across scales.** The [conditional theorem](research/reconstruction/principle.md) gives joint subsequences. Record the chosen comparisons and whether they preserve the inclusion, charges and their products. No exact nesting of the finite algebras is part of PR0.
 
+**Fixed charged operators.** [A110](research/ribbon-projection.md) proposes a test for the original coupons in [A70.3](research/charged-spectators.md). Equal-time exchange can fail after intermediate projection even when every single letter survives. The two-site example uses puncture-dependent penalties. For a common interaction, first bound the relative-time error in A110 (6) on a fixed positive time window for separated supports. Then test nonzero survival in each channel and identify the resulting transporters.
+
 Writing $\mathcal D=\sum_i d_i^2$, the expected outputs under the four tests are
 $$
  \operatorname{DHR}(A)\simeq_{\rm br} Z(\mathcal C),\qquad
