@@ -146,30 +146,33 @@ The clock studies give obstructions to exact local coherence and examples of str
 
 | Register | Internal labels | What the proof supplies |
 |---|---|---|
-| [PR117](clock/astra.md) | A–N, §§1–11 | Common-zero and inert-transport obstructions, finite-size branching and recoupling, a hidden grading and its repair, and winding tests. The first proposed selection rule is superseded. |
-| [PR118](clock/neon.md) | Theorems 1–6 | Frustration, occupation and inert-word tests, a finite turned bond and coupon and half-ring height bounds. PR122 qualifies the Q-system and bond arguments. |
+| [PR117](clock/astra.md) | A–N, §§1–11 | Common-zero and inert-transport obstructions, finite-size branching and recoupling, a hidden grading and its repair, and winding tests. §11 is superseded. |
+| [PR118](clock/neon.md) | Theorems 1–6 | Reviewed frustration, occupation and inert-word tests in §2. Theorems 4–6, on a finite turned bond and coupon and half-ring height bounds, remain proposed. PR122 qualifies the Q-system and bond arguments. |
 | [PR119](clock/opus.md) | A–E, R | The strict reflected class, its unit-ring tests, coherent massive examples and the scope of the two-cup rule. The below-two case uses the stated cup inputs. |
 | [PR120](clock/neon-followup.md) | §1, A+, H+, F1, R1 | Audit of PR117 §§1–5, further coherence and inert-word obstructions, a dressed spectator and an aligned-cut obstruction. Use PR122 R4 for the density in the wave test. |
-| [PR121](clock/neon-critical.md) | §1, C1–C2 | Audit of PR117 I–N in §§6–10 and a pointed confinement test challenging the §11 conjecture. PR122 supplies the counting and exponent repairs for C1. |
-| [PR122](clock/astra-followup.md) | R1–R14 | Repairs to frustration, Q-system counting, the dressed spectator and pointed confinement. A charged branch response, two proposed massive regimes and the remaining compact selection criterion. |
-| [PR123](clock/astra-opus-check.md) | §§1, 3, 5 and P1–P6 | Scoped Opus verdicts and new proposals on the positivity defect, the excitation complement, massive active branching and the two-cup line. |
+| [PR121](clock/neon-critical.md) | §1, C1–C2 | Audit of PR117 I–N in §§6–10 and a pointed confinement test refuting the §11 conjecture. PR122 supplies the counting and exponent repairs for C1. Read C2 in its repaired form. |
+| [PR122](clock/astra-followup.md) | R1–R14 | Repairs to frustration, Q-system counting, the dressed spectator and pointed confinement. A charged first-harmonic response, two massive regimes and the remaining compact selection criterion, whose feasibility is open. |
+| [PR123](clock/astra-opus-check.md) | §§1, 3, 5 and P1–P6 | A scoped verdict on PR119, and results on the positivity defect, the excitation complement, massive active branching and the two-cup line. |
+| [PR141](clock/positive-turn.md) | C1–C4 | Coefficient bounds under which positive turns and one vacancy confine every puncture without a vacuum channel, with two facts on charged tests and centred zero harmonics. |
+| [PR142](clock/confinement-criterion.md) | S1–S5 | A confinement criterion in explicit local budgets, monotone unit energy per site and smaller thresholds for two explicit rules. |
 
 ## Reflection positivity and Wilsonian blocking
 
-The transfer carries boundary states, sector traces and insertions. The original Hamiltonian fixes the scale of energy and time. The unit Gibbs-root test compares distinct circumferences and is conditional on the spectral premises and the decay of its averaged losses. Fixed equations for a single face or a prescribed transfer family leave that comparison open. A fixed cylinder spectrum still needs separate tests for physical operations and their products, preparation and propagation at one speed. All entries here await independent-model review. [Wilsonian guide](rg/README.md) · [Register and audit scope](../README.md#reflection-positivity-and-wilsonian-blocking) · [Programme](../../PLAN.md#the-wilsonian-programme)
+The transfer carries boundary states, sector traces and insertions. The original Hamiltonian fixes the scale of energy and time. The unit Gibbs-root test compares distinct circumferences and is conditional on the spectral premises and the decay of its averaged losses. Fixed equations for a single face or a prescribed transfer family leave that comparison open. A fixed cylinder spectrum still needs separate tests for physical operations and their products, preparation and propagation at one speed. PR124–133 and PR139 are reviewed in the scopes recorded in the register. PR134 is proposed. [Wilsonian guide](rg/README.md) · [Register and audit scope](../README.md#reflection-positivity-and-wilsonian-blocking) · [Programme](../../PLAN.md#the-wilsonian-programme)
 
 | Register | Internal labels | What the proof supplies |
 |---|---|---|
-| [PR124](rg/local.md) | Outputs 1–11.1 | One balanced doubling ray and its stability bound. Tunable-width branching controls fail the joint gap. Section 9 proposes a stronger massive band on an open neighbourhood. |
+| [PR124](rg/local.md) | Outputs 1–11.1 | One balanced doubling ray and its stability bound. Tunable-width branching controls fail the joint gap. Section 9 gives a massive band on an open neighbourhood that depends on the coefficient $c$. |
 | [PR125](rg/spatial.md) | S1–S11 | Open-block energy comparison, the staggered square and adjustable isometries, massive fixed-face examples and a first-power test for return to the original density. |
-| [PR126](rg/physical.md) | P1–P12a | Fixed-ancestor cut obstruction, two rectangle comparisons, window and wave recursions, and hypotheses for retained variables with a crossing circuit. |
+| [PR126](rg/physical.md) | P1–P12a | Fixed-ancestor cut obstruction, two rectangle comparisons, window and wave recursions, and conditional tests for retained variables with a crossing circuit. |
+| [PR139](crossing-maps/crossing.md) | PR139.1–8, 4a, 5a | A one-step resolvent comparison whose summable errors give convergence on the whole chain, one physical word net under band locality, a converse, a width bound and a pressure condition. |
 | [PR127](rg/wilson.md) | W1–W8 | A finite ordered-event transfer whose logarithm approximates the original heat generator times the short time width, positivity in the two readings, time-bin iteration, first-return memory and comparison with original insertions. |
-| [PR128](rg/wilson-check.md) | §1, C2–C7c | Same-model checks and an actual binary network with physical and time projections. PR129 §10 corrects the placement of projections in C5. |
+| [PR128](rg/wilson-check.md) | §1, C2–C7c | A binary network with physical and time projections, with trace and marked comparison. PR129 §10 corrects the placement of projections in C5. |
 | [PR129](rg/scale.md) | S1–S9, §10, S11a–b | An infinite-level test, ternary compression to fixed physical time, marked comparison, correction of PR128 C5 and finite heat and gap tests. |
-| [PR130](rg/scale-check.md) | §§A–H | Same-model audit, local entropy, narrower-band rank estimates, rank obstructions in both readings, compactness and retained short products. |
-| [PR131](rg/dilation.md) | DIL1–DIL8 | Signed trial-energy comparison on the original rings, conditional transport of marks, and Galois labels forced by reflection and the spectral bounds. |
-| [PR132](rg/dilation-check.md) | §§A–G | Same-model audit, comparisons of joint word and height systems, unit-only signed criterion and sufficient scalar heat and generator tests. |
-| [PR133](rg/synthesis-check.md) | SC1–SC3, §4 | The unit Gibbs-root criterion, conditional matched-block optimisation, control of positive-time returns and scoped checks of the local square and persistent cut. |
+| [PR130](rg/scale-check.md) | §§A–H | Local entropy, narrower-band rank estimates, an ordered-level form of the heat hypothesis, rank obstructions in both readings, compactness and retained short products. |
+| [PR131](rg/dilation.md) | DIL1–DIL7a | Signed trial-energy comparison on the original rings, conditional transport of marks, and Galois labels forced by reflection and the spectral bounds. |
+| [PR132](rg/dilation-check.md) | §§B–F | Comparisons of joint word and height systems, unit-only signed criterion and sufficient scalar heat and generator tests. |
+| [PR133](rg/synthesis-check.md) | SC1–SC3 | The unit Gibbs-root criterion, matched-block optimisation on the blocked rows, control of positive-time returns and divergence from a fixed ancestor. Read SC2 with its checked repair. |
 | [PR134](rg/selection.md) | SEL, SEL1–SEL5 | A sparse route from shrinking-window thermal–ground agreement and a one-speed unit test to fixed spectra, plus the conditional smaller-circumference comparison. |
 
 ## What the ascending maps measure

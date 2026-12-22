@@ -4,11 +4,28 @@
 
 ## Current handoff
 
-**Stopped on 22 December 2026.** The clock and Wilsonian investigations are recorded. No research, review or follow-up is assigned. [PR117–123](research/reconstruction/clock/README.md) and [PR124–134](research/reconstruction/rg/README.md) are proposals. The first collection includes scoped checks and later corrections. The second used GPT-6.3 Astra throughout, including its adversarial passes. The [claim register](research/README.md) governs status. No prior reviewed result changes.
+**Active on 22 December 2026.** Independent reviews of the clock and Wilsonian studies have been integrated. The [claim register](research/README.md) governs status and scope. No earlier reviewed result changes.
+
+| Studies | State |
+|---|---|
+| [PR117 and PR119–123](research/reconstruction/clock/README.md) | Reviewed output by output, with repairs. [Verdict](research/reviews/reconstruction/clock/reconciliation-opus.md) |
+| [PR118](research/reconstruction/clock/neon.md) | §2 is reviewed. Theorems 4–6 remain proposed. |
+| [PR141](research/reconstruction/clock/positive-turn.md) and [PR142](research/reconstruction/clock/confinement-criterion.md) | New and reviewed. Coefficient tests that confine the charges for bonds with positive turns. |
+| [PR124–126](research/reconstruction/rg/README.md) | Reviewed with checked scope repairs. [Geometry reports](research/reviews/reconstruction/rg/geometry/local.md) |
+| [PR131–133](research/reconstruction/rg/README.md) | Reviewed with checked repairs. The vanishing mean loss is a hypothesis. [Dilation verdict](research/reviews/reconstruction/rg/dilation/verdict.md) |
+| [PR139](research/reconstruction/crossing-maps/crossing.md) | New and reviewed. A one-step test for maps that cross cuts. [Final review](research/reviews/reconstruction/crossing-maps/final.md) |
+| [PR134](research/reconstruction/rg/selection.md) | Proposed. Its review is in progress. |
+
+**In progress.** These follow-ups are separate assignments. Their files are not yet in the repository and nothing here relies on them.
+
+- PR135 and PR140 are reserved for assigned work.
+- PR136 asks whether one ring can certify that its spectrum has stopped drifting.
+- PR137 asks which charged operations follow from the joint gap and heat bound without local preparation.
+- PR138 asks how far a common speed at one size controls neighbouring sizes.
 
 **Goal.** [PR0](#direct-reconstruction-conjecture) asks for one fixed finite-range interaction chosen from any nontrivial unitary fusion category, with the same ground subtraction and time convention in every puncture. The [group-theoretical case PR69](research/reconstruction/group-theoretical.md) and the [supplied-theory inverse theorem L94](#the-uniform-inverse-construction) remain reviewed. The all-category selection problem is open.
 
-**Next decision when work resumes.** Can a categorical choice of mobile, branching interaction satisfy the spectral bounds and make the mean loss of the normalised Gibbs roots vanish between different circumferences? Start with [the proposed test](#the-wilsonian-programme) and [the ordered questions](#next-analytic-steps). The new transfer construction addresses eliminating fluctuations on one given ring. Agreement with the same microscopic interaction on a smaller ring is the missing step.
+**Next decision.** Can a categorical choice of mobile, branching interaction satisfy the spectral bounds and make the mean loss of the normalised Gibbs roots vanish between different circumferences? Start with [the scale test](#the-wilsonian-programme) and [the ordered questions](#next-analytic-steps). PR139 gives a second form of the comparison, with [a local map crossing the cuts](#a-map-that-crosses-cuts) as the proposed next goal. The new transfer construction addresses eliminating fluctuations on one given ring. Agreement with the same microscopic interaction on a smaller ring is the missing step.
 
 **Why this matters.** A rotation-invariant face can reproduce itself after compression and still have a massive physical limit. A critical neutral mode can coexist with confined fusion charges. A disappearing multiplicative defect can hide a whole discarded sector. Each has a separate test below. Keep [uniform repair](#small-implies-near) alongside categorical selection. The [Ising investigation](#reassessment-after-pr115-and-pr116) stays paused after the reviewed PR115 and PR116.
 
@@ -16,7 +33,7 @@
 
 ## The Wilsonian programme
 
-*22 December 2026. These are the hypotheses, conclusions and open problems of the proposed studies. The reports use local lemma numbers, so cite the PR number and section together.*
+*22 December 2026. These are the hypotheses, conclusions and open problems of the studies. Their reviewed scope is in the [register](research/README.md#reflection-positivity-and-wilsonian-blocking). The reports use local lemma numbers, so cite the PR number and section together.*
 
 ### What should be iterated?
 
@@ -28,11 +45,11 @@ $$
 $$
 The first discrepancy is the multiplicative-domain defect. At zero defect $T$ preserves the retained space. A complete calculation must still count histories entirely in $Q$. [L88 §1](research/filter-defect.md) adds transported defects. [A15 §2](research/annulus-overlap.md) measures the retained heat, the defect and the missing thermal weight. [PR127 §6](research/reconstruction/rg/wilson.md) keeps the return amplitudes by a resolvent and also keeps the closed traces. Some individual corrections lose positivity across a spatial cut.
 
-| Proposed step | What it supplies | What to check before using it |
+| Step | What it supplies | What to check before using it |
 |---|---|---|
-| [PR117–123, clock and branching](research/reconstruction/clock/README.md) | Simultaneously minimising the local propagation terms faces a general obstruction. Coherent addition in a spatially turned bond allows hopping and trivalent splitting. | The selector in L94 carries prescribed dynamics with growing penalties and range. The fixed-density obstructions have different hypotheses. Even extensive branch activity can accompany a massive phase. See PR123 §4 and its pending review. |
+| [PR117–123, clock and branching](research/reconstruction/clock/README.md) | Simultaneously minimising the local propagation terms faces a general obstruction. Coherent addition in a spatially turned bond allows hopping and trivalent splitting. | The selector in L94 carries prescribed dynamics with growing penalties and range. The fixed-density obstructions have different hypotheses. Even extensive branch activity can accompany a massive phase, by the reviewed PR123 P3. |
 | [PR124, one face](research/reconstruction/rg/local.md) and [PR125, a square](research/reconstruction/rg/spatial.md) | Quantitative rigidity for balanced, strictly positive faces under time doubling. Freedom to make a neighbourhood of faces fixed by choosing a boundary isometry in a three-by-three square. | Exact symmetry at one width, positivity of the turned heat at all widths, and physical scale invariance are different statements. Check [A24 §5](research/turned-strip.md#5-is-the-turned-heat-positive-for-all-times). |
-| [PR126, changing the ring size](research/reconstruction/rg/physical.md) | A cut left uncrossed at every step obstructs summable comparison back to a fixed ancestor under the stated spectral and preparation assumptions. | A good single block compression can change the density. A comparison on recentered finite grids need not compose along an infinite ray. |
+| [PR126, changing the ring size](research/reconstruction/rg/physical.md) | A cut left uncrossed at every step obstructs summable comparison back to a fixed ancestor under the stated spectral and preparation assumptions. [PR139](research/reconstruction/crossing-maps/crossing.md) gives a one-step test for maps that cross cuts. | A good single block compression can change the density. A comparison on recentered finite grids need not compose along an infinite ray. |
 | [PR127–128, transfer and returns](research/reconstruction/rg/wilson-check.md) | For the reflected class, time-bin integration gives finite matrix product operators and a log estimate for the whole row. The time iteration fixes a family with the infinitesimal data supplied. | Keep the distinction between positive even spatial steps and the extra condition for a positive single step. Apply the interface correction in PR129 §10. |
 | [PR129–130, both axes](research/reconstruction/rg/scale.md) and [rank estimates](research/reconstruction/rg/scale-check.md) | Reflected, nested reductions on all large even circumferences can reach a fixed physical time. A one-temperature heat bound controls boundary dimensions and interval entropy. | Cutoffs and boundary spaces can grow with the target. For local algebras use intermediate levels with shrinking angular collars and full-output control for marks and adjoints. Rank bounds alone give no complexity estimate. |
 | [PR131–133, fixed spectra](research/reconstruction/rg/synthesis-check.md) and [PR134, sparse alternative](research/reconstruction/rg/selection.md) | Conditional fixed limits for both cylinder readings, retaining integer multiplicities. | The overlap estimate below is open. The sparse alternative needs both a shrinking-window test and a vacuum wave profile on the same unbounded subsequence. Neither argument establishes an all-size local dilation action. |
@@ -46,16 +63,28 @@ $$
  B_n=\frac{e^{-bD_{1,n}/2}}{\sqrt{\operatorname{Tr}e^{-bD_{1,n}}}},
  \qquad f_{n,q}=\operatorname{Tr}(B_n V_{n,q}^* B_{qn} V_{n,q}),\quad q=2,3 ,
 $$
-for isometries from size $n$ to size $qn$. Normalise on the full unit space **before** compression. On $n=n_0 2^a3^k$ with a fixed sufficiently large even $n_0$, the proposed sufficient test is
+for isometries from size $n$ to size $qn$. Normalise on the full unit space **before** compression. On $n=n_0 2^a3^k$ with a fixed sufficiently large even $n_0$, the sufficient test is
 $$
  \liminf_{L\to\infty}\frac{1}{2L^2}
        \sum_{0\le a,k<L}\ \sum_{q=2,3}(1-f_{n,q})=0 .
 $$
 Include both outgoing edges at the boundary. [PR133 SC1–3](research/reconstruction/rg/synthesis-check.md) compare this loss with the multiplicative defect, the missed weight and the optimised overlap on matched intermediate blocks. [PR132 D2](research/reconstruction/rg/dilation-check.md) gives a sufficient signed energy estimate. Under the hypotheses, a **subsequence** would have simultaneous dilation-invariant labelled traces in both orientations after removal of the common bulk term. This is stronger than fixing a convex average. Empty nonunit lists remain possible. Transport of charged operations, path consistency, local preparation and the one-speed test have additional requirements.
 
-[PR131 DIL7a](research/reconstruction/rg/dilation.md) proposes a separate consequence of (R), (H) and (G) alone. Each Galois conjugate of the dimension character labels a sector in which every fixed ordered energy stays bounded in scaled units. These labels generate the centre exactly when its only integral simple is the unit. This gives only the unit for integral inputs. Neither the overlap nor this survival argument proves that a chosen branching operation participates in the low-energy dynamics.
+[PR131 DIL7a](research/reconstruction/rg/dilation.md) gives a separate consequence of (R), (H) and (G) alone. Each Galois conjugate of the dimension character labels a sector in which every fixed ordered energy stays bounded in scaled units. These labels generate the centre exactly when its only integral simple is the unit. This gives only the unit for integral inputs. Neither the overlap nor this survival argument proves that a chosen branching operation participates in the low-energy dynamics.
 
-**Haagerup calibration.** The nontrivial dimension conjugate singles out $b$ in the [L26 §3 character table](research/central-blocks.md#3-haagerup). Under the three assumptions the proposal would bound every fixed ordered level there. The reflected branching trial still needs the joint gap and heat bounds. Keep this conditional prediction separate from the [winding upper bound](research/reconstruction/terminal-path.md) for different bonds.
+### A map that crosses cuts
+
+*Proposed goal, 22 December 2026.* Let $W$ embed the retained open-energy states of a partition into blocks of about $q$ cells, as in [PR139 §4](research/reconstruction/crossing-maps/crossing.md#4-adding-a-crossing-unitary-to-open-energy-blocks). Find a puncture-preserving unitary $U$ on the coarse ring, local on shrinking collars, with $V=WU$ and
+$$
+ (1+V^*D_nV)^{-1}\le(1+d_n)\big((1+D_m)^{-1}+\delta_n'\big)
+$$
+for one fixed branching interaction, where $d_n\le Cn^{-\tau}$ and $\delta_n'\le Cn^{-1-\theta}$ on a geometric schedule. Together with the base test and blocks of width of order $n^\theta$, the reviewed PR139.4 and PR139.3 then give the joint gap and heat growth on the whole schedule. Locality on bounded bands gives one word net with time by PR139.5. Preparation, (II) and (III) remain.
+
+- **Locality is the content.** Without it the inequality for some $U$ only compares ordered eigenvalues.
+- **Width bound.** By PR139.7 a bounded support width forces an error of order $1/n$ when the omitted local fraction satisfies hypothesis (9). The rate above then needs width at least of order $n^\theta$ for the omitted projection or its light cone.
+- **High energies.** PR126 (53) is the case $\delta_n'=0$. It also imposes the low-temperature pressure condition of PR139.8, which PR1 does not list. With $\delta_n'\gg n^{-2}$ and $d_n$ bounded, the ordered comparison is automatic at fine scaled energies of order $n^2$.
+
+**Haagerup calibration.** The nontrivial dimension conjugate singles out $b$ in the [L26 §3 character table](research/central-blocks.md#3-haagerup). Under the three assumptions DIL7a bounds every fixed ordered level there. The reflected branching trial still needs the joint gap and heat bounds. Keep this conditional prediction separate from the [winding upper bound](research/reconstruction/terminal-path.md) for different bonds.
 
 ## Reassessment after PR115 and PR116
 
@@ -132,11 +161,14 @@ The reconstruction conclusion preserves local products, physical time and the or
 
 ## Next analytic steps
 
-**22 December 2026.** The following questions are for a future run. No work is in flight.
+**22 December 2026.** These questions lead the current run. The [handoff](#current-handoff) lists the work in progress.
 
-1. **Check the new proofs.** Follow the [review queue](#review-queue), starting with the fixed-spectrum criterion, its input estimates and the physical meaning of the compression. Keep statements from the two collections conditional until the relevant steps are checked.
-2. **Choose the interaction.** Seek an analytic choice of one pair of reflected bonds from the complete categorical data. Use the [clock selection conjecture, PR122 §10](research/reconstruction/clock/astra-followup.md) as a stronger target. It specifies a family and simultaneous constraints. Compactness needs feasibility with common margins across every finite list of sizes. A path between massive regions may encounter coexistence.
-3. **Test scale selection.** Establish (H) and (G) on all late even sizes for that same choice, then prove or falsify the [mean overlap test](#the-comparison-between-sizes). PR133 SC2 reduces the proposed product-map test to compact optimisations on matched blocks at each edge, subject to the transfer estimates. A proof must bound the sequence of optimal losses. If using the [sparse route](research/reconstruction/rg/selection.md), identify the common subsequence and prove both sparse inputs.
+1. **Finish the review.** The [review queue](#review-queue) lists PR134, Theorems 4–6 of PR118 and the second readings that are still desirable. Use the reviewed studies only in the scopes of the register.
+2. **Choose the interaction.** Seek an analytic choice of one pair of reflected bonds from the complete categorical data. Use the [clock selection conjecture, PR122 §10](research/reconstruction/clock/astra-followup.md) as a stronger target. It specifies a family and simultaneous constraints. Compactness needs feasibility with common margins across every finite list of sizes. A path between massive regions may encounter coexistence. Three reviewed facts restrict the choice.
+   - Activity is not evidence of criticality. Density, mobility, splitting, an extensive cost of deleting the branch, (II) and a strict unit ground all hold in massive chains of [PR123 P3](research/reconstruction/clock/astra-opus-check.md).
+   - Weak junctions on heavy sites confine. For one vacancy and positive turns, [PR141](research/reconstruction/clock/positive-turn.md) shows that a passing chain has a pair creation coefficient above $f/200$ or a four-leg block above $10^{-4}f$ in its stated norms. [PR142](research/reconstruction/clock/confinement-criterion.md) gives a test in explicit local budgets. Strong coherent junctions can also be massive, by PR122 R13.
+   - A positive turn ties the hop to pair creation. A bond that conserves the number of occupied strands and hops cannot have a positive turn and lies outside the reflected class.
+3. **Test scale selection.** Establish (H) and (G) on all late even sizes for that same choice, then prove or falsify the [mean overlap test](#the-comparison-between-sizes). By [PR130 G1](research/reconstruction/rg/scale-check.md), (H) is equivalent to a uniform count of ordered joint levels just above a cutoff made from two unit energies, over all late even sizes. PR133 SC2 reduces the product-map test to compact optimisations on matched blocks at each edge, with its [repair](research/reviews/reconstruction/rg/dilation/repairs.md). A proof must bound the sequence of optimal losses. If using the [sparse route](research/reconstruction/rg/selection.md), identify the common subsequence and prove both sparse inputs. The [crossing map](#a-map-that-crosses-cuts) is a second route to the comparison, with its own locality and rate requirements.
 4. **Recover physical operations.** Test the charged first-harmonic response of [PR122 §5](research/reconstruction/clock/astra-followup.md) with a lower bound on sector weight and control of the high-energy tails. Compare charged and neutral actions with adjoints across cuts. Check all remaining [PR1 conditions](research/reconstruction/principle.md#2-a-criterion-for-any-unitary-input), including preparation and one speed. A fixed cylinder spectrum alone does not establish PR0.
 
 The [deformation complex](#the-deformation-complex) and [convex test](#the-convex-foothold) are the earlier repair programme. Use them where they address a concrete obstruction to the scale comparison. The [first deliverable](#first-deliverable) below records the Ising calibration, paused since 21 December.
@@ -362,14 +394,14 @@ Use the [four-arm path matrices](research/reconstruction/four-arms.md) and [PR34
 
 ## Review queue
 
-The [register](research/README.md) governs mathematical status. The 22 December studies have scoped checks, overlapping claims and new proofs awaiting independent review. The rows below also retain the older queue.
+The [register](research/README.md) governs mathematical status. The 22 December reviews closed PR117, PR119–133 and PR139 in their recorded scopes. The first rows below are what they left. The later rows retain the older queue.
 
 | Proposals | Scope still to verify |
 |---|---|
-| [PR131–134](research/reconstruction/rg/README.md) | Check the two spectral representations, recentered sampling, ground subtraction, DIL7a and SC1–3. Review the sparse-window comparison, reflection of translations and circle gluing in PR134 independently. |
-| [PR127–130](research/reconstruction/rg/wilson.md) | Check the logarithm bound, closed time windings, the alternating-interface correction to C5, positivity at each cut, retained ranks, entropy and uniform estimates for marked products. See [PR129](research/reconstruction/rg/scale.md) and [PR130](research/reconstruction/rg/scale-check.md). |
-| [PR124–126](research/reconstruction/rg/local.md) | Check balance and near-balance, the [square-compression derivative](research/reconstruction/rg/spatial.md), persistent cuts and the [sparse pressure and wave tests](research/reconstruction/rg/physical.md). |
-| [PR117–123](research/reconstruction/clock/README.md) | Reconcile the scoped checks with the repaired arguments. Priorities include the mass exclusions, marked spectator correction, the excitation subspace for the two-cut inequality, extensive branch deletion, and the proposed extension beyond the original two-cup line. |
+| [PR134](research/reconstruction/rg/selection.md) | Review in progress. Check the sparse-window comparison, reflection of translations and circle gluing independently. |
+| [PR118 §§3–5](research/reconstruction/clock/neon.md) | Theorems 4–6 in full, with the qualifications of PR122. No reviewer has checked them line by line. |
+| [PR117 J1–J4](research/reconstruction/clock/astra.md), [PR121 C1](research/reconstruction/clock/neon-critical.md) | Accepted after one reading each of J1–J4 and of the arrow count of the mixed block in C1. A second reading of both is desirable. The nonpointed remark after C1 is unchecked. |
+| [PR124, small sizes](research/reviews/reconstruction/rg/geometry/local-repairs.md) | A new argument by GPT-6.2 Sol extends the period exchange of Output 10.3 below $n,m\ge3$. It needs a check by another model and is not in the register. |
 | [A89](research/intermediate-rigidity.md), [A90](research/full-cup-limit.md), [A91](research/fusion-phase.md), [A92](research/full-charge-limit.md) | Rigidity, adjacent sizes, phase choices and simultaneous marked charged products |
 | [R66](research/commuting-sectors.md), [R67](research/chiral-parts.md), [R68](research/virasoro-branches.md), [R69](research/golden-spectrum.md), [R70](research/exceptional-rays.md), [R71](research/exceptional-spectrum.md) | Chiral extensions, matching and individual puncture spectra. PR16 does not use this chain. |
 | [R72](research/massive-rows.md), [R73](research/square-interfaces.md), [A109](research/cellular-charges.md) | Uniformity in arrow flux, torus periods, rank-two contributions and winding on squares |
@@ -379,7 +411,7 @@ The [register](research/README.md) governs mathematical status. The 22 December 
 
 ## Decisions across projects
 
-**22 December 2026.** The exploration moved from exact clock coherence to [reflection-positive integration of fluctuations](#the-wilsonian-programme). Keep the original local generator and the two transfer readings. Measure return amplitudes, missed states and physical products. The conjectural comparison between sizes is the next test of a category-derived interaction. Both collections are preserved as proposals and the investigation is stopped.
+**22 December 2026.** The exploration moved from exact clock coherence to [reflection-positive integration of fluctuations](#the-wilsonian-programme). Keep the original local generator and the two transfer readings. Measure return amplitudes, missed states and physical products. The conjectural comparison between sizes is the next test of a category-derived interaction. Independent reviews of both collections were integrated later the same day, in the scopes of the [register](research/README.md). The proposed next goal is a [local map that crosses the cuts](#a-map-that-crosses-cuts). PR0 stays open.
 
 **21 December 2026.** After PR115 and PR116 the user stopped the interacting Ising line and asked for a reassessment of what is missing for all fusion categories. The new broad priority is a categorical mechanism producing approximate critical dynamics that genuinely use fusion branching, pursued alongside uniform repair. The all-energy heat sandwich, interacting preparation and interacting maps are not started. Past results and review statuses are unchanged. [Reassessment](#reassessment-after-pr115-and-pr116)
 
