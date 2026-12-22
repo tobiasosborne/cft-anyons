@@ -2,7 +2,9 @@
 
 **PR0 asks how to choose conformal dynamics from a fusion category.** The missing step is a rule that supplies one fixed finite-range interaction and proves its analytic estimates for an arbitrary nontrivial unitary fusion category. [PR69](research/reconstruction/group-theoretical.md) does this for every nontrivial unitary group-theoretical category. [L94](research/uniform-inverse.md) solves the separate inverse problem when a conformal theory and its dynamics are supplied.
 
-**The current route puts a fixed point first.** Construct a conformal fixed point of positive, reflection-positive transfer data from the category, then read its local dynamics and operations off it. [PR148](research/reconstruction/transfer-existence/README.md) constructs such a conformal fixed point for untwisted finite abelian input, with supplied circle lifts, Gaussian costs, stiffness and subtraction. The general case is open. [Order of work and open gaps](PLAN.md#fixed-point-first)
+**Only arbitrary categories count.** Since 22 December 2026 only analytic results for arbitrary unitary fusion categories count towards the current problem. An example or a subclass, $\operatorname{Rep}G$ included, counts as no progress, and no further work on them is planned. The results for special inputs below are background. [The rule](PLAN.md#fixed-point-first)
+
+**The current route puts a fixed point first.** Construct a conformal fixed point of positive, reflection-positive transfer data from the category, then read its local dynamics and operations off it. This is open. Current work asks what forces a simple joint vacuum, and how one actual fixed theory rather than an average over scales can exist. Neither question has a result yet. [Order of work and open gaps](PLAN.md#fixed-point-first)
 
 [Current handoff](PLAN.md#current-handoff) · [Overview](notes/overview.md) · [Analytic programme](notes/programme.md) · [Claim register](research/README.md)
 
@@ -18,7 +20,9 @@ Choose a generating site containing the tensor unit and one finite-range Hermiti
 
 **Does the category supply a conformal fixed point?** The unknown is a family of positive, reflection-positive Euclidean transfer data with charged insertions, reproduced by a Wilsonian step. Fine-graining defines the theory up to a UV cutoff, a change of scale moves details above it, and integrating them out returns to the same reference variables. For a general category its existence is open. So are compactness, control of the insertions, survival of the charges, exclusion of massive and coexisting solutions, and the readout of local dynamics. A Hamiltonian chosen in advance is no substitute for the existence argument. [Fixed point first](PLAN.md#fixed-point-first)
 
-**A first conformal fixed point.** For $\mathrm{Vec}_A$, with $A$ a nontrivial finite abelian group and trivial associator, [PR148](research/reconstruction/transfer-existence/README.md) gives a rule for marked transfers on all rings that the step returns to the same cutoff variables. The specified seeds flow to it, every charge survives, and the rule determines its positive semigroup and the products of its charged letters. Time and the diffeomorphisms of both light rays act on these actual letters, with $c_+=c_-$ equal to the number of cyclic factors in the chosen presentation. The letters give a braided copy of $Z(\mathrm{Vec}_A)$. The circle lifts, the absence of vortices, the Gaussian costs, the stiffness and the bulk subtraction are supplied. No finite site, interaction, sector exhaustion or complete rationality is claimed. The eliminated modes return only scalars. [PR69](research/reconstruction/group-theoretical.md) already gives these inputs a finite-range interaction, so what is new is the route through the transfer. A return with noninvertible fusion is the next problem. [What it shows](PLAN.md#what-the-first-class-shows)
+**Background on restricted classes.** These two constructions are no progress on the general question. For $\mathrm{Vec}_A$, with $A$ a nontrivial finite abelian group and trivial associator, [PR148](research/reconstruction/transfer-existence/README.md) gives a rule for marked transfers on all rings that the step returns to the same cutoff variables. The specified seeds flow to it, every charge survives, and the rule determines its positive semigroup and the products of its charged letters. Time and the diffeomorphisms of both light rays act on these actual letters, with $c_+=c_-$ equal to the number of cyclic factors in the chosen presentation. The letters give a braided copy of $Z(\mathrm{Vec}_A)$. The circle lifts, the absence of vortices, the Gaussian costs, the stiffness and the bulk subtraction are supplied. No finite site, interaction, sector exhaustion or complete rationality is claimed. The eliminated modes return only scalars. [PR69](research/reconstruction/group-theoretical.md) already gives these inputs a finite-range interaction, so what is new is the route through the transfer. [What it shows](PLAN.md#what-the-first-class-shows)
+
+[PR150](research/reconstruction/branching-return/README.md) is a closed calibration for $\operatorname{Rep}G$, with $G$ finite nonabelian and its ordinary fibre functor. It returns whole charged words in a free bulk to the same cutoff variables and supplies a chosen range-two interaction with the same limit. The zero of the hopping difference and its slope are choices, and the one channel test does not detect intrinsic branching. It gives no mechanism for another category.
 
 **What could be read off.** [PR149](research/reconstruction/transfer-readout/README.md) proves a conditional readout. An exact marked return fixes one generator. If the closed traces of that generator obey the categorical quarter turn with one common scalar, and its joint ground is simple and in the unit puncture, then every charge is present and the heat growth is fixed. A local conformal vacuum net needs more, namely duality, a cone for the turned marks and a local energy density. These further hypotheses have not been verified for any constructed record. Only the first two implications apply to PR148 at present. [The missing steps](PLAN.md#what-a-readout-needs)
 
@@ -38,6 +42,8 @@ The studies below start from a given interaction or give obstructions to choosin
 
 ### Ising as a calibration
 
+*Closed. No further work on this example is planned.*
+
 The interacting Ising investigation stopped on 21 December. It tests the proposed [uniform repair principle](PLAN.md#small-implies-near) near an already solved interaction. Choosing a first approximation for every category remains a separate problem.
 
 For quadratic densities near a solved Ising bank the repair is proved, uniformly in depth. A small defect bounds the mass. A wave measurement at one size bounds the two other coefficients that must vanish. One nearby density then passes every test, with a newly built tower. [PR108](research/reconstruction/refinement-complex.md) · [PR109](research/reconstruction/ising-repair.md) · [PR110](research/reconstruction/ising-wave.md)
@@ -49,6 +55,8 @@ Any candidate must still pass the physical tests. The joint gap, heat growth and
 Individual bonds calibrate the general theory. The nonbranching mobile Haagerup family fails the uniform scaled joint-gap test even with strictly positive retuning and bounded finite-range occupancy potentials. A different, reflected branching bond has a simple unit ground and a strict joint gap at each sufficiently large even size. Whether its gap stays positive after scaling by the ring length is open. A separate Ising calculation uses wavelet compression to find an energy primary and Ward data to separate it from derivatives and stress forms. Finding an interacting primary by that route remains open. [Mobile family obstruction](research/reconstruction/unbranched-mobile.md) · [Reflected branch](research/reconstruction/branching-turn.md) · [Gap calibration](PLAN.md#calibrations-and-secondary-tasks) · [Ascending fields](research/reconstruction/README.md#what-the-ascending-maps-measure)
 
 ## Where the direct approach works
+
+These inputs are special. The results are reviewed background and do not count towards the arbitrary-category problem.
 
 The size schedules describe where the fixed interactions pass the tests. Reconstruction of both nets and their oriented inclusion uses joint subsequences. The full-sequence height comparison in the last row has a smaller scope.
 
@@ -63,6 +71,8 @@ The size schedules describe where the fixed interactions pass the tests. Reconst
 | Ordinary Fibonacci and half-$E_8$ cups | The unmarked closed height net and its time agree along the full size sequence under the reviewed cup inputs. The full marked comparison needs an extra hypothesis. [PR16](research/reconstruction/minimal.md) · [PR17](research/reconstruction/comparison.md) |
 
 ## Subfactor testbed
+
+*Background. No further work on these examples is planned.*
 
 **Haagerup winding bound.** A Lieb–Schultz–Mattis winding now gives a lowest-energy upper bound of order $1/N$ in the actual noninvertible $b$ puncture for the specified oriented bonds. The path starts with two copies of $b$ and ends at an auxiliary seam preserving an ordinary unit. It bounds the energy of a tensor generator on the common unit subtraction. A uniform positive scaled lower bound and a passing direct Haagerup interaction remain open. [PR83–84](research/reconstruction/terminal-path.md)
 
