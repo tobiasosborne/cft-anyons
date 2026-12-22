@@ -24,15 +24,15 @@ The unknown on which this loop acts is the transfer data, or a larger family clo
 1. **Existence, for an arbitrary unitary fusion category.** Prove from the categorical data, by a Wilsonian argument, that a genuine conformal fixed point exists.
 2. **Readout, PR149.** From such a fixed point recover the local dynamics and the physical operations. Work on this implication runs in parallel. It yields a theory only once a fixed point is available. The reviewed implication and its hypotheses are [below](#what-a-readout-needs).
 
-**State on 22 December.** The existence problem is open, and no result for arbitrary input has been obtained. Three lines of universal research are active. They have no results and no register rows.
+**State on 22 December.** The existence problem is open for arbitrary input. One universal criterion is reviewed.
 
-- **PR151.** What forces a simple joint vacuum?
-- **PR152.** How can one actual fixed theory exist, as opposed to an average over scales?
-- **Independent analytic attempts** at the arbitrary-category problem.
+- **PR151, reviewed.** [A test for a simple joint vacuum](#the-joint-vacuum-test), for every nontrivial unitary fusion category. It concerns closed traces along one doubling orbit. No rule is known to pass it from the data of an arbitrary category.
+- **PR152, active.** How can one actual fixed theory exist, as opposed to an average over scales? It has no accepted result and no register row.
+- **Independent analytic attempts** at the arbitrary-category problem are active, with no accepted result.
 
 [PR149](research/reconstruction/transfer-readout/README.md) is a reviewed conditional readout for any nontrivial input. Its marked and local hypotheses have not been verified for any constructed record. [PR148](research/reconstruction/transfer-existence/README.md) and [PR150](research/reconstruction/branching-return/README.md) construct fixed records for untwisted finite abelian groups and for $\operatorname{Rep}G$. They are background on restricted classes and count as no progress on the problem. [What they do and do not show](#what-the-first-class-shows)
 
-**What has to be shown.** These are the central gaps. The list prescribes no method. Every gap is open for a general category. The [next section](#what-the-first-class-shows) says what PR148 settles for its class.
+**What has to be shown.** These are the central gaps. The list prescribes no method. Every gap is open for a general category. The [joint vacuum test](#the-joint-vacuum-test) gives a criterion for part of the fourth and fifth, at the level of closed traces. A [later section](#what-the-first-class-shows) says what PR148 settles for its class.
 
 - **A nonempty domain.** A class of transfer data that the step maps into itself, with at least one member built from the category.
 - **Compactness.** Limits within the class exist and keep positivity, reflection positivity and finite heat.
@@ -40,6 +40,35 @@ The unknown on which this loop acts is the transfer data, or a larger family clo
 - **Nontriviality and charges.** The limit is not a trivial theory, and every charge of the centre is present.
 - **Exclusion of other phases.** The limit is neither massive nor a coexistence of several phases.
 - **The readout.** The fixed data determine a local algebra, its products and its physical time. How they yield the fixed finite-range interaction that PR0 asks for is part of this gap.
+
+### The joint vacuum test
+
+[PR151](research/reconstruction/vacuum-return/README.md) applies to every nontrivial unitary fusion category. Take positive transfers $T_n=\bigoplus_pT_{p,n}$ on finite-dimensional spaces, not all zero at any size, whose closed traces are exchanged exactly by the categorical quarter turn. Follow one orbit of doubled sizes $n=\nu2^k$ and compare aspects and punctures only. With $\lambda_n=\|T_n\|$ and $K=2^J$, $J\ge1$, put
+$$
+ 1+\varepsilon_n=\frac{\operatorname{Tr}T_{1,n/2}^{\,n}}{\lambda_n^{n/2}},\qquad
+ \pi_n(K)=\frac{\operatorname{Tr}T_{1,2Kn}^{\,n}}{\mathcal D\,(\operatorname{Tr}T_{1,Kn}^{\,n})^2}.
+$$
+
+The first is defined when $n/2$ is also on the orbit.
+
+**Criterion.** Suppose $\varepsilon_n$ is bounded along the orbit. Then the following are equivalent.
+
+- $\liminf_n\pi_n(K)>\frac12$ for some fixed $K$.
+- Every closed spectral limit has a simple joint ground, in the unit puncture.
+- The top eigenvalue is eventually simple and lies in the unit puncture, with a uniform joint gap in units of the inverse size.
+
+If they hold, every limiting sector is present and infinite dimensional, and the logarithm of its heat trace is of order $1/b$. This holds also for limits that the doubling does not fix.
+
+| Point | Scope |
+|---|---|
+| Conditions that do not suffice | Positivity, the turn, an exact return and a simple unit ground, for any category (VR2) |
+| Heat | Under the ratio test, bounded $\varepsilon_n$ is equivalent to a finite bulk limit $f$ with $n(\log\lambda_n-fn)$ bounded (VR5.1). The ratio alone was not shown to bound the heat. |
+| Against PR10 | [PR10](research/reconstruction/pressure.md) uses two strict ratios for Hamiltonian bonds under its condition (R). One ratio replaces them here only together with bounded $\varepsilon_n$ or the bulk bound. |
+| Aspects | Only dyadic aspects are turned. RT3 of PR149 assumes the turn at every aspect. |
+| Below the threshold | If $\varepsilon_n\le\varepsilon_0(\mathcal C)$ at one size, the traces converge to a constant record. Such a rule fails the test (VR3). |
+| Not covered | Retained variables, marked words, a scale cycle among the limits, and a further component that starts at positive energy |
+
+**The missing argument.** Every category has local rules $F\ge0$ with $S(F)=F$, where $S$ is the quarter turn. A contracting projection is one, so the cone of these rules contains failures for every category. What is missing is a reason, valid for every category, why some rule in the cone keeps $\pi_n(K)$ above one half with uniform slack and keeps the bulk remainder bounded, with nonzero transfers. The [conjecture in the guide](research/reconstruction/vacuum-return/README.md#the-remaining-obstruction) states this precisely. A proof would still leave a fixed member of the limit set, the return of marked words, preparation from the vacuum and the readout.
 
 ### What the first class shows
 
@@ -134,12 +163,13 @@ The reviewed recognition and compression results below are supporting evidence w
 | [PR148](research/reconstruction/transfer-existence/README.md) | New and reviewed. **A conformal fixed point of the marked transfer step** for $\mathrm{Vec}_A$, $A$ nontrivial finite abelian and untwisted, with supplied lifts, no bulk vortices, square Gaussian costs, stiffness and subtraction. It attracts the listed seeds and their orbits. Time acts conformally on the actual charged letters with $c_+=c_-=r$, the number of cyclic factors. Final verdicts on [1–3](research/reviews/reconstruction/transfer-existence/blocking-final.md), [4–5](research/reviews/reconstruction/transfer-existence/limit-final.md) and [6–8](research/reviews/reconstruction/transfer-existence/conformal-final.md) |
 | [PR149](research/reconstruction/transfer-readout/README.md) | New and reviewed, **conditional**. From an exact marked return with matched turned traces, a simple unit ground, duality, marked cones and a local density, one generator, all charges and a conformal vacuum net. Only RT1 and RT3 apply to PR148 at present. [What is missing](#what-a-readout-needs). [Final verdict and pins](research/reviews/reconstruction/transfer-readout/final-sol.md#addendum-the-repaired-wording) |
 | [PR150](research/reconstruction/branching-return/README.md) | New and reviewed, **closed calibration, no progress on the arbitrary-category problem**. A free-bulk marked return for $\operatorname{Rep}G$, one electric channel test, and a chosen range-two density with the same limit. The fixed operations are identified on the full sequence $4\mid n$. Indices, sectors and the recovery of $\operatorname{Rep}G$ apply PR1 on joint subsequences to the pair already identified. Last verdicts on [11–12](research/reviews/reconstruction/branching-return/operations-opus.md) and [13–14](research/reviews/reconstruction/branching-return/inclusion-opus.md) |
+| [PR151](research/reconstruction/vacuum-return/README.md) | New and reviewed, **for every nontrivial unitary fusion category**. With bounded heat along one doubling orbit, a strict uniform ratio of unit traces is equivalent to a simple joint vacuum in every closed spectral limit. No rule passing it is selected, and marks are not treated. [Statement and missing argument](#the-joint-vacuum-test). [Verdict and pins](research/reviews/reconstruction/vacuum-return/recheck-sol.md) |
 | [PR146, lemma J](research/reconstruction/ring-response/README.md) | Proposed and unreviewed, auxiliary. Under (R) the vacuum of every larger ring is compared with a low-energy state on a small ring. The assigned conjecture of PR136 part II §5 is not proved, and its constant $4\pi^2m$ is unsupported and not refuted. |
 | [PR145.1](research/reconstruction/vacuum-exhaustion/README.md) | Proposed and unreviewed, auxiliary. For a supplied interaction with (H) and (G), preparation (I) is equivalent to stability of the joint gap under averaged perturbations of size $n^{-2}$ in the density. |
 
 **In progress.** Nothing here relies on these assignments, and their files are not in the repository.
 
-- **Active, universal.** PR151, what forces a simple joint vacuum.
+- **Active, universal.** A rule from arbitrary categorical data that passes the reviewed test of PR151. None is known.
 - **Active, universal.** PR152, how one actual fixed theory rather than an average over scales can exist.
 - **Active, universal.** Independent analytic attempts at existence for an arbitrary unitary fusion category.
 - **Paused.** PR147, a clock chain selected in advance, with no place in the current priority. It has no study and no register row.
@@ -157,7 +187,7 @@ PR1 and PR59 keep their reviewed statements. Results that cite (I) for other pur
 
 **Two estimates, not one.** The gap does not supply the heat bound. By [PR140](research/reconstruction/gap-heat/README.md), a reflected interaction with both can be changed into one that keeps (R), the common subtraction and a uniform simple joint gap while its unit heat diverges at every aspect. The change doubles the strand, and the case of a simple strand is open. For reflected bonds the heat bound is equivalent to a low-temperature pressure law $u(T)\le C/T$ **together with** a bounded count of unit levels near the bulk line on one sequence of lengths with bounded ratios.
 
-**Next decision.** Which hypothesis, provable from the data of an **arbitrary** unitary fusion category, yields one fixed theory of the Wilsonian step with a simple joint vacuum? Two parts are open and have no result. PR151 asks what forces the vacuum to be simple in all punctures together. PR152 asks how a single fixed theory can be obtained when an argument supplies only an average over scales. An argument that works for one category or one class does not answer either. Start with the [gaps](#fixed-point-first) and [the ordered questions](#next-analytic-steps). The [scale test](#the-comparison-between-sizes) and the [crossing map](#a-map-that-crosses-cuts) apply to a supplied interaction and remain available to check whatever is read off.
+**Next decision.** Why should some positive rule with $S(F)=F$, built from an **arbitrary** unitary fusion category, keep the ratio $\pi_n(K)$ of PR151 above one half with uniform slack and a bounded bulk remainder? This is [the missing argument](#the-joint-vacuum-test). A passing rule would give a simple joint vacuum in every closed spectral limit. The second question is how a single fixed theory can be obtained when an argument supplies only an average over scales (PR152). It has no accepted result. An argument that works for one category or one class does not answer either. Start with the [gaps](#fixed-point-first) and [the ordered questions](#next-analytic-steps). The [scale test](#the-comparison-between-sizes) and the [crossing map](#a-map-that-crosses-cuts) apply to a supplied interaction and remain available to check whatever is read off.
 
 **Why this matters.** A rotation-invariant face can reproduce itself after compression and still have a massive physical limit. A critical neutral mode can coexist with confined fusion charges. A disappearing multiplicative defect can hide a whole discarded sector. Each has a separate test below. [Uniform repair](#small-implies-near) and the direct choice of a bond are secondary to the fixed point. The [Ising investigation](#reassessment-after-pr115-and-pr116) ended with the reviewed PR115 and PR116.
 
@@ -307,7 +337,7 @@ The reconstruction conclusion preserves local products, physical time and the or
 
 **22 December 2026.** The first two items lead, in this order. Both concern arbitrary unitary fusion categories. A step carried out for an example or a subclass counts as no progress. The [handoff](#current-handoff) lists the work in progress.
 
-1. **Prove existence of a conformal fixed point for arbitrary input.** Use only the finite data of a unitary fusion category, with no fibre functor, group presentation or solved model. Two questions come first. What forces a simple joint vacuum (PR151)? How can one actual fixed theory exist, as opposed to an average over scales (PR152)? Independent analytic attempts at the whole problem run beside them. The [gaps](#fixed-point-first) say what a proof must supply, including the return of marked products and the exclusion of massive and coexisting solutions by an argument that does not rest on the choice of variables.
+1. **Prove existence of a conformal fixed point for arbitrary input.** Use only the finite data of a unitary fusion category, with no fibre functor, group presentation or solved model. First find a reason, valid for every category, why some positive self-turned rule passes the [joint vacuum test](#the-joint-vacuum-test) of PR151 with uniform slack and satisfies its heat bound. PR151 proves that this suffices for a simple joint vacuum in every closed limit, and supplies no such rule. Then obtain one actual fixed theory, as opposed to an average over scales (PR152), with its marked words. Independent analytic attempts at the whole problem run beside these. The [gaps](#fixed-point-first) say what a proof must supply, including the return of marked products and the exclusion of massive and coexisting solutions by an argument that does not rest on the choice of variables.
 2. **Supply the hypotheses of the readout, again for arbitrary input.** [PR149](research/reconstruction/transfer-readout/README.md) proves the implication under [listed hypotheses](#what-a-readout-needs). Missing are the quarter turn with marks inside, a local first variation under a stretch, and duality with local preparation. Item 1 keeps priority, and a construction there should aim for these properties.
 3. **Finish the review.** The [review queue](#review-queue) lists Theorems 4–6 of PR118 and the second readings that are still desirable. Use the reviewed studies only in the scopes of the register.
 4. **Constraints on an interaction.** Items 4–6 concern an interaction that is supplied or has been read off. They are tests for later use and no starting point. The [clock selection conjecture, PR122 §10](research/reconstruction/clock/astra-followup.md) prescribes a pair of reflected bonds in advance, so it is not the current route. It specifies a family and simultaneous constraints. Compactness needs feasibility with common margins across every finite list of sizes. A path between massive regions may encounter coexistence. Three reviewed facts restrict such a bond.
@@ -542,7 +572,7 @@ Use the [four-arm path matrices](research/reconstruction/four-arms.md) and [PR34
 
 ## Review queue
 
-The [register](research/README.md) governs mathematical status. The 22 December reviews closed PR117 and PR119–144 in their recorded scopes. They also accepted PR148.1–8, PR149 and PR150.1–14. PR150 is closed and needs no further reading. A review of a universal argument for the fixed point comes before every row below. Proposals that treat an example, a subclass or a supplied interaction have no priority and count as no progress on the arbitrary-category problem. The first rows below are what they left, together with the new proposals PR145.1 and PR146. The later rows retain the older queue.
+The [register](research/README.md) governs mathematical status. The 22 December reviews closed PR117 and PR119–144 in their recorded scopes. They also accepted PR148.1–8, PR149, PR150.1–14 and VR0–VR6 of PR151. The present guide of PR151 contains no proof and was not refereed separately. PR150 is closed and needs no further reading. A review of a universal argument for the fixed point comes before every row below. Proposals that treat an example, a subclass or a supplied interaction have no priority and count as no progress on the arbitrary-category problem. The first rows below are what they left, together with the new proposals PR145.1 and PR146. The later rows retain the older queue.
 
 | Proposals | Scope still to verify |
 |---|---|
@@ -560,7 +590,9 @@ The [register](research/README.md) governs mathematical status. The 22 December 
 
 ## Decisions across projects
 
-**22 December 2026, arbitrary categories only.** The project owner made a binding correction. Only analytic results for arbitrary unitary fusion categories count towards the current problem. Every example and every subclass counts as no progress, and the owner named $\operatorname{Rep}G$ explicitly. There is no further work on them. The order of work stays fixed point first. Current research asks what forces a simple joint vacuum (PR151) and how one actual fixed theory rather than an average over scales can exist (PR152), beside independent analytic attempts at the whole problem. None has a result yet. [PR150](research/reconstruction/branching-return/README.md) was complete when the correction came. It is recorded as a closed calibration for $\operatorname{Rep}G$ and is no gain towards the target. PR148 is background on a restricted class, and PR149 stays a conditional readout. This entry replaces every earlier instruction to test, calibrate or experiment on particular categories. No review status changes, and PR0 stays open.
+**22 December 2026, a test for the joint vacuum.** [PR151](research/reconstruction/vacuum-return/README.md) is reviewed for every nontrivial unitary fusion category. It replaces the question of what forces a simple joint vacuum by one uniform strict inequality between unit traces, once the heat is bounded along a doubling orbit. The open question is now [why some rule from arbitrary data passes](#the-joint-vacuum-test). The result concerns closed traces and constructs no fixed point. The order of work and the restriction to arbitrary categories are unchanged. No status of an earlier result changes, and PR0 stays open.
+
+**22 December 2026, arbitrary categories only.** The project owner made a binding correction. Only analytic results for arbitrary unitary fusion categories count towards the current problem. Every example and every subclass counts as no progress, and the owner named $\operatorname{Rep}G$ explicitly. There is no further work on them. The order of work stays fixed point first. Current research asks what forces a simple joint vacuum (PR151) and how one actual fixed theory rather than an average over scales can exist (PR152), beside independent analytic attempts at the whole problem. None had a result at the time of this entry. [PR150](research/reconstruction/branching-return/README.md) was complete when the correction came. It is recorded as a closed calibration for $\operatorname{Rep}G$ and is no gain towards the target. PR148 is background on a restricted class, and PR149 stays a conditional readout. This entry replaces every earlier instruction to test, calibrate or experiment on particular categories. No review status changes, and PR0 stays open.
 
 **22 December 2026, a conditional readout.** [PR149](research/reconstruction/transfer-readout/README.md) states which properties of a fixed transfer give one generator, all charges and a local conformal vacuum net, and proves the implication. It verifies none of the marked, duality or density hypotheses for a constructed record. The order of work is unchanged. The fixed point comes first, with PR150 active at the time of this entry. The [missing steps](#what-a-readout-needs) are now targets for any construction. No status of an earlier result changes, and PR0 stays open.
 
