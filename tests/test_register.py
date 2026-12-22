@@ -65,6 +65,18 @@ class RegisterTest(unittest.TestCase):
         labels = [c[0] for c in rows()]
         self.assertEqual(len(labels), len(set(labels)))
 
+    def test_proof_map_matches_register(self):
+        proof_map = REGISTER.parent / "reconstruction" / "README.md"
+        mapped = re.findall(r"^\|\s*\[(PR\d+)\]\(([^)]+)\)", proof_map.read_text(), re.M)
+        studies = {r[0]: r[5] for r in rows() if re.fullmatch(r"PR\d+", r[0])}
+        # A claim can span multiple studies, as PR111 does.
+        self.assertEqual({label for label, _ in mapped}, set(studies))
+        self.assertEqual(len(mapped), len(set(mapped)))
+        for label, link in mapped:
+            with self.subTest(label=label):
+                targets = {t.partition("#")[0] for t in LINK.findall(studies[label])}
+                self.assertIn("reconstruction/" + link.partition("#")[0], targets)
+
     def test_dependencies_exist(self):
         labels = {c[0] for c in rows()}
         for cells in rows():
@@ -111,7 +123,7 @@ class RegisterTest(unittest.TestCase):
         docs = [REGISTER, ROOT / "README.md", ROOT / "PLAN.md", ROOT / "AGENTS.md",
                 REGISTER.parent / "uniform-inverse.md"]
         docs.extend((ROOT / "notes").glob("*.md"))
-        docs.extend((REGISTER.parent / "reconstruction").glob("*.md"))
+        docs.extend((REGISTER.parent / "reconstruction").rglob("*.md"))
         docs.extend((REGISTER.parent / "reviews").rglob("*.md"))
         for doc in docs:
             for target in LINK.findall(doc.read_text()):

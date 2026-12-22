@@ -1,8 +1,8 @@
 # Selecting a critical interaction from fusion data
 
-*Analytic programme · 19 December 2026*
+*Analytic programme · 22 December 2026*
 
-The objective is a theory of **direct physical reconstruction**. We want an interaction that can be chosen before we know which conformal field theory it produces. The [overview](overview.html) introduces the two local algebras. The [handoff](../PLAN.md#current-handoff) gives the top priority, a proposed general theory for [repairing small defects](../PLAN.md#small-implies-near) between one Hamiltonian and its refinements at every scale. The tests below say what a repaired interaction must satisfy.
+The objective is **direct physical reconstruction**. We want an interaction that can be chosen before we know which conformal field theory it produces. The [overview](overview.html) introduces the two local algebras. The [handoff](../PLAN.md#current-handoff) gives the open problem of selecting a first approximation with genuine fusion branching. The [uniform repair question](../PLAN.md#small-implies-near) concerns small defects between an interaction and its refinement maps once that approximation is available.
 
 ## The uniform inverse construction
 
@@ -45,6 +45,16 @@ for each fixed $m\ne0$, and require both $e^{-aD_N}E_{\pm1,N}\Omega_N$ to vanish
 ## How to reduce the tests
 
 In the reflection setting choose a symmetrically self-dual strand $u$ with $Y=uu$ generating the category. The internal heat bond must turn to a positive operator annihilating the cup, and the cut bond must have a Hermitian turn. The older two-cylinder route supplies spectral and energy control. The unit-ring route instead uses strict unit purity, preparation, wave and a fixed pair with absolute order below $\log 2$. With the same ground subtraction and time units in all punctures, the latter route supplies the joint gap and survival without measuring charged heats. [PR10](../research/reconstruction/pressure.md) · [Consolidated unit-ring tests](../research/reconstruction/neutral-reconstruction.md). If preparation and purity have the full even schedule, the order and static response tests may be checked on an unbounded even schedule for a conclusion on that schedule. [Schedule supplement](../research/reviews/reconstruction/velocity-schedules.md) · [Order and survival](../research/reviews/reconstruction/order-cross-check.md)
+
+## Integrating out fluctuations
+
+The [clock](../research/reconstruction/clock/README.md) and [Wilsonian](../research/reconstruction/rg/README.md) studies of 22 December are proposals. The Hamiltonian supplies the physical clock rate and the same interaction in all punctures. Its imaginary-time transfer can be read across space by the [quarter turn](../research/turned-strip.md#5-is-the-turned-heat-positive-for-all-times). The proposed [matrix product operator](../research/reconstruction/rg/wilson.md) retains the number and times of events crossing each cut. The [two-direction construction](../research/reconstruction/rg/scale.md) contracts and compresses both boundaries. The spaces it retains can grow with the size of the ring.
+
+Two different estimates are needed. To integrate fluctuations **on one ring**, compare the resulting transfer with the heat of the original Hamiltonian. To compare **different rings**, fix $b>0$ and use the square root $B_n=e^{-bD_{1,n}/2}/\sqrt{\operatorname{Tr}e^{-bD_{1,n}}}$ of the normalised unit heat state. For an isometry $V$ from $n$ to $qn$ cells the loss is
+$$1-\operatorname{Tr}(B_n V^* B_{qn} V).$$
+Use the full fine-ring normalisation before compression. The identity of [A15 §2](../research/annulus-overlap.md#2-diagnosing-a-bad-step) separates the error inside the image, the defect of multiplication and the omitted thermal weight. [L88 §1](../research/filter-defect.md#1-loss-through-successive-projections) explains how the defects accumulate.
+
+For the [proposed fixed point criterion](../PLAN.md#the-comparison-between-sizes) keep the reflection condition, bounded unit heat at one aspect and a uniform joint gap on all sufficiently large even rings. Test the mean loss for $q=2,3$ on expanding grids of sizes. A vanishing lower mean would fix the sector spectra in both orientations on a subsequence. That estimate has yet to be proved from a categorical choice of interaction. Testing only the unit space does not identify the maps on charged operations.
 
 ## The preparation test
 

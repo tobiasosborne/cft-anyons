@@ -14,7 +14,16 @@ Choose a generating site containing the tensor unit and one finite-range Hermiti
 
 ### The next analytic test
 
-The interacting Ising line stopped on 21 December 2026 for a reassessment. The broad priority is now a mechanism that derives a first approximation from the category itself, as approximate critical dynamics that genuinely use fusion branching. Uniform repair continues alongside it: a general theory of when one local Hamiltonian and its refinement maps can be made compatible at every scale. The proposed *small implies near* statement would repair a small defect at a cost independent of depth. [Reassessment](PLAN.md#reassessment-after-pr115-and-pr116) · [Target](PLAN.md#small-implies-near) · [Ordered work](PLAN.md#next-analytic-steps)
+**Can the same local interaction reproduce its low-energy dynamics on rings of different sizes?** The [22 December handoff](PLAN.md#current-handoff) records two collections of proposals. Neither establishes the all-category conjecture.
+
+- [PR117–123, mobile fusion and the clock](research/reconstruction/clock/README.md). Rotating a positive bond lets hopping and fusion compete. The proposed obstructions explain why exact local energy minima, finite particle density and even an extensive energy contribution from branching can miss criticality.
+- [PR124–134, reflection positivity and Wilsonian renormalisation](research/reconstruction/rg/README.md). Keep the microscopic Hamiltonian fixed, integrate out fluctuations in its transfer operator, then compare normalised thermal states across sizes. The proposed [one-temperature criterion](research/reconstruction/rg/synthesis-check.md) would give dilation-invariant spectra on a subsequence under joint spectral bounds and vanishing mean overlap loss. Proving those estimates for a category-selected interaction and recovering the charged operations remain open.
+
+[The Wilsonian programme](PLAN.md#the-wilsonian-programme) · [Next analytic steps](PLAN.md#next-analytic-steps) · [Independent reviews still needed](PLAN.md#review-queue)
+
+### Ising as a calibration
+
+The interacting Ising investigation stopped on 21 December. It tests the proposed [uniform repair principle](PLAN.md#small-implies-near) near an already solved interaction. Choosing a first approximation for every category remains a separate problem.
 
 For quadratic densities near a solved Ising bank the repair is proved, uniformly in depth. A small defect bounds the mass. A wave measurement at one size bounds the two other coefficients that must vanish. One nearby density then passes every test, with a newly built tower. [PR108](research/reconstruction/refinement-complex.md) · [PR109](research/reconstruction/ising-repair.md) · [PR110](research/reconstruction/ising-wave.md)
 

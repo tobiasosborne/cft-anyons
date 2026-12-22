@@ -1,13 +1,15 @@
 # Direct reconstruction on fusion rings
 
-*19 December 2026. A guide to the proofs and their hypotheses.*
+*22 December 2026. A guide to the proofs and their hypotheses.*
 
-The [direct conjecture PR0](principle.md#6-the-direct-reconstruction-conjecture) asks for a choice of one finite-range interaction from each nontrivial unitary fusion category. The [conditional theorem PR1](principle.md#2-a-criterion-for-any-unitary-input) tells us what it would suffice to prove about that choice. The next analytic question is the proposed [small implies near](../../PLAN.md#small-implies-near) theory of compatible Hamiltonians and refinements. Read [PR95](refinement-energy.md) for the comparison it starts from and follow the [ordered work](../../PLAN.md#next-analytic-steps). The [half-turn experiment](antipode.md) remains a test for preparation. The [uniform inverse theorem L94](../uniform-inverse.md) answers the separate question in which the conformal net is supplied.
+The [direct conjecture PR0](principle.md#6-the-direct-reconstruction-conjecture) asks for one fixed finite-range interaction from each nontrivial unitary fusion category. The [conditional theorem PR1](principle.md#2-a-criterion-for-any-unitary-input) specifies what must hold about that choice. The current task is to find a reflected interaction with active branching and uniform scaled spectral bounds. A second route asks when a unit-sector Gibbs overlap between different circumferences gives a fixed spectral limit. [Clock guide](clock/README.md) · [Wilsonian guide](rg/README.md) · [Current handoff](../../PLAN.md#current-handoff)
+
+The interacting Ising work is paused. The [joint compatibility problem](../../PLAN.md#small-implies-near) remains open beyond its reviewed special cases. In the reflected setting the [half-turn experiment](antipode.md) tests preparation under its stated hypotheses, and the [hidden-phase](coexistence.md) and [unequal-speed](families.md) examples calibrate separate tests. The [uniform inverse theorem L94](../uniform-inverse.md) answers the separate question in which the conformal net is supplied.
 
 ## Which hypotheses go where?
 
 1. Fix the site and interaction, the full word algebras and the regular path heights of [PR1 §1](principle.md#1-the-underlying-data). On a general schedule use the four tests of §2. They concern the joint puncture spectrum, local access from the vacuum, energy matrix elements between bounded energy bands and propagation of the vacuum energy response at one speed.
-2. With the [quarter-turn condition](pressure.md#1-bonds-measurements-and-the-spatial-transfer) on alternating bonds and all sufficiently large even rings, two [strict trace inequalities](pressure.md#3-two-strict-purity-tests) give the spectral and energy estimates. In that setting one local test and [one positive-time response](principle.md#3-one-positive-time-comparison) remain. The general criterion does not require the quarter-turn condition.
+2. The [quarter-turn condition](pressure.md#1-bonds-measurements-and-the-spatial-transfer) on alternating bonds gives (II) for the symmetric cell density. On all sufficiently large even rings the first [strict trace inequality](pressure.md#3-two-strict-purity-tests) also gives the uniform joint gap and heat growth. The second strict inequality supplies survival independently of preparation. With both inequalities the reflected route still needs one local test and [one positive-time response](principle.md#3-one-positive-time-comparison). The general criterion does not require the quarter-turn condition.
 3. For the local test use a single scaled inverse temperature in the unit puncture. Test all projections of one short arc against their exact half-turns in [PR13](antipode.md). Equivalently compare the joint state on two distant shrinking windows with the product of its marginals in [PR12](shared.md), or compare the unit thermal state and the ground state on one shrinking window in [PR11](windows.md#3-the-vanishing-window-test). These equivalences use the hypotheses in step 2. The two cylinder inequalities alone can miss [an entire phase](coexistence.md).
 4. With all four tests in hand one obtains both nets on common subsequences. For simultaneous comparisons of the marked operations along the **entire sequence**, there is an extra [compact table criterion](comparison.md). For the two ordinary cup examples [PR16](minimal.md) identifies the unmarked height net and its time along the entire sequence without that extra assumption.
 
@@ -137,6 +139,38 @@ Use the [foundations register](../README.md#direct-reconstruction) and the [late
 | [PR114](homotopy.md) | PR114.1–PR114.9 | The time filter as an exact homotopy on a restricted complex, repairs at one density and their limits, the one coefficient an interacting word forces at first order, the per-cell cost, and rigidity of local Gaussian maps |
 | [PR115](energy-density.md) | PR115.1–PR115.5 | A phase-free improvement witness and the exact divergence shift. Conditional (III) and a finite bound from (V), with the sign from $(V_\times)$, unconditional on the tuned subball with PR116. (II) from a heat sandwich. A first-order fixed-band structure with one optical contact, and contact controls |
 | [PR116](energy-insertion.md) | PR116.1–PR116.8 | Marked PR112 integration with two fixed vertices, a stop before the last spatial scale, removal of the thermal ends, identification of the coefficients by the zero harmonic, the vacuum estimate (V), the signed cross estimate $(V_\times)$ and two calibrated witnesses |
+
+## Coherent motion and active fusion
+
+The clock studies give obstructions to exact local coherence and examples of strict finite-size separation. Their positive-density and branch-deletion estimates do not settle the scaled spectrum. The remaining selection conjecture uses one fixed reflected bond pair on the full even schedule. It requires the unit preparation and propagation tests and a separate heat-weighted charged branch response. Read R14 for the precise compactness implication and the open finite-list feasibility question. [Clock guide](clock/README.md) · [Register and audit scope](../README.md#coherent-motion-and-active-fusion)
+
+| Register | Internal labels | What the proof supplies |
+|---|---|---|
+| [PR117](clock/astra.md) | A–N, §§1–11 | Common-zero and inert-transport obstructions, finite-size branching and recoupling, a hidden grading and its repair, and winding tests. The first proposed selection rule is superseded. |
+| [PR118](clock/neon.md) | Theorems 1–6 | Frustration, occupation and inert-word tests, a finite turned bond and coupon and half-ring height bounds. PR122 qualifies the Q-system and bond arguments. |
+| [PR119](clock/opus.md) | A–E, R | The strict reflected class, its unit-ring tests, coherent massive examples and the scope of the two-cup rule. The below-two case uses the stated cup inputs. |
+| [PR120](clock/neon-followup.md) | §1, A+, H+, F1, R1 | Audit of PR117 §§1–5, further coherence and inert-word obstructions, a dressed spectator and an aligned-cut obstruction. Use PR122 R4 for the density in the wave test. |
+| [PR121](clock/neon-critical.md) | §1, C1–C2 | Audit of PR117 I–N in §§6–10 and a pointed confinement test challenging the §11 conjecture. PR122 supplies the counting and exponent repairs for C1. |
+| [PR122](clock/astra-followup.md) | R1–R14 | Repairs to frustration, Q-system counting, the dressed spectator and pointed confinement. A charged branch response, two proposed massive regimes and the remaining compact selection criterion. |
+| [PR123](clock/astra-opus-check.md) | §§1, 3, 5 and P1–P6 | Scoped Opus verdicts and new proposals on the positivity defect, the excitation complement, massive active branching and the two-cup line. |
+
+## Reflection positivity and Wilsonian blocking
+
+The transfer carries boundary states, sector traces and insertions. The original Hamiltonian fixes the scale of energy and time. The unit Gibbs-root test compares distinct circumferences and is conditional on the spectral premises and the decay of its averaged losses. Fixed equations for a single face or a prescribed transfer family leave that comparison open. A fixed cylinder spectrum still needs separate tests for physical operations and their products, preparation and propagation at one speed. All entries here await independent-model review. [Wilsonian guide](rg/README.md) · [Register and audit scope](../README.md#reflection-positivity-and-wilsonian-blocking) · [Programme](../../PLAN.md#the-wilsonian-programme)
+
+| Register | Internal labels | What the proof supplies |
+|---|---|---|
+| [PR124](rg/local.md) | Outputs 1–11.1 | One balanced doubling ray and its stability bound. Tunable-width branching controls fail the joint gap. Section 9 proposes a stronger massive band on an open neighbourhood. |
+| [PR125](rg/spatial.md) | S1–S11 | Open-block energy comparison, the staggered square and adjustable isometries, massive fixed-face examples and a first-power test for return to the original density. |
+| [PR126](rg/physical.md) | P1–P12a | Fixed-ancestor cut obstruction, two rectangle comparisons, window and wave recursions, and hypotheses for retained variables with a crossing circuit. |
+| [PR127](rg/wilson.md) | W1–W8 | A finite ordered-event transfer whose logarithm approximates the original heat generator times the short time width, positivity in the two readings, time-bin iteration, first-return memory and comparison with original insertions. |
+| [PR128](rg/wilson-check.md) | §1, C2–C7c | Same-model checks and an actual binary network with physical and time projections. PR129 §10 corrects the placement of projections in C5. |
+| [PR129](rg/scale.md) | S1–S9, §10, S11a–b | An infinite-level test, ternary compression to fixed physical time, marked comparison, correction of PR128 C5 and finite heat and gap tests. |
+| [PR130](rg/scale-check.md) | §§A–H | Same-model audit, local entropy, narrower-band rank estimates, rank obstructions in both readings, compactness and retained short products. |
+| [PR131](rg/dilation.md) | DIL1–DIL8 | Signed trial-energy comparison on the original rings, conditional transport of marks, and Galois labels forced by reflection and the spectral bounds. |
+| [PR132](rg/dilation-check.md) | §§A–G | Same-model audit, comparisons of joint word and height systems, unit-only signed criterion and sufficient scalar heat and generator tests. |
+| [PR133](rg/synthesis-check.md) | SC1–SC3, §4 | The unit Gibbs-root criterion, conditional matched-block optimisation, control of positive-time returns and scoped checks of the local square and persistent cut. |
+| [PR134](rg/selection.md) | SEL, SEL1–SEL5 | A sparse route from shrinking-window thermal–ground agreement and a one-speed unit test to fixed spectra, plus the conditional smaller-circumference comparison. |
 
 ## What the ascending maps measure
 

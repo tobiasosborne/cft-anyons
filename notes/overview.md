@@ -1,6 +1,6 @@
 # From anyons to conformal fields
 
-*Research overview · 21 December 2026*
+*Research overview · 22 December 2026*
 
 The open problem is to choose a fixed local interaction from an arbitrary nontrivial unitary fusion category and prove that its scaling limit retains the category's physical operations. There is a direct prescription for group-theoretical inputs and for some nonintegral families. A separate theorem recovers a conformal theory when it is supplied with its dynamics. [Direct selection](../research/reconstruction/principle.md#6-the-direct-reconstruction-conjecture) · [Group-theoretical construction](../research/reconstruction/group-theoretical.md)
 
@@ -77,6 +77,14 @@ A hidden component can pass the cylinder and vacuum wave checks while failing pr
 
 
 For the oriented Haagerup trial a winding beginning with two copies of $b$ reaches an auxiliary crossing that preserves an ordinary unit. This produces a state in the actual noninvertible $b$ puncture with energy at most a constant times $1/N$ above the unit ground. The balanced bond has a strictly positive gap at each scheduled size, while a positive scaled lower limit and the full physical limit remain open. [Terminal winding](../research/reconstruction/terminal-path.md) · [Balanced pressure comparison](../research/reconstruction/annular-flux.md)
+
+## What survives a change of scale?
+
+The [22 December proposals](../PLAN.md#the-wilsonian-programme) start from the clock. Its local propagation checks admit a common zero. In the [inverse construction](../research/net-vector-lattice.md) the moving mark and the supplied energy matrix also enter the Hamiltonian, with size-dependent penalties. The [clock studies](../research/reconstruction/clock/README.md) ask what a fixed interaction can do without that input. Even a chain whose particles hop and split at positive density can lose the charged excitations required in the limit.
+
+The proposed alternative uses reflection positivity. After a quarter turn, a local tensor can be positive across a spatial cut even when the physical interaction has both signs. The [square calculation](../research/reconstruction/rg/spatial.md) finds a problem with choosing the tensor by symmetry alone. Near the ordinary cup face one can adjust the boundary map to reproduce the face after blocking. That equality leaves open how much of the physical state the map has discarded.
+
+For a transfer operator $T$ and the compression $C$ above, the discrepancy $C(T^2)-C(T)^2$ measures propagation out of the retained space and back. A whole sector can also stay outside that space forever. [A15](../research/annulus-overlap.md) detects both losses by comparing the square roots of normalised thermal states. The [proposed scale test](../research/reconstruction/rg/synthesis-check.md) asks for vanishing mean loss between rings related by doubling and tripling. Under additional spectral hypotheses this would give a subsequential limit of the labelled spectra in both directions, invariant under simultaneous changes of space and time scale. Selecting an interaction that passes the test and recovering its physical operations remain open. [Guide to the proposals](../research/reconstruction/rg/README.md)
 
 ## Which Hamiltonians near Ising pass?
 
