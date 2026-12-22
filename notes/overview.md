@@ -47,7 +47,11 @@ We therefore ask for local representatives that converge on each physical input 
 
 ## The four tests on a fixed Hamiltonian
 
-Subtract the ground energy from the unit puncture in every charge and multiply the difference by the ring length. The four tests ask for a simple gapped joint ground and heat growth control, local preparation from the vacuum, bounds on energy modes inside bounded-energy bands, and a vacuum response at one common speed. Joint gap, heat growth and preparation already imply that the bottom energy in every puncture stays bounded. [PR1](../research/reconstruction/principle.md#2-a-criterion-for-any-unitary-input) · [PR59](../research/reconstruction/order-quantization.md)
+Subtract the ground energy from the unit puncture in every charge and multiply the difference by the ring length. The four tests ask for a simple gapped joint ground and heat growth control, local preparation from the vacuum, bounds on energy modes inside bounded-energy bands, and a vacuum response at one common speed. [PR1](../research/reconstruction/principle.md#2-a-criterion-for-any-unitary-input)
+
+The first test already controls the charges. Suppose the category is nontrivial, the joint ground has a uniform gap and the joint heat growth is bounded. Then the lowest energy in every puncture stays bounded. Every open arc also has local operations of bounded size that carry a fixed part of the vacuum into each charge at bounded energy. The proof does not use local preparation. If one charge became infinitely expensive along a sequence of rings, another would come down to the vacuum energy on a subsequence, against the gap.
+
+Some bounded-energy states may still be out of reach of every local operation. On the states that can be reached, the charges fuse and exchange as in the centre. The preparation test, on a single arc, says when nothing else is there. Finding an interaction with the gap and heat growth for every category remains open. [Survival](../research/reconstruction/charged-recovery/survival.md) · [Reachable states](../research/reconstruction/charged-recovery/component.md) · [Earlier result PR59](../research/reconstruction/order-quantization.md)
 
 Every increasing sequence of allowed sizes admits a joint subsequence giving the two nets with their physical operations. A separate comparison of joint tables is needed to identify the marked operations on the entire sequence. [PR17](../research/reconstruction/comparison.md)
 

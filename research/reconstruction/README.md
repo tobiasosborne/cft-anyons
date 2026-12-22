@@ -139,6 +139,10 @@ Use the [foundations register](../README.md#direct-reconstruction) and the [late
 | [PR114](homotopy.md) | PR114.1–PR114.9 | The time filter as an exact homotopy on a restricted complex, repairs at one density and their limits, the one coefficient an interacting word forces at first order, the per-cell cost, and rigidity of local Gaussian maps |
 | [PR115](energy-density.md) | PR115.1–PR115.5 | A phase-free improvement witness and the exact divergence shift. Conditional (III) and a finite bound from (V), with the sign from $(V_\times)$, unconditional on the tuned subball with PR116. (II) from a heat sandwich. A first-order fixed-band structure with one optical contact, and contact controls |
 | [PR116](energy-insertion.md) | PR116.1–PR116.8 | Marked PR112 integration with two fixed vertices, a stop before the last spatial scale, removal of the thermal ends, identification of the coefficients by the zero harmonic, the vacuum estimate (V), the signed cross estimate $(V_\times)$ and two calibrated witnesses |
+| [PR137](charged-recovery/survival.md) | PR137.1–PR137.6 | Survival and local preparation of every charge from the joint gap and joint heat growth, without reflection or (I) |
+| [PR137](charged-recovery/component.md) | PR137.7–PR137.9 | One reachable space for all arcs, (I) reduced to one arc, and unitary charged operations with the fusion and exchange of the centre |
+| [PR137](charged-recovery/conformal.md) | PR137.10 | The PR1 conclusions on the reachable space from (H), (G), (II) and (III) |
+| [PR137](charged-recovery/response.md) | PR137.11–PR137.12 | What the charged response test says about a designated part, and survival in the fusion factor of an exact split |
 
 ## Coherent motion and active fusion
 
@@ -158,7 +162,7 @@ The clock studies give obstructions to exact local coherence and examples of str
 
 ## Reflection positivity and Wilsonian blocking
 
-The transfer carries boundary states, sector traces and insertions. The original Hamiltonian fixes the scale of energy and time. The unit Gibbs-root test compares distinct circumferences and is conditional on the spectral premises and the decay of its averaged losses. Fixed equations for a single face or a prescribed transfer family leave that comparison open. A fixed cylinder spectrum still needs separate tests for physical operations and their products, preparation and propagation at one speed. PR124–133 and PR139 are reviewed in the scopes recorded in the register. PR134 is proposed. [Wilsonian guide](rg/README.md) · [Register and audit scope](../README.md#reflection-positivity-and-wilsonian-blocking) · [Programme](../../PLAN.md#the-wilsonian-programme)
+The transfer carries boundary states, sector traces and insertions. The original Hamiltonian fixes the scale of energy and time. The unit Gibbs-root test compares distinct circumferences and is conditional on the spectral premises and the decay of its averaged losses. Fixed equations for a single face or a prescribed transfer family leave that comparison open. A fixed cylinder spectrum still needs separate tests for physical operations and their products, preparation and propagation at one speed. PR124–134, PR138 and PR139 are reviewed in the scopes recorded in the register. [Wilsonian guide](rg/README.md) · [Register and audit scope](../README.md#reflection-positivity-and-wilsonian-blocking) · [Programme](../../PLAN.md#the-wilsonian-programme)
 
 | Register | Internal labels | What the proof supplies |
 |---|---|---|
@@ -173,7 +177,9 @@ The transfer carries boundary states, sector traces and insertions. The original
 | [PR131](rg/dilation.md) | DIL1–DIL7a | Signed trial-energy comparison on the original rings, conditional transport of marks, and Galois labels forced by reflection and the spectral bounds. |
 | [PR132](rg/dilation-check.md) | §§B–F | Comparisons of joint word and height systems, unit-only signed criterion and sufficient scalar heat and generator tests. |
 | [PR133](rg/synthesis-check.md) | SC1–SC3 | The unit Gibbs-root criterion, matched-block optimisation on the blocked rows, control of positive-time returns and divergence from a fixed ancestor. Read SC2 with its checked repair. |
-| [PR134](rg/selection.md) | SEL, SEL1–SEL5 | A sparse route from shrinking-window thermal–ground agreement and a one-speed unit test to fixed spectra, plus the conditional smaller-circumference comparison. |
+| [PR134](rg/selection.md) | SEL, SEL1–SEL5 | A sparse route from shrinking-window thermal–ground agreement and a one-speed unit test to fixed spectra. At ratios below one half the unit net, its vacuum and its time agree. |
+| [PR138](sparse-wave/transfer.md) | SW1–SW5 | Preparation and one speed pass between comparable reflected rings. One complete doubling sequence gives PR1 on all late even sizes. |
+| [PR138](sparse-wave/finite-speeds.md) | SW6a, SW6–SW7 | Without reflection, finitely many speeds split the energy into commuting stress tensors. One second-harmonic variance detects a single speed. |
 
 ## What the ascending maps measure
 

@@ -14,10 +14,12 @@ Choose a generating site containing the tensor unit and one finite-range Hermiti
 
 ### The next analytic test
 
-**Can the same local interaction reproduce its low-energy dynamics on rings of different sizes?** The [22 December handoff](PLAN.md#current-handoff) records two collections of studies, now reviewed in stated scopes except for PR134 and part of PR118. Neither establishes the all-category conjecture.
+**Can the same local interaction reproduce its low-energy dynamics on rings of different sizes?** The [22 December handoff](PLAN.md#current-handoff) records two collections of studies, now reviewed in stated scopes except for part of PR118. Neither establishes the all-category conjecture.
 
 - [PR117–123, PR141 and PR142, mobile fusion and the clock](research/reconstruction/clock/README.md). Rotating a positive bond lets hopping and fusion compete. The obstructions explain why exact local energy minima, finite particle density and even an extensive energy contribution from branching can miss criticality.
+- [PR137, every charge survives](research/reconstruction/charged-recovery/README.md). For one fixed interaction on a nontrivial input, a uniform joint gap and joint heat growth keep every charge at bounded scaled energy. Each arc has bounded local operations that carry a fixed part of the vacuum into it at bounded energy. Neither reflection nor a preparation test is assumed. Choosing an interaction with that gap and heat growth for every category remains open.
 - [PR124–134, reflection positivity and Wilsonian renormalisation](research/reconstruction/rg/README.md). Keep the microscopic Hamiltonian fixed, integrate out fluctuations in its transfer operator, then compare normalised thermal states across sizes. The [one-temperature criterion](research/reconstruction/rg/synthesis-check.md) gives dilation-invariant spectra on a subsequence under joint spectral bounds and vanishing mean overlap loss. Proving those estimates for a category-selected interaction and recovering the charged operations remain open.
+- [PR138, comparable sizes](research/reconstruction/sparse-wave/README.md). For reflected bonds with the spectral bounds, preparation and one common speed on a complete doubling sequence give every PR1 test on all late even sizes.
 - [PR139, maps that cross cuts](research/reconstruction/crossing-maps/crossing.md). A one-step inequality between sizes would give the gap, heat growth and one word net on the whole chain. A local map satisfying it for a branching interaction is the [proposed next goal](PLAN.md#a-map-that-crosses-cuts).
 
 [The Wilsonian programme](PLAN.md#the-wilsonian-programme) · [Next analytic steps](PLAN.md#next-analytic-steps) · [Independent reviews still needed](PLAN.md#review-queue)

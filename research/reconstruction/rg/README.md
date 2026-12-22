@@ -1,8 +1,8 @@
 # Reflection positivity, scale and the multiplicative domain
 
-*22 December 2026 · PR124–PR134 and PR139*
+*22 December 2026 · PR124–PR134, PR138 and PR139*
 
-The studies develop transfer constructions for a supplied reflected Hamiltonian, with error tests on the physical and spatial cylinders. The main conditional scale criterion compares normalized unit Gibbs roots on rings at ratios two and three. PR124–133 and [PR139](../crossing-maps/crossing.md) have independent reviews in stated scopes, with verdicts on [geometry](../../reviews/reconstruction/rg/geometry/local.md), [transfer](../../reviews/reconstruction/rg/transfer/README.md), [dilation](../../reviews/reconstruction/rg/dilation/verdict.md) and [crossing maps](../../reviews/reconstruction/crossing-maps/final.md). The [published editions](#reviewed-editions) are pinned. PR134 awaits review. The checks inside the studies by GPT-6.3 Astra concern the [submitted texts](#source-provenance). The [claim register](../../README.md) records status.
+The studies develop transfer constructions for a supplied reflected Hamiltonian, with error tests on the physical and spatial cylinders. The main conditional scale criterion compares normalized unit Gibbs roots on rings at ratios two and three. PR124–134, [PR138](../sparse-wave/README.md) and [PR139](../crossing-maps/crossing.md) have independent reviews in stated scopes, with verdicts on [geometry](../../reviews/reconstruction/rg/geometry/local.md), [transfer](../../reviews/reconstruction/rg/transfer/README.md), [dilation](../../reviews/reconstruction/rg/dilation/verdict.md), [sparse data](../../reviews/reconstruction/rg/sparse/selection.md), [sparse waves](../../reviews/reconstruction/sparse-wave/final.md) and [crossing maps](../../reviews/reconstruction/crossing-maps/final.md). The [published editions](#reviewed-editions) are pinned. The checks inside the studies by GPT-6.3 Astra concern the [submitted texts](#source-provenance). The [claim register](../../README.md) records status.
 
 [Reading order and checks](#reading-order-and-checks) · [Earlier mobility and branching studies](../clock/README.md)
 
@@ -51,7 +51,7 @@ If the test passes, SC1 gives one subsequence of actual rings with simultaneous 
 
 ## 5. A categorical consequence before the overlap test
 
-Under (R), (H) and (G), DIL7a forces each label of a Galois conjugate of the dimension character of $Z(\mathcal C)$ to have bounded scaled energy at every fixed ordered level. For $K=\mathbb Q(d_i:i\in\operatorname{Irr}\mathcal C)$ and $\sigma:K\to\mathbb C$, its label $z_\sigma$ has character $w\mapsto\sigma(d_w)$ and dimension $\dim\mathcal C/\sigma(\dim\mathcal C)$. This set of labels tensor-generates the centre exactly when its only integral simple is the unit. Other labels may survive. [PR131 §7](dilation.md#7-charges-forced-before-proving-any-fixed-point-inequality)
+Under (R), (H) and (G), DIL7a forces each label of a Galois conjugate of the dimension character of $Z(\mathcal C)$ to have bounded scaled energy at every fixed ordered level. For $K=\mathbb Q(d_i:i\in\operatorname{Irr}\mathcal C)$ and $\sigma:K\to\mathbb C$, its label $z_\sigma$ has character $w\mapsto\sigma(d_w)$ and dimension $\dim\mathcal C/\sigma(\dim\mathcal C)$. This set of labels tensor-generates the centre exactly when its only integral simple is the unit. [PR137.5](../charged-recovery/survival.md#6-consequences) goes further under the same hypotheses. Every nonunit label has bounded scaled energy at every fixed ordered level, for integral and nonintegral inputs. [PR131 §7](dilation.md#7-charges-forced-before-proving-any-fixed-point-inequality)
 
 ## 6. What remains
 
@@ -59,12 +59,20 @@ Under (R), (H) and (G), DIL7a forces each label of a Galois conjugate of the dim
 
 ## 7. A second route from sparse physical data
 
-PR134 is a proposal awaiting review. It keeps (R), (H) and (G) on all large even rings. On one unbounded even subsequence it assumes two tests.
+[PR134](selection.md) keeps (R), (H) and (G) on all large even rings. On one unbounded even subsequence, however sparse, it assumes two tests.
 
 - At one positive aspect the unit Gibbs and ground states agree asymptotically on the whole operator ball of a shrinking angular interval, taking the size limit first. Joint local preparation on the subsequence is an alternative input.
 - The unit vacuum passes the single damped energy-profile test of PR1 §3 at one common speed along that subsequence.
 
-The proposal obtains scale invariance of every simultaneous cylinder limit based at those sizes with all physical labels present. It compares unit nets after a coordinate correction for length ratios strictly between zero and one half and gives an overlap route for unrestricted isometries on moving windows. The two sparse hypotheses, local comparison maps, and marked convergence across all sizes remain open. The spatial reflection and the gluing argument across a cut await audit. [PR134](selection.md)
+Every simultaneous cylinder limit based at those sizes is then fixed under all dilations, with all physical labels present. For a length ratio $0<x<1/2$ the unit net on the smaller rings, after a coordinate correction, is the unit net of the source with the same vacuum and time. This says nothing about charged coupons, and PR134 itself gives neither (I) nor (III) at the smaller sizes. The charges and the sector label of SEL3 depend on the extraction. No bond is shown to pass the two tests.
+
+**Erratum to SEL3 ⟨1⟩1 / ⟨2⟩2.** The study is kept at its reviewed hash. The sentence beginning “Subtracting $k$ from the output lift” describes the wrong side. [Finding 1 of the review](../../reviews/reconstruction/rg/sparse/selection.md#findings) replaces it by the following.
+
+> Near $\bar I$ one has $h_{I+k}(s+k)=xs+kx$. To compare the two maps at the same point of the circle, precompose the lift $h_{I+k}$ with the deck translation $s\mapsto s+k$ on the input. That deck translation acts trivially on the unit by R31 §2. The remaining motions differ on the output by $R(kx)$.
+
+The conclusion and the later steps are unchanged.
+
+**Comparable sizes.** [PR138](../sparse-wave/transfer.md), under the same global inputs, transfers (I) and (III) at the same speed to every even size in a fixed ratio window about the sequence. If both tests hold on one **complete** doubling sequence $r2^i$, all four PR1 conditions hold on all late even sizes. The pressure floor PR126 (45) is then automatic and the additional rays of P11 are not needed. One good size is not enough, sequences with unbounded gaps are not covered, and there is no rate. A [separate theorem](../sparse-wave/finite-speeds.md) treats finitely many speeds without reflection. Its hypotheses are an extraction with the compressed energy bound, a finite list of speeds and vanishing first modes.
 
 ## 8. A comparison that crosses cuts
 
@@ -87,7 +95,8 @@ On a geometric predecessor schedule, polynomially small errors, growing blocks a
 | [PR131 §§1–3 and 5–7](dilation.md) and [PR132 §§A–D](dilation-check.md) | Two spectral readings, signed energy tests, Galois labels and marks | PR132 adds a unit-only test. Transport in other sectors requires separate control. See the [dilation verdict](../../reviews/reconstruction/rg/dilation/verdict.md) for three repairs in PR131. |
 | [PR124](local.md), [PR125](spatial.md) and [PR126](physical.md) | Rigidity, flexible fixed faces and persistent cuts | [PR125 S3 and S6b](../../reviews/reconstruction/rg/geometry/spatial-repairs.md) have checked scope repairs. PR124 uses two [checked repairs](../../reviews/reconstruction/rg/geometry/local-repairs.md). PR126 P12 is conditional. |
 | [PR139](../crossing-maps/crossing.md) | Maps that cross cuts | No map is constructed for a new category. |
-| [PR134](selection.md) | The sparse local route | The full study awaits review. |
+| [PR134](selection.md) | The sparse local route | Read SEL3 with the [erratum](#7-a-second-route-from-sparse-physical-data). |
+| [PR138](../sparse-wave/README.md) | Preparation and speed at comparable sizes, and several speeds | The two studies have separate hypotheses. |
 
 Labels such as S1, S2 and R belong to their individual studies. Use the file and section to resolve them.
 
@@ -107,6 +116,10 @@ These are the hashes of the published files read in the reviews. The files are u
 | [PR131 · dilation.md](dilation.md) | `c75eb5cd9278b8c9bf212c52fff4e4ecded90a53f936e4b48a65c227eebc3d52` |
 | [PR132 · dilation-check.md](dilation-check.md) | `93f2b913837905d9fba1a7f971f77580341c2165301fbb204517aa720684148a` |
 | [PR133 · synthesis-check.md](synthesis-check.md) | `e49550fce5a9172986f29bdf72ed2800febfa58989122c74dcc45601df95ffed` |
+| [PR134 · selection.md](selection.md) | `10b4a21aef221c9a94a6f29bee405d3d7740858b27f74d09152908f7f13b1908` |
+| [PR138 · transfer.md](../sparse-wave/transfer.md) | `c2c2b541ebd92c97837a1a35a4ca7847ab2d7891f8a83d68bae089791b4188b0` |
+| [PR138 · finite-speeds.md](../sparse-wave/finite-speeds.md) | `a6e28eb82b5e1186e1210d326a895e3ff715888a7bd359532c19483ca9f72762` |
+| [PR138 · guide](../sparse-wave/README.md) | `fa9eb72f5b1d7f559be66739b2e33f81f61d8e3016ae71846b20783a9bc92c9e` |
 | [PR139 · crossing.md](../crossing-maps/crossing.md) | `e9d81d2d02047cfbcd70efcf983207267e1ad80eb89f9e24662b928cde8d7b97` |
 
 | Report | SHA-256 |
@@ -119,12 +132,17 @@ These are the hashes of the published files read in the reviews. The files are u
 | [PR126 P6–P12, GPT-6.2 Sol](../../reviews/reconstruction/rg/geometry/physical-spectral.md) | `51e1b87ccc65b26d5e322aac268641a4ee81b771750527f5b73a9b14a242a5fb` |
 | [PR127–130, transfer verdict](../../reviews/reconstruction/rg/transfer/README.md) | `df250ce11e854366074036dd963ce69f08c653433dbaa99b40f4ef141de6a4c4` |
 | [PR131–133, dilation verdict](../../reviews/reconstruction/rg/dilation/verdict.md) | `0714fa56eba9841f7df35037cffa89be67d03301fdc0a08841996c7eec0d4d5a` |
+| [PR134, Opus 5.6](../../reviews/reconstruction/rg/sparse/selection.md) | `7aeb2f10216c4b6675f9d87f03c336b6efc720c05e645c18b21b7ce2cfc22d4f` |
+| [PR138, final attestation, GPT-6.2 Sol](../../reviews/reconstruction/sparse-wave/final.md) | `24528ab36e46f7158e4517063ea58d034327f827cdd3871ba72a7a0ce068d99c` |
+| [PR138, review and recheck, GPT-6.2 Sol](../../reviews/reconstruction/sparse-wave/README.md) | `d3aaa468eec20251cb006d6aec19b12e231ad1c46f5dddb865b70f3d8b88ffbc` |
+| [PR138, wording repairs](../../reviews/reconstruction/sparse-wave/wording.md) | `ead176ee3d9b115f7956d2c76b8926911864e225599f51f262640eb77ee2818e` |
 | [PR139, final review](../../reviews/reconstruction/crossing-maps/final.md) | `b4986d6bf2bec8f7afb9255fd1bc27686109313415801109120795232c9fe738` |
 
-The transfer and dilation verdicts pin their component reports. Three notes apply.
+The transfer and dilation verdicts pin their component reports. Four notes apply.
 
 - The transfer verdict lists PR133 as proposed, having read only its interface. The later dilation verdict replaces that entry.
 - The text of PR139 calls PR126 proposed. PR126 has since been reviewed in the scope that PR139 uses.
+- PR134 and the PR138 studies keep the word “Proposal” in their headers, so that their hashes match the reviews. The register gives their status. The PR138 final attestation follows the wording repairs and covers the files above.
 - The [check of the PR124 repairs](../../reviews/reconstruction/rg/geometry/local-repairs.md) also contains a new argument for the period exchange at the smaller sizes. It awaits a check by another model, so the register keeps the restriction $n,m\ge3$.
 
 ## Source provenance
