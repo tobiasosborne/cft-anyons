@@ -22,6 +22,8 @@ These points come from the [verdict, §8](../../reviews/reconstruction/clock/rec
 
 ## The open selection conjecture
 
+This conjecture prescribes an interaction in advance. It is not the current route, which first seeks a [fixed point of the transfer data](../../../PLAN.md#fixed-point-first).
+
 Fix a nontrivial unitary fusion category, with arbitrary multiplicities and associator. Use a self-dual strand with a named vacancy and enough occupied summands to generate the category, including dual partners as needed. Group two strands into a cell. In the economical variant of PR122 §8.1 an additional occupied unit is allowed when the occupied splitting space would otherwise be empty.
 
 Choose a pair of finite Hermitian link matrices from the reflected family in PR122 §10. Use exactly the same matrices in every puncture and on every sufficiently large even number of cells. Their density is

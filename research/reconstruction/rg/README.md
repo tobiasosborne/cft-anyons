@@ -1,8 +1,10 @@
 # Reflection positivity, scale and the multiplicative domain
 
-*22 December 2026 · PR124–PR134, PR136 and PR138–PR140*
+*22 December 2026 · PR124–PR134, PR136, PR138–PR140, PR143 and PR144*
 
-The studies develop transfer constructions for a supplied reflected Hamiltonian, with error tests on the physical and spatial cylinders. The main conditional scale criterion compares normalized unit Gibbs roots on rings at ratios two and three. PR124–134, [PR136](../scale-selection/response.md), [PR138](../sparse-wave/README.md), [PR139](../crossing-maps/crossing.md) and [PR140](../gap-heat/README.md) have independent reviews in stated scopes, with verdicts on [geometry](../../reviews/reconstruction/rg/geometry/local.md), [transfer](../../reviews/reconstruction/rg/transfer/README.md), [dilation](../../reviews/reconstruction/rg/dilation/verdict.md), [sparse data](../../reviews/reconstruction/rg/sparse/selection.md), [sparse waves](../../reviews/reconstruction/sparse-wave/final.md), [single rings](../../reviews/reconstruction/scale-selection/pins.md), [gap and heat](../../reviews/reconstruction/gap-heat/final.md) and [crossing maps](../../reviews/reconstruction/crossing-maps/final.md). The [published editions](#reviewed-editions) are pinned. The checks inside the studies by GPT-6.3 Astra concern the [submitted texts](#source-provenance). The [claim register](../../README.md) records status.
+**These studies support the leading problem and do not solve it.** That problem is to construct a conformal fixed point of positive, reflection-positive transfer data with charged insertions from the category, and then to read out its dynamics. Here the Hamiltonian is supplied. A fitted single face with adjustable truncation (§2), an average mixing theories or a contraction of time bins at a fixed generator (§3) does not prove that such a fixed point exists. [Order of work and open gaps](../../../PLAN.md#fixed-point-first)
+
+The studies develop transfer constructions for a supplied reflected Hamiltonian, with error tests on the physical and spatial cylinders. The main conditional scale criterion compares normalized unit Gibbs roots on rings at ratios two and three. PR124–134, [PR136](../scale-selection/response.md), [PR138](../sparse-wave/README.md), [PR139](../crossing-maps/crossing.md), [PR140](../gap-heat/README.md), [PR143](../speed-support/README.md) and [PR144](../local-resolvent/README.md) have independent reviews in stated scopes, with verdicts on [geometry](../../reviews/reconstruction/rg/geometry/local.md), [transfer](../../reviews/reconstruction/rg/transfer/README.md), [dilation](../../reviews/reconstruction/rg/dilation/verdict.md), [sparse data](../../reviews/reconstruction/rg/sparse/selection.md), [sparse waves](../../reviews/reconstruction/sparse-wave/final.md), [speed lists](../../reviews/reconstruction/speed-support/final.md), [single rings](../../reviews/reconstruction/scale-selection/pins.md), [gap and heat](../../reviews/reconstruction/gap-heat/final.md), [crossing maps](../../reviews/reconstruction/crossing-maps/final.md) and [permutation chains](../../reviews/reconstruction/local-resolvent/local.md). The [published editions](#reviewed-editions) are pinned. The checks inside the studies by GPT-6.3 Astra concern the [submitted texts](#source-provenance). The [claim register](../../README.md) records status.
 
 [Reading order and checks](#reading-order-and-checks) · [Earlier mobility and branching studies](../clock/README.md)
 
@@ -55,7 +57,7 @@ Under (R), (H) and (G), DIL7a forces each label of a Galois conjugate of the dim
 
 ## 6. What remains
 
-[PR0](../principle.md#6-the-direct-reconstruction-conjecture) requires a passing fixed interaction selected from each category. The remaining estimates concern comparisons between different circumferences, preparation, propagation at one speed and, for the stronger branching proposal, a charged response involving the specified branch. The integration constructions start with a supplied Hamiltonian. This approach has connections to [tensor network renormalization](https://arxiv.org/abs/1412.0732) and its [imaginary-time construction of a MERA](https://arxiv.org/abs/1502.05385).
+The leading gap is the [existence of the fixed point](../../../PLAN.md#fixed-point-first), followed by its readout. None of the constructions above addresses it, because they start with a supplied Hamiltonian. [PR0](../principle.md#6-the-direct-reconstruction-conjecture) stays the ultimate goal and requires a passing fixed interaction for each category. For a supplied interaction the remaining estimates concern comparisons between different circumferences, preparation, propagation at one speed and, for the stronger branching proposal, a charged response involving the specified branch. This approach has connections to [tensor network renormalization](https://arxiv.org/abs/1412.0732) and its [imaginary-time construction of a MERA](https://arxiv.org/abs/1502.05385).
 
 ## 7. A second route from sparse physical data
 
@@ -80,7 +82,9 @@ The conclusion and the later steps are unchanged.
 $$
  (1+V^*D_nV)^{-1}\le(1+d)\big((1+D_m)^{-1}+\delta'\big).
 $$
-On a geometric predecessor schedule, polynomially small errors, growing blocks and a base test give the joint gap and heat growth. If the composed maps are also local on bounded energy bands, the whole chain has one word net and one time. Preparation, (II) and (III) remain. The **proposed next goal** is a local $U$ crossing the cuts for one fixed branching interaction. It is not constructed. Two results restrict it.
+On a geometric predecessor schedule, polynomially small errors, growing blocks and a base test give the joint gap and heat growth. If the composed maps are also local on bounded energy bands, the whole chain has one word net and one time. Preparation, (II) and (III) remain. The criterion is a tool for a supplied interaction and no longer the proposed next goal.
+
+[PR144](../local-resolvent/README.md) constructs a local $U$ crossing the cuts in one solved case. The interaction is that of PR52 for $\operatorname{Rep}G$ with a faithful pure permutation action on the bit layers, and the steps are late doublings $m\to2m$ with $4\mid m$. It covers no signed action, no descent and no new category. No such map is known for an interaction that was not already solved. Two results restrict any candidate.
 
 - **Width.** When the omitted local fraction satisfies hypothesis (9) of PR139, the errors needed for its heat bound force the omitted projection, or its light cone, to have width at least of order $n^\theta$.
 - **High energies.** The untruncated inequality PR126 (53) also imposes a low-temperature pressure condition, which PR1 does not list. The test above truncates at the scale $\delta'$. Its ordered form is automatic at fine scaled energies of order $n^2$ when $d$ is bounded and $\delta'\gg n^{-2}$.
@@ -117,8 +121,10 @@ Here (H) is the unit heat bound at one aspect, as in §4. With (R) and (G) it gi
 | [PR131 §§1–3 and 5–7](dilation.md) and [PR132 §§A–D](dilation-check.md) | Two spectral readings, signed energy tests, Galois labels and marks | PR132 adds a unit-only test. Transport in other sectors requires separate control. See the [dilation verdict](../../reviews/reconstruction/rg/dilation/verdict.md) for three repairs in PR131. |
 | [PR124](local.md), [PR125](spatial.md) and [PR126](physical.md) | Rigidity, flexible fixed faces and persistent cuts | [PR125 S3 and S6b](../../reviews/reconstruction/rg/geometry/spatial-repairs.md) have checked scope repairs. PR124 uses two [checked repairs](../../reviews/reconstruction/rg/geometry/local-repairs.md). PR126 P12 is conditional. |
 | [PR139](../crossing-maps/crossing.md) | Maps that cross cuts | No map is constructed for a new category. |
+| [PR144](../local-resolvent/README.md) | A local crossing map on solved permutation chains | Auxiliary. Read the study with its four [errata](../local-resolvent/README.md#errata-to-the-pinned-text). |
 | [PR134](selection.md) | The sparse local route | Read SEL3 with the [erratum](#7-a-second-route-from-sparse-physical-data). |
 | [PR138](../sparse-wave/README.md) | Preparation and speed at comparable sizes, and several speeds | The two studies have separate hypotheses. |
+| [PR143](../speed-support/README.md) | A finite test for a common list of speeds | Auxiliary. SL3 needs a frequency bound at every harmonic and vanishing first modes, and allows several speeds. SL4 is a counterexample outside those hypotheses. |
 | [PR136](../scale-selection/response.md) | Drift tests on single rings, and the [vacuum response](../scale-selection/vacuum.md) below the ring size | Part I needs (R), (H) and (G). Part II needs only (R) and says nothing at the ring size. |
 | [PR140](../gap-heat/README.md) | Why the heat bound needs its own proof | The construction assumes an input with (R), (G) and (H). |
 
@@ -126,7 +132,7 @@ Labels such as S1, S2 and R belong to their individual studies. Use the file and
 
 ## Reviewed editions
 
-These are the hashes of the published files read in the reviews. The files are unchanged since.
+These are the hashes of the published files read in the reviews. The files are unchanged since, apart from the summary edits to PR143 noted after the tables.
 
 | Study | SHA-256 of the reviewed edition |
 |---|---|
@@ -148,6 +154,8 @@ These are the hashes of the published files read in the reviews. The files are u
 | [PR138 · guide](../sparse-wave/README.md) | `fa9eb72f5b1d7f559be66739b2e33f81f61d8e3016ae71846b20783a9bc92c9e` |
 | [PR139 · crossing.md](../crossing-maps/crossing.md) | `e9d81d2d02047cfbcd70efcf983207267e1ad80eb89f9e24662b928cde8d7b97` |
 | [PR140 · README.md](../gap-heat/README.md) | `1d3b59f27fec23ef760d91bd46ff167294bcda02bd5d35182a84f02197ae461d` |
+| [PR143 · common-list.md](../speed-support/common-list.md) | `3c7f435a89bddefcbeb56fec7f7be4e17afe5b98f9523ff7f42f84315bf3ea4e` |
+| [PR144 · local.md](../local-resolvent/local.md) | `6a59d16116a14c0903479f9b7d3d22ecd16a5cbc502dbf02c649c947c3758e01` |
 
 | Report | SHA-256 |
 |---|---|
@@ -167,12 +175,17 @@ These are the hashes of the published files read in the reviews. The files are u
 | [PR138, wording repairs](../../reviews/reconstruction/sparse-wave/wording.md) | `ead176ee3d9b115f7956d2c76b8926911864e225599f51f262640eb77ee2818e` |
 | [PR139, final review](../../reviews/reconstruction/crossing-maps/final.md) | `b4986d6bf2bec8f7afb9255fd1bc27686109313415801109120795232c9fe738` |
 | [PR140, final review, GPT-6.2 Sol](../../reviews/reconstruction/gap-heat/final.md) | `0ffd91f17a419de2c09592ccc7c79966c92abc12a6d29dd9284cf2cd6bd49ad3` |
+| [PR143, final review, GPT-6.2 Sol](../../reviews/reconstruction/speed-support/final.md) | `d2139cac37a41509b355a57aa4d9583378f105840142914fa779fa1c80397fe6` |
+| [PR143, repairs and pins, Opus 5.6](../../reviews/reconstruction/speed-support/repairs.md) | `19fad62c84ccd69d3e53ae89ac0aa3e562375b3e5e0596c477e38e440c74dccd` |
+| [PR144, Opus 5.6](../../reviews/reconstruction/local-resolvent/local.md) | `a0b2bba87770e372a8c88ab528f3433c788296ccbd30bd98756049138f0ce2e0` |
+| [PR144, cross-check, GPT-6.2 Sol](../../reviews/reconstruction/local-resolvent/cross-check.md) | `3878d009005bcd8082ff3f95527a9bc96a75b9e7a494fb41c5f59b9777e43241` |
 
-The transfer and dilation verdicts pin their component reports. Four notes apply.
+The transfer and dilation verdicts pin their component reports. Five notes apply.
 
 - The transfer verdict lists PR133 as proposed, having read only its interface. The later dilation verdict replaces that entry.
 - The text of PR139 calls PR126 proposed. PR126 has since been reviewed in the scope that PR139 uses.
-- PR134 and the PR138 studies keep the word “Proposal” in their headers, so that their hashes match the reviews. The register gives their status. The PR138 final attestation follows the wording repairs and covers the files above.
+- PR144 keeps the word “Proposed” in its header, and PR134 and the PR138 studies keep “Proposal”, so that their hashes match the reviews. The register gives their status. The PR138 final attestation follows the wording repairs and covers the files above.
+- The PR143 row pins the published file. Its final review read `801844f953d3818e801c2fada0a6407f228549f9ece8131d29875c6508848567`. The numbered text from *Inputs* through §4 is identical in both. The author then changed the summaries as that review asked, and no referee has confirmed those edits. One broken anchor was removed from each signed report. The [repair record](../../reviews/reconstruction/speed-support/repairs.md) lists the hashes before and after.
 - The [check of the PR124 repairs](../../reviews/reconstruction/rg/geometry/local-repairs.md) also contains a new argument for the period exchange at the smaller sizes. It awaits a check by another model, so the register keeps the restriction $n,m\ge3$.
 
 ## Source provenance

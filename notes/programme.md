@@ -1,8 +1,12 @@
-# Selecting a critical interaction from fusion data
+# Conformal dynamics from fusion data
 
 *Analytic programme · 22 December 2026*
 
-The objective is **direct physical reconstruction**. We want an interaction that can be chosen before we know which conformal field theory it produces. The [overview](overview.html) introduces the two local algebras. The [handoff](../PLAN.md#current-handoff) gives the open problem of selecting a first approximation with genuine fusion branching. The [uniform repair question](../PLAN.md#small-implies-near) concerns small defects between an interaction and its refinement maps once that approximation is available.
+The objective is **direct physical reconstruction**. We want an interaction obtained from the category before we know which conformal field theory it produces. The [overview](overview.html) introduces the two local algebras.
+
+**The order of work is fixed point first.** The leading unknown is a family of positive, reflection-positive Euclidean transfer data with charged insertions. Construct a genuine conformal fixed point from the categorical data by a Wilsonian existence argument, then read out the local dynamics and operations. The open gaps are a nonempty domain that the change of scale preserves, compactness, control of the insertions, nontriviality and the charges, exclusion of massive and coexisting solutions, and the readout. A Hamiltonian prescribed in advance does not fill them. [Fixed point first](../PLAN.md#fixed-point-first) · [Handoff](../PLAN.md#current-handoff)
+
+The tests on this page apply to an interaction once it has been supplied or read off. The [uniform repair question](../PLAN.md#small-implies-near) concerns small defects between an interaction and its refinement maps. It needs a first approximation, for which no general rule is known.
 
 ## The uniform inverse construction
 
@@ -48,7 +52,7 @@ In the reflection setting choose a symmetrically self-dual strand $u$ with $Y=uu
 
 ## Integrating out fluctuations
 
-The [clock](../research/reconstruction/clock/README.md) and [Wilsonian](../research/reconstruction/rg/README.md) studies of 22 December are reviewed in the scopes of the [claim register](../research/README.md), apart from part of PR118. The Hamiltonian supplies the physical clock rate and the same interaction in all punctures. Its imaginary-time transfer can be read across space by the [quarter turn](../research/turned-strip.md#5-is-the-turned-heat-positive-for-all-times). The [matrix product operator](../research/reconstruction/rg/wilson.md) retains the number and times of events crossing each cut. The [two-direction construction](../research/reconstruction/rg/scale.md) contracts and compresses both boundaries. The spaces it retains can grow with the size of the ring.
+The [existence of a fixed point](../PLAN.md#fixed-point-first) concerns the transfer data themselves. The estimates below are tools that start from a supplied Hamiltonian. The [clock](../research/reconstruction/clock/README.md) and [Wilsonian](../research/reconstruction/rg/README.md) studies of 22 December are reviewed in the scopes of the [claim register](../research/README.md), apart from part of PR118. The Hamiltonian supplies the physical clock rate and the same interaction in all punctures. Its imaginary-time transfer can be read across space by the [quarter turn](../research/turned-strip.md#5-is-the-turned-heat-positive-for-all-times). The [matrix product operator](../research/reconstruction/rg/wilson.md) retains the number and times of events crossing each cut. The [two-direction construction](../research/reconstruction/rg/scale.md) contracts and compresses both boundaries. The spaces it retains can grow with the size of the ring.
 
 Two different estimates are needed. To integrate fluctuations **on one ring**, compare the resulting transfer with the heat of the original Hamiltonian. To compare **different rings**, fix $b>0$ and use the square root $B_n=e^{-bD_{1,n}/2}/\sqrt{\operatorname{Tr}e^{-bD_{1,n}}}$ of the normalised unit heat state. For an isometry $V$ from $n$ to $qn$ cells the loss is
 $$1-\operatorname{Tr}(B_n V^* B_{qn} V).$$

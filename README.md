@@ -2,6 +2,8 @@
 
 **PR0 asks how to choose conformal dynamics from a fusion category.** The missing step is a rule that supplies one fixed finite-range interaction and proves its analytic estimates for an arbitrary nontrivial unitary fusion category. [PR69](research/reconstruction/group-theoretical.md) does this for every nontrivial unitary group-theoretical category. [L94](research/uniform-inverse.md) solves the separate inverse problem when a conformal theory and its dynamics are supplied.
 
+**The current route puts a fixed point first.** Construct a conformal fixed point of positive, reflection-positive transfer data from the category, then read its local dynamics and operations off it. [Order of work and open gaps](PLAN.md#fixed-point-first)
+
 [Current handoff](PLAN.md#current-handoff) · [Overview](notes/overview.md) · [Analytic programme](notes/programme.md) · [Claim register](research/README.md)
 
 ## The uniform inverse construction
@@ -12,17 +14,21 @@ L94 uses one neutral-ring prescription for a supplied completely rational chiral
 
 Choose a generating site containing the tensor unit and one finite-range Hermitian density from the finite data of the category. Its translates must pass the analytic tests on every sufficiently large multiple of a fixed integer, with one ground subtraction and one time scale for all punctures. A successful interaction gives word and regular-height nets on joint subsequences. The word net has the centre as its localized sector category, and the oriented inclusion recovers the original fusion category with physical products and time. [PR0 and PR1](research/reconstruction/principle.md)
 
-### The next analytic test
+### The leading question
 
-**Can the same local interaction reproduce its low-energy dynamics on rings of different sizes?** The [22 December handoff](PLAN.md#current-handoff) records two collections of studies, now reviewed in stated scopes except for part of PR118. Neither establishes the all-category conjecture.
+**Does the category supply a conformal fixed point?** The unknown is a family of positive, reflection-positive Euclidean transfer data with charged insertions, reproduced by a Wilsonian change of scale. Its existence is open. So are compactness, control of the insertions, survival of the charges, exclusion of massive and coexisting solutions, and the readout of local dynamics. A Hamiltonian chosen in advance is no substitute for the existence argument. [Fixed point first](PLAN.md#fixed-point-first)
+
+### Reviewed tools for a supplied interaction
+
+The studies below start from a given interaction or give obstructions to choosing one. They are supporting evidence. They are reviewed in stated scopes except for part of PR118, and none constructs the fixed point or establishes the all-category conjecture. [22 December handoff](PLAN.md#current-handoff)
 
 - [PR117–123, PR141 and PR142, mobile fusion and the clock](research/reconstruction/clock/README.md). Rotating a positive bond lets hopping and fusion compete. The obstructions explain why exact local energy minima, finite particle density and even an extensive energy contribution from branching can miss criticality.
 - [PR137, every charge survives](research/reconstruction/charged-recovery/README.md). For one fixed interaction on a nontrivial input, a uniform joint gap and joint heat growth keep every charge at bounded scaled energy. Each arc has bounded local operations that carry a fixed part of the vacuum into it at bounded energy. Neither reflection nor a preparation test is assumed. Choosing an interaction with that gap and heat growth for every category remains open.
 - [PR124–134, reflection positivity and Wilsonian renormalisation](research/reconstruction/rg/README.md). Keep the microscopic Hamiltonian fixed, integrate out fluctuations in its transfer operator, then compare normalised thermal states across sizes. The [one-temperature criterion](research/reconstruction/rg/synthesis-check.md) gives dilation-invariant spectra on a subsequence under joint spectral bounds and vanishing mean overlap loss. Proving those estimates for a category-selected interaction and recovering the charged operations remain open.
 - [PR140, the gap does not bound the heat](research/reconstruction/gap-heat/README.md). Doubling the strand of a reflected interaction that has both bounds gives one with a uniform joint gap and exponentially many states at bounded scaled energy. The heat bound needs its own proof. For reflected bonds it is equivalent to a pressure law together with a sparse level count.
 - [PR136, one ring at a time](research/reconstruction/scale-selection/response.md). Under the spectral bounds, a signed number read on each ring can show that some subsequence has a scale-invariant spectrum. No new interaction is shown to pass. A [second part](research/reconstruction/scale-selection/vacuum.md) describes the vacuum energy response below the ring size from reflection alone.
-- [PR138, comparable sizes](research/reconstruction/sparse-wave/README.md). For reflected bonds with the spectral bounds, preparation and one common speed on a complete doubling sequence give every PR1 test on all late even sizes.
-- [PR139, maps that cross cuts](research/reconstruction/crossing-maps/crossing.md). A one-step inequality between sizes would give the gap, heat growth and one word net on the whole chain. A local map satisfying it for a branching interaction is the [proposed next goal](PLAN.md#a-map-that-crosses-cuts).
+- [PR138, comparable sizes](research/reconstruction/sparse-wave/README.md). For reflected bonds with the spectral bounds, preparation and one common speed on a complete doubling sequence give every PR1 test on all late even sizes. [PR143](research/reconstruction/speed-support/README.md) tests on finitely many harmonics whether the vacuum waves share a finite list of speeds, given a frequency bound and vanishing first modes. It does not single out one speed.
+- [PR139, maps that cross cuts](research/reconstruction/crossing-maps/crossing.md). A one-step inequality between sizes would give the gap, heat growth and one word net on the whole chain. It remains a [tool](PLAN.md#a-map-that-crosses-cuts). [PR144](research/reconstruction/local-resolvent/README.md) constructs such a local map for permutation chains of $\operatorname{Rep}G$ that were already solved, on late doublings from multiples of four.
 
 [The Wilsonian programme](PLAN.md#the-wilsonian-programme) · [Next analytic steps](PLAN.md#next-analytic-steps) · [Independent reviews still needed](PLAN.md#review-queue)
 
