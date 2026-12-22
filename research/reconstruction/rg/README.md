@@ -1,8 +1,8 @@
 # Reflection positivity, scale and the multiplicative domain
 
-*22 December 2026 · PR124–PR134, PR138 and PR139*
+*22 December 2026 · PR124–PR134, PR136 and PR138–PR140*
 
-The studies develop transfer constructions for a supplied reflected Hamiltonian, with error tests on the physical and spatial cylinders. The main conditional scale criterion compares normalized unit Gibbs roots on rings at ratios two and three. PR124–134, [PR138](../sparse-wave/README.md) and [PR139](../crossing-maps/crossing.md) have independent reviews in stated scopes, with verdicts on [geometry](../../reviews/reconstruction/rg/geometry/local.md), [transfer](../../reviews/reconstruction/rg/transfer/README.md), [dilation](../../reviews/reconstruction/rg/dilation/verdict.md), [sparse data](../../reviews/reconstruction/rg/sparse/selection.md), [sparse waves](../../reviews/reconstruction/sparse-wave/final.md) and [crossing maps](../../reviews/reconstruction/crossing-maps/final.md). The [published editions](#reviewed-editions) are pinned. The checks inside the studies by GPT-6.3 Astra concern the [submitted texts](#source-provenance). The [claim register](../../README.md) records status.
+The studies develop transfer constructions for a supplied reflected Hamiltonian, with error tests on the physical and spatial cylinders. The main conditional scale criterion compares normalized unit Gibbs roots on rings at ratios two and three. PR124–134, [PR136](../scale-selection/response.md), [PR138](../sparse-wave/README.md), [PR139](../crossing-maps/crossing.md) and [PR140](../gap-heat/README.md) have independent reviews in stated scopes, with verdicts on [geometry](../../reviews/reconstruction/rg/geometry/local.md), [transfer](../../reviews/reconstruction/rg/transfer/README.md), [dilation](../../reviews/reconstruction/rg/dilation/verdict.md), [sparse data](../../reviews/reconstruction/rg/sparse/selection.md), [sparse waves](../../reviews/reconstruction/sparse-wave/final.md), [single rings](../../reviews/reconstruction/scale-selection/pins.md), [gap and heat](../../reviews/reconstruction/gap-heat/final.md) and [crossing maps](../../reviews/reconstruction/crossing-maps/final.md). The [published editions](#reviewed-editions) are pinned. The checks inside the studies by GPT-6.3 Astra concern the [submitted texts](#source-provenance). The [claim register](../../README.md) records status.
 
 [Reading order and checks](#reading-order-and-checks) · [Earlier mobility and branching studies](../clock/README.md)
 
@@ -85,6 +85,28 @@ On a geometric predecessor schedule, polynomially small errors, growing blocks a
 - **Width.** When the omitted local fraction satisfies hypothesis (9) of PR139, the errors needed for its heat bound force the omitted projection, or its light cone, to have width at least of order $n^\theta$.
 - **High energies.** The untruncated inequality PR126 (53) also imposes a low-temperature pressure condition, which PR1 does not list. The test above truncates at the scale $\delta'$. Its ordered form is automatic at fine scaled energies of order $n^2$ when $d$ is bounded and $\delta'\gg n^{-2}$.
 
+## 9. Tests on one ring at a time
+
+[PR136, part I](../scale-selection/response.md) replaces the comparison between two rings by a number read on each ring separately. Assume (R), (H) and (G), and average over even sizes $n$ with weight $1/n$ on windows of growing logarithmic length.
+
+- **Thermal test.** The number $\mathcal E_n(b)$ comes from the weighted free energy of the ring, its response to the first two modes of modulation and the bulk constant. Its lower mean is never negative. If it is at most zero for one aspect $b$, a subsequence of the rings has a dilation-fixed limit in every label and both orientations. This also gives the averaged Gibbs-root overlap of §4 on selected windows.
+- **Vacuum test.** The stress amplitude $c_n$ and the Casimir amplitude $a_n$ can replace the thermal number when $\limsup_na_n$ lies strictly below the lower limit of the scaled gap. The condition is that the lower mean of $c_n-a_n$ is at most zero.
+
+Neither test is shown to hold for a new interaction. Nonunit lists can be empty, and the tests do not compare speeds or marked operations.
+
+[Part II](../scale-selection/vacuum.md) uses (R) alone and looks **below** the ring size. At all but a vanishing fraction of logarithmic scales, the ground state response of the energy density at momentum $k$ and imaginary frequency $\omega$, divided by $k^2$, is close to a constant plus a positive mixture of $u^2k^2/(u^2k^2+\omega^2)$ over speeds $u$. The mixture may be zero, contain several speeds or drift slowly from scale to scale. It is a statement about one two-point response. Passing from it to the spectrum or the waves of the whole ring is open.
+
+## 10. The gap does not bound the heat
+
+(G) and (H) are separate estimates. [PR140](../gap-heat/README.md) starts from any reflected interaction with (R), (G) and (H) and doubles its strand. The second copy is a flat phase tuned to the same bulk energy density. Its exponentially many states sit at one bounded scaled energy above a uniform gap. The new chain keeps (R), (G), the common subtraction, (II) and the second strict test of PR10, and its unit heat diverges at every aspect. It inherits (III) from the input and fails (I). The doubled strand is reducible. For a simple strand the implication from (R) and (G) to (H) is open.
+
+Under (R) alone, (H) is equivalent to two conditions **together**.
+
+- The low-temperature pressure of the infinite chain obeys $u(T)\le C/T$.
+- The number of unit levels up to $\epsilon/m$ above the bulk line stays bounded on one sequence of ring lengths $m$ with bounded ratios.
+
+Here (H) is the unit heat bound at one aspect, as in §4. With (R) and (G) it gives the joint heat growth used in PR137, by [PR137.5](../charged-recovery/survival.md#6-consequences).
+
 ## Reading order and checks
 
 | Start with | Use for | Qualification |
@@ -97,6 +119,8 @@ On a geometric predecessor schedule, polynomially small errors, growing blocks a
 | [PR139](../crossing-maps/crossing.md) | Maps that cross cuts | No map is constructed for a new category. |
 | [PR134](selection.md) | The sparse local route | Read SEL3 with the [erratum](#7-a-second-route-from-sparse-physical-data). |
 | [PR138](../sparse-wave/README.md) | Preparation and speed at comparable sizes, and several speeds | The two studies have separate hypotheses. |
+| [PR136](../scale-selection/response.md) | Drift tests on single rings, and the [vacuum response](../scale-selection/vacuum.md) below the ring size | Part I needs (R), (H) and (G). Part II needs only (R) and says nothing at the ring size. |
+| [PR140](../gap-heat/README.md) | Why the heat bound needs its own proof | The construction assumes an input with (R), (G) and (H). |
 
 Labels such as S1, S2 and R belong to their individual studies. Use the file and section to resolve them.
 
@@ -117,10 +141,13 @@ These are the hashes of the published files read in the reviews. The files are u
 | [PR132 · dilation-check.md](dilation-check.md) | `93f2b913837905d9fba1a7f971f77580341c2165301fbb204517aa720684148a` |
 | [PR133 · synthesis-check.md](synthesis-check.md) | `e49550fce5a9172986f29bdf72ed2800febfa58989122c74dcc45601df95ffed` |
 | [PR134 · selection.md](selection.md) | `10b4a21aef221c9a94a6f29bee405d3d7740858b27f74d09152908f7f13b1908` |
+| [PR136 · response.md](../scale-selection/response.md) | `0ebb45fd0d9811b336881a3c4caf43bb8337fa52b92743aa8bbfb83648beaa48` |
+| [PR136 · vacuum.md](../scale-selection/vacuum.md) | `51f97aa4f42d4882bd4297df33a61868d42bfe710fffd22aeeb7a0a79f0961f2` |
 | [PR138 · transfer.md](../sparse-wave/transfer.md) | `c2c2b541ebd92c97837a1a35a4ca7847ab2d7891f8a83d68bae089791b4188b0` |
 | [PR138 · finite-speeds.md](../sparse-wave/finite-speeds.md) | `a6e28eb82b5e1186e1210d326a895e3ff715888a7bd359532c19483ca9f72762` |
 | [PR138 · guide](../sparse-wave/README.md) | `fa9eb72f5b1d7f559be66739b2e33f81f61d8e3016ae71846b20783a9bc92c9e` |
 | [PR139 · crossing.md](../crossing-maps/crossing.md) | `e9d81d2d02047cfbcd70efcf983207267e1ad80eb89f9e24662b928cde8d7b97` |
+| [PR140 · README.md](../gap-heat/README.md) | `1d3b59f27fec23ef760d91bd46ff167294bcda02bd5d35182a84f02197ae461d` |
 
 | Report | SHA-256 |
 |---|---|
@@ -133,10 +160,13 @@ These are the hashes of the published files read in the reviews. The files are u
 | [PR127–130, transfer verdict](../../reviews/reconstruction/rg/transfer/README.md) | `df250ce11e854366074036dd963ce69f08c653433dbaa99b40f4ef141de6a4c4` |
 | [PR131–133, dilation verdict](../../reviews/reconstruction/rg/dilation/verdict.md) | `0714fa56eba9841f7df35037cffa89be67d03301fdc0a08841996c7eec0d4d5a` |
 | [PR134, Opus 5.6](../../reviews/reconstruction/rg/sparse/selection.md) | `7aeb2f10216c4b6675f9d87f03c336b6efc720c05e645c18b21b7ce2cfc22d4f` |
+| [PR136, final attestation, GPT-6.2 Sol](../../reviews/reconstruction/scale-selection/pins.md) | `10040a34d0660bd86ae55efb5cae72e6dcc8ac88d0677644d79557349f1985f3` |
+| [PR136, final check, GPT-6.2 Sol](../../reviews/reconstruction/scale-selection/final-check.md) | `cdde3acfd9e258420498c645ccb1c8c7edf6abefa1b8b036413dc1aca97a0499` |
 | [PR138, final attestation, GPT-6.2 Sol](../../reviews/reconstruction/sparse-wave/final.md) | `24528ab36e46f7158e4517063ea58d034327f827cdd3871ba72a7a0ce068d99c` |
 | [PR138, review and recheck, GPT-6.2 Sol](../../reviews/reconstruction/sparse-wave/README.md) | `d3aaa468eec20251cb006d6aec19b12e231ad1c46f5dddb865b70f3d8b88ffbc` |
 | [PR138, wording repairs](../../reviews/reconstruction/sparse-wave/wording.md) | `ead176ee3d9b115f7956d2c76b8926911864e225599f51f262640eb77ee2818e` |
 | [PR139, final review](../../reviews/reconstruction/crossing-maps/final.md) | `b4986d6bf2bec8f7afb9255fd1bc27686109313415801109120795232c9fe738` |
+| [PR140, final review, GPT-6.2 Sol](../../reviews/reconstruction/gap-heat/final.md) | `0ffd91f17a419de2c09592ccc7c79966c92abc12a6d29dd9284cf2cd6bd49ad3` |
 
 The transfer and dilation verdicts pin their component reports. Four notes apply.
 

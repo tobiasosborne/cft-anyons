@@ -162,7 +162,7 @@ The clock studies give obstructions to exact local coherence and examples of str
 
 ## Reflection positivity and Wilsonian blocking
 
-The transfer carries boundary states, sector traces and insertions. The original Hamiltonian fixes the scale of energy and time. The unit Gibbs-root test compares distinct circumferences and is conditional on the spectral premises and the decay of its averaged losses. Fixed equations for a single face or a prescribed transfer family leave that comparison open. A fixed cylinder spectrum still needs separate tests for physical operations and their products, preparation and propagation at one speed. PR124–134, PR138 and PR139 are reviewed in the scopes recorded in the register. [Wilsonian guide](rg/README.md) · [Register and audit scope](../README.md#reflection-positivity-and-wilsonian-blocking) · [Programme](../../PLAN.md#the-wilsonian-programme)
+The transfer carries boundary states, sector traces and insertions. The original Hamiltonian fixes the scale of energy and time. The unit Gibbs-root test compares distinct circumferences and is conditional on the spectral premises and the decay of its averaged losses. Fixed equations for a single face or a prescribed transfer family leave that comparison open. A fixed cylinder spectrum still needs separate tests for physical operations and their products, preparation and propagation at one speed. PR124–134, PR136 and PR138–140 are reviewed in the scopes recorded in the register. [Wilsonian guide](rg/README.md) · [Register and audit scope](../README.md#reflection-positivity-and-wilsonian-blocking) · [Programme](../../PLAN.md#the-wilsonian-programme)
 
 | Register | Internal labels | What the proof supplies |
 |---|---|---|
@@ -180,6 +180,9 @@ The transfer carries boundary states, sector traces and insertions. The original
 | [PR134](rg/selection.md) | SEL, SEL1–SEL5 | A sparse route from shrinking-window thermal–ground agreement and a one-speed unit test to fixed spectra. At ratios below one half the unit net, its vacuum and its time agree. |
 | [PR138](sparse-wave/transfer.md) | SW1–SW5 | Preparation and one speed pass between comparable reflected rings. One complete doubling sequence gives PR1 on all late even sizes. |
 | [PR138](sparse-wave/finite-speeds.md) | SW6a, SW6–SW7 | Without reflection, finitely many speeds split the energy into commuting stress tensors. One second-harmonic variance detects a single speed. |
+| [PR136](scale-selection/response.md) | A–F, D′ | A balance identity on one ring, and signed thermal and vacuum numbers whose scale average gives a dilation-fixed subsequential limit under (R), (H) and (G) |
+| [PR136](scale-selection/vacuum.md) | G–I | Under (R) alone, the vacuum energy response below the ring size as a positive mixture of linear dispersions at almost every logarithmic scale |
+| [PR140](gap-heat/README.md) | PR140.1–PR140.5 | Doubled strands with a uniform joint gap and divergent heat, and the pressure law with a sparse count that is equivalent to bounded heat |
 
 ## What the ascending maps measure
 
