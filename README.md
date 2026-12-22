@@ -16,7 +16,7 @@ Choose a generating site containing the tensor unit and one finite-range Hermiti
 
 ### The leading question
 
-**Does the category supply a conformal fixed point?** The unknown is a family of positive, reflection-positive Euclidean transfer data with charged insertions, reproduced by a Wilsonian change of scale. Its existence is open. So are compactness, control of the insertions, survival of the charges, exclusion of massive and coexisting solutions, and the readout of local dynamics. A Hamiltonian chosen in advance is no substitute for the existence argument. [Fixed point first](PLAN.md#fixed-point-first)
+**Does the category supply a conformal fixed point?** The unknown is a family of positive, reflection-positive Euclidean transfer data with charged insertions, reproduced by a Wilsonian step. Fine-graining defines the theory up to a UV cutoff, a change of scale moves details above it, and integrating them out returns to the same reference variables. Its existence is open. So are compactness, control of the insertions, survival of the charges, exclusion of massive and coexisting solutions, and the readout of local dynamics. A Hamiltonian chosen in advance is no substitute for the existence argument. [Fixed point first](PLAN.md#fixed-point-first)
 
 ### Reviewed tools for a supplied interaction
 
@@ -54,6 +54,7 @@ The size schedules describe where the fixed interactions pass the tests. Reconst
 | Full Ising | Multiplicity-free three-label site and range three on large multiples of eight, for either sign. Nine punctures share speed $4\pi$ and ray charges $3/2$. [PR77](research/reconstruction/fluctuating-length.md) · [PR78](research/reconstruction/length-controls.md) |
 | Full graded | Transfer from a homogeneous paired chain passing on all large even paired sizes. The full $E_8$ cup example has ray charges $289/145$ under the ordinary cup inputs. [PR80](research/reconstruction/graded-transfer.md) · [PR81](research/reconstruction/graded-controls.md) |
 | Tambara–Yamagami | Fixed range four for the specified small-prime families. Elementary seeds are multiplicity-free, ternary seeds need three-state cup estimates, and the quotient transfer allows multiplicities. [PR86](research/reconstruction/ty-transfer.md#5-scope-and-the-failed-minimum-dimension-rule) |
+| Finite group extensions of ADE even parts | Range four on large multiples of eight at speed $4\pi$, for every finite group extension except possibly over $A_7$ and $D_{10}$, under the ordinary cup inputs. Existing critical seeds are transported, and sites can have multiplicities. [PR135](research/reconstruction/intrinsic/README.md) |
 | Fibonacci permutations | Faithful permutations of $r$ layers give a multiplicity-free site and range two on large even rings, with ray charges $7r/10$ under the Fibonacci analytic inputs. [PR57](research/reconstruction/permutation-cups.md) |
 | Ordinary Fibonacci and half-$E_8$ cups | The unmarked closed height net and its time agree along the full size sequence under the reviewed cup inputs. The full marked comparison needs an extra hypothesis. [PR16](research/reconstruction/minimal.md) · [PR17](research/reconstruction/comparison.md) |
 

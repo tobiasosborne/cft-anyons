@@ -6,7 +6,18 @@
 
 **Order of work, corrected on 22 December 2026. It is mandatory for current research.** Construct a conformal fixed point first. Read the dynamics off it afterwards. [PR0](#direct-reconstruction-conjecture) stays the ultimate goal.
 
-**The leading unknown** is a family of positive, reflection-positive Euclidean transfer data with charged insertions, built from the finite data of a unitary fusion category. A Wilsonian step integrates out short-distance fluctuations and changes the scale. A fixed point is a family that this step reproduces.
+**The leading unknown** is a family of positive, reflection-positive Euclidean transfer data with charged insertions, built from the finite data of a unitary fusion category. A fixed point is a family that the Wilsonian step below reproduces.
+
+**The Wilsonian step.** This is the project owner's definition of the task. It asserts no existence.
+
+1. Fine-graining defines the theory up to a UV cutoff.
+2. A change of scale moves details above the cutoff.
+3. Those degrees of freedom are integrated out, which returns the theory to the **same reference variables**.
+4. Repeat.
+
+The unknown on which this loop acts is the transfer data, or a larger family closed under the step. Such a family includes the returns from the eliminated states and the closed and marked amplitudes whenever they are needed. A continuum limit reached only by letting the edges grow does not close the loop, because the data never come back to the same variables.
+
+**Order of the two problems.**
 
 1. **Existence, PR148.** Prove from the categorical data, by a Wilsonian argument, that a genuine conformal fixed point exists.
 2. **Readout, PR149.** From such a fixed point recover the local dynamics and the physical operations. Work on this implication runs in parallel. It yields a theory only once a fixed point is available.
@@ -28,6 +39,7 @@ Both are assigned. No general theorem is claimed for either, and neither has a s
 - A single face fitted by an adjustable truncation. [PR125](research/reconstruction/rg/spatial.md) shows how flexible that equation is.
 - An average that mixes several theories.
 - A contraction of time bins at a fixed generator. In [PR127](research/reconstruction/rg/wilson.md) such a family leaves the generator free and also exists for massive inputs.
+- A continuum limit with growing edges alone. It need not return to the same reference variables, so it supplies no fixed point of the step.
 
 The reviewed recognition and compression results below are supporting evidence with unchanged scope. They say what a supplied family or interaction must satisfy and what a compression loses. None of them constructs the fixed point.
 
@@ -50,12 +62,13 @@ The reviewed recognition and compression results below are supporting evidence w
 | [PR140](research/reconstruction/gap-heat/README.md) | New and reviewed. A uniform joint gap does not bound the heat. Under (R) the heat bound is a pressure law together with a sparse level count. [Final review](research/reviews/reconstruction/gap-heat/final.md) |
 | [PR144](research/reconstruction/local-resolvent/README.md) | New and reviewed, auxiliary. A local crossing map for the solved $\operatorname{Rep}G$ chains of PR52 with pure permutation actions, on late doublings $m\to2m$ with $4\mid m$. Read it with its [errata](research/reconstruction/local-resolvent/README.md#errata-to-the-pinned-text). [Review](research/reviews/reconstruction/local-resolvent/local.md) |
 | [PR143](research/reconstruction/speed-support/README.md) | New and reviewed, auxiliary. On one extraction, bounded vacuum frequencies (B), vanishing first modes (F) and one count over finitely many harmonics give a common finite list of speeds. The list may contain several speeds. A counterexample outside (B) and (F) shows that the other tests alone give no list. [Final review](research/reviews/reconstruction/speed-support/final.md) |
+| [PR135](research/reconstruction/intrinsic/README.md) | New and reviewed, auxiliary. A passing interaction transfers between finite group extensions of one category with the same bimodule classes. With the ordinary cup inputs this covers every finite group extension of the ADE even parts, except possibly over $A_7$ and $D_{10}$. It supplies no new seed and no fixed point. [Final check](research/reviews/reconstruction/intrinsic/final-check.md) |
+| [PR146, lemma J](research/reconstruction/ring-response/README.md) | Proposed and unreviewed, auxiliary. Under (R) the vacuum of every larger ring is compared with a low-energy state on a small ring. The assigned conjecture of PR136 part II §5 is not proved, and its constant $4\pi^2m$ is unsupported and not refuted. |
 | [PR145.1](research/reconstruction/vacuum-exhaustion/README.md) | Proposed and unreviewed, auxiliary. For a supplied interaction with (H) and (G), preparation (I) is equivalent to stability of the joint gap under averaged perturbations of size $n^{-2}$ in the density. |
 
 **In progress.** Nothing here relies on these assignments, and their files are not in the repository.
 
 - **Active.** PR148 on the existence of the fixed point and PR149 on the readout, in the [order above](#fixed-point-first).
-- **Closing out.** PR135 and PR146.
 - **Paused.** PR147, a clock chain selected in advance. It has no study and no register row.
 - **Left open by PR145.** Whether a strictly positive turned interaction with (H) and (G) must have $Q=1$, and hence preparation (I).
 
@@ -200,6 +213,7 @@ The [L94 theorem](research/uniform-inverse.md) and [review](research/reviews/uni
 | [PR69](research/reconstruction/group-theoretical.md) | Every nontrivial unitary group-theoretical input. A fixed range-three density works on all sufficiently large even rings with common physical scale $v=4\pi$. The rule selects from exact finite data and is algorithmic for exactly encoded algebraic coordinates. Its prescribed $N^N$ binary layers for global dimension $N$ can give a large site. [PR65](research/reconstruction/free-preparation.md) supplies even binary preparation. |
 | [PR57](research/reconstruction/permutation-cups.md) | Faithful permutations of $r$ Fibonacci layers give a multiplicity-free site and equal charges $7r/10$ under the recorded analytic inputs. If the action is transitive and $r\ge3$, every generating site containing the unit in that equivariantization has dimension at least $1+\varphi^3>4$. |
 | [PR44](research/reconstruction/annular-controls.md), [PR54](research/reconstruction/dominant-descent.md), [PR60](research/reconstruction/subcategory-transfer.md) | From a passing source, transfer through a supplied compatible Morita context, a dominant unitary tensor functor, or to a full nontrivial fusion subcategory, respectively. All preserve the common time and subtraction. Multiplicity-freeness need not survive. |
+| [PR135](research/reconstruction/intrinsic/README.md) | Passing depends only on the set of bimodule classes of a nontrivial finite group extension. Every such extension of the ADE even parts below strand dimension two has range four on large multiples of eight at speed $4\pi$, except possibly over $A_7$ and $D_{10}$, under the R63 inputs of PR80.5. A category generated by one object of dimension below two whose $X\bar X$ generates the adjoint part also passes, outside three exceptional rows. The transport uses supplied critical seeds. |
 | [PR70](research/reconstruction/closure-limits.md) | The six categorical moves from weakly integral, Fibonacci and half-$E_8$ seeds cannot reach Haagerup, Asaeda–Haagerup, $2221$ or extended Haagerup. Field containment works at arbitrary cup levels. The stronger exclusion allowing full subcategories at principal ADE levels needs the reviewed ancestry restriction. |
 | [PR59](research/reconstruction/order-quantization.md) | Joint gap, heat growth and preparation imply uniform bounds on every puncture bottom along the given unbounded schedule. This implication uses neither the compressed energy bound nor the wave test. |
 | [PR137](research/reconstruction/charged-recovery/README.md) | A separate strengthening of PR59 without preparation. It adds local coupons at bounded energy, unitary charged operations on the space reached from the vacuum, and the PR1 conclusions there under (II) and (III). |
@@ -449,13 +463,14 @@ Use the [four-arm path matrices](research/reconstruction/four-arms.md) and [PR34
 
 ## Review queue
 
-The [register](research/README.md) governs mathematical status. The 22 December reviews closed PR117, PR119–134 and PR136–144 in their recorded scopes. The first rows below are what they left, together with the new proposal PR145.1. The later rows retain the older queue.
+The [register](research/README.md) governs mathematical status. The 22 December reviews closed PR117 and PR119–144 in their recorded scopes. The first rows below are what they left, together with the new proposals PR145.1 and PR146. The later rows retain the older queue.
 
 | Proposals | Scope still to verify |
 |---|---|
 | [PR118 §§3–5](research/reconstruction/clock/neon.md) | Theorems 4–6 in full, with the qualifications of PR122. No reviewer has checked them line by line. |
 | [PR117 J1–J4](research/reconstruction/clock/astra.md), [PR121 C1](research/reconstruction/clock/neon-critical.md) | Accepted after one reading each of J1–J4 and of the arrow count of the mixed block in C1. A second reading of both is desirable. The nonpointed remark after C1 is unchecked. |
 | [PR145.1](research/reconstruction/vacuum-exhaustion/stability.md) | Not yet read by another model. Check Lemma M ⟨1⟩2 and step ⟨1⟩1 of PR145.1 first. Auxiliary, so it has no priority over the fixed point. |
+| [PR146, lemma J](research/reconstruction/ring-response/README.md) | Not yet read by another model. Check step ⟨1⟩1 / ⟨2⟩2 first, which extends the turned reading of PR11 W1 to one coupon in every period. Auxiliary, with no priority over the fixed point. |
 | [PR124, small sizes](research/reviews/reconstruction/rg/geometry/local-repairs.md) | A new argument by GPT-6.2 Sol extends the period exchange of Output 10.3 below $n,m\ge3$. It needs a check by another model and is not in the register. |
 | [A89](research/intermediate-rigidity.md), [A90](research/full-cup-limit.md), [A91](research/fusion-phase.md), [A92](research/full-charge-limit.md) | Rigidity, adjacent sizes, phase choices and simultaneous marked charged products |
 | [R66](research/commuting-sectors.md), [R67](research/chiral-parts.md), [R68](research/virasoro-branches.md), [R69](research/golden-spectrum.md), [R70](research/exceptional-rays.md), [R71](research/exceptional-spectrum.md) | Chiral extensions, matching and individual puncture spectra. PR16 does not use this chain. |
@@ -466,7 +481,7 @@ The [register](research/README.md) governs mathematical status. The 22 December 
 
 ## Decisions across projects
 
-**22 December 2026, correction of direction.** The project owner corrected the order of work. The purpose of the Wilsonian argument is to infer the existence of a conformal fixed point, as a transfer operator, and then to read the theory off it. Testing Hamiltonians chosen in advance was not the goal. [Fixed point first](#fixed-point-first) states the unknown, the gaps and what does not count. PR148 takes the existence problem and PR149 the readout. PR147, which preselected a clock chain, is paused. The crossing map of PR139 stays as a tool. This replaces the priorities in the entries below. Mathematical results, their scopes and their review statuses are unchanged, and PR0 stays the ultimate goal.
+**22 December 2026, correction of direction.** The project owner corrected the order of work. The purpose of the Wilsonian argument is to infer the existence of a conformal fixed point, as a transfer operator, and then to read the theory off it. Testing Hamiltonians chosen in advance was not the goal. [Fixed point first](#fixed-point-first) states the unknown, the gaps and what does not count. PR148 takes the existence problem and PR149 the readout. PR147, which preselected a clock chain, is paused. The crossing map of PR139 stays as a tool. The owner then fixed the meaning of the [Wilsonian step](#fixed-point-first). Fine-graining defines the theory up to a UV cutoff, a change of scale moves details above it, and integrating them out returns to the same reference variables. A continuum limit with growing edges alone does not close this loop. This replaces the priorities in the entries below. Mathematical results, their scopes and their review statuses are unchanged, and PR0 stays the ultimate goal.
 
 **22 December 2026, earlier entry.** The exploration moved from exact clock coherence to [reflection-positive integration of fluctuations](#the-wilsonian-programme). Keep the original local generator and the two transfer readings. Measure return amplitudes, missed states and physical products. The conjectural comparison between sizes is the next test of a category-derived interaction. Independent reviews of both collections were integrated later the same day, in the scopes of the [register](research/README.md). PR137 then removed preparation from the proof that every charge survives. The first target for a candidate interaction is therefore the joint gap with joint heat growth, in all punctures and with one subtraction. PR140 shows that these are two separate estimates. A [local map that crosses the cuts](#a-map-that-crosses-cuts) was then the proposed next goal. PR0 stays open.
 

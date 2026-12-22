@@ -139,6 +139,7 @@ Use the [foundations register](../README.md#direct-reconstruction) and the [late
 | [PR114](homotopy.md) | PR114.1–PR114.9 | The time filter as an exact homotopy on a restricted complex, repairs at one density and their limits, the one coefficient an interacting word forces at first order, the per-cell cost, and rigidity of local Gaussian maps |
 | [PR115](energy-density.md) | PR115.1–PR115.5 | A phase-free improvement witness and the exact divergence shift. Conditional (III) and a finite bound from (V), with the sign from $(V_\times)$, unconditional on the tuned subball with PR116. (II) from a heat sandwich. A first-order fixed-band structure with one optical contact, and contact controls |
 | [PR116](energy-insertion.md) | PR116.1–PR116.8 | Marked PR112 integration with two fixed vertices, a stop before the last spatial scale, removal of the thermal ends, identification of the coefficients by the zero harmonic, the vacuum estimate (V), the signed cross estimate $(V_\times)$ and two calibrated witnesses |
+| [PR135](intrinsic/README.md) | PR135.0, 0b, 1–6 | Auxiliary. Transfer of a supplied passing interaction between finite group extensions with the same bimodule classes, the ADE even parts with two exceptions, categories with one small generator, and Witt reduction for Tambara–Yamagami inputs with a conditional clock statement |
 | [PR137](charged-recovery/survival.md) | PR137.1–PR137.6 | Survival and local preparation of every charge from the joint gap and joint heat growth, without reflection or (I) |
 | [PR137](charged-recovery/component.md) | PR137.7–PR137.9 | One reachable space for all arcs, (I) reduced to one arc, and unitary charged operations with the fusion and exchange of the centre |
 | [PR137](charged-recovery/conformal.md) | PR137.10 | The PR1 conclusions on the reachable space from (H), (G), (II) and (III) |
@@ -186,6 +187,7 @@ These studies start from a supplied Hamiltonian and support the search for a [fi
 | [PR143](speed-support/common-list.md#4-the-other-tests-do-not-give-a-list) | SL4 | Diagnostic counterexample outside those hypotheses. One density with critical Ising dynamics passes spectral control, (I) and (II) and has infinitely many vacuum energies at every nonzero harmonic. |
 | [PR136](scale-selection/response.md) | A–F, D′ | A balance identity on one ring, and signed thermal and vacuum numbers whose scale average gives a dilation-fixed subsequential limit under (R), (H) and (G) |
 | [PR136](scale-selection/vacuum.md) | G–I | Under (R) alone, the vacuum energy response below the ring size as a positive mixture of linear dispersions at almost every logarithmic scale |
+| [PR146](ring-response/README.md#1-comparison-of-vacua) | J | Proposed and unreviewed. Under (R) alone, a comparison of the vacuum of every larger ring with a low-energy state on a small ring |
 | [PR140](gap-heat/README.md) | PR140.1–PR140.5 | Doubled strands with a uniform joint gap and divergent heat, and the pressure law with a sparse count that is equivalent to bounded heat |
 
 ## What the ascending maps measure
