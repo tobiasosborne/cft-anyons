@@ -1,6 +1,6 @@
 # From anyons to conformal fields
 
-*Research overview · 22 December 2026*
+*Research overview · 23 December 2026*
 
 The ultimate goal is to choose a fixed local interaction from an arbitrary nontrivial unitary fusion category and prove that its scaling limit retains the category's physical operations. The current route starts at the other end. First show that the category supplies a conformal fixed point, as a transfer operator with charged insertions. Then read the local dynamics off it. Both steps are open. [Fixed point first](../PLAN.md#fixed-point-first)
 
@@ -105,6 +105,14 @@ The theorem does not find a rule that passes. The missing idea is a reason, good
 The ground energy of a long ring is mostly proportional to its length. What is left over, multiplied by the length, is a single number for each size. In a conformal theory one expects it to settle at a value that is not zero. Could it instead shrink slowly to nothing as the ring grows? [Not in this setting](../research/reconstruction/casimir-floor/README.md). Keep the assumptions of the last section, with bounded heat along the doubled sizes. Then the number stays above a fixed positive threshold on every ring, or it dies out faster than any power of the length. The threshold depends only on the category and the bound on the heat. Nothing is assumed about returning to the same theory after a change of scale.
 
 This helps when there is a whole family of rules to choose from. Suppose the family is compact and varies continuously, with one heat bound for all its members. Suppose also that on infinitely many rings some member, perhaps a different one each time, has a correction above one fixed amount. Then a single member keeps its correction on every ring. We have no such family for a general category. The threshold is also a weak property. Two copies of a rule have the same correction as one, and yet two copies never have a single vacuum. So the member found in this way need not pass the test for one vacuum, and it need not describe an interesting phase. [Statement and scope](../PLAN.md#the-floor-for-the-finite-size-number)
+
+### What would keep the charges above the vacuum?
+
+Cut the ring into two halves and follow the evolution around one of them. Suppose that part of this evolution forgets the state of the half-ring completely. A charge that is carried around then picks up an average of its crossings with everything on the ring, and for any charge other than the trivial one the average is smaller than one. [So the charge pays](../research/reconstruction/charged-fold/README.md). The price stays visible on large rings if the average loss does not fade, the forgetful part keeps a fixed share of the uncharged vacuum and there is a gap above that vacuum. The part must be a legitimate piece of the evolution in every charge at once, and checking it without charge is not enough. Every category also has rules with bounded heat and an uncharged gap for which this share, or the price itself, fades away. We know no rule for which both persist.
+
+The heat has a test of its own, a single trace on a square. It needs all sizes in an arithmetic progression and not just the doubled ones. It also asks for too much when the category is large. The first two excitations that conformal symmetry puts above the vacuum already break it, if time is measured so that waves move at unit speed.
+
+Perhaps one could choose a different rule at each size and then use compactness to find one that works throughout. [For traces alone this fails](../research/reconstruction/moving-witness/README.md). There are compact families in which some member passes on every large ring and no member passes on all of them. In these families the energies come without any place in space. For local rules the same construction needs a rule that passes to begin with, and we have none. The question is open for compact families of strictly positive local rules. One member does pass throughout if neighbouring sizes can be compared with small total error and members pass over arbitrarily long stretches of sizes. We have not derived such a comparison from a local step. [Statements and scope](../PLAN.md#selecting-the-vacuum)
 
 ### Traces are not enough
 
