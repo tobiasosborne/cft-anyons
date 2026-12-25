@@ -1,6 +1,6 @@
 # From anyons to conformal fields
 
-*Research overview · 23 December 2026*
+*Research overview · 25 December 2026*
 
 The ultimate goal is to choose a fixed local interaction from an arbitrary nontrivial unitary fusion category and prove that its scaling limit retains the category's physical operations. The current route starts at the other end. First show that the category supplies a conformal fixed point, as a transfer operator with charged insertions. Then read the local dynamics off it. Both steps are open. [Fixed point first](../PLAN.md#fixed-point-first)
 
@@ -140,7 +140,9 @@ Coexistence of uncharged vacua can be [seen from the infinite plane](../research
 
 ### Do some sizes speak for all?
 
-The test for one vacuum looks at rings of doubled size. What happens at the sizes in between? [Much of it carries over](../research/reconstruction/intermediate-sizes/README.md). If a local rule passes along one sequence of doublings, then on every large ring of even size the heat is bounded and every charge has a state of bounded energy. The single vacuum itself is certain only on rings close in size to one of the sequence. Further away a charge might still come down to the vacuum energy, and we cannot yet exclude this.
+The test for one vacuum looks at rings of doubled size. What happens at the sizes in between? [Much of it carries over](../research/reconstruction/intermediate-sizes/README.md). If a local rule passes along one sequence of doublings, then on every large ring of even size the heat is bounded and every charge has a state of bounded energy. This argument proves the joint gap only close to the doubled sizes.
+
+[One extra estimate now fills the gaps](../research/reconstruction/charged-persistence/README.md). Suppose the uncharged ground is unique with a uniform gap on **every** large even ring. Under bounded heat, if a charged level comes arbitrarily close to zero, some charged level must stay close to zero on every larger even ring. The charge itself may change. So one uniform gap over all charges at arbitrarily large even sizes suffices. We still have to prove the uncharged gap in between.
 
 One might hope to settle for less, with bounded heat, a gap above the vacuum as long as no charge is present, and a light state in every charge. That is not enough. Given one rule that passes, we can build a second one with these three properties whose vacuum is shared with a charge. The second rule switches off some configurations completely, and we do not know whether a strictly positive rule could behave in the same way. It also carries a warning about locality. Some of its charges are light and yet the operations we considered on part of the ring do not reach them from the vacuum. All this starts from a rule that passes, and none is known. [Statement and scope](../PLAN.md#selecting-the-vacuum)
 
@@ -204,11 +206,11 @@ One can also watch for drift without comparing rings. For a reflected chain with
 
 ### Where this leaves us
 
-The round of 23 December 2026 has ended. We know much better how to recognise a good rule. One number per ring decides whether there is a single vacuum. A failure is a second uncharged vacuum or an algebra of charged ones, and we can say what either looks like. Bounded heat already makes uncharged operations local for a short time. All of this is about a rule that somebody hands to us.
+We know much better how to recognise a good rule. One number per ring decides whether there is a single vacuum. A failure is a second uncharged vacuum or an algebra of charged ones, and we can say what either looks like. Bounded heat already makes uncharged operations local for a short time. All of this is about a rule that somebody hands to us.
 
 **Nobody has handed us one.** Three things are missing, in this order. The first is a single local rule, built from the data of an arbitrary category, whose particles branch and fuse, whose heat stays bounded and whose vacuum is single with room to spare. The second is a change of scale that returns this rule together with ordered products of its operations. The third is the full reading of a conformal theory from it, with charged operations, a light cone and an energy density.
 
-Some arguments were left [unfinished](../PLAN.md#unfinished-arguments). The most promising one says that a charge which is almost free on one large ring remains so on all larger ones. If that is right, a gap for the charges at arbitrarily large sizes would hold at every large size, given bounded heat and a gap without charge. Its tools have been checked, and the step that joins them has not.
+The [persistence theorem](../research/reconstruction/charged-persistence/README.md) concerns one rule at a time. If a different rule passes at each chosen size, we still need an argument that selects a single rule. The [handoff](../PLAN.md#current-handoff) records the estimates that remain open.
 
 ## Which Hamiltonians near Ising pass?
 

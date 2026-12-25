@@ -1,6 +1,6 @@
 # Conformal dynamics from fusion data
 
-*Analytic programme · 23 December 2026*
+*Analytic programme · 25 December 2026*
 
 The objective is **direct physical reconstruction**. We want an interaction obtained from the category before we know which conformal field theory it produces. The [overview](overview.html) introduces the two local algebras.
 
@@ -72,7 +72,7 @@ with fixed $E$, $\delta>0$ and $K=2^J$, $J\ge1$. Then every cluster point has bo
 $$\Phi'(0+)-\Phi'(0-)\ge\frac1{2\sqrt{8v_1}}.$$
 For $t\ne0$ the blocked rule is a staggered pair of faces, and not one face equal to its own quarter turn. Whether a variation within the self-turned faces gives a kink is open. No coexistence is excluded. [Scope](../PLAN.md#selecting-the-vacuum)
 
-**One orbit does not settle the gap at every size.** [PR160](../research/reconstruction/intermediate-sizes/README.md) holds for every nontrivial unitary fusion category. Let a self-turned face pass the test of PR151 with bounded heat along one doubling orbit. Then at every late size of the full progression the heat is bounded, $\kappa_n$ has a positive floor and every charge has a bounded lowest level. A simple joint top with a uniform gap follows only for sizes $n$ with $|n/m-1|\le\rho$, where $m$ is late in the orbit and $\rho>0$ is fixed. Between these windows the gap is open. Bounded heat, a unit gap and light charges are not enough by themselves. From a supplied passing face one obtains another, fixed by the turn and with a kernel, that has all three and a charged ground state. Some of its light charges are missed by coupons on a proper arc, also when positive transfer powers separate them. Positive definite faces are not covered, and no passing face is known. [Scope](../PLAN.md#selecting-the-vacuum)
+**One orbit does not settle the gap at every size.** [PR160](../research/reconstruction/intermediate-sizes/README.md) holds for every nontrivial unitary fusion category. Let a self-turned face pass the test of PR151 with bounded heat along one doubling orbit. Then at every late size of the full progression the heat is bounded, $\kappa_n$ has a positive floor and every charge has a bounded lowest level. A simple joint top with a uniform gap follows only for sizes $n$ with $|n/m-1|\le\rho$, where $m$ is late in the orbit and $\rho>0$ is fixed. Between these windows [PR181](../research/reconstruction/charged-persistence/README.md) reduces the remaining question to the unit gap. Without a passing orbit, bounded heat, a unit gap and light charges are not enough by themselves. From a supplied passing face one obtains another, fixed by the turn and with a kernel, that has all three and a charged ground state. Some of its light charges are missed by coupons on a proper arc, also when positive transfer powers separate them. Positive definite faces are not covered, and no passing face is known. [Scope](../PLAN.md#selecting-the-vacuum)
 
 **The choice of a rule can be made on the factors of the centre.** [PR163](../research/reconstruction/transfer-descent/README.md) is conditional and holds for every nontrivial unitary fusion category $C$. Write its centre as a product of nontrivial prime modular categories, and let every factor have a rule that passes the test of PR151 with bounded heat. Blocking to a common schedule, multiplying and forgetting the half-braiding give a passing rule on $C$, with explicit traces in every puncture. Hence the conjecture of PR151 for all nontrivial categories is equivalent to the same conjecture for all prime unitary modular categories. This proves neither statement and supplies no passing rule. For one category the converse is not proved, and one prime category or a proper subclass counts as no progress. The gap ratio and the heat bound transfer separately. The marks are neutral and lie on proper arcs. [Scope](../PLAN.md#the-factors-of-the-centre)
 
@@ -106,9 +106,11 @@ and at $m=n$ this is at most $\frac53\log(1+E)$ along an orbit with bounded heat
 
 The tests on this page apply to an interaction once it has been supplied or read off. The [uniform repair question](../PLAN.md#small-implies-near) concerns small defects between an interaction and its refinement maps. It needs a first approximation, for which no general rule is known.
 
-**Where the round ended.** The round of 23 December 2026 is closed. For a supplied rule the conditions for one joint vacuum, and the ways to fail, are largely described. Existence is not. What is missing is one fixed local rule from arbitrary data with bounded $\varepsilon_n$ and $\liminf_n\pi_n(K)>\frac12$, then a return of ordered marked words, then the conformal readout. Four [proposals](../PLAN.md#unfinished-arguments) are kept with their gaps. In the main one, PR181, the open statement is
+**Which sizes must pass?** [PR181, AC-T](../research/reconstruction/charged-persistence/README.md) proves
 $$e_{n_i}(F_i)\to0\quad\Longrightarrow\quad e_{N_i}(F_i)\to0\qquad(N_i\ge n_i\to\infty,\ \text{even}),$$
-where $e_n$ is the lowest level of a nontrivial charge and the faces share one heat bound and one unit gap at all large even sizes.
+where $e_n$ is the least scaled nonunit level. Each local self-turned face has a simple unit ground at every sufficiently large even size. The heat bound, the positive lower bound for the unit gap and the starting size are common to the faces. Each comparison uses the same face at its two sizes, though the charge may change. Thus for a fixed face with these estimates, a uniform joint gap at arbitrarily large even sizes gives a uniform joint gap at every sufficiently large even size.
+
+**What remains.** A construction must supply the face and the estimates. Passing on one doubling orbit gives heat at all late even sizes, but the neutral gap between the windows of PR160 is still missing. A return of ordered marked words and the conformal readout are separate open steps. [Current handoff](../PLAN.md#current-handoff)
 
 ## The uniform inverse construction
 
