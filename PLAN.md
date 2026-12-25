@@ -500,6 +500,8 @@ The reviewed recognition and compression results below are supporting evidence w
 
 **State on 25 December 2026.** The new round covers existence, selection of the vacuum, returns of marked words and the readout. PR157–PR173, PR175–PR178, PR180, the replacement proof of PR181, PR183 and PR184 are reviewed in their stated scopes. PR174, PR179 and PR182 are [proposals](#unfinished-arguments). PR0 and the existence of a fixed point from arbitrary data are open. The [claim register](research/README.md) governs status and scope. No earlier reviewed result changes.
 
+**The sweep of 25 December.** 47 provers, all GPT-6.3 Astra, worked on 32 assignments that cover every open line of this handoff. 31 finished, 16 were stopped by the quota, and all 47 drafts are saved. One is PR181. PR183 and PR184 were distilled from the sweep and reviewed. **The other 46 drafts are unreviewed. They are not in the repository and not in the register, and nothing in them may be quoted as a result.** They are private scratch in `.claude/docs/2026-12-25-astra/` of the coordinator's checkout, with verified archives in the folder `cft-anyons-recovery-2026-12-25` beside it. Claude Opus 5.6 read each draft once in full. The reading records and a sorted index are in `triage/INDEX.md` there. No reader found a fatal error, and a first reading is not a review. **No draft constructs a passing rule or a fixed point**, and the two provers assigned the fixed point say so. The [queue](#drafts-of-the-25-december-sweep) says what the drafts claim and in which order to review them. No sentence of this plan changes before a review.
+
 | Studies | State |
 |---|---|
 | [PR117 and PR119–123](research/reconstruction/clock/README.md) | Reviewed output by output, with repairs. [Verdict](research/reviews/reconstruction/clock/reconciliation-opus.md) |
@@ -560,6 +562,8 @@ The reviewed recognition and compression results below are supporting evidence w
 
 - Does some construction from the finite data of an arbitrary nontrivial unitary fusion category give a compact, continuously parametrised family of genuinely local self-turned transfers with one common heat bound and the size-dependent witnesses of [CF5](research/reconstruction/casimir-floor/proof.md#7-cf5-compact-families)? By [HF9](#the-floor-for-the-finite-size-number) it is enough that one number bounds the heat of each witness up to its own size, and the witness values may then fall like a power of the size. If each witness instead satisfies $Q_n(Kn)\le2-\delta$ at its own size, [PR177](#selecting-the-vacuum) adds that every charge is light in every late window.
 - Which further mechanism in the same family gives the stronger ratio of PR151 and the spatial marks? Neither CF5 nor PR177 gives them, so this part needs its own argument. For the ratio, PR157 asks for a uniform weight and PR159.3 for a comparison of sizes with long passing windows.
+
+**Before assigning work on these two parts, review [packages 1 to 3](#drafts-of-the-25-december-sweep).** Draft 02a and the unreviewed PR182 UG0(ii) claim the first part in full, by one fixed strict face whose critical factor is neutral and decoupled, with the category inert. If that stands, the first part was too weak a question, and the target is the joint inequality $Q_n(Kn)\le2-\delta$ itself. Drafts 10a, 10b and 30 claim that witnesses with that inequality, past heat and a uniform **unit** gap on their own past have only passing cluster points. Six drafts claim that every rule near a neutral face fails, for perturbations of either sign.
 
 **Where the round of 23 December 2026 ended.** What was gained is mostly a precise account of success and failure for a **supplied** rule.
 
@@ -995,7 +999,40 @@ The [register](research/README.md) governs mathematical status. The 22 December 
 
 [L2](research/golden-lines.md#4-physical-endpoints-and-actual-boundaries) on actual boundaries and [T8](research/branching-coset.md) on coset selection remain open. Retain the distinction between an open conjecture and a proof awaiting review.
 
+### Drafts of the 25 December sweep
+
+*Unreviewed claims of the drafts described in the [handoff](#current-handoff). Slot numbers name files in the coordinator's scratch, `triage/INDEX.md` there has the full list, the readers' records and the steps to attack first. Every claim is for an arbitrary nontrivial unitary fusion category. Except where marked unconditional, each is for a **supplied** self-turned local face with bounded heat. A review must be by a model other than GPT-6.3 Astra. On acceptance a package becomes a study with a register row, and only then do the sentences of this plan change.*
+
+| # | Package | What the drafts claim | Drafts |
+|---|---|---|---|
+| 1 | A fixed strict face with a floor | Unconditional. One strictly positive self-turned face with bounded heat at every even size, a unit gap and $\kappa_n\to\pi/6$. The critical factor is a neutral free fermion and the category is inert, so the joint test fails. Review with PR182 UG0(ii) as one item | 02a A–D. 16 A–E by entropy, without heat |
+| 2 | Where a passing rule cannot be | Unconditional. Every rule in a norm neighbourhood of a nonzero neutral face fails PR151, for perturbations of either sign. More generally a rule fails if its compression to the letters outside some proper fusion subcategory costs a fixed factor per edge. Extends PR171 | 01a, 01b M9–M11, 02a E–J, 02b B1–B12, 04b B13, 17 H |
+| 3 | Persistence through a finite horizon | Past heat and a uniform unit gap on a witness's own past, with one joint inequality at its terminal size, give joint slack at every cluster point. A nonzero self-turned positive face has nonzero transfers at every even size from four, unconditionally | 10a, 10b, 30 C11 |
+| 4 | The charged threshold | The threshold of PR165 and PR180 rises from half the unit gap to the full unit gap less a margin, with the unit gap needed at the tested size only. Three proofs | 09a §§1–4, 04b B1–B7a, 04a A–D |
+| 5 | A kink inside the cone | A strict summable face has several unit vacua exactly when the pressure has a kink along a fixed variation inside the self-turned cone. This is the step PR178 leaves open. Under heat, marks that are odd under the turn vanish on low levels | 08a, 08b |
+| 6 | Sharp charges are not probes | At a passing rule the charge of a macroscopic interval has the law $d_a^2/\mathcal D$, and its whole variance leaves every bounded energy band at zero time. The probe algebra of PR152.1 cannot be kept without coexistence. The letters of a marked return must be spread over arcs of positive fraction | 05a D, 05b A–B, 32 M7–M8 |
+| 7 | Change of circumference | A coupon whose weak limit vanishes on one ring vanishes on another. Ring and plane arc algebras agree up to a projection in a finite centre. With a scalar centre the thermal comparison of PR169 is two-sided | 27, 26 M2–M3, 13a 1 and 6 |
+| 8 | The plane | From heat alone, all four reflections, classical limits of marks on $o(L)$ cells, speed one, and the law $\beta\cos4\varphi/r^4$ for pairs odd under the turn | 29 |
+| 9 | The turned cone | (TC) of PR149 for neutral pairs with constant one, with the momentum bound that PR166 lacks. In abstract form (TC) follows from exchange in real time | 28 A–F, 24 §9B |
+| 10 | Speed one on the ring | Speed one on all punctures with lossless lifts, the full (Int) for connected overlaps, and additivity | 13b, 13a, 28 F |
+| 11 | Charged lifts | Evolved charged operations are lifted locally between any two punctures, with braided exchange and one coupon for every incoming channel, within the window of PR175. Duality off countably many lengths. Five drafts | 12a, 12b, 05b D, 05a C′, 01b M15–M16 |
+| 12 | One vacuum algebra | The algebra of vacuum charges at one size embeds with its labels into that at every later size. A charge outside it is invisible from every proper arc | 30 C1–C10, 31 |
+| 13 | Charged descent | The descent of PR163 carries coupons, channels, products, adjoints, exchange and regular heights exactly, and access at positive time under heat | 24 §§1–6 |
+| 14 | A step positive in both readings | A compressed blocking step whose stored tile is positive in both readings, with memory $e^{O(\sqrt b)}$ per edge and control of marked words at every depth | 20 M1–M6, M9 |
+| 15 | Regular marked traces | Charged marked traces have first and second differences $O(1/i)$ and $O(1/i^2)$, so a local rule with heat has the continuity and scale factors that PR152.4 assumes. No fixed profile follows | 11b 4–6, 11a P3–P7 |
+| 16 | Heat | Unconditional: the uniform bound for erased gates fails on a compact family of strict faces, and $\kappa_n=O(n^{9/10})$ uniformly over strict faces. Bounded heat is equivalent to bounded entropy of the unit thermal state of the square torus. Heat gives logarithmic entropy of the vacuum | 07a §§7–9, 03b, 03a, 07b, 25, 19 |
+| 17 | Neutral collisions and neutral vacua | Two unit levels that meet split every closed limit trace. Under heat, neutral zero levels are classical. A small legal change removes a summable coexistence | 23, 08a §§7, 9 |
+| 18 | Preparation | Under a test on neutral projections, local words from the vacuum give the joint heat space on all punctures. At a passing rule a neutral operation in every arc excites the vacuum at bounded energy | 26, 05b E |
+| 19 | Stress | Conditional on a scalar saturation test and a mode bound known for no face, a local stress with the wave law on the unit puncture and $\kappa=\pi(c_++c_-)/12$ | 14a, 14b |
+| 20 | The rest | Selection by compactness fails for strict families (18). Separated marks multiply for arcs of any length (22). Faces on a modular category multiply (09b). A uniform crossing loss (21). A finite-range word from an inequality on marginals (15a, 15b). Exact steps on ordered words (05a, 05b, 32) | as named |
+
+**What no draft has.** A passing rule. A fixed member of any step. Bounded heat for a face in which the category is active. A uniform unit gap for a family that is not summable. The joint inequality at one size for any rule.
+
+**Ideas the readers single out for new assignments.** They are unproved. A scale-uniform lower bound for nonunit lines that wind, on faces that multiply over the modular factors (09b, 01a §6). Failure of PR151 as a definite étale algebra of one component of the limit, from heat and a floor without a gap (27). One static inequality on the probability that a macroscopic interval carries the unit label (05b). A repeated pin for the past unit gap (08b). Polynomial memory for the two-sided step (20, 25). The charged turned cone from 28 with 12b.
+
 ## Decisions across projects
+
+**25 December 2026, the Astra sweep.** 46 unreviewed drafts of the sweep are saved, read once and [queued for review](#drafts-of-the-25-december-sweep). No claim in them has a status. Assign no new proof on a question in the queue before its package is reviewed, since several drafts claim to answer questions of the [handoff](#current-handoff). The drafts stay out of the repository until the owner decides otherwise.
 
 **25 December 2026, charged probes and access.** [PR183 and PR184](research/reconstruction/charged-probes/README.md) are reviewed. For a face with heat and a unit gap at all large even sizes, loss of the joint gap is visible to a fixed charged probe, and with the joint gap every charge is reached from every arc. PR184 gives the survival statement of PR137.4 for a positive transfer without a Hamiltonian. Both take the face and its bounds as hypotheses. No passing rule is known, and the fixed point remains the priority.
 
