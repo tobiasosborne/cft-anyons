@@ -282,6 +282,28 @@ Then the joint ground is simple with a uniform gap **at that size**, once $n\ge 
 
 **What is missing.** For PR157, a uniform weight for one face at all late sizes. For PR159, a set of rules mapped into itself by an actual local step, with a proved comparison and summable errors. For PR160, a passing face to start from, and the joint gap away from the windows. For PR167, a rule with a uniform unit gap and a lower bound on $\Delta$ for the charges in the test set. For PR165, one rule with bounded heat, a unit gap and all charges below half of it, at all late sizes. For PR168, a reason why some local rule has a simple unit ground and no nontrivial étale algebra of zeros. For PR171, a rule outside the weak-coupling interval whose unit trace keeps a definite change under the turn at large sizes. For PR172, a response bound for a face with a nontrivial limit. For PR177, witnesses in a local family with one heat bound up to their own size, and then the joint gap. For PR180, one rule with heat, a unit gap and one of the two bounds for enough charges. For PR178, an argument within the self-turned cone that excludes the coexistence it describes.
 
+#### A form of the target in three estimates
+
+*25 December 2026. An open conjecture, stated by the coordinator after the sweep. It is one way to state the existence problem. It sets no priority among the [open lines](#current-handoff), and the [review queue](#drafts-of-the-25-december-sweep) comes before new proofs.*
+
+> **Conjecture.** For every nontrivial unitary fusion category $\mathcal C$ there are a symmetrically self-dual $u$ with $1\subset uu$ generating, a face $F\in\operatorname{End}(uu)$ with $F\ge0$ and $S(F)=F$, and constants $E<\infty$, $\Delta>0$, $\varepsilon>0$, $0<\ell<\frac12$, $s>0$, $c>0$ and $n_0$, such that the transfers of [PR151 VR0(iv)](research/reconstruction/vacuum-return/closed.md#1-families-of-transfers) satisfy the following.
+>
+> - **(H) Heat.** $\varepsilon_m\le E$ at every size where it is defined.
+> - **(N) Unit gap.** At every even $n\ge n_0$ the unit top is simple and every other unit level is at least $\Delta$.
+> - **(D) Access.** At every even $n\ge n_0$ each nonunit charge $q\in\operatorname{Irr}Z(\mathcal C)$ passes one of the [two tests of PR180](research/reconstruction/charged-visibility/proof.md#1-inputs-and-the-two-tests). Either its least level is at most $\frac12\Delta-\varepsilon$, or one endpoint $P$ of charge $q$ on at most $\ell n$ cells has $\langle\Omega P,\hat T^{\,2\lceil sn\rceil}\,\Omega P\rangle\ge c$.
+
+In words, the unit puncture is critical with a gap, and no charge is confined. Each charge is made from the vacuum by one operation on less than half the ring, at a bounded scaled cost.
+
+| | |
+|---|---|
+| **What is reviewed** | The conjecture implies the PR151 conjecture. The nonunit charges form a sufficient set, so by [PR180.4](research/reconstruction/charged-visibility/proof.md#4-the-mixed-test-at-one-size) such a rule passes the joint test on every doubling orbit. If no charge is confined, none is condensed, because a nontrivial étale algebra of zeros leaves out charges of total squared dimension at least two (PR180.1). By [PR156](#the-floor-for-the-finite-size-number) the rule then has a floor for $\kappa_n$. Conversely, with (H), (N) and a uniform joint gap, [PR184](research/reconstruction/charged-probes/README.md) reaches a bounded energy band of every charge by one bounded coupon in every arc, along multiples of eight. So (D) is close to necessary |
+| **Why this form** | (H) and (N) concern the unit puncture alone. (D) is the one place where the category has to act. In the rules of PR171 all twisted charges are confined, and the constant record of PR151 VR2(ii) has its charges at level zero. A passing rule has every charge at a positive bounded level |
+| **What is not known** | No rule is known to satisfy (H) and (N) together with (D) for a single nonunit charge at arbitrarily large sizes. It is the coordinator's expectation, and no result, that (H) and (N) for a rule in which the category acts are as hard as (D) |
+| **What the unreviewed drafts of [PR185](research/reconstruction/december-sweep/README.md) would change** | (H) and (N) are claimed for one fixed strict face in which the category is inert (02a). The threshold $\frac12\Delta$ would become $\Delta$ (09a, 04a, 04b). The arc could be any proper fraction of the ring, and each charge could be tested at its own later size (30). (N) would be needed only on the past of a witness, and the face could move with the size (10a, 10b). A static signature is claimed: at a passing rule the charge of a block of $\lfloor\theta n\rfloor$ cells in the vacuum has the law $d_a^2/\mathcal D$ (05a, 05b). None of this is reviewed |
+| **What it does not give** | A fixed member of a step, preparation of all states, the readout, or PR0. These are the three further tasks named with the [PR151 conjecture](research/reconstruction/vacuum-return/README.md#the-remaining-obstruction) |
+
+**Other ways to the same target stay open**, and none is ranked below this one. They are the ratio of PR151 taken directly, the witnesses of PR177 with one joint inequality at their own size, the uniform weight of PR157, the exclusion of every nontrivial étale algebra for a constructed rule (PR168), and a fixed member of the [transfer step](#fixed-point-first) from which the estimates are read afterwards.
+
 ### The factors of the centre
 
 *23 December 2026.* [PR163](research/reconstruction/transfer-descent/README.md) applies to every nontrivial unitary fusion category $\mathcal C$. Write $Z(\mathcal C)$ as a product of nontrivial prime modular categories and suppose that **every** factor has a rule that passes the [joint vacuum test](#the-joint-vacuum-test) with bounded heat. Block these rules to one schedule, multiply them and apply the forgetful functor $Z(\mathcal C)\to\mathcal C$. The result is a passing rule on $\mathcal C$, with explicit spectra in every puncture.
@@ -565,6 +587,8 @@ The reviewed recognition and compression results below are supporting evidence w
 - Which further mechanism in the same family gives the stronger ratio of PR151 and the spatial marks? Neither CF5 nor PR177 gives them, so this part needs its own argument. For the ratio, PR157 asks for a uniform weight and PR159.3 for a comparison of sizes with long passing windows.
 
 **Before assigning work on these two parts, review [packages 1 to 3](#drafts-of-the-25-december-sweep).** Draft 02a and the unreviewed PR182 UG0(ii) claim the first part in full, by one fixed strict face whose critical factor is neutral and decoupled, with the category inert. If that stands, the first part was too weak a question, and the target is the joint inequality $Q_n(Kn)\le2-\delta$ itself. Drafts 10a, 10b and 30 claim that witnesses with that inequality, past heat and a uniform **unit** gap on their own past have only passing cluster points. Six drafts claim that every rule near a neutral face fails, for perturbations of either sign.
+
+**One statement of the target.** A [conjecture in three estimates](#a-form-of-the-target-in-three-estimates) asks for one rule with bounded heat, a unit gap and access to every charge on less than half the ring. By PR180 it implies the PR151 conjecture, and by PR184 its third estimate is close to necessary. It is one formulation among several and sets no priority.
 
 **Where the round of 23 December 2026 ended.** What was gained is mostly a precise account of success and failure for a **supplied** rule.
 
