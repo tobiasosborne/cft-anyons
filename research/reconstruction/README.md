@@ -176,7 +176,7 @@ No Hamiltonian is supplied here, and no study constructs a passing rule. PR148 a
 | [Average, profile and transfer](../../PLAN.md#average-profile-and-transfer) | [PR152](coherent-return/README.md), profiles, returns or tensor functions. [PR155](finite-return-rank/README.md), faces positive in both readings and the levels of the complete transfer |
 | [Memory](../../PLAN.md#how-much-a-step-must-remember) | [PR161](return-memory/README.md), the transfer, or an exactly returned vacuum that clusters on both sides |
 | [Local operations](../../PLAN.md#what-a-readout-needs) | [PR149](transfer-readout/README.md), a fixed transfer with stated properties. [PR166](diagonal-propagation/README.md), a face with bounded heat, and (A0), (CG) or duality where used. [PR169](thermal-comparison/README.md), a face with bounded heat, (U) for the charged vectors and (RC) for real time on longer arcs. [PR175](local-lifts/README.md), a face with bounded heat, and (Int) for LM6 only |
-| [Proposals, not reviewed as they stand](../../PLAN.md#unfinished-arguments) | [PR174](accessible-charges/README.md), heat, a unit gap at all large even sizes and access to the charges. [PR179](stretch-field/README.md), a functional on the plane with four reflections. [PR182](december-proposals/README.md), a supplied face |
+| [Proposals, not reviewed as they stand](../../PLAN.md#unfinished-arguments) | [PR174](accessible-charges/README.md), heat, a unit gap at all large even sizes and access to the charges. [PR179](stretch-field/README.md), a functional on the plane with four reflections. [PR182](december-proposals/README.md), a supplied face. [PR185](december-sweep/README.md), the unreviewed drafts of the sweep of 25 December |
 | [Restricted classes](../../PLAN.md#what-the-first-class-shows) | [PR148](transfer-existence/README.md), the lifts, the square costs, the stiffness and the bulk subtraction. [PR150](branching-return/README.md), the free row, its zero, its slope and the subtraction. PR150 is closed. Only RT1 and RT3 of PR149 apply to the PR148 record at present |
 
 | Register | Internal labels | What the proof supplies |
@@ -270,6 +270,7 @@ No Hamiltonian is supplied here, and no study constructs a passing rule. PR148 a
 | [PR182](december-proposals/descent-selection.md) | DS1–DS4 | **Unreviewed.** What a descent can hide, and transport across a Morita context. DS3 conditional, DS4 incomplete |
 | [PR182](december-proposals/capped-corners.md) | COR1–COR3 | **Unreviewed.** A return with four free corners whose cup share is an identity and selects no rule |
 | [PR182](december-proposals/charged-lifts.md) | — | **Open note.** Charged lifts on all punctures, with no proof |
+| [PR185](december-sweep/README.md) | slots 01a to 32 | **Unreviewed.** 46 drafts of the sweep of 25 December on every open line, each with a first reading, a [sorted index](december-sweep/triage/INDEX.md) and a [review queue](../../PLAN.md#drafts-of-the-25-december-sweep). No passing rule and no fixed point |
 
 ## Reflection positivity and Wilsonian blocking
 

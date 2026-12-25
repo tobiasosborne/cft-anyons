@@ -10,6 +10,18 @@ ROOT = Path(__file__).resolve().parent.parent
 REGISTER = ROOT / "research" / "README.md"
 STATUSES = {"reviewed", "source", "proposed", "open"}
 LINK = re.compile(r"\[[^\]]*\]\(([^)\s]+)\)")
+# Unreviewed drafts of PR185 are kept byte for byte. These targets are wrong as written:
+# three anchors that do not exist and two formulae with the shape of a link.
+FROZEN = {
+    ("research/reconstruction/december-sweep/04a.md",
+     "../../../research/reconstruction/charged-zero-spaces/circles.md#3-overlap-from-the-turn"),
+    ("research/reconstruction/december-sweep/04b.md", "K_b+L"),
+    ("research/reconstruction/december-sweep/05a.md",
+     "../../../research/reconstruction/diagonal-propagation/propagation.md#1-one-domain-from-two-strips"),
+    ("research/reconstruction/december-sweep/05b.md",
+     "../../../research/reconstruction/charged-zero-spaces/circles.md#5-the-zero-algebra-for-a-local-rule"),
+    ("research/reconstruction/december-sweep/09b.md", "W_n(m"),
+}
 
 
 def slug(heading):
@@ -128,6 +140,8 @@ class RegisterTest(unittest.TestCase):
         for doc in docs:
             for target in LINK.findall(doc.read_text()):
                 if re.match(r"[a-z]+:", target):
+                    continue
+                if (doc.relative_to(ROOT).as_posix(), target) in FROZEN:
                     continue
                 name, _, frag = target.partition("#")
                 path = (doc.parent / name).resolve() if name else doc

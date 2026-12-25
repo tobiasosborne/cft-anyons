@@ -476,13 +476,14 @@ Exhaustion of the localised sectors, the oriented inclusion and a finite-range i
 
 ### Unfinished arguments
 
-*25 December 2026.* Three studies of the earlier round remain **proposed**. No reviewed result depends on them. The new [proof of PR181](research/reconstruction/charged-persistence/persistence.md) replaces the unfinished AT10–AT12.
+*25 December 2026.* Three studies of the earlier round remain **proposed**, and the drafts of the sweep of 25 December are filed as a fourth entry. No reviewed result depends on them. The new [proof of PR181](research/reconstruction/charged-persistence/persistence.md) replaces the unfinished AT10–AT12.
 
 | Study | What it would give | What is missing |
 |---|---|---|
 | [PR174, access to every charge](research/reconstruction/accessible-charges/README.md) | Under the same hypotheses, the joint gap from one low-energy matrix entry per charge on a short arc, or from the PR151 test on **one** doubling orbit | A recheck. The review accepts an earlier edition with repairs, which the present text contains |
 | [PR179, a stretch on the plane](research/reconstruction/stretch-field/README.md) | For a supplied plane functional with four reflections, the form $\beta\cos4\varphi/r^4$ of the pair function of a turn-odd mark | Five repairs asked for by the review. $\beta>0$ is shown for no rule |
 | [PR182, further proposals](research/reconstruction/december-proposals/README.md) | The four reflections from bounded heat, a sublinear bound on $\kappa_n$, a finite test for the unit gap, limits of descent between categories, and a negative result on corner charges | Any review. The guide names the weakest step of each. An idea for charged lifts is recorded there as an open note |
+| [PR185, the drafts of the sweep of 25 December](research/reconstruction/december-sweep/README.md) | See the [queue](#drafts-of-the-25-december-sweep), which says what each package claims | Any review. Each draft has one first reading, and the [index](research/reconstruction/december-sweep/triage/INDEX.md) names the steps to attack first |
 
 ### What does not establish existence
 
@@ -498,9 +499,9 @@ The reviewed recognition and compression results below are supporting evidence w
 
 **Priority.** Only analytic results for arbitrary unitary fusion categories count towards the current problem. Examples and subclasses, $\operatorname{Rep}G$ included, count as no progress and receive no further work. [The rule](#fixed-point-first)
 
-**State on 25 December 2026.** The new round covers existence, selection of the vacuum, returns of marked words and the readout. PR157–PR173, PR175–PR178, PR180, the replacement proof of PR181, PR183 and PR184 are reviewed in their stated scopes. PR174, PR179 and PR182 are [proposals](#unfinished-arguments). PR0 and the existence of a fixed point from arbitrary data are open. The [claim register](research/README.md) governs status and scope. No earlier reviewed result changes.
+**State on 25 December 2026.** The new round covers existence, selection of the vacuum, returns of marked words and the readout. PR157–PR173, PR175–PR178, PR180, the replacement proof of PR181, PR183 and PR184 are reviewed in their stated scopes. PR174, PR179 and PR182 are [proposals](#unfinished-arguments), and so are the drafts of the sweep, PR185. PR0 and the existence of a fixed point from arbitrary data are open. The [claim register](research/README.md) governs status and scope. No earlier reviewed result changes.
 
-**The sweep of 25 December.** 47 provers, all GPT-6.3 Astra, worked on 32 assignments that cover every open line of this handoff. 31 finished, 16 were stopped by the quota, and all 47 drafts are saved. One is PR181. PR183 and PR184 were distilled from the sweep and reviewed. **The other 46 drafts are unreviewed. They are not in the repository and not in the register, and nothing in them may be quoted as a result.** They are private scratch in `.claude/docs/2026-12-25-astra/` of the coordinator's checkout, with verified archives in the folder `cft-anyons-recovery-2026-12-25` beside it. Claude Opus 5.6 read each draft once in full. The reading records and a sorted index are in `triage/INDEX.md` there. No reader found a fatal error, and a first reading is not a review. **No draft constructs a passing rule or a fixed point**, and the two provers assigned the fixed point say so. The [queue](#drafts-of-the-25-december-sweep) says what the drafts claim and in which order to review them. No sentence of this plan changes before a review.
+**The sweep of 25 December.** 47 provers, all GPT-6.3 Astra, worked on 32 assignments that cover every open line of this handoff. 31 finished, 16 were stopped by the quota, and all 47 drafts are saved. One is PR181. PR183 and PR184 were distilled from the sweep and reviewed. **The other 46 drafts are unreviewed, and nothing in them may be quoted as a result.** They are kept as [PR185](research/reconstruction/december-sweep/README.md), proposed, with the provers' own accounts of their sessions. Claude Opus 5.6 read each draft once in full. The reading records and a [sorted index](research/reconstruction/december-sweep/triage/INDEX.md) are with them. No reader found a fatal error, and a first reading is not a review. **No draft constructs a passing rule or a fixed point**, and the two provers assigned the fixed point say so. The [queue](#drafts-of-the-25-december-sweep) says what the drafts claim and in which order to review them. No sentence of this plan changes before a review.
 
 | Studies | State |
 |---|---|
@@ -1001,7 +1002,7 @@ The [register](research/README.md) governs mathematical status. The 22 December 
 
 ### Drafts of the 25 December sweep
 
-*Unreviewed claims of the drafts described in the [handoff](#current-handoff). Slot numbers name files in the coordinator's scratch, `triage/INDEX.md` there has the full list, the readers' records and the steps to attack first. Every claim is for an arbitrary nontrivial unitary fusion category. Except where marked unconditional, each is for a **supplied** self-turned local face with bounded heat. A review must be by a model other than GPT-6.3 Astra. On acceptance a package becomes a study with a register row, and only then do the sentences of this plan change.*
+*Unreviewed claims of the drafts described in the [handoff](#current-handoff). Slot numbers name the files of [PR185](research/reconstruction/december-sweep/README.md). Its [index](research/reconstruction/december-sweep/triage/INDEX.md) has the full list, the readers' records and the steps to attack first. Every claim is for an arbitrary nontrivial unitary fusion category. Except where marked unconditional, each is for a **supplied** self-turned local face with bounded heat. A review must be by a model other than GPT-6.3 Astra. On acceptance a package becomes a study with a register row, and only then do the sentences of this plan change.*
 
 | # | Package | What the drafts claim | Drafts |
 |---|---|---|---|
@@ -1032,7 +1033,7 @@ The [register](research/README.md) governs mathematical status. The 22 December 
 
 ## Decisions across projects
 
-**25 December 2026, the Astra sweep.** 46 unreviewed drafts of the sweep are saved, read once and [queued for review](#drafts-of-the-25-december-sweep). No claim in them has a status. Assign no new proof on a question in the queue before its package is reviewed, since several drafts claim to answer questions of the [handoff](#current-handoff). The drafts stay out of the repository until the owner decides otherwise.
+**25 December 2026, the Astra sweep.** 46 unreviewed drafts of the sweep are saved, read once and [queued for review](#drafts-of-the-25-december-sweep). No claim in them has a status. Assign no new proof on a question in the queue before its package is reviewed, since several drafts claim to answer questions of the [handoff](#current-handoff). By the owner's decision of the same day the drafts are published in the repository as [PR185](research/reconstruction/december-sweep/README.md), proposed.
 
 **25 December 2026, charged probes and access.** [PR183 and PR184](research/reconstruction/charged-probes/README.md) are reviewed. For a face with heat and a unit gap at all large even sizes, loss of the joint gap is visible to a fixed charged probe, and with the joint gap every charge is reached from every arc. PR184 gives the survival statement of PR137.4 for a positive transfer without a Hamiltonian. Both take the face and its bounds as hypotheses. No passing rule is known, and the fixed point remains the priority.
 
