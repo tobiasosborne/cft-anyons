@@ -14,7 +14,7 @@ The [fixed-point programme](../../PLAN.md#fixed-point-first) attacks the same co
 
 UR0 is open. Pairs on directions 1 to 7 were launched on 29 December 2026 at 14:27 UTC. Direction 8 is held. The usage limit stopped thirteen of the fourteen provers in the middle of their work. Their last files were written between 14:51 and 15:02 UTC. Only the Opus prover of direction 3 finished and reported. No prover has been resumed. The drafts are committed as they stood at the cutoff, about 125,000 words in 86 files, and are recorded together as URD, proposed and unreviewed. Some files and some cross-reviews are incomplete. Nothing in the direction folders has a status. A claim enters the [register](../README.md#realisation-without-a-lattice) only on a signed review by a different model than its author.
 
-A [digest](digest/README.md) of the wave is being written by a single Opus 5.6 reader. It compares and consolidates what the drafts contain and changes no status.
+**Read the [digest](digest/README.md) first.** A single Opus 5.6 reader wrote it on the same day from the drafts as committed. It has one page per direction and consolidated lists of 29 definitions, 43 claimed results, 37 open statements, 32 obstructions and 32 points of tension, each with a pointer into the drafts. It adds eleven compositions of its own, ranks the directions and proposes an order of review. It checked no proof line by line, opened no external source and changes no status. It is proposed like the drafts it describes.
 
 ## Directions
 
@@ -40,6 +40,7 @@ NN-direction/
   README.md   the card, owned by the coordinator
   fable/      written only by the Fable prover of this pair
   opus/       written only by the Opus prover of this pair
+digest/       the digest of the first wave, by a single reader
 ```
 
 Each prover keeps `README.md` in its own area as a ledger with its strongest current statement, the files that prove it, the gaps and its verdict on the buddy's claims. The coordinator integrates, updates this guide and the register, and commits.
