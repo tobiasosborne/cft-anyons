@@ -11,3 +11,5 @@
 **Starting points.** Arhancet [I](https://arxiv.org/pdf/2611.01618v2), [II](https://arxiv.org/pdf/2611.03560v2), [III](https://hexagonmath.org/pdf/2611.00164v1), with the theorem list in [HJ4 §1](../../haagerup-annulus.md) and the replay [HJ9](../../haagerup-replay.md). Carpi–Kawahigashi–Longo–Weiner (arXiv:1503.01260). Evans–Gannon on the Haagerup modular data (arXiv:1006.1326). Zhu's algebra and the regularity results of Miyamoto, Carnahan–Miyamoto and McRae. The Haagerup category here is a source, not a target.
 
 Starting points are named from memory and are unverified. Read the source before any use, as the [brief](../BRIEF.md#rules-of-proof) requires. Write only in `fable/` or `opus/` of this folder.
+
+**After the first wave.** By the [digest](../digest/03-explicit-subalgebras.md), which is unreviewed like the drafts it describes: the decisive question is not answered. No category is excluded and none is constructed. The drafts claim the shape that every such action must have, and a criterion by the growth of the graded dimension for finite index and complete rationality on lattice hosts.

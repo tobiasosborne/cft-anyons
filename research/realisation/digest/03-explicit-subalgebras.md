@@ -8,7 +8,7 @@
 
 ## Fable, [`03-explicit-subalgebras/fable/`](../03-explicit-subalgebras/fable/README.md)
 
-**Aim and reach.** A dissection of Arhancet I to III, a category-free skeleton, a reduction to algebra, and constraints on every action. All study files are complete. The ledger's log runs to "16:30 UTC", which cannot be right, since the wave ended by 15:02 UTC by the [guide](../README.md#status). The order of the entries is usable, the times are not. The ledger's file list does not mention `source.md`, which was the last to be written and is complete.
+**Aim and reach.** A dissection of Arhancet I to III, a category-free skeleton, a reduction to algebra, and constraints on every action. All study files are complete. The ledger's log runs to "16:30 UTC", which cannot be right, since the wave ended by 15:02 UTC by the [guide](../README.md#status-and-handoff). The order of the entries is usable, the times are not. The ledger's file list does not mention `source.md`, which was the last to be written and is complete.
 
 | Item | Label and place | Statement as claimed | Kind and state | Scope | Sources | Buddy |
 |---|---|---|---|---|---|---|

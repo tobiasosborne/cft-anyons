@@ -1,6 +1,6 @@
 # From anyons to conformal fields
 
-*Research overview · 25 December 2026*
+*Research overview · 29 December 2026*
 
 The ultimate goal is to choose a fixed local interaction from an arbitrary nontrivial unitary fusion category and prove that its scaling limit retains the category's physical operations. The current route starts at the other end. First show that the category supplies a conformal fixed point, as a transfer operator with charged insertions. Then read the local dynamics off it. Both steps are open. [Fixed point first](../PLAN.md#fixed-point-first)
 
@@ -226,6 +226,12 @@ Interacting Hamiltonians near Ising are now under control as far as the mass. Ad
 
 The [order-four candidate](order-four.html) addresses a separate problem. Given the 26 labels of the centre, what would the chiral theory look like? Ordinary torus characters leave three possibilities at $c=8$. Under the stated unitary vertex operator algebra hypotheses, inserting currents into the traces leaves one. Its vacuum has four currents and 65 weight-two states. With the full category identification we can locate the currents and some of the weight-two fields in an explicit sublattice theory of $E_8$. The remaining operator products and existence of the chiral theory are open.
 
+## The same question without a lattice
+
+Since 29 December 2026 the project follows a second line beside the first. It asks for the conformal theory directly, with no lattice and no scaling limit. Is the centre of every unitary fusion category the list of charges of a rational conformal theory on a light ray? In November 2026 three articles by Arhancet gave a proof for the Haagerup category, by writing the theory down inside the theory of a lattice of free bosons. This project has replayed parts of it and has no independent proof. It shows what such a route can look like. The statement for every category is the conjecture UR0, and it is open. The rule that only arbitrary categories count holds here too. [Statements](../research/realisation/conjecture.md#1-statements) · [Guide](../research/realisation/README.md)
+
+On the first day fourteen provers attacked seven directions in pairs, for about half an hour, until a usage limit stopped them. Their drafts are unreviewed, and one reader has listed what they claim. By that list no draft builds a theory for a category that had none. The drafts claim that several forms of the conjecture are equivalent, that it suffices to treat doubles of prime modular categories, and that a subtheory of a lattice theory with the same energy density is rational exactly when its number of states grows as fast as possible. They also describe models for every category that have all the wanted properties but a few. What is missing each time is locality together with positive energy and a single vacuum. None of this has a status, and no work on this line is in progress. [Digest](../research/realisation/digest/README.md)
+
 ## Where to start
 
-Read the [analytic programme](programme.html) for the next bounds, the [live handoff](../PLAN.md#current-handoff) for decisions and the [research register](../research/README.md) for proof status. The [earlier survey](../archive/2026-12-18/overview.md) preserves the longer account of wavelets, paired chains, cosets and individual models.
+Read the [analytic programme](programme.html) for the next bounds, the [live handoff](../PLAN.md#current-handoff) for decisions and the [research register](../research/README.md) for proof status. The second line has its own [guide and handoff](../research/realisation/README.md#status-and-handoff). The [earlier survey](../archive/2026-12-18/overview.md) preserves the longer account of wavelets, paired chains, cosets and individual models.

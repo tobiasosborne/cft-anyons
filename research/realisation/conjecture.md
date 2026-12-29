@@ -2,7 +2,7 @@
 
 **Question.** Which precise statement says that every unitary fusion category comes from a rational conformal field theory, and how do its forms relate?
 
-This note fixes the statements for the [realisation line](README.md). It proves nothing. Every relation in §2 is an expectation until it is proved here in Lamport notation with sources.
+This note fixes the statements for the [realisation line](README.md). It proves nothing. Every relation in §2 is an expectation until it is proved here in Lamport notation with sources and reviewed.
 
 ## 1. Statements
 
@@ -18,11 +18,13 @@ Throughout $\mathcal C$ is a unitary fusion category and $Z(\mathcal C)$ its Dri
 
 **Vertex-algebra forms.** UR0 and UR1 with a strongly rational unitary vertex operator algebra and its module category in place of the net.
 
+**Which covariance.** The statements above do not say whether a conformal net or subnet is Möbius covariant, diffeomorphism covariant, or contains the Virasoro net of the larger net. By the owner's decision of 29 December 2026 the notion meant is whichever gives the best result, and none is preferred in advance. Every proof names the notion it uses, and its result is recorded with that notion. Statements proved for different notions are not joined without a comparison. The drafts of the first wave use all three, as the [digest](digest/conflicts.md#4-conventions-that-do-not-match) records.
+
 A proof of any of these for every unitary fusion category, respectively every unitary modular tensor category, is a result on this line. Each proof states which form it proves. The register row [UR0](../README.md#realisation-without-a-lattice) records the centre form.
 
 ## 2. Expected relations
 
-None of these is proved in this repository. Sources are named from memory and are unverified. Establishing or refuting each one, with theorem and page, is the first task of [direction 4](04-closure-and-reduction/README.md) and is open to every prover.
+None of these is established in this repository. Sources are named from memory and are unverified. Establishing or refuting each one, with theorem and page, is the first task of [direction 4](04-closure-and-reduction/README.md) and is open to every prover. The drafts of the first wave claim proofs of several of them. None is reviewed, and the [digest](digest/README.md#1-the-expected-relations) lists who claims what.
 
 | Relation | Expected reason |
 |---|---|

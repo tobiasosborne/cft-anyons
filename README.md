@@ -101,7 +101,7 @@ Individual bonds calibrate the general theory. The nonbranching mobile Haagerup 
 
 ## Realisation without a lattice
 
-A second line, opened on 29 December 2026, asks the same question without a lattice. Is the centre of every unitary fusion category the representation category of a completely rational conformal net? This is the conjecture [UR0](research/realisation/conjecture.md#1-statements), and it is open. The [guide](research/realisation/README.md) lists eight directions, among them actions of a category on a holomorphic net, modular theory of the subfactor, and a general form of Arhancet's construction for the Haagerup category.
+A second line, opened on 29 December 2026, asks the same question without a lattice. Is the centre of every unitary fusion category the representation category of a completely rational conformal net? This is the conjecture [UR0](research/realisation/conjecture.md#1-statements), and it is open. The [guide](research/realisation/README.md) lists eight directions, among them actions of a category on a holomorphic net, modular theory of the subfactor, and a general form of Arhancet's construction for the Haagerup category. A first wave of fourteen provers on the same day left unreviewed drafts on seven of the directions and a [digest](research/realisation/digest/README.md) of what they claim. By the digest no draft realises a category for which this was unknown. Nothing in the drafts or the digest is reviewed.
 
 ## Where the direct approach works
 

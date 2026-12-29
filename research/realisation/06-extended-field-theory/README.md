@@ -11,3 +11,5 @@
 **Starting points.** Henriques–Penneys, bicommutant categories from fusion categories (arXiv:1511.05226). Henriques, what Chern–Simons theory assigns to a point (arXiv:1503.06254). Henriques–Penneys–Tener on representations of fusion categories and their commutants. Bartels–Douglas–Henriques, conformal nets I to IV. Kong–Zheng on gapless edges (arXiv:1905.04924, arXiv:1912.01760). Tener on Segal conformal field theories and conformal nets.
 
 Starting points are named from memory and are unverified. Read the source before any use, as the [brief](../BRIEF.md#rules-of-proof) requires. Write only in `fable/` or `opus/` of this folder.
+
+**After the first wave.** By the [digest](../digest/06-extended-field-theory.md), which is unreviewed like the drafts it describes: both provers claim to refute the expectation of this card that $\mathcal C\otimes\mathrm{Hilb}$, or its commutant in the given position, is the soliton category of a net. Whether some net has solitons abstractly equivalent to the commutant is open. The claimed equivalence with UR0 restates it and brings no new existence information.

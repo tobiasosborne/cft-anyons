@@ -53,6 +53,8 @@ The coordinator owns the handoff. As results land, update the affected rows in [
 - The rule that only arbitrary categories count applies in full. Known cases, Arhancet's proof for the Haagerup category above all, are sources for a general mechanism and not targets.
 - Each direction is worked by a pair, one Fable 5.2 and one Opus 5.6 prover. They know of each other and are in friendly but fierce sportsmanlike competition for the most powerful and elegant proof of the full conjecture. They referee each other, and each writes only in its own area.
 - Proofs are in Lamport notation and rest only on results read in the source. Nothing in the direction folders has a status before a signed review, and the coordinator alone changes the register.
+- **State.** A first wave on 29 December 2026 left 86 unreviewed draft files on directions 1 to 7, recorded together as URD, and a [digest](research/realisation/digest/README.md) of them by a single reader. Read the digest before the drafts and quote nothing from either as a result. The [handoff of the line](research/realisation/README.md#status-and-handoff) lists what is left open. By the owner's word of the same day no review starts, no prover is resumed and direction 8 stays held until the owner says otherwise.
+- *Conformal subnet* means whichever notion gives the best result, by the owner's decision of the same day. Every statement names the covariance it uses, as the [conjecture](research/realisation/conjecture.md#1-statements) records.
 
 ## Taste
 

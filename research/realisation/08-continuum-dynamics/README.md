@@ -11,3 +11,5 @@
 **Starting points.** Lechner on the construction of models with factorising S-matrices. Tanimoto (arXiv:1107.2629) and Bischoff–Tanimoto (arXiv:1111.1671) on wedge-local nets through Longo–Witten endomorphisms. Longo–Witten. Buchholz–Verch on scaling algebras. Bostelmann–Lechner–Morsella on scaling limits of integrable models (arXiv:1105.2781).
 
 Starting points are named from memory and are unverified. Read the source before any use, as the [brief](../BRIEF.md#rules-of-proof) requires. Write only in `fable/` or `opus/` of this folder.
+
+**After the first wave.** Held. No pair has worked this direction.

@@ -11,3 +11,5 @@
 **Starting points.** Wiesbrock, half-sided modular inclusions. Guido–Longo–Wiesbrock, extensions of conformal nets and superselection structures (arXiv:hep-th/9703129). Longo–Rehren, nets of subfactors (arXiv:hep-th/9411077). Longo–Witten, an algebraic construction of boundary quantum field theory. Popa, and Hayashi–Yamagami, on realising amenable categories on hyperfinite factors. Borchers on modular groups and translations.
 
 Starting points are named from memory and are unverified. Read the source before any use, as the [brief](../BRIEF.md#rules-of-proof) requires. Write only in `fable/` or `opus/` of this folder.
+
+**After the first wave.** By the [digest](../digest/02-modular-geometry.md), which is unreviewed like the drafts it describes: the drafts claim the exact structure that is equivalent to UR0′, one vector with one half-sided modular inclusion and one subalgebra of finite index. They claim that no rule natural in the centre selects it, and that modular geometry, positivity and a realisation by solitons select nothing. Existence is untouched.
