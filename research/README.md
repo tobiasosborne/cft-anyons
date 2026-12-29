@@ -46,6 +46,14 @@ The [order-four trial](reconstruction/cut-bonds.md) starts with [PR31 on ordinar
 | PR17 | J1–J3. Compact sets of joint three-insertion tables at one positive spacing suffice to compare the marked family along the full size schedule. | Hausdorff Cauchy hypothesis for each finite list, compatible charts, both coupon bounds and common label conventions. Stress identification by this route requires extra marks. | PR2, PR5, PR6, PR7, PR8, A54, A70, L3, L60, L83 | reviewed | [study](reconstruction/comparison.md), [review](reviews/reconstruction/comparison-review.md) |
 | PR18 | E-A to E-C. Alternative criterion for the stresses with full energy outputs and a common positive central charge. | V3–V5, common word density, full band bound and the stated tail or growth hypothesis, plus the undamped vacuum tests. | PR2, L60, L78, L83, R10, R11, R24, R25, R29, R33, R34 | reviewed | [study](reconstruction/energy.md), [review](reviews/reconstruction/energy-review.md) |
 
+## Realisation without a lattice
+
+**UR0 is open.** This line was opened on 29 December 2026. It asks for a completely rational conformal net that realises the centre of every unitary fusion category, by a proof that takes no continuum limit of lattice models. [Guide and directions](realisation/README.md) · [statements and expected relations](realisation/conjecture.md) · [standing brief](realisation/BRIEF.md). Work in the direction folders has no status. A row is added here only on a signed review by a different model than the author.
+
+| Label | Claim | Scope and assumptions | Depends on | Status | Study and review |
+|---|---|---|---|---|---|
+| UR0 | For every unitary fusion category $\mathcal C$ there is a completely rational conformal net on the circle whose representation category is braided equivalent to $Z(\mathcal C)$. | Every unitary fusion category. No lattice model and no continuum limit of one enters the proof. The action, modular, two-dimensional and vertex-algebra forms are stated in the study, and their relations are expected and unproved here. Cited results give the group-theoretical categories (L50) and, as a source only, the Haagerup category (HJ9). | none | open | [conjecture](realisation/conjecture.md#1-statements), [guide](realisation/README.md) |
+
 ## Subfactor testbed
 
 [PR19 §1](reconstruction/testbed.md#1-which-cft-question-is-open) records sources and the orientation of the known $2221$ chiral example. These results concern specified finite fusion data and lattice measurements. They do not establish the PR1 estimates as a whole or construct new chiral nets.

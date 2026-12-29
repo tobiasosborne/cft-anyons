@@ -99,6 +99,10 @@ Any candidate must still pass the physical tests. The joint gap, heat growth and
 
 Individual bonds calibrate the general theory. The nonbranching mobile Haagerup family fails the uniform scaled joint-gap test even with strictly positive retuning and bounded finite-range occupancy potentials. A different, reflected branching bond has a simple unit ground and a strict joint gap at each sufficiently large even size. Whether its gap stays positive after scaling by the ring length is open. A separate Ising calculation uses wavelet compression to find an energy primary and Ward data to separate it from derivatives and stress forms. Finding an interacting primary by that route remains open. [Mobile family obstruction](research/reconstruction/unbranched-mobile.md) · [Reflected branch](research/reconstruction/branching-turn.md) · [Gap calibration](PLAN.md#calibrations-and-secondary-tasks) · [Ascending fields](research/reconstruction/README.md#what-the-ascending-maps-measure)
 
+## Realisation without a lattice
+
+A second line, opened on 29 December 2026, asks the same question without a lattice. Is the centre of every unitary fusion category the representation category of a completely rational conformal net? This is the conjecture [UR0](research/realisation/conjecture.md#1-statements), and it is open. The [guide](research/realisation/README.md) lists eight directions, among them actions of a category on a holomorphic net, modular theory of the subfactor, and a general form of Arhancet's construction for the Haagerup category.
+
 ## Where the direct approach works
 
 These inputs are special. The results are reviewed background and do not count towards the arbitrary-category problem.

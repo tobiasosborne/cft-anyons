@@ -45,6 +45,15 @@ The branching, half-ring and individual-bond studies are [closed calibrations](P
 
 The coordinator owns the handoff. As results land, update the affected rows in [PLAN.md](PLAN.md) with a link, the actual scope, any failed approach and the next decisive test. Date decisions that change other projects. Leave unfinished work and outstanding reviews explicit at session end. Keep the claim register authoritative for mathematical status. Session-specific deadlines and quota allowances expire with that session.
 
+## The realisation line
+
+**Opened on 29 December 2026 by the project owner.** A second line explores every approach to the correspondence that takes no continuum limit of lattice models. Its target is the [realisation conjecture UR0](research/realisation/conjecture.md#1-statements), that the centre of every unitary fusion category is the representation category of a completely rational conformal net, in the strongest form that can be proved. Begin with its [guide](research/realisation/README.md) and its [standing brief](research/realisation/BRIEF.md). **UR0 is open.**
+
+- The order *fixed point first* governs the lattice line only. Both lines are live. The lattice line keeps its handoff and its review queue.
+- The rule that only arbitrary categories count applies in full. Known cases, Arhancet's proof for the Haagerup category above all, are sources for a general mechanism and not targets.
+- Each direction is worked by a pair, one Fable 5.2 and one Opus 5.6 prover. They know of each other and are in friendly but fierce sportsmanlike competition for the most powerful and elegant proof of the full conjecture. They referee each other, and each writes only in its own area.
+- Proofs are in Lamport notation and rest only on results read in the source. Nothing in the direction folders has a status before a signed review, and the coordinator alone changes the register.
+
 ## Taste
 
 - Seek the simplest elegant ultraviolet family for each category. Unique recovery of a theory is not the aim.
@@ -94,5 +103,6 @@ The coordinating agent assigns disjoint file scopes, integrates, commits and pus
 - Repository work goes to Opus, Sonnet or Sol.
 - Hard reasoning gets at most one GPT-6.3 Astra prover alongside the orchestrator.
 - Use Fable occasionally, one at a time. For Gemini use only Neon, for complementary ideas.
+- The [realisation line](#the-realisation-line) is the owner's exception of 29 December 2026. It runs one Fable and one Opus prover per direction.
 
 Before dispatching anything sizeable run `python3 scripts/pace.py`. It reads the local provider caches and never touches the network. The aim is for Claude to stay at pace, meaning used share not above elapsed share. For Codex the aim is at most 105% of a daily allotment, so never raise the weekly budget by five points. Short windows are hard caps. A single snapshot cannot show a rolling daily burn, so note the used percentage at the start of a day if the daily figure matters. Cached percentages may be rounded, so treat small gaps as noise.

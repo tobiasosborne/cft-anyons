@@ -1,6 +1,6 @@
 # Physical reconstruction from fusion data
 
-*Research plan and handoff · 25 December 2026*
+*Research plan and handoff · 29 December 2026*
 
 ## Fixed point first
 
@@ -518,6 +518,8 @@ Exhaustion of the localised sectors, the oriented inclusion and a finite-range i
 The reviewed recognition and compression results below are supporting evidence with unchanged scope. They say what a supplied family or interaction must satisfy and what a compression loses. None of them constructs the fixed point.
 
 ## Current handoff
+
+**Two lines.** Since 29 December 2026 the project has a second line, [realisation without a lattice](research/realisation/README.md), with its own guide, brief and directions and the open claim UR0. See the [decision](#decisions-across-projects). Everything below concerns the lattice line.
 
 **Priority.** Only analytic results for arbitrary unitary fusion categories count towards the current problem. Examples and subclasses, $\operatorname{Rep}G$ included, count as no progress and receive no further work. [The rule](#fixed-point-first)
 
@@ -1059,6 +1061,8 @@ The [register](research/README.md) governs mathematical status. The 22 December 
 **Ideas the readers single out for new assignments.** They are unproved. A scale-uniform lower bound for nonunit lines that wind, on faces that multiply over the modular factors (09b, 01a §6). Failure of PR151 as a definite étale algebra of one component of the limit, from heat and a floor without a gap (27). One static inequality on the probability that a macroscopic interval carries the unit label (05b). A repeated pin for the past unit gap (08b). Polynomial memory for the two-sided step (20, 25). The charged turned cone from 28 with 12b.
 
 ## Decisions across projects
+
+**29 December 2026, a second line without a lattice.** By decision of the project owner a second line of work is open, [realisation without a lattice](research/realisation/README.md). The owner's reason is that the continuum limit was one idea for proving the correspondence between unitary fusion categories and rational conformal field theories, and that it has slowed. The new line explores every approach that takes no continuum limit of lattice models. Its target is [UR0](research/realisation/conjecture.md#1-statements), open in the register, in the strongest form that can be proved. Arhancet's proof for the Haagerup category is the example of such a route and a source for a general mechanism. It is not a target. Each of the eight [directions](research/realisation/README.md#directions) is worked by a pair, one Fable 5.2 and one Opus 5.6 prover, who compete for the most powerful and elegant proof and referee each other under the [standing brief](research/realisation/BRIEF.md). This is the owner's exception to the rule that Fable runs one at a time. The rule on arbitrary categories and the rule on Lamport proofs apply in full. The order *fixed point first* governs the lattice line only, which keeps this handoff and its review queue. No pair has been launched at the time of this entry.
 
 **29 December 2026, an outside contribution, and whom the rule on examples binds.** [A110](research/ribbon-projection.md) arrived from outside as [pull request 1](https://github.com/tobiasosborne/cft-anyons/pull/1) and is merged as proposed. It belongs to [physical reconstruction](#physical-reconstruction) and tests whether the exchange relation survives for ribbons fixed in advance, under supplied heat comparisons. It constructs no rule and does not touch the fixed point. Its review by this project is [queued](#review-queue). The merge changed one cell of its register row, the dependency, which now names A70. **Clarification by the project owner.** The rule that only arbitrary categories count is addressed to the agents working in this repository, to hold them to ambitious results. It does not bind outside contributors. Their studies are integrated with their actual scope and status. For agents here the rule and the order of work are unchanged. The same contributor asks in [issue 2](https://github.com/tobiasosborne/cft-anyons/issues/2) whether explicit finite-ring implementations of the two chiral conformal flows under PR1 are unassigned. They are, and nothing in this handoff overlaps with them. The owner replied on the same day that they may go ahead, starting from the ordinary half-$E_8$ cups, and that a companion study as a pull request is the place to coordinate. Assign nothing here on those implementations without checking the issue. No status of an earlier result changes, and PR0 stays open.
 
