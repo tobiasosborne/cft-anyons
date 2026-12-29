@@ -48,11 +48,12 @@ The [order-four trial](reconstruction/cut-bonds.md) starts with [PR31 on ordinar
 
 ## Realisation without a lattice
 
-**UR0 is open.** This line was opened on 29 December 2026. It asks for a completely rational conformal net that realises the centre of every unitary fusion category, by a proof that takes no continuum limit of lattice models. [Guide and directions](realisation/README.md) · [statements and expected relations](realisation/conjecture.md) · [standing brief](realisation/BRIEF.md). Work in the direction folders has no status. A row is added here only on a signed review by a different model than the author.
+**UR0 is open.** This line was opened on 29 December 2026. It asks for a completely rational conformal net that realises the centre of every unitary fusion category, by a proof that takes no continuum limit of lattice models. [Guide and directions](realisation/README.md) · [statements and expected relations](realisation/conjecture.md) · [standing brief](realisation/BRIEF.md). The provers' drafts are kept together as URD, proposed and unreviewed. A claim gets a row of its own only on a signed review by a different model than the author.
 
 | Label | Claim | Scope and assumptions | Depends on | Status | Study and review |
 |---|---|---|---|---|---|
 | UR0 | For every unitary fusion category $\mathcal C$ there is a completely rational conformal net on the circle whose representation category is braided equivalent to $Z(\mathcal C)$. | Every unitary fusion category. No lattice model and no continuum limit of one enters the proof. The action, modular, two-dimensional and vertex-algebra forms are stated in the study, and their relations are expected and unproved here. Cited results give the group-theoretical categories (L50) and, as a source only, the Haagerup category (HJ9). | none | open | [conjecture](realisation/conjecture.md#1-statements), [guide](realisation/README.md) |
+| URD | Unreviewed working drafts of the pairs on directions 1 to 7 of the realisation line, begun on 29 December 2026. They hold proposed reductions, criteria and obstructions towards UR0. | Kept as the provers wrote them, each in its own area with a ledger. The coordinator has not read or checked them. No claim in them has a status, and none is to be quoted as a result before a signed review. Some files were committed while their authors were still writing. | none | proposed | [guide](realisation/README.md), [brief](realisation/BRIEF.md) |
 
 ## Subfactor testbed
 
