@@ -12,7 +12,9 @@ The [fixed-point programme](../../PLAN.md#fixed-point-first) attacks the same co
 
 ## Status
 
-UR0 is open. Pairs on directions 1 to 7 were launched on 29 December 2026 at 14:27 UTC. Direction 8 is held. The provers' drafts are committed as they stand and are recorded together as URD, proposed and unreviewed. Nothing in the direction folders has a status. A claim enters the [register](../README.md#realisation-without-a-lattice) only on a signed review by a different model than its author.
+UR0 is open. Pairs on directions 1 to 7 were launched on 29 December 2026 at 14:27 UTC. Direction 8 is held. The usage limit stopped thirteen of the fourteen provers in the middle of their work. Their last files were written between 14:51 and 15:02 UTC. Only the Opus prover of direction 3 finished and reported. No prover has been resumed. The drafts are committed as they stood at the cutoff, about 125,000 words in 86 files, and are recorded together as URD, proposed and unreviewed. Some files and some cross-reviews are incomplete. Nothing in the direction folders has a status. A claim enters the [register](../README.md#realisation-without-a-lattice) only on a signed review by a different model than its author.
+
+A [digest](digest/README.md) of the wave is being written by a single Opus 5.6 reader. It compares and consolidates what the drafts contain and changes no status.
 
 ## Directions
 

@@ -21,10 +21,10 @@ A **local vacuum** is $(N\subset M\supset M_1,\Omega)$ on a separable Hilbert sp
 **Inputs.** All read in the source on 29 December 2026.
 
 - **G.** [Guido–Longo–Wiesbrock](https://arxiv.org/abs/hep-th/9703129), Corollary 1.7, p. 10, and Theorem 1.2 with the definitions, pp. 5 and 6. A $+$hsm standard inclusion determines a unique strongly additive local conformal precosheaf on the circle with the two given half-line algebras, and $\mathcal B(0,1)=M_{01}$.
-- **B1.** [Bischoff](https://arxiv.org/abs/1608.00253), Theorem 3.8, p. 15, and Lemma 3.9, p. 15. A compatible family of normal vacuum-preserving expectations defines a conformal subnet. The fixed points of a completely rational net under a proper hypergroup action are completely rational.
+- **B1.** [Bischoff](https://arxiv.org/abs/1608.00253), Theorem 3.8 and Lemma 3.9, p. 16. A compatible family of normal vacuum-preserving expectations defines a conformal subnet. The fixed points of a completely rational net under a proper hypergroup action are completely rational.
 - **B2.** Same source, Theorem 4.22, p. 24. A finite-index subnet is the fixed-point net of a proper hypergroup action.
-- **B3.** Same source, Theorem 1.7, p. 3, and Theorem 5.16, p. 31. For $\mathcal B$ holomorphic, $\operatorname{Rep}\mathcal B^K\simeq Z(\mathcal F)$ for a unitary fusion category $\mathcal F$. Conversely, if $\operatorname{Rep}\mathcal A\simeq Z(\mathcal C)$ with $\mathcal A$ completely rational, there are a holomorphic $\mathcal B$ and a hypergroup action with $\mathcal A=\mathcal B^K$.
-- **K.** [Kawahigashi–Longo–Müger](https://arxiv.org/abs/math/9903104), Definition 8, p. 9. For the restriction of a conformal net, complete rationality is strong additivity, the split property and finite index of $\mathcal B(E)\subset\mathcal B(E')'$. Index one is the condition in (V3). Holomorphic means completely rational with index one, as in Bischoff, p. 3.
+- **B3.** Same source, Theorem 1.7, p. 4, and Theorem 5.16, p. 31. For $\mathcal B$ holomorphic, $\operatorname{Rep}\mathcal B^K\simeq Z(\mathcal F)$ for a unitary fusion category $\mathcal F$. Conversely, if $\operatorname{Rep}\mathcal A\simeq Z(\mathcal C)$ with $\mathcal A$ completely rational, there are a holomorphic $\mathcal B$ and a hypergroup action with $\mathcal A=\mathcal B^K$.
+- **K.** [Kawahigashi–Longo–Müger](https://arxiv.org/abs/math/9903104), Definition 8, p. 10 of the PDF. For the restriction of a conformal net, complete rationality is strong additivity, the split property and finite index of $\mathcal B(E)\subset\mathcal B(E')'$. Index one is the condition in (V3). Holomorphic means completely rational with index one, as in Bischoff, p. 3.
 
 ## Proof
 
@@ -47,7 +47,7 @@ A **local vacuum** is $(N\subset M\supset M_1,\Omega)$ on a separable Hilbert sp
 ⟨1⟩5. If there is a local vacuum with $Z(\mathcal F)\simeq Z(\mathcal C)$, then UR0 holds for $\mathcal C$. **Proof.** ⟨1⟩4.
 
 ⟨1⟩6. If UR0 holds for $\mathcal C$, there is such a local vacuum.
-**Proof.** Take $\mathcal A\subset\mathcal B$ from B3. Put $M=\mathcal B(0,\infty)$, $M_1=\mathcal B(1,\infty)$, $N=\mathcal A(0,\infty)$ and $\Omega$ the vacuum. $\mathcal B$ is strongly additive, so $M_1'\cap M=\mathcal B(0,1)$ by Lemma 1.3 of G's source, p. 7, and $\Omega$ is cyclic for it. The modular group of $M$ is geometric, so the inclusion is half-sided modular, with the sign fixed by the orientation. The compatible family of expectations gives (V2). Irreducibility is in Bischoff, p. 15. (V3) is holomorphy. Finally $\operatorname{Rep}\mathcal A\simeq Z(\mathcal C)$.
+**Proof.** Take $\mathcal A\subset\mathcal B$ from B3. Put $M=\mathcal B(0,\infty)$, $M_1=\mathcal B(1,\infty)$, $N=\mathcal A(0,\infty)$ and $\Omega$ the vacuum. $\mathcal B$ is strongly additive, so $M_1'\cap M=\mathcal B(0,1)$ by Lemma 1.3 of G's source, p. 7, and $\Omega$ is cyclic for it. The modular group of $M$ is geometric, so the inclusion is half-sided modular, with the sign fixed by the orientation. The compatible family of expectations gives (V2). Irreducibility is in Bischoff, p. 16. (V3) is holomorphy. Finally $\operatorname{Rep}\mathcal A\simeq Z(\mathcal C)$.
 
 ⟨1⟩7. **QED.** **Proof.** ⟨1⟩4, ⟨1⟩5 and ⟨1⟩6.
 

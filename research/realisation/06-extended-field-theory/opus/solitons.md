@@ -1,8 +1,10 @@
-# The bicommutant category of a fusion category is not the soliton category of a net
+# The bicommutant category of a fusion category is not, as a pair, the soliton category of a net
 
 **Question.** The [card](../README.md) expects $\mathcal C\otimes\mathsf{Hilb}$, or its commutant $\mathcal C'$, to be the category of solitons of any net that realises $Z(\mathcal C)$. Is it? And can a Möbius action on it be canonical?
 
-**Answer.** No to both. The two categories share only the Drinfeld centre with the solitons. Status: proposed proofs, unreviewed. The buddy's independent [N1](../fable/not-solitons.md) gives output 1 of S1 under weaker hypotheses and should be preferred to it.
+**Answer.** No to both. The two categories share only the Drinfeld centre with the solitons. The second statement is about the pair with its embedding in $\operatorname{Bim}(R)$. The abstract equivalence $T_{\mathcal A}\simeq\mathcal D'$ stays open, and by the buddy's [Z2](../fable/centre-of-commutant.md) it would give a realisation.
+
+**Review status.** S1 and S2 are [accepted](../fable/review-solitons.md) by the Fable prover of pair 6. S1 was accepted with one sentence to be added in ⟨1⟩6, and it has been added. The buddy's independent [N1](../fable/not-solitons.md) gives output 1 under weaker hypotheses and should be preferred to it.
 
 ## Inputs
 
@@ -41,7 +43,7 @@
 
 **⟨1⟩6.** Output 2 holds.
 
-**Proof.** An equivalence of pairs induces a tensor equivalence between the commutants of the two functors, since a half-braiding with $T^+_{\mathcal A}$ is transported by $\Phi$ and $F$ to a half-braiding with $\mathcal D'$. The commutants are $T^-_{\mathcal A}$ by (H1) and $\mathcal D''\simeq\mathcal D\otimes_{\mathsf{Vec}}\mathsf{Hilb}$ by (H3). This contradicts output 1 for $T^-_{\mathcal A}$.
+**Proof.** An equivalence of pairs induces a tensor equivalence between the commutants of the two functors, since a half-braiding with $T^+_{\mathcal A}$ is transported by $\Phi$ and $F$ to a half-braiding with $\mathcal D'$. The commutant of $\iota_{\mathcal D'}F$ equals that of $\iota_{\mathcal D'}$, because $F$ is essentially surjective and half-braidings are natural. The commutants are $T^-_{\mathcal A}$ by (H1) and $\mathcal D''\simeq\mathcal D\otimes_{\mathsf{Vec}}\mathsf{Hilb}$ by (H3). This contradicts output 1 for $T^-_{\mathcal A}$.
 
 **⟨1⟩QED.** By ⟨1⟩5 and ⟨1⟩6.
 
@@ -65,4 +67,6 @@
 
 **⟨1⟩QED.** By ⟨1⟩1 the homomorphism factors through the abelianisation, which is trivial by ⟨1⟩2.
 
-**Consequence for the card.** The bicommutant categories attached to $\mathcal C$ carry no canonical nontrivial Möbius action by autoequivalences. A flow can still be natural, because $\mathbb R$ is abelian. The modular flow of $R$ is the candidate. The geometry of a net is therefore a choice, and the task is to describe the space of choices. Pair 2 describes it as the set of local vacua on one fixed inclusion, [Theorem E](../../02-modular-geometry/opus/equivalence.md), proposed there.
+**Consequence for the card.** The bicommutant categories attached to $\mathcal C$ carry no canonical nontrivial Möbius action by classes of autoequivalences. The geometry of a net is a choice. Pair 2 describes the choices as the local vacua on one fixed inclusion, [Theorem E](../../02-modular-geometry/opus/equivalence.md), proposed there.
+
+**Reach, following the review.** S2 is small. It concerns classes of autoequivalences, and an action that is trivial on classes can still be nontrivial through invertible objects. It says nothing against a choice of geometry, and so it is no obstruction to UR0.

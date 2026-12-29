@@ -58,3 +58,5 @@ For a unitary modular category $\mathcal M$ let $\mathfrak U(\mathcal M)$ be the
 - `thermal-form.md`: **Theorem T**, complete Lamport proof, proposed.
 - `universal-algebra.md`: **Theorem E** ($\mathfrak U(\mathcal M)\ne0$ for every unitary braided fusion category), **Theorem D** (weak realisation of $\mathcal M$ $\Leftrightarrow$ regular KMS functional on $\mathfrak U(\mathcal M)$), **Corollary D8** (UR0 and UR1 as split plus one index). Complete Lamport proofs, proposed, unreviewed.
 - Next: `compactness.md`, then the existence question on $\mathfrak U(\mathcal M)$, then a review of the buddy.
+- `compactness.md`: **Theorem C**, the regular KMS functionals with fixed moduli form a compact convex set, and nonexistence of the weak form has a finite certificate. Complete Lamport proof, proposed. Written 14:53 UTC by the clock.
+- Now: refereeing `../fable/formulation.md` and `../fable/gaussian-no-go.md`. Then existence on $\mathfrak U(\mathcal M)$.

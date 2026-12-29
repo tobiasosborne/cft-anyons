@@ -1,8 +1,10 @@
-# Every fusion category is the soliton category of a continuum net
+# A topological continuum net for every fusion category
 
 **Question.** For an arbitrary unitary fusion category $\mathcal C$, how much of UR0 can be had at once, in the continuum, with no lattice and no limit?
 
-**Answer.** Everything except positive energy and strong additivity. An explicit net on intervals satisfies all the remaining axioms of Bartels, Douglas and Henriques. Its solitons are exactly $\mathcal C\otimes\mathsf{Hilb}$ and its sectors on the circle are exactly the Drinfeld centre. Status: proposed proof, unreviewed. No claim of novelty is made.
+**Answer.** The topological part. An explicit functor on intervals satisfies locality, split, inner covariance and the vacuum axiom of Bartels, Douglas and Henriques. Its solitons are $\mathcal C\otimes\mathsf{Hilb}$ and its sectors on the circle are $Z(\mathcal C)\otimes\mathsf{Hilb}$. It fails strong additivity, irreducibility (its interval algebras are not factors) and positive energy. It is not a conformal net and does not prove UR0. No claim of novelty is made.
+
+**Review status.** The Fable prover of pair 6 [reviewed](../fable/review-topological-net.md) an earlier text. Accepted there: items 1, 2 and 5, and the equivalence of categories in item 3, with item 1 restricted in axiom (v) to the initial boundary point. Not reviewed by them: the fusion in item 3 and item 4. Added since and unreviewed: the final boundary point in ⟨1⟩1⟨2⟩4, the reason for continuity in (F2), the last sentence of item 1, and item 6. Their objections to the statement and to §5 are adopted below.
 
 ## 1. Inputs and conventions
 
@@ -16,7 +18,7 @@ $$F(I)=\bigoplus_{n\ge0}L^2(\Delta_n(I))\otimes X^{\otimes n}\in\mathcal C_{\mat
 The term $n=0$ is $1$. It gives an isometry $\epsilon_I:1\to F(I)$, the empty configuration. Every simple object occurs in $F(I)$ with infinite multiplicity.
 
 - **(F1)** If $I=I_1\cup I_2$ with $I_1$ before $I_2$ and one common endpoint, then $F(I)=F(I_1)\otimes F(I_2)$ unitarily, associatively, and $\epsilon_I=\epsilon_{I_1}\otimes\epsilon_{I_2}$. Up to a null set $\Delta_n(I)=\bigsqcup_k\Delta_k(I_1)\times\Delta_{n-k}(I_2)$.
-- **(F2)** An orientation-preserving diffeomorphism $\varphi:I\to I'$ gives a unitary $u_\varphi:F(I)\to F(I')$ by transport of half-densities, functorial, compatible with (F1), and strongly continuous on each $\operatorname{Hom}(x,F(I))$ for the $C^\infty$ topology.
+- **(F2)** An orientation-preserving diffeomorphism $\varphi:I\to I'$ gives a unitary $u_\varphi:F(I)\to F(I')$ by transport of half-densities, functorial, compatible with (F1), and strongly continuous on each $\operatorname{Hom}(x,F(I))$ for the $C^\infty$ topology. Indeed $(u_\varphi\xi)(t)=\xi(\varphi^{-1}(t))\prod_j\varphi^{-1\prime}(t_j)^{1/2}$. For continuous $\xi$ with compact support in the interior of $\Delta_n(I)$ this converges uniformly as $\varphi$ converges in $C^1$, such $\xi$ are dense, and the $u_\varphi$ are isometries. The same holds for embeddings.
 - **(F3)** Reversing the orientation gives $\overline{F(I)}\cong F(\bar I)$ by complex conjugation, order reversal and $X\cong\bar X$, compatibly with (F1) and (F2).
 
 An orientation-preserving embedding $\iota:J\to I$ with $I=L\cup\iota J\cup R$ acts by $\mathcal A_{\mathcal C}(\iota)(a)=1_{F(L)}\otimes u_\iota au_\iota^*\otimes1_{F(R)}$. The orientation-reversing identity $I\to\bar I$ acts by the antihomomorphism $a\mapsto\overline{a^*}$ through (F3).
@@ -25,7 +27,7 @@ An orientation-preserving embedding $\iota:J\to I$ with $I=L\cup\iota J\cup R$ a
 
 **Theorem T.** Let $\mathcal C$ be any unitary fusion category.
 
-1. $\mathcal A_{\mathcal C}$ is a continuous functor as in (N) and satisfies (i), (iii), (iv) and (v). In (iii) the intervals may touch, and in (iv) every orientation-preserving diffeomorphism of $I$ is inner.
+1. $\mathcal A_{\mathcal C}$ is a continuous functor as in (N) and satisfies (i), (iii), (iv) and (v). In (iii) the intervals may touch, and in (iv) every orientation-preserving diffeomorphism of $I$ is inner. Each $\mathcal A_{\mathcal C}(I)$ is a direct sum of $|\operatorname{Irr}\mathcal C|$ factors of type I. So the net is irreducible, meaning that interval algebras are factors, only for $\mathcal C\simeq\mathsf{Vec}$, and its interval algebras are never of type III.
 2. $\mathcal A_{\mathcal C}(I\cup J)=\mathcal A_{\mathcal C}(I)\vee\mathcal A_{\mathcal C}(J)$ if $I,J$ overlap in an interval and $I\cup J$ is an interval. Strong additivity (ii) fails exactly when $\mathcal C\not\simeq\mathsf{Vec}$.
 3. Solitons, meaning compatible normal unital representations of the $\mathcal A_{\mathcal C}(I)$ for $I\subset S^1$ whose interior omits a base point $q$, form a category equivalent to $\mathcal C\otimes\mathsf{Hilb}$, and Connes fusion corresponds to $\otimes$.
 4. Sectors on $S^1$ form a category equivalent to $Z(\mathcal C)\otimes\mathsf{Hilb}$, and restriction to solitons is the forgetful functor.
@@ -102,9 +104,9 @@ An orientation-preserving embedding $\iota:J\to I$ with $I=L\cup\iota J\cup R$ a
 >
 > **⟨2⟩4.** (v) holds.
 >
-> **Proof.** Let $J\subsetneq I$ contain the initial point $p$ of $I$. By ⟨2⟩3 and (F3), $L^2(\mathcal A_{\mathcal C}(I))=\operatorname{Hom}(1,F(\bar I)\otimes F(I))$, where $\bar I\cup_pI$ is an interval with $\bar I$ first. The algebra $\mathcal A_{\mathcal C}(\bar J\cup_pJ)=\operatorname{End}(F(\bar J)\otimes F(J))$ acts on it through the adjacent tensor factors $F(\bar J)$ and $F(J)$. This restricts to the left action of $\mathcal A_{\mathcal C}(J)$ and to the right action of $\mathcal A_{\mathcal C}(J)$, read as $\mathcal A_{\mathcal C}(\bar J)$. If $p$ is the final point, exchange the order and use (Rot). The spaces depend only on the measure class, so the choice of smooth structure on $\bar J\cup_pJ$ has no effect.
+> **Proof.** Let $J\subsetneq I$ contain the initial point $p$ of $I$. By ⟨2⟩3 and (F3), $L^2(\mathcal A_{\mathcal C}(I))=\operatorname{Hom}(1,F(\bar I)\otimes F(I))$, where $\bar I\cup_pI$ is an interval with $\bar I$ first. The algebra $\mathcal A_{\mathcal C}(\bar J\cup_pJ)=\operatorname{End}(F(\bar J)\otimes F(J))$ acts on it through the adjacent tensor factors $F(\bar J)$ and $F(J)$. This restricts to the left action of $\mathcal A_{\mathcal C}(J)$ and to the right action of $\mathcal A_{\mathcal C}(J)$, read as $\mathcal A_{\mathcal C}(\bar J)$. If $p$ is the final point of $I$, apply the rotation $r_{F(\bar I)}$ of (Rot). It is unitary onto $\operatorname{Hom}(1,F(I)\otimes F(\bar I))$ and by naturality commutes with $\operatorname{End}F(I)$ and $\operatorname{End}F(\bar I)$. Now $F(I)=F(I\setminus J)\otimes F(J)$ and $F(\bar I)=F(\bar J)\otimes F(\overline{I\setminus J})$, so $F(J)$ and $F(\bar J)$ are adjacent and $\mathcal A_{\mathcal C}(J\cup_p\bar J)=\operatorname{End}(F(J)\otimes F(\bar J))$ acts through them, with the same two restrictions. The spaces depend only on the measure class, so the choice of smooth structure on $\bar J\cup_pJ$ has no effect.
 >
-> **⟨2⟩QED.** By ⟨2⟩1, ⟨2⟩2 and ⟨2⟩4.
+> **⟨2⟩QED.** By ⟨2⟩1, ⟨2⟩2 and ⟨2⟩4. The last sentence of item 1 is ⟨1⟩1 of Lemma R, since every $H_x(I)\neq0$.
 
 **⟨1⟩2.** Item 2 holds.
 
@@ -163,28 +165,31 @@ An orientation-preserving embedding $\iota:J\to I$ with $I=L\cup\iota J\cup R$ a
 
 **⟨1⟩6.** Item 6 holds.
 
-> **⟨2⟩1.** Let $H=\Sigma(Z,e)$ be irreducible, realised at the cut $r$, and let $R_\theta$ be the rotation by $\theta$. For $|\theta|<2\pi$ let $V_\theta$ be the unitary on $H$ obtained from transport of half-densities $F(S_r)\to F(S_{r+\theta})$ followed by $T_{r+\theta,r}^{*}$. Then $\operatorname{Ad}V_\theta$ implements $R_\theta$ on all $\mathcal A_{\mathcal C}(I)$.
+> **⟨2⟩1.** *A full turn commutes with the cut algebra.* For $r\ne s$ the unitary $T_{rs}T_{sr}$ on $\operatorname{Hom}(1,W\otimes F(S_r))$ commutes with $\mathcal A_{\mathcal C}(S_r)$. Hence $T_{sr}$ carries the sector $\Sigma(W,e)$ realised at the cut $r$ to the one realised at the cut $s$.
 >
-> **Proof.** By (F2) transport carries the action of $a$ at the cut $r$ to the action of $\mathcal A_{\mathcal C}(R_\theta)(a)$ at the cut $r+\theta$, and it commutes with the maps $T$, which are natural and are built from $e$ only. By ⟨1⟩4⟨2⟩2 the map $T_{r+\theta,r}$ carries the action at the cut $r$ to the one at $r+\theta$.
+> **Proof.** By the computation of ⟨1⟩4⟨2⟩1, $T_{rs}T_{sr}=r_F\circ e_F$ with $F=F(S_r)$, and $r_Fe_F(1_W\otimes a)=r_F(a\otimes1_W)e_F=(1_W\otimes a)r_Fe_F$ for $a\in\operatorname{End}(F)$. For the second claim let $a\in\mathcal A_{\mathcal C}(I)$ and $t\notin\mathring I$. We need $T_{sr}T_{tr}^*(1\otimes a)T_{tr}T_{sr}^*=T_{ts}^*(1\otimes a)T_{ts}$, with $T_{rr}=T_{ss}=1$. If $t=s$ this is trivial. If $r,s,t$ are in cyclic order, $T_{tr}=T_{ts}T_{sr}$. If $t=r$ or $r,t,s$ are in cyclic order, $T_{sr}=T_{st}T_{tr}$, and the claim is that the full turn $T_{ts}T_{st}$ commutes with $1\otimes a$, which is the first claim at the cut $t$.
 >
-> **⟨2⟩2.** Choose $n\ge1$ with $\operatorname{Hom}(1,Z\otimes X^{\otimes n})\neq0$. For $k\in\mathbb Z$ let $w_k$ be multiplication by $\exp(ik\sum_jt_j)$ on the $n$-point component of $H$, with $t_j$ the angles. Then $V_\theta w_kV_\theta^*=e^{-ikn\theta}w_k$ on that component.
+> **⟨2⟩2.** Let $H=\Sigma(Z,e)$ be irreducible, realised at the cut $r$, and let $R_\theta$ be the rotation by $\theta$, $0<|\theta|<2\pi$. Let $V_\theta$ be the unitary on $H$ given by transport of half-densities $F(S_r)\to F(S_{r+\theta})$ followed by $T_{r+\theta,r}^*$. Then $\operatorname{Ad}V_\theta$ implements $R_\theta$ on all $\mathcal A_{\mathcal C}(I)$.
 >
-> **Proof.** Such $n$ exists because $X$ contains the dual of every simple summand of $Z$. The function is well defined on configurations on the circle. It acts by a scalar at each configuration, so it commutes with the morphisms of $\mathcal C$ in $T$, and transport by $R_\theta$ replaces $t_j$ by $t_j-\theta$.
+> **Proof.** Transport commutes with the maps $T$, which are built from $e$ and rotation only. So by (F2) it carries the sector at the cut $r$ to the one at the cut $r+\theta$ and $a$ to $\mathcal A_{\mathcal C}(R_\theta)(a)$. Apply ⟨2⟩1.
 >
-> **⟨2⟩3.** If $W_\theta=e^{i\theta L}$ implements the rotations on $H$, then for small $|\theta|$ $W_\theta=\chi(\theta)V_\theta$ with scalars $\chi(\theta)$, and $L$ is unbounded below.
+> **⟨2⟩3.** Choose $n\ge1$ with $\operatorname{Hom}(1,Z\otimes X^{\otimes n})\neq0$. For $k\in\mathbb Z$ let $w_k$ be multiplication by $\exp(ik\sum_jt_j)$ on the $n$-point component of $H$, with $t_j$ the angles. Then $V_\theta w_kV_\theta^*=e^{-ikn\theta}w_k$ on that component.
+>
+> **Proof.** Such $n$ exists because $X$ contains the dual of every simple summand of $Z$. The function is well defined on configurations on the circle. On $U\otimes V$ it is a product of an element of $\operatorname{End}(U)$ and one of $\operatorname{End}(V)$, so it commutes with $T$ by ⟨1⟩4⟨2⟩1, and transport by $R_\theta$ replaces $t_j$ by $t_j-\theta$.
+>
+> **⟨2⟩4.** If $W_\theta=e^{i\theta L}$ implements the rotations on $H$, then for small $|\theta|$ $W_\theta=\chi(\theta)V_\theta$ with scalars $\chi(\theta)$, and $L$ is unbounded below.
 >
 > **Proof.** $V_\theta^*W_\theta$ commutes with all $\mathcal A_{\mathcal C}(I)$, so it is a scalar by irreducibility. Hence $W_\theta$ preserves the $n$-point component and $W_\theta w_kW_\theta^*=e^{-ikn\theta}w_k$ for small $\theta$, and by the group law for all $\theta$. So $w_k$ shifts the spectrum of $L$ on that component by $-kn$, for every $k\in\mathbb Z$.
 >
-> **⟨2⟩QED.** By ⟨2⟩3.
+> **⟨2⟩QED.** By ⟨2⟩4.
 
 **⟨1⟩QED.** Steps ⟨1⟩1 to ⟨1⟩6.
 
-## 5. What this says about UR0
+## 5. What this says about UR0, and what it does not
 
-- For every $\mathcal C$ the superselection theory $Z(\mathcal C)$, the solitons $\mathcal C$, exact diffeomorphism covariance, locality and the vacuum axiom coexist in an explicit continuum net. No obstruction to UR0 can come from these requirements together.
-- What is missing is positive energy and strong additivity. By [S1](solitons.md) they change the soliton category: a finite-index net with interval algebras not of type I never has solitons $\mathcal C\otimes\mathsf{Hilb}$.
-- The generator that has to become positive is already present and has no free parameter. It is the translation of configurations. In a chiral theory the energy is the momentum, so no Hamiltonian has to be chosen.
-- **What is known about the missing part.** By [P2](ground-state.md), or by the stronger [thermal form](../../05-correlators-and-positivity/opus/thermal-form.md) of pair 5, a ground state or a thermal state of the shift on a local C*-net over the line supplies strong additivity and Möbius covariance by itself. By item 6 the state cannot be locally normal on $\mathcal A_{\mathcal C}$. By the [free vacuum](../../02-modular-geometry/opus/free-vacuum.md) of pair 2, positive energy with the symmetry $\mathcal C$ exists for every $\mathcal C$ if locality is dropped. So UR0 asks for two things at once that are each available for every $\mathcal C$ alone, and for rationality.
-- **Open.** A state on a translation-invariant part of $\mathcal A_{\mathcal C}$ in which this generator is positive, and which is not a state of normal representations of $\mathcal A_{\mathcal C}$. For a complex fermion this is the filled Dirac sea.
+- **Reach.** Theorem T has no analytic input. As the review says, any family with $F(I_1\cup I_2)=F(I_1)\otimes F(I_2)$ and every simple object in every $F(I)$ gives Lemmas R, A, E and items 2 to 4. The theorem shows that the topological requirements of UR0 are consistent. That was not in doubt, because the tube algebra has the representation category $Z(\mathcal C)$. The analytic requirements are the whole difficulty.
+- **What fails.** Strong additivity and irreducibility for $\mathcal C\not\simeq\mathsf{Vec}$, type III, and positive energy. By item 6 no choice of sector repairs the energy. By [S1](solitons.md) and [N1](../fable/not-solitons.md) a net whose interval algebras have no minimal projection never has solitons $\mathcal C\otimes\mathsf{Hilb}$, so the solitons have to change.
+- **Withdrawn.** An earlier version said that the translation flow leaves no free parameter and that only positive energy is missing. The flow is fixed, but a ground state lives on a translation-invariant subnet on which the flow is norm continuous. The choice of that subnet takes the place of the choice of a Hamiltonian. For $\mathcal C=\mathsf{Vec}$ different subnets give different theories.
+- **Open.** For arbitrary $\mathcal C$, name a translation-invariant C*-subnet of $\mathcal A_{\mathcal C}$ with a ground state or a thermal state of the shift, and compute its sectors. By item 6 the state is not a vector state of an irreducible sector of $\mathcal A_{\mathcal C}$ with the energy bounded below. See [ground-state.md](ground-state.md) for what such a state gives.
 
 **Not checked.** In item 3 the fusion is computed as a representation of the two half-circle algebras. Its soliton structure is the one carried over by the natural isomorphism. For strongly additive nets it is determined by the two algebras, and here it is not. The braiding on sectors is not derived from an independent definition of fusion on the circle, since without strong additivity that definition needs care. Item 4 gives the category, the forgetful functor and hence the centre of the solitons.

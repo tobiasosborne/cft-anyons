@@ -4,7 +4,7 @@
 
 *29 December 2026. Fable 5.2, pair 4. Proposed, not reviewed.* Conventions, Lemmas U, P, E and R1–R4 are in [relations.md](relations.md). The moves are in [moves.md](moves.md). External statements are in [sources.md](sources.md). $\mathfrak R$ is the class of realised unitary modular tensor categories and $\mathfrak U$ the class of unitary fusion categories with realised centre. Flags F1, F2, F3 are defined in those two notes.
 
-**Answer in one paragraph.** UR0 is equivalent to the statement that realisability depends only on the Witt class, and to closure of $\mathfrak R$ under *descent* along every connected étale algebra (S1). So the general descent problem over an arbitrary net is no harder than the one over a holomorphic net. UR1 then splits into UR0 and one realised member per Witt class, for instance the completely anisotropic one (S2). Inside UR0 the input can be cut down to modular, Witt-trivial categories (S3) and the descent can be cut down to *maximal* inclusions of fusion categories (S5). The class $\mathfrak U$ is closed under passing to the trivial component of a grading, and it is closed under graded *extension* exactly when a group action on a net can be found that induces a prescribed crossed extension (S4). That is not known. If it were, UR0 would reduce to categories whose centre has no Tannakian subcategory, which still contains everything exotic. **No part of UR0 is proved here for arbitrary input.**
+**Answer in one paragraph.** UR0 is equivalent to the statement that realisability depends only on the Witt class, and to closure of $\mathfrak R$ under *descent* along every connected étale algebra (S1). So the general descent problem over an arbitrary net is no harder than the one over a holomorphic net. UR1 then splits into UR0 and one realised member per Witt class, for instance the completely anisotropic one (S2). Inside UR0 the input can be cut down to modular, Witt-trivial categories (S3) and the descent can be cut down to *maximal* inclusions of fusion categories (S5). The class $\mathfrak U$ is closed under passing to the trivial component of a grading. It is closed under graded *extension* exactly when every realised centre has a realisation whose symmetries induce all braided autoequivalences of its category (S4, S6, the latter built on my buddy's M4). That *full symmetry* is not known. If it holds, UR0 reduces to categories whose centre has no Tannakian subcategory, which still contains everything exotic. **No part of UR0 is proved here for arbitrary input.**
 
 ## 1. S1. UR0 is saturation, and it is descent
 
@@ -161,7 +161,7 @@ Flag F1.
 **The obstruction.** By ENO10 Theorem 7.12 and GNN Theorem 3.3 the extension $\mathcal D$ determines a braided $G$-crossed extension of $Z(\mathcal C)$, that is a morphism of categorical 2-groups $G\to\mathbf{Pic}(Z(\mathcal C))$. By ENO10 Theorems 1.1 and 1.3 its data are a homomorphism $c:G\to\mathrm{EqBr}(Z(\mathcal C))\cong\mathrm{BrPic}(\mathcal C)$, a point of a torsor over $H^2(G,\pi_2)$ and a point of a torsor over $H^3(G,U(1))$. The criterion (ii) asks for a net whose automorphism group contains $G$ in such a way that M05's crossed category is this one. Two things are missing.
 
 - **O1. Lifting the homomorphism.** There is no theorem that a braided autoequivalence of $\operatorname{Rep}\mathcal A$ is induced by an automorphism of $\mathcal A$, or of some other net with the same category. The automorphism group of a net is an analytic object that the category does not see.
-- **O2. Matching the torsors.** Given a lift, the two torsor points are fixed by the lift. I have no general tool to move them. *Unverified, carrying no step:* the $H^3$ point should move by tensoring with a holomorphic net carrying a $G$-action of prescribed anomaly, which is how the case $\mathcal C=\mathrm{Vec}$ is closed in [L50 §3](../../../chiral-groups.md).
+- **O2. Matching the torsors. Withdrawn.** I first listed the two torsor points as a second obstruction. My buddy's [M4](../opus/moves.md) shows that they never matter: membership of an extension in $\mathfrak U$ depends only on the image of $c$. The proof embeds a pullback of the extension in $\mathcal C\boxtimes\mathrm{Vec}^\omega_\Gamma$ and uses [L50](../../../chiral-groups.md) for every $(\Gamma,\omega)$. I checked it step by step, [review-moves.md](review-moves.md). **So O1 is the only obstruction**, and S6 below sharpens it to a statement about one group per category.
 
 **What is known.** For $\mathcal C=\mathrm{Vec}$ every extension $\mathrm{Vec}_G^\omega$ is reached, by [L50](../../../chiral-groups.md). I know no general result for other $\mathcal C$. The diagnostic in [moves.md §4](moves.md) records why permutation orbifolds do not settle it.
 
@@ -198,20 +198,92 @@ Flag F1.
 
 **The shortest chain.** The extreme case is $\mathcal E=\mathrm{Vec}$ with $\mathcal F$ *simple*, meaning it has no proper nontrivial fusion subcategory. Then there is no intermediate net at all between $\mathcal A$ and the host, by [moves.md §2](moves.md), and the construction has to produce the subnet in one stroke. A simple $\mathcal F$ with a nontrivial faithful grading has trivial component $\mathrm{Vec}$, so all its components have dimension one by the equal component dimensions used in [PR70 §1](../../../reconstruction/closure-limits.md), and it is pointed of prime order, $\mathrm{Vec}^\omega_{\mathbb Z/p}$. So the first step of any maximal chain is either $\mathrm{Vec}\subset\mathrm{Vec}^\omega_{\mathbb Z/p}$, which is known by [L50](../../../chiral-groups.md), or $\mathrm{Vec}\subset\mathcal F$ with $\mathcal F$ simple and ungraded, which is type S.
 
-## 6. What this tells the other pairs
+## 6. S6. Full symmetry. One extension decides all
+
+This section builds on [M4, M5 and M6](../opus/moves.md) of my buddy, reviewed in [review-moves.md](review-moves.md) and accepted there conditionally on one import. The idea of M4, that only the image of $c$ matters, is his. What is added here is that the image can be taken to be everything.
+
+**Lemma K.** *Let $H$ be a finite group, $n\ge2$, and $x\in H^n(H,A)$, where $A$ is a finite $H$-module or $A=U(1)$ with trivial action. Then there are a finite group $G$ and a surjection $q:G\to H$ with $q^*x=0$.*
+
+**⟨1⟩1.** The case $A=U(1)$ reduces to a finite module.
+
+**Proof.** $x$ is killed by $m=|H|$, and the sequence $0\to\mu_m\to U(1)\xrightarrow{m}U(1)\to0$ shows that $x$ is the image of a class in $H^n(H,\mu_m)$. Pullback commutes with the coefficient map.
+
+**⟨1⟩2.** The case $n=2$, $A$ finite.
+
+**Proof.** Let $1\to A\to G\xrightarrow{q}H\to1$ be the extension with class $x$. Then $q^*x=0$, by the computation of [M4 ⟨2⟩4](../opus/moves.md).
+
+**⟨1⟩3.** The step from $n-1\ge2$ to $n$, $A$ finite.
+
+**Proof.** Let $A^*=\operatorname{Hom}_{\mathbb Z}(\mathbb Z[H],A)$, a finite coinduced module containing $A$, with quotient $A'$. Since $H^k(H,A^*)=0$ for $k\ge1$, the connecting map $\delta:H^{n-1}(H,A')\to H^n(H,A)$ is onto, so $x=\delta y$. By induction some $q:G\to H$ has $q^*y=0$, and $q^*x=\delta(q^*y)=0$ by naturality of $\delta$ for the same sequence regarded over $G$.
+
+**⟨1⟩4. QED.** Induction on $n$ from ⟨1⟩2 with ⟨1⟩3, after ⟨1⟩1. In degree one the lemma is false, since inflation is injective.
+
+**Lemma X (extensions are unitarisable).** *A fusion category with a faithful grading by a finite group whose trivial component is unitary is tensor equivalent to a unitary fusion category.* Flag F4.
+
+**Proof.** Galindo–Hong–Rowell, Theorem 5.17, p. 22, gives this when the trivial component $\mathcal D$ and $\mathcal D\boxtimes\mathcal D^{\rm rev}$ are *completely unitary* in the sense of their Definition 5.13. Its three clauses hold for every unitary fusion category: uniqueness of the unitary structure by R19 Theorem 1, unitarisability of every semisimple module category by CGGH Corollary 3.8 with uniqueness by R19 Corollary 9, and unitarisability of module equivalences by R19 Theorem 8. **F4:** I matched the three clauses against the statements read and did not check the proof of Theorem 5.17.
+
+**Theorem S6.** *Let $\mathcal D\in\mathfrak U$.*
+
+- *(i) There are a finite group $G$ and a faithful unitary $G$-extension $\mathcal C_{\rm full}$ of $\mathcal D$ whose homomorphism $c:G\to\operatorname{BrPic}(\mathcal D)$ is onto.*
+- *(ii) The following are equivalent. (a) Every faithful extension of $\mathcal D$ by a finite group is in $\mathfrak U$. (b) Some extension of $\mathcal D$ with $c$ onto is in $\mathfrak U$. (c) **Full symmetry at $\mathcal D$:** there are a completely rational net $\mathcal A$ with $\operatorname{Rep}\mathcal A\simeq Z(\mathcal D)$ and a finite group of symmetries of $\mathcal A$ that induces every class of $\operatorname{EqBr}(\operatorname{Rep}\mathcal A)$.*
+
+*Hence $\mathfrak U$ is closed under graded extensions if and only if full symmetry holds at every $\mathcal D\in\mathfrak U$. UR0 implies full symmetry.* Flags F1, F4, and the condition on M5 recorded in [review-moves.md](review-moves.md).
+
+**⟨1⟩1.** (i) holds.
+
+> **⟨2⟩1.** $H=\operatorname{BrPic}(\mathcal D)$ is a finite group.
+>
+> **Proof.** ENO10 Theorem 4.15, p. 26.
+>
+> **⟨2⟩2.** There are a finite group $G_1$ and a surjection $q_1:G_1\to H$ with $O_3(q_1)=0$.
+>
+> **Proof.** By ENO10 Theorem 1.3 the obstruction $O_3(\mathrm{id}_H)$ lies in $H^3(H,\pi_2)$ with $\pi_2$ the finite group of invertible objects of $Z(\mathcal D)$. Extensions are homotopy classes of maps into a classifying space, ENO10 p. 4, so obstruction classes pull back along group homomorphisms. Apply Lemma K.
+>
+> **⟨2⟩3.** There are a finite group $G$, a surjection $q_2:G\to G_1$ and an $M$ with $O_4(q_1q_2,M)=0$.
+>
+> **Proof.** Choose $M_1$ in the torsor for $q_1$. Its obstruction lies in $H^4(G_1,\mathbb C^\times)=H^4(G_1,U(1))$. Apply Lemma K and pull $M_1$ back.
+>
+> **⟨2⟩4. QED.** ENO10 Theorem 1.3 gives an extension with $c=q_1q_2$, which is onto. Lemma X makes it unitary.
+
+**⟨1⟩2.** (a) implies (b).
+
+**Proof.** ⟨1⟩1.
+
+**⟨1⟩3.** (b) implies (a).
+
+**Proof.** Let $\mathcal C_{\rm full}\in\mathfrak U$ have $c:G\to\operatorname{BrPic}(\mathcal D)$ onto, and let $\mathcal C'$ be an extension by $G'$ with image $H'$. Put $G_0=c^{-1}(H')$. Then $\bigoplus_{g\in G_0}(\mathcal C_{\rm full})_g$ is a fusion subcategory of $\mathcal C_{\rm full}$, so it is in $\mathfrak U$ by S3 (i), and it is a faithful $G_0$-extension of $\mathcal D$ with image $H'$. By [M4](../opus/moves.md), $\mathcal C'\in\mathfrak U$.
+
+**⟨1⟩4.** (b) is equivalent to (c).
+
+**Proof.** [M5](../opus/moves.md) with $H=\operatorname{BrPic}(\mathcal D)\cong\operatorname{EqBr}(Z(\mathcal D))$, ENO10 Theorem 1.1.
+
+**⟨1⟩5. QED.** ⟨1⟩1–⟨1⟩4. UR0 gives (b) outright.
+
+**Corollary (the combined reduction).** *UR0 holds if and only if*
+
+- *(FS) full symmetry holds at every $\mathcal D\in\mathfrak U$, and*
+- *(T) $\mathrm{UR0}(\mathcal C)$ holds for every unitary fusion category $\mathcal C$ whose centre has no Tannakian subcategory other than $\mathrm{Vec}$.*
+
+**Proof.** S6 turns (FS) into closure under graded extensions, and S4 (iii) then reduces UR0 to (T). The converse is S6 and the trivial inclusion. My buddy's [N1](../opus/reduction.md) is the parallel statement with (T) replaced by his class (A) of prime modular categories. The two residues are compared in [review-reduction.md](review-reduction.md), finding 4.
+
+**Reading.** Full symmetry is a clean analytic conjecture about nets, and it is *necessary* for UR0. It says that a centre always has a realisation that is as symmetric as its category allows. It does not ask that a given net have these symmetries. The residue (T) is where no group can help, and by S5 its first step is a type S descent.
+
+## 7. What this tells the other pairs
 
 Statements proved here, as tools.
 
 1. **Work with one category, any Morita representative.** $\mathrm{UR0}(\mathcal C)\iff\mathrm{UR0}'(\mathcal C)$, and both depend only on the Morita class (R2).
-2. **You may enlarge the input.** A net for the centre of any category containing $\mathcal C$ as a fusion subcategory suffices (S3 (i)). You may assume $\mathcal C$ modular with a Lagrangian algebra (S3 (iii)).
+2. **You may enlarge the input.** A net for the centre of any category containing $\mathcal C$ as a fusion subcategory suffices (S3 (i)), and so does one for any category with a surjective tensor functor onto $\mathcal C$ ([M1](../opus/moves.md), my buddy's). You may assume $\mathcal C$ modular with a Lagrangian algebra (S3 (iii)).
 3. **A relative construction is not needed.** Descent over the trivial category gives descent everywhere (S1).
-4. **Do not aim at UR1 through UR0 alone.** The gap is a statement about the Witt group (S2).
-5. **Group moves are not the missing move** (S4), and the missing move is a single index-$\dim\mathcal F/\dim\mathcal E$ step for an ungraded maximal inclusion (S5).
+4. **The host need not be holomorphic.** Any completely rational net whose reversed category is realised will do ([N3](../opus/reduction.md), my buddy's), and for diffeomorphism covariant hosts one commutant equality replaces all the analytic hypotheses ([N4](../opus/reduction.md)).
+5. **Do not aim at UR1 through UR0 alone.** The gap is a statement about the Witt group (S2).
+6. **Cohomological twists are free.** For a graded extension only the image in the braided autoequivalences of the centre matters ([M4](../opus/moves.md)), and one maximally symmetric net per category settles all extensions (S6).
+7. **Group moves are not the missing move** (S4), and the missing move is a single index-$\dim\mathcal F/\dim\mathcal E$ step for an ungraded maximal inclusion (S5).
 
-## 7. Open
+## 8. Open
 
 - UR0, for every unitary fusion category. Nothing here constructs a net.
-- Closure of $\mathfrak U$ under graded extension. Equivalent, given S4 (ii) and its unsourced converse, to the lifting problem O1–O2.
+- Full symmetry (FS). Equivalent to closure of $\mathfrak U$ under graded extension. Known at $\mathcal D=\mathrm{Vec}$ only.
+- The residue (T), and inside it a type S step. I have no reduction of a maximal ungraded inclusion.
 - Reversal on Witt classes of infinite order (S2 (ii)).
-- Whether a type S step can be reduced further. I have no reduction of a maximal ungraded inclusion.
-- The flags. F1: a line-by-line proof that $\operatorname{Rep}\mathcal B\simeq(\operatorname{Rep}\mathcal A)^0_\Theta$ is braided monoidal for the DMNO structure. F2: unitarity of $\mathcal M_\Theta$ for an abstract unitary $\mathcal M$, and of duals. F3: normality of $\mathcal A\subset\mathcal B_{LR}$.
+- The flags. F1: a line-by-line proof that $\operatorname{Rep}\mathcal B\simeq(\operatorname{Rep}\mathcal A)^0_\Theta$ is braided monoidal for the DMNO structure. F2: unitarity of $\mathcal M_\Theta$ for an abstract unitary $\mathcal M$, and of duals. F3: normality of $\mathcal A\subset\mathcal B_{LR}$. F4: the proof of Galindo–Hong–Rowell, Theorem 5.17.

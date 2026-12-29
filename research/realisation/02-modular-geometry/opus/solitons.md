@@ -15,7 +15,7 @@ $$\rho_c(y)=y\quad\text{for }y\in\mathcal B(0,1).$$
 
 By A2 of [automatic.md](../fable/automatic.md) each $\rho_c$ extends by the identity to the left and is a soliton of the whole net, when $\mathcal B$ is strongly additive.
 
-**Corollary.** *A fusion category of finite-index solitons of a holomorphic net need not come from a finite-index subnet.* Take the moonshine net and $\mathcal C=\mathrm{Vec}_G$ for a finite group $G$ that does not embed in the Monster. Theorem L realises $\mathcal C$ by solitons. A subnet as in L2 would give an action of $G$ on the net by [Bischoff](https://arxiv.org/abs/1608.00253), Theorem 1.3, p. 2. The same source, p. 3, notes that there is none, because the automorphism group is the Monster.
+**Corollary.** *A fusion category of finite-index solitons of a holomorphic net need not come from a finite-index subnet.* Take the moonshine net and $\mathcal C=\mathrm{Vec}_G$ for a finite group $G$ that does not embed in the Monster. Theorem L realises $\mathcal C$ by solitons. A subnet as in L2 would give an action of $G$ on the net by [Bischoff](https://arxiv.org/abs/1608.00253), Theorem 1.3, p. 3. The same source, p. 4, notes that there is none, because the automorphism group is the Monster.
 
 ## 2. Inputs
 

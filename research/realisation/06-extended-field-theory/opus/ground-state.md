@@ -1,8 +1,10 @@
-# Positive energy supplies strong additivity and conformal symmetry
+# What a ground state of the translation flow supplies
 
-**Question.** [Theorem T](topological-net.md) gives every fusion category a continuum net that lacks only positive energy and strong additivity. How many separate things are missing?
+**Question.** [Theorem T](topological-net.md) gives every fusion category a net without strong additivity, irreducibility or positive energy. How much would a ground state for translations on a subnet supply?
 
-**Answer.** One. A ground state for translations is enough to give both, and Möbius covariance as well. Such a state exists exactly when a certain left ideal is proper. Status: proposed proofs, unreviewed. The individual ingredients are standard.
+**Answer.** Strong additivity, Möbius covariance and interval algebras that are factors of type III$_1$ (P2). Such a state exists exactly when a certain left ideal is proper (P1). It does not supply the category, diffeomorphism covariance, the split property or finite index. An earlier version concluded that one thing is missing from Theorem T. That is **withdrawn**.
+
+**Review status.** The Fable prover of pair 6 [reviewed](../fable/review-ground-state.md) an earlier text. P1 is accepted. P2 is accepted conditionally on the two citations of (GLW), with ⟨1⟩1 to ⟨1⟩3 checked. Step ⟨1⟩5 of P2 has been replaced since by a shorter argument and is unreviewed. The ingredients are standard.
 
 **Credit and overlap.** The Opus prover of [pair 5](../../05-correlators-and-positivity/opus/thermal-form.md) has a stronger thermal version of P2, found independently. There a KMS state of the shift replaces the ground state, no continuity is assumed, and the converse is proved. That version should be preferred. What is added here is the criterion P1 by a left ideal and the link to Theorem T.
 
@@ -31,7 +33,7 @@
 
 **⟨1⟩4.** A state vanishes on $y^*y$ for all $y\in\mathcal N$ if and only if $\varphi(l^*l)=0$ for all $l\in\mathfrak L$. Such a state exists if and only if $\mathfrak L\neq\mathfrak A$.
 
-**Proof.** $\{l:\varphi(l^*l)=0\}$ is a closed left ideal, which gives the first claim. If $\mathfrak L=\mathfrak A$ then $l=1$ is excluded. If $\mathfrak L$ is proper, then $\mathfrak L\cap\mathfrak L^*$ is a hereditary C*-subalgebra $B$ with $1\notin B$. The unit has distance at least $1$ from $B$, since an element of $\mathfrak L$ at distance less than $1$ from $1$ is invertible. For $b\in B$ positive, $\|1+b\|\geq1$ and $1-b$ is not invertible or $\|b\|<1$. By Hahn–Banach there is a functional of norm $1$ with value $1$ at $1$ that vanishes on $B$, and a functional with $\varphi(1)=\|\varphi\|=1$ is a state. For $l\in\mathfrak L$, $l^*l\in B$, so $\varphi(l^*l)=0$.
+**Proof.** $\{l:\varphi(l^*l)=0\}$ is a closed left ideal, which gives the first claim. If $\mathfrak L=\mathfrak A$ then $l=1$ is excluded. If $\mathfrak L$ is proper, then $\mathfrak L\cap\mathfrak L^*$ is a hereditary C*-subalgebra $B$ with $1\notin B$. The unit has distance at least $1$ from $B$, since an element of $\mathfrak L$ at distance less than $1$ from $1$ is invertible. So $b+\lambda1\mapsto\lambda$ has norm $1$ on $B+\mathbb C1$. By Hahn–Banach there is a functional of norm $1$ with value $1$ at $1$ that vanishes on $B$, and a functional with $\varphi(1)=\|\varphi\|=1$ is a state. For $l\in\mathfrak L$, $l^*l\in B$, so $\varphi(l^*l)=0$.
 
 **⟨1⟩QED.** Combine ⟨1⟩1 to ⟨1⟩4.
 
@@ -59,16 +61,18 @@
 
 **⟨1⟩5.** The algebras $\mathcal A(I)$ are factors of type III$_1$.
 
-**Proof.** By Corollary 1.8 of (GLW), p. 11, $M$ is a direct integral over its centre of type III$_1$ factors and trivial algebras. The modular group of $M$, which is implemented by dilations, fixes the centre pointwise, and $\operatorname{Ad}U(t)M$ has the same centre by the same corollary. For $z$ in the centre, $U(t)zU(-t)$ is then fixed by all dilations about $0$ and about $t$. By the relation $\Delta^{is}U(t)\Delta^{-is}=U(e^{-2\pi s}t)$ the vector $U(t)z\Omega$ is $\Delta^{is}$-invariant for all $s$, so $U(t)z\Omega=U(e^{-2\pi s}t)z\Omega$. Letting $s\to\infty$ gives $U(t)z\Omega=z\Omega$, so $z\Omega\in\mathbb C\Omega$ by uniqueness and $z$ is a scalar. The trivial case is excluded by $\dim H>1$.
+**Proof.** Let $z$ be in the centre of $M$ and $\Delta$ the modular operator of $(M,\Omega)$. The modular group fixes the centre pointwise, so $\Delta^{is}z\Omega=z\Omega$. By ⟨1⟩4 and the Bisognano–Wichmann property, formula (3) of (GLW), p. 5, the unitaries $\Delta^{is}$ are dilations, so $\Delta^{is}U(t)\Delta^{-is}=U(e^{-2\pi s}t)$. Hence $\langle z\Omega,U(t)z\Omega\rangle=\langle z\Omega,U(e^{-2\pi s}t)z\Omega\rangle\to\|z\Omega\|^2$ as $s\to\infty$, which gives $U(t)z\Omega=z\Omega$ for all $t$. By uniqueness of the invariant vector $z\Omega\in\mathbb C\Omega$, and $z$ is a scalar because $\Omega$ is separating. So $M$ is a factor. By Corollary 1.8 of (GLW), p. 11, it is of type III$_1$ or $\mathbb C$, and $\dim H>1$ with $\Omega$ cyclic excludes $\mathbb C$. The other intervals follow by Möbius covariance.
 
 **⟨1⟩QED.** Steps ⟨1⟩1 to ⟨1⟩5.
 
 ## What this leaves of UR0
 
-Combine P1 and P2 with [Theorem T](topological-net.md). For an arbitrary $\mathcal C$ the net $\mathcal A_{\mathcal C}$ is there, with its translation flow. A subnet $\mathfrak A\subset\mathcal A_{\mathcal C}$ on which the flow is norm continuous and which satisfies (D) gives a chiral conformal net as soon as the ideal $\mathfrak L$ of energy-lowering elements is proper and some ground state has a unique invariant vector and is not one-dimensional. No Hamiltonian, no conformal symmetry and no central charge is put in.
+P1 and P2 are general tools. For arbitrary $\mathcal C$ they move the problem to this one: *name a translation-invariant C\*-subnet $\mathfrak A$ of $\mathcal A_{\mathcal C}$ that satisfies (D) and has a ground state as in P2, and compute the sectors of the resulting net.* This is not a reduction of UR0 to one missing property.
 
-**Open, and the real content of UR0.**
+**Open.**
 
-1. *Existence of the sea.* For which subnets $\mathfrak A$ is $\mathfrak L$ proper? The full net does not qualify. In $\mathcal A_{\mathcal C}(I)$ there are unitaries built from the position of the first point that lower the energy by a fixed amount up to small error.
-2. *Which category.* P2 does not say that $\operatorname{Rep}\mathcal A$ is $Z(\mathcal C)$. A ground state is not locally normal on $\mathcal A_{\mathcal C}$, so Theorem T does not pass to it. The sectors that survive have to be computed for the state.
-3. *Rationality.* The split property and finite index are not consequences of P2.
+1. *Existence of the sea.* For which $\mathfrak A$ is $\mathfrak L$ proper? The choice of $\mathfrak A$ is the choice of the theory.
+2. *Which category.* P2 does not say that $\operatorname{Rep}\mathcal A$ is $Z(\mathcal C)$. Nothing in Theorem T is known to pass to the GNS representation of a ground state. As far as P2 goes, the net could be a free field unrelated to $\mathcal C$.
+3. *Rationality.* Diffeomorphism covariance, the split property and finite index are not consequences of P2.
+
+**Diagnostic, not proved.** The full net should not admit a ground state, since unitaries built from the position of the first point lower the energy by a fixed amount up to small error. This was not written out.

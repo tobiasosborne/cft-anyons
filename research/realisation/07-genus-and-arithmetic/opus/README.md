@@ -25,7 +25,11 @@ Opened 29 December 2026, 14:28 UTC. This file is the resumable state of the work
 ## Files
 
 - `README.md`, this ledger.
+- [`clifford.md`](clifford.md), the net for arbitrary input, Theorem 1.
+- [`cusp.md`](cusp.md), positive energy on it, Lemma 3 and Theorem 2, and what is missing.
 
 ## Status
 
-Nothing proved in a file yet. Next: write `clifford.md`.
+Written 14:53 UTC: `clifford.md` (Theorem 1, C1 to C4, proposed) and `cusp.md` (Lemma 3, Theorem 2, C5, proposed). Next: decide whether a charged vacuum exists, or find the obstruction, from the four-point function.
+
+**Finding, 15:00 UTC, being written up as `thermal.md`.** Positive energy on the net is equivalent to thermal equilibrium. By covariance under $x=e^s$ the translations of $\mathfrak A(\mathbb R)$ are the dilations of $\mathfrak A(\mathbb R_+)$. A KMS state for them gives a half-sided modular inclusion $\pi(\mathfrak A((1,\infty)))''\subset\pi(\mathfrak A(\mathbb R_+))''$, hence (Wiesbrock; Guido–Longo–Wiesbrock, to be read) a strongly additive conformal net on the circle. So the missing step is: *does the translation flow on $\mathfrak A(\mathbb R)$ have a KMS state?* The trace $\omega_0$ is the case of infinite temperature and exists always. Inner perturbations of the trivial flow always have KMS states. The naive quadratic approximants of the translations fail by a term of order the cutoff, which vanishes only for symmetric braiding.

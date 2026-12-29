@@ -148,3 +148,41 @@ Only entries in this file may carry a proof step in this folder. Each entry give
 
 - **Theorem 1.3, p. 2.** A fusion category $\mathcal C$ is Morita equivalent to a $G$-extension of $\mathcal D$ if and only if $Z(\mathcal C)$ contains a Tannakian subcategory $\mathcal E=\operatorname{Rep}G$ such that the de-equivariantization of $\mathcal E'$ by $\mathcal E$ is braided equivalent to $Z(\mathcal D)$.
 - **Proposition 2.9, p. 7.** If $\operatorname{Rep}G\subset Z(\mathcal C)$ is Tannakian and maps to $\mathrm{Vec}$ under the forgetful functor, then $\mathcal C$ is a faithful $G$-extension, and conversely.
+
+## ENO10, further entry
+
+- **Theorem 4.15, p. 26.** The groups $\mathrm{BrPic}(\mathcal C)$, $\mathrm{Out}(\mathcal C)$, $\mathrm{Eq}(\mathcal C)$, $\mathrm{EqBr}(\mathcal B)$, $\mathrm{Pic}(\mathcal B)$ are finite.
+- **p. 4, before Theorem 1.3.** Extensions of $\mathcal C$ by $G$ are parametrised by maps of classifying spaces $BG\to B\underline{\underline{\mathrm{BrPic}}}(\mathcal C)$, classified by classical obstruction theory.
+
+## ENO11, further entries
+
+- **Theorem 2.4, p. 6.** A non-degenerate subcategory $\mathcal D$ of a braided category $\mathcal C$ splits off, $\mathcal C\simeq\mathcal D\boxtimes\mathcal D'$ (Müger).
+- **Proposition 2.6 (ii), p. 6.** A slightly degenerate pointed braided fusion category is $\mathrm{sVec}\boxtimes\mathcal C_0$ with $\mathcal C_0$ non-degenerate pointed.
+- **Proposition 2.2, p. 5.** Read as a statement only: the equivariantization $\mathcal C^G$ is a dual category of the crossed product $\mathcal C\rtimes G$.
+
+## DMNO, further entries
+
+- **Proposition 2.2, p. 4.** A non-degenerate braided fusion category other than $\mathrm{Vec}$ is a product of prime non-degenerate subcategories.
+- **Definition 3.25, p. 14.** $\mathcal C$ is almost non-degenerate if $\mathcal C'$ is trivial or $\mathrm{sVec}$, in other words if $\mathcal C'$ contains no nontrivial Tannakian subcategory.
+- **Remark 3.19, p. 13.** For a tensor functor $G:\mathcal A\to\mathcal B$ with right adjoint $I$, $I(1)$ lifts to an étale algebra in $Z(\mathcal A)$, connected iff $G$ is indecomposable, and this is inverse to $A\mapsto(\mathcal A\to\operatorname{Rep}_{\mathcal A}(A))$.
+
+## GHR. Galindo, Hong, Rowell, *Generalized and quasi-localizations of braid group representations*
+
+[arXiv:1105.5048v1](https://arxiv.org/pdf/1105.5048v1). Read 29 December 2026, statements only.
+
+- **Definition 5.13, p. 21.** A fusion category is *completely unitary* if it has a unique unitary structure, every module category is equivalent to a unique module $*$-category, and every module equivalence between module $*$-categories is equivalent to a unique module $*$-functor equivalence.
+- **Remark 5.14, p. 21.** $H^n(G,U(1))=H^n(G,\mathbb C^\times)$ for a finite group and $n>0$.
+- **Theorem 5.17, p. 22.** If $\mathcal C$ is $G$-graded and $\mathcal C_e$, $\mathcal C_e\boxtimes\mathcal C_e^{\rm rev}$ are completely unitary, then $\mathcal C$ and $\mathcal C\boxtimes\mathcal C^{\rm rev}$ are completely unitary. *The proof was not checked. Flag F4.*
+
+## R19, further entries
+
+- **Theorem 8 and Corollary 9, p. 2.** Every module equivalence between unitary module categories over unitary fusion categories is isomorphic to a unitary one, and a unitarisable module category has a unique unitary structure.
+
+## CGGH, further entry
+
+- **Corollary 3.8, p. 15.** Every semisimple indecomposable module category over a unitary fusion category is $\mathrm{Mod}_{\mathcal C}(A)$ for a haploid Q-system, and every direct sum of such is unitarisable.
+
+## Read for the review of the buddy's N4
+
+- **Morinelli, Tanimoto, Weiner**, [arXiv:1609.02196](https://arxiv.org/pdf/1609.02196), **Theorem 5.4, p. 21.** A conformal (diffeomorphism covariant) net on the circle automatically has the split property.
+- **Longo, Xu**, [arXiv:math/0309366](https://arxiv.org/pdf/math/0309366), **Theorem 5.3, p. 24.** A local conformal net with the split property and $\mu_{\mathcal A}$ finite is strongly additive, thus completely rational. **Corollary 7.3, p. 31.** For a conformal net with the split property: no nontrivial representation iff Haag duality for some $n$-interval, $n\ge2$, iff for all. Both for diffeomorphism covariant nets (p. 2 of the source).

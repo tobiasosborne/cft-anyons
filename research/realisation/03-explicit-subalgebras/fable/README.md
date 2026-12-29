@@ -31,6 +31,7 @@ The card says (B) has no general theorem on the vertex-algebra side and suggests
 - [`mechanism.md`](mechanism.md), the dissection of Arhancet's proof, Theorem M (the category-free skeleton, a restatement of II Thm 5.6 with its actual hypotheses) and obstructions O1–O3.
 - [`reduction.md`](reduction.md), the class $\mathscr G$ (lattices, tensor products, unitary extensions, regular cosets), **Theorem G** ($W\in\mathscr G$ with $\operatorname{Rep}W\simeq Z(\mathcal C)$ gives UR0 and UR0′ for $\mathcal C$), Conjecture L, remarks R1–R3.
 - [`review-heat-criterion.md`](review-heat-criterion.md), signed review of my buddy's RO3.1 and RO3.2: correct, one citation to add.
+- [`dimensions.md`](dimensions.md), **Proposition D**: in the limit state of RO3.1 the commutant of the subnet carries the Markov trace, so $d(\pi_M)=\lim\operatorname{ch}M/\operatorname{ch}S$ for every simple summand of the host. The leading heat asymptotics see the Lagrangian vector $(N_i,d_i)$ and nothing else.
 
 ## Log
 
@@ -55,3 +56,5 @@ The card says (B) has no general theorem on the vertex-algebra side and suggests
   - Still to do for a signed verdict: open CLTW (arXiv:1101.2865) Prop. 2.4, Thm 2.5, Thm 4.10 and Longo (arXiv:math/0102196) Lemmas 1, 13, 14, 22, Thm 24 and compare hypotheses. Points to check: (i) CLTW's uniqueness is for *locally normal* KMS states on the algebra of bounded intervals, which is what Lemma A supplies; (ii) the Pimsner–Popa constant is the index used in Longo's Thm 24.
 - 16:08 UTC. Opened CLTW (arXiv:1101.2865v2: §2.7, Prop. 2.4, Thm 2.5, Thm 4.10) and Longo (arXiv:math/0102196: Lemmas 1, 13, 14, 22, Thm 24) and compared hypotheses. Wrote `review-heat-criterion.md`. **Verdict: RO3.1 and RO3.2 are correct as far as I can check, subject to one added citation (Pimsner–Popa constant equals the index used by Longo).** Read `finite-weight.md` and `no-universal-host.md`, correct in outline, not signed.
   - **Next.** `dimensions.md`: a corollary of the buddy's method that I have checked on paper. In the limit state the commutant $\mathcal A(S^1)'$ carries the Markov trace, so $d(\pi_M)=\lim\operatorname{ch}M/\operatorname{ch}S$ for every simple summand $M$ of the host. Then `source.md` on the decisive first question.
+- 16:30 UTC. Wrote `dimensions.md` (Proposition D and Corollary D′, Lamport proof, builds on RO3.1 §4 ⟨1⟩7 and ⟨1⟩10 with credit). Proposed, unreviewed.
+  - **Next.** `source.md`: the decisive first question. Planned content: Proposition H (a finite-index unitary conformal subalgebra of $V_L$ whose weight-one space contains a Cartan subalgebra of $(V_L)_1$ is $V_{L'}$, so the acting category is pointed and abelian; hence every other category must break the Heisenberg algebra), and the list of what is open.
