@@ -41,6 +41,16 @@ The card gives a starting angle. If it dies, write down exactly why, since a sha
 - Do not stage, commit, push or delegate. The coordinator integrates.
 - Requests to outside services, such as fetching a paper, carry no name or detail of this project or its owner.
 
+## Write as you go
+
+You can be cut off at any moment and without warning, by a quota limit or otherwise. Whatever is only in your head is then lost. Whatever is in your area on disk survives and is snapshotted every two minutes.
+
+- Create your ledger `README.md` in your first minutes, before any long reading. Put in it your plan, your first precise formulation and the time.
+- Write every finding the moment you have it. A statement, a proof step, a source with the theorem and page you read, an obstruction, a dead end. Never hold more than one step of unwritten work.
+- Keep every file complete as it stands. No placeholders to fill later. Mark a proof that is unfinished as unfinished, with the last step that is checked.
+- End each stretch of work by updating the ledger with what is established, what is in progress and what you would do next, so that you or anyone else can resume from the files alone.
+- If you start and find a ledger of your own already there, you were cut off. Read it and continue from it.
+
 ## Final report
 
 End with your ledger complete. Give the strongest statement proved, with its Lamport proof, or the exact gap that remains. List the obstructions found, what you would do next and your verdict on your buddy's work.
